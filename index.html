@@ -1,0 +1,2230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HY Nordics Consulting | Nordic-Asian Cross-Border Advisory</title>
+  <meta name="description" content="HY Nordics Consulting bridges Nordic innovation, architectural design, and practical AI applications with Asian growth markets." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #FFFFFF;
+      --bg-secondary: #F8FAFC;
+      --bg-tint: #EFF6FF;
+      --navy-900: #0F294A;
+      --navy-800: #163A66;
+      --cobalt-600: #2563EB;
+      --cobalt-700: #1D4ED8;
+      --text-primary: #1E293B;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --border-light: #E2E8F0;
+      --border-subtle: #CBD5E1;
+      --shadow-sm: 0 2px 8px rgba(15, 41, 74, 0.04);
+      --shadow-md: 0 10px 28px rgba(15, 41, 74, 0.07);
+      --shadow-lg: 0 18px 42px rgba(15, 41, 74, 0.11);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 9999px;
+      --container-max: 1180px;
+      --header-height: 76px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text-primary);
+      background-color: var(--bg-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header & Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--header-height);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--cobalt-600) 100%);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.03em;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+    }
+
+    .brand-text-wrap {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--navy-900);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-cn {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-item {
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .nav-item:hover {
+      color: var(--navy-900);
+      background: var(--bg-secondary);
+    }
+
+    .nav-item.active {
+      color: var(--cobalt-600);
+      background: var(--bg-tint);
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+    }
+
+    .lang-btn {
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--navy-900);
+    }
+
+    .lang-btn.active {
+      background: #FFFFFF;
+      color: var(--navy-900);
+      box-shadow: 0 1px 4px rgba(15, 41, 74, 0.1);
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      align-items: center;
+      justify-content: center;
+      color: var(--navy-900);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: var(--radius-pill);
+      font-size: 14.5px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      line-height: 1.2;
+    }
+
+    .btn-primary {
+      background: var(--navy-900);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(15, 41, 74, 0.18);
+    }
+
+    .btn-primary:hover {
+      background: var(--cobalt-600);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.24);
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--navy-900);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--cobalt-600);
+      color: var(--cobalt-600);
+      background: var(--bg-tint);
+    }
+
+    .btn-sm {
+      padding: 9px 18px;
+      font-size: 13.5px;
+    }
+
+    /* Eyebrow & Typography */
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cobalt-600);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(2.15rem, 4vw, 3.25rem);
+      font-weight: 700;
+      color: var(--navy-900);
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+    }
+
+    h2 {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-weight: 700;
+      color: var(--navy-900);
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--navy-900);
+      line-height: 1.35;
+    }
+
+    /* Hero & Frosted Banner Sections */
+    .hero-banner,
+    .page-banner,
+    .impact-home-banner {
+      position: relative;
+      overflow: hidden;
+      background-color: #EBF3FA;
+    }
+
+    .banner-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+    }
+
+    .banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(248, 251, 255, 0.90) 0%,
+        rgba(235, 244, 255, 0.84) 55%,
+        rgba(224, 238, 255, 0.88) 100%
+      );
+      z-index: 1;
+    }
+
+    .banner-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-banner {
+      padding: 88px 0 92px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .hero-grid {
+      max-width: 780px;
+    }
+
+    .hero-sub {
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+      margin-top: 20px;
+      max-width: 660px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    /* Page Banner (Subpages) */
+    .page-banner {
+      padding: 68px 0 64px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .page-banner-sub {
+      font-size: 1.075rem;
+      color: var(--text-secondary);
+      margin-top: 16px;
+      max-width: 720px;
+      line-height: 1.7;
+    }
+
+    .anchor-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .anchor-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border-light);
+      color: var(--navy-900);
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+    }
+
+    .anchor-pill:hover {
+      background: var(--navy-900);
+      color: #FFFFFF;
+      border-color: var(--navy-900);
+    }
+
+    /* Sections */
+    .section {
+      padding: 80px 0;
+    }
+
+    .section-alt {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .section-header {
+      max-width: 720px;
+      margin-bottom: 44px;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      margin-top: 14px;
+      font-size: 1.05rem;
+    }
+
+    /* Pillar Summary Cards (Home) */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .pillar-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.25s ease;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: #BFDBFE;
+    }
+
+    .pillar-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--bg-tint);
+      color: var(--cobalt-600);
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .pillar-card p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      margin-top: 12px;
+      line-height: 1.65;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--cobalt-600);
+    }
+
+    .card-link:hover {
+      color: var(--navy-900);
+    }
+
+    /* Home Impact Banner */
+    .impact-home-banner {
+      padding: 76px 0;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .impact-home-top {
+      max-width: 720px;
+    }
+
+    .impact-home-top h2 {
+      margin-bottom: 24px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 40px;
+    }
+
+    .metric-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      border-radius: var(--radius-md);
+      padding: 28px 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .metric-value {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      letter-spacing: -0.02em;
+    }
+
+    .metric-desc {
+      margin-top: 10px;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Pillars Detailed View */
+    .pillar-detail-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .pillar-detail-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 100px;
+    }
+
+    .pillar-detail-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .pillar-tag {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-tint);
+      color: var(--cobalt-600);
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .pillar-detail-body {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 36px;
+      margin-top: 26px;
+    }
+
+    .pillar-lead {
+      font-size: 1.025rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    .pillar-deliverables {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .pillar-deliverables h4 {
+      font-size: 13.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--navy-900);
+      margin-bottom: 14px;
+    }
+
+    .deliverable-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .deliverable-list li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .deliverable-list li::before {
+      content: "•";
+      position: absolute;
+      left: 4px;
+      color: var(--cobalt-600);
+      font-weight: 700;
+    }
+
+    .pillar-detail-actions {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Impact & Cases View */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .filter-pill {
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--cobalt-600);
+      color: var(--cobalt-600);
+    }
+
+    .filter-pill.active {
+      background: var(--navy-900);
+      color: #FFFFFF;
+      border-color: var(--navy-900);
+    }
+
+    .cases-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .case-card {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.25s ease;
+    }
+
+    .case-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .case-media {
+      position: relative;
+      min-height: 250px;
+      background: var(--navy-900);
+      overflow: hidden;
+    }
+
+    .case-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .case-media-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 41, 74, 0.55) 0%, rgba(15, 41, 74, 0.08) 45%, rgba(15, 41, 74, 0.25) 100%);
+      pointer-events: none;
+    }
+
+    .case-location-tag {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 2;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+    }
+
+    .case-body {
+      padding: 32px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .case-title {
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      line-height: 1.32;
+    }
+
+    .case-summary {
+      margin-top: 14px;
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .case-outcome {
+      margin-top: 16px;
+      font-size: 14.5px;
+      color: var(--cobalt-600);
+      font-weight: 500;
+      line-height: 1.6;
+    }
+
+    .case-pillars-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .pillar-bubble-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-tint);
+      border: 1px solid #BFDBFE;
+      color: var(--cobalt-700);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    /* About View */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .bio-paragraphs {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .bio-paragraphs p {
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      line-height: 1.78;
+    }
+
+    .about-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .info-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 26px;
+    }
+
+    .info-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+    }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .info-list li strong {
+      display: block;
+      color: var(--navy-900);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    /* Contact View */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .contact-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--navy-900);
+      margin-bottom: 7px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 14.5px;
+      color: var(--text-primary);
+      background: #FFFFFF;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--cobalt-600);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    textarea.form-control {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-feedback {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-tint);
+      color: var(--navy-900);
+      font-size: 14px;
+      font-weight: 500;
+      display: none;
+    }
+
+    /* Closing CTA Strip */
+    .cta-strip {
+      background: var(--navy-900);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 48px 44px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .cta-strip h2 {
+      color: #FFFFFF;
+      font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+    }
+
+    .cta-strip p {
+      color: #CBD5E1;
+      margin-top: 8px;
+      max-width: 580px;
+      font-size: 15px;
+    }
+
+    .btn-light {
+      background: #FFFFFF;
+      color: var(--navy-900);
+    }
+
+    .btn-light:hover {
+      background: var(--bg-tint);
+      color: var(--cobalt-700);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-light);
+      padding: 56px 0 36px;
+      margin-top: 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 36px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .footer-desc {
+      margin-top: 14px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      max-width: 360px;
+      line-height: 1.65;
+    }
+
+    .footer-col h4 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--navy-900);
+      margin-bottom: 14px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: var(--cobalt-600);
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .pillars-grid,
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pillar-detail-body,
+      .about-grid,
+      .contact-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .case-card {
+        grid-template-columns: 1fr;
+      }
+
+      .case-media {
+        min-height: 220px;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: var(--header-height);
+        left: 0;
+        right: 0;
+        background: #FFFFFF;
+        border-bottom: 1px solid var(--border-light);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px 24px;
+        gap: 6px;
+        box-shadow: var(--shadow-md);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-link" data-nav="home" id="header-brand"></a>
+
+      <nav class="nav-links" id="main-nav" aria-label="Primary Navigation"></nav>
+
+      <div class="header-actions">
+        <div class="lang-switcher" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="fi">FIN</button>
+          <button type="button" class="lang-btn" data-lang="zh">CN</button>
+        </div>
+        <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Toggle menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-root"></main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script>
+    const IMAGES = {
+      heroNordic: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1800&q=80',
+      pillarsAurora: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1800&q=80',
+      impactForest: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1800&q=80',
+      aboutTurku: 'https://images.unsplash.com/photo-1565031491910-e57fac031c41?auto=format&fit=crop&w=1800&q=80',
+      caseWater: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1000&q=80',
+      caseEducation: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=80',
+      caseKunshan: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/kunshan_eastern_healthcare_center.jpg',
+      caseNanjing: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80',
+      caseOlympic: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1000&q=80'
+    };
+
+    const SVG_FALLBACKS = {
+      forest: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231e3a5f'/%3E%3Cstop offset='100%25' stop-color='%232d5a4c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='600' fill='url(%23g)'/%3E%3Cpath d='M0 450 L180 260 L340 430 L520 220 L720 440 L920 240 L1200 460 L1200 600 L0 600 Z' fill='%23142838' opacity='0.65'/%3E%3C/svg%3E",
+      architecture: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f294a'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='url(%23a)'/%3E%3Crect x='120' y='180' width='220' height='280' rx='10' fill='%23ffffff' opacity='0.16'/%3E%3Crect x='380' y='130' width='290' height='330' rx='10' fill='%23ffffff' opacity='0.24'/%3E%3C/svg%3E"
+    };
+
+    const DATA = {
+      en: {
+        nav: {
+          home: 'Home',
+          pillars: 'Pillars',
+          impact: 'Impact',
+          about: 'About',
+          contact: 'Contact'
+        },
+        brand: {
+          name: 'HY Nordics Consulting',
+          cn: ''
+        },
+        home: {
+          eyebrow: 'FINLAND · NORDICS · ASIA',
+          title: 'Bridging Nordic Clarity with Asian Growth.',
+          subtitle: 'HY Nordics Consulting partners with technology enterprises, architectural practices, educational institutions, and public-sector leaders to turn cross-border ambition into structured, ground-level execution.',
+          primaryCta: 'Explore Core Pillars →',
+          secondaryCta: 'View Impact Cases',
+          pillarsEyebrow: 'WHAT WE DO',
+          pillarsTitle: 'Three Integrated Practice Pillars',
+          pillarsSubtitle: 'Combining commercial strategy, Nordic design heritage, and practical AI deployment to create durable bilateral value.',
+          pillarsLearnMore: 'Explore Pillar Details →',
+          impactEyebrow: 'IMPACT & CASES',
+          impactTitle: 'Success stories and moments to be celebrated only for advancing further.',
+          impactCta: 'Explore All Impact Cases →',
+          metrics: [
+            {
+              value: '15+ Years',
+              desc: 'Nordic and Asian cross-border & advisory experience'
+            },
+            {
+              value: '3 Pillars',
+              desc: 'Cross-Border Business & Education, Nordic Architecture & Design, and AI Agents & Applications'
+            },
+            {
+              value: '2 Continents',
+              desc: 'True cross-cultural bridging across Europe and Asia, driven by genuine growth, mutual appreciation, and clear strategic targets'
+            }
+          ],
+          closingTitle: 'Ready to build your next Nordic–Asian bridge?',
+          closingDesc: 'Connect directly with Haiyang Hu in Espoo to discuss market entry, architectural collaboration, educational programs, or practical AI adoption.',
+          closingBtn: 'Start a Conversation →'
+        },
+        pillarsPage: {
+          eyebrow: 'CORE PRACTICE AREAS',
+          title: 'Pillars',
+          subtitle: 'HY Nordics Consulting integrates cross-border business and educational advisory, Nordic architectural design thinking, and practical AI applications, turning bilateral dialogue into structured, real-world execution.',
+          deliverablesTitle: 'Key Advisory & Execution Scope',
+          viewCasesBtn: 'View Related Cases →',
+          closingTitle: 'Looking for tailored cross-border execution?',
+          closingDesc: 'Every mandate is structured around clear institutional alignment, cultural fluency, and measurable commercial outcomes.',
+          closingBtn: 'Contact HY Nordics Consulting →',
+          items: [
+            {
+              id: 'pillar-1',
+              badge: 'Pillar 1',
+              shortLabel: '1. Cross-Border Business & Education',
+              title: '1. Cross-Border Business & Education',
+              lead: 'We guide Nordic and Asian organizations through market entry, strategic partner selection, public-private delegation governance, and institutional education partnerships. From municipal frameworks to K12 and higher-education exchange programs, we ensure alignment from executive boardrooms to on-the-ground operations.',
+              deliverables: [
+                'Market entry strategy, partner due diligence, and distributor/consortium structuring between Finland and Asia',
+                'High-level institutional, municipal, and public-private delegation planning and executive facilitation',
+                'Bilateral K12 and higher-education study tours, curriculum exchange, and school-to-school MOU development',
+                'Commercial localization, offering positioning, and cross-cultural negotiation support'
+              ]
+            },
+            {
+              id: 'pillar-2',
+              badge: 'Pillar 2',
+              shortLabel: '2. Nordic Architecture & Design',
+              title: '2. Nordic Architecture & Design',
+              lead: 'Rooted in Finland’s tradition of human-centric, sustainable, and functional design, we connect leading Nordic architectural studios with visionary urban, cultural, healthcare, and winter-sports developments across China and Asia.',
+              deliverables: [
+                'International architectural design competition coordination and consortium team formation',
+                'Bicultural translation of design briefs, client expectations, and technical presentation narratives',
+                'Sustainable urbanism, timber & bio-based design concepts, and Nordic interior/experiential branding',
+                'End-to-end project coordination from initial concept workshops to final jury presentations'
+              ]
+            },
+            {
+              id: 'pillar-3',
+              badge: 'Pillar 3',
+              shortLabel: '3. AI Agents & Applications',
+              title: '3. AI Agents & Applications',
+              lead: 'We help small and mid-sized enterprises, consulting teams, and cross-border operations move beyond AI hype into practical, high-ROI workflows—deploying tailored AI agents, multilingual knowledge systems, and intelligent automation.',
+              deliverables: [
+                'Practical AI readiness assessment and workflow bottleneck mapping for operational teams',
+                'Custom AI agent design for multilingual research, commercial content operations, and knowledge management',
+                'Integration of AI-enabled monitoring and analytics within industrial and municipal technology offerings',
+                'Hands-on executive and team workshops focused on safe, governed enterprise AI adoption'
+              ]
+            }
+          ]
+        },
+        impact: {
+          eyebrow: 'SELECTED TRACK RECORD',
+          title: 'Impact',
+          subtitle: 'Selected cross-border initiatives spanning municipal smart water deployment, bilateral education partnerships, and landmark Nordic architectural collaborations.',
+          filterAll: 'All Cases',
+          outcomeLabel: 'Outcome:',
+          pillarBadgePrefix: 'Pillar',
+          cases: [
+            {
+              id: 'neijiang-water',
+              location: 'Neijiang, Sichuan, China',
+              title: 'Finnish Smart Water Technology Implemented in Neijiang, China',
+              summary: 'Finnish smart water management technology was introduced and deployed in Neijiang, Sichuan Province. Built on real-time sensor monitoring, digital twin hydraulic modeling, and AI-enabled leakage analytics, the project modernized municipal water supply efficiency and urban sustainability.',
+              outcome: 'Successful deployment of Nordic AI-driven smart water infrastructure and sustained municipal collaboration.',
+              pillars: ['pillar-1', 'pillar-3'],
+              image: IMAGES.caseWater,
+              fallback: SVG_FALLBACKS.forest
+            },
+            {
+              id: 'kunshan-healthcare',
+              location: 'Kunshan, Jiangsu, China',
+              title: 'Kunshan Eastern Healthcare Center International Design Project',
+              summary: 'While working at Tengbom Eriksson Architects in Helsinki, Haiyang Hu served as the key coordinator for the international architectural design project for Kunshan Eastern Healthcare Center. Guiding the collaboration from initial project initiation through the iterative design process, he bridged cultural expectations, led technical and conceptual translations, and supported the studio through to the final client presentation.',
+              outcome: 'Seamless cross-cultural architectural collaboration translating Nordic healing-environment design principles for a major Chinese healthcare landmark.',
+              pillars: ['pillar-1', 'pillar-2'],
+              image: IMAGES.caseKunshan,
+              fallback: SVG_FALLBACKS.architecture
+            },
+            {
+              id: 'chengdu-oulu-edu',
+              location: 'Oulu & Liminka, Finland · Chengdu, China',
+              title: 'Sino-Finnish K12 Educational Partnership & Study Tour Framework',
+              summary: 'Facilitated institutional cooperation between three schools in Chengdu Gaoxin District and municipal education leaders and schools in Oulu and Liminka, Northern Finland. Structured a comprehensive market entry and pedagogical exchange model bringing Finnish phenomenon-based learning to visiting student and educator delegations.',
+              outcome: 'Formalized trilateral school MOU and recurring Nordic educational exchange programming.',
+              pillars: ['pillar-1'],
+              image: IMAGES.caseEducation,
+              fallback: SVG_FALLBACKS.forest
+            },
+            {
+              id: 'nanjing-culture',
+              location: 'Nanjing, Jiangsu, China',
+              title: 'Nanjing Sino-Finnish Culture Exchange Centre',
+              summary: 'Supported cross-border business development, executive client dialogue, and bilingual architectural coordination for the Finnish design entry to the Nanjing Sino-Finnish Culture Exchange Centre, harmonizing Nordic spatial clarity with local cultural context.',
+              outcome: 'Awarded 3rd Prize in the international architectural design competition and strengthened bilateral cultural ties.',
+              pillars: ['pillar-2'],
+              image: IMAGES.caseNanjing,
+              fallback: SVG_FALLBACKS.architecture
+            },
+            {
+              id: 'beijing-olympic',
+              location: 'Zhangjiakou, Hebei, China',
+              title: 'Beijing Winter Olympic Village International Design Competition',
+              summary: 'Coordinated consortium communications, cultural framing, and executive negotiations for the Finnish architectural consortium entry in the Zhangjiakou Winter Olympic Village international design competition, highlighting Nordic winter living and sustainable alpine masterplanning.',
+              outcome: 'Delivered a cohesive Finnish consortium submission showcasing sustainable Nordic winter architecture on an international stage.',
+              pillars: ['pillar-1', 'pillar-2'],
+              image: IMAGES.caseOlympic,
+              fallback: SVG_FALLBACKS.architecture
+            }
+          ]
+        },
+        about: {
+          eyebrow: 'Our spirit',
+          title: 'The Nordic way',
+          subtitle: 'Grounded in Finnish clarity, engineering precision, and long-term human trust—building practical bridges between Northern Europe and Asia.',
+          leadershipEyebrow: 'FOUNDER & PRINCIPAL ADVISOR',
+          leadershipTitle: 'Haiyang Hu',
+          leadershipRole: 'Founder & Lead Consultant · HY Nordics Consulting',
+          leadershipBody: [
+            'Haiyang Hu is a Finland-based bicultural commercial strategist, portfolio leader, and cross-border advisor with more than 15 years of experience connecting Nordic excellence with growth markets in China and Asia.',
+            'He established HY Nordics Consulting after years of experience spanning education & export, public & governmental affairs, and corporate leadership, gaining practical skills and a grounded understanding of how things get done, so he can apply them directly to concrete business growth and connecting across domains, cultures, and people.',
+            'His academic foundation combines engineering rigor with sustainability: he earned a Bachelor of Engineering (B.Eng.) in Paper Technology from Saimaa University of Applied Sciences in Imatra (2007-2010), where he also helped initiate higher-education export and institutional cooperation with Chinese partner universities, followed by a Master of Science (M.Sc.) in Forest Ecology from the University of Helsinki (2011-2015), focusing on forest bioeconomy, circular systems, and industrial value chains.',
+            'In Helsinki from 2012 to 2017, he coordinated international business and architectural projects at Eriksson Architects / Tengbom Eriksson Architects Oy, supporting market entry, executive negotiations, and landmark bilateral initiatives including the Nanjing Sino-Finnish Culture Exchange Centre (3rd Prize, Summer 2016) and the Beijing 2022 Winter Olympic Village international design competition in Zhangjiakou (Finnish consortium entry). From 2017 to 2018, he served as a Specialist at the Ministry of Economic Affairs and Employment of Finland (TEM), advising ministry leadership on Finland-China trade, investment, smart energy cooperation, and high-level delegation initiatives. From 2019 to 2026 at KONE Corporation in Espoo, he led global commercial product launches, including global volume elevator and escalator releases, alongside offering management, regional localization, omnichannel marketing governance across KONE products, content creation processes, and multi-channel Digital Asset Management (DAM) strategy across the B2B enterprise portfolio.',
+            'Through HY Nordics Consulting, Haiyang brings together engineering precision, a broad network of Nordic architects, public-private diplomatic fluency, and global commercial execution to drive concrete growth and connect people across borders.'
+          ],
+          companyCardTitle: 'Company Profile',
+          companyDetails: [
+            { label: 'Legal Name', value: 'HY Nordics Consulting' },
+            { label: 'Business ID (Y-tunnus)', value: '3674427-1' },
+            { label: 'Base', value: 'Espoo, Finland' },
+            { label: 'Working Languages', value: 'English, Finnish, Mandarin Chinese' }
+          ],
+          principlesCardTitle: 'How We Work',
+          principles: [
+            { label: 'Clarity First', value: 'Structured scopes, transparent expectations, and zero unnecessary complexity.' },
+            { label: 'Bicultural Fluency', value: 'Translating not just words, but institutional logic and decision-making styles.' },
+            { label: 'Hands-On Execution', value: 'Staying involved from initial strategy through partner alignment and delivery.' }
+          ]
+        },
+        contact: {
+          eyebrow: 'GET IN TOUCH',
+          title: 'Contact',
+          subtitle: 'Whether you are exploring Nordic–Asian market entry, architectural collaboration, educational exchange, or practical AI adoption, we welcome a direct conversation.',
+          directTitle: 'Direct Contact Details',
+          emailLabel: 'Email',
+          emailValue: 'haiyang.hu@hynordics.fi',
+          locationLabel: 'Location',
+          locationValue: 'Espoo, Helsinki Metropolitan Area, Finland',
+          businessIdLabel: 'Business ID',
+          businessIdValue: '3674427-1',
+          formTitle: 'Send a Message',
+          nameLabel: 'Your Name',
+          namePlaceholder: 'Jane Doe',
+          orgLabel: 'Organization',
+          orgPlaceholder: 'Company, Studio, or Institution',
+          emailInputLabel: 'Email Address',
+          emailPlaceholder: 'name@organization.com',
+          topicLabel: 'Area of Interest',
+          topics: [
+            '1. Cross-Border Business & Education',
+            '2. Nordic Architecture & Design',
+            '3. AI Agents & Applications',
+            'General Advisory Inquiry'
+          ],
+          messageLabel: 'Project or Inquiry Overview',
+          messagePlaceholder: 'Briefly describe your goals, timeline, and how we can collaborate...',
+          submitBtn: 'Send Inquiry →',
+          feedbackMsg: 'Thank you for your message. Your inquiry has been prepared—you can also reach Haiyang Hu directly at haiyang.hu@hynordics.fi.'
+        },
+        footer: {
+          tagline: 'Connecting Nordic clarity, design heritage, and practical AI innovation with Asian growth markets.',
+          navTitle: 'Navigation',
+          contactTitle: 'Contact',
+          rights: '© 2026 HY Nordics Consulting (Business ID: 3674427-1). All rights reserved.',
+          location: 'Espoo, Finland'
+        }
+      },
+
+      fi: {
+        nav: {
+          home: 'Etusivu',
+          pillars: 'Pilarit',
+          impact: 'Vaikuttavuus',
+          about: 'Meistä',
+          contact: 'Yhteystiedot'
+        },
+        brand: {
+          name: 'HY Nordics Consulting',
+          cn: ''
+        },
+        home: {
+          eyebrow: 'SUOMI · POHJOISMAAT · AASIA',
+          title: 'Pohjoismaista selkeyttä ja aasialaista kasvua yhdistämässä.',
+          subtitle: 'HY Nordics Consulting toimii teknologiayritysten, arkkitehtitoimistojen, oppilaitosten ja julkisen sektorin kumppanina muuttaen rajat ylittävät tavoitteet konkreettiseksi toteutukseksi.',
+          primaryCta: 'Tutustu ydinpilareihin →',
+          secondaryCta: 'Katso referenssit',
+          pillarsEyebrow: 'MITÄ TEEMME',
+          pillarsTitle: 'Kolme integroitua osaamisaluetta',
+          pillarsSubtitle: 'Yhdistämme kaupallisen strategian, pohjoismaisen suunnitteluperinnön ja käytännön tekoälysovellukset kestäväksi kahdenväliseksi arvoksi.',
+          pillarsLearnMore: 'Lue lisää pilarista →',
+          impactEyebrow: 'VAIKUTTAVUUS & REFERENSSIT',
+          impactTitle: 'Menestystarinoita ja virstanpylväitä, joita juhlitaan vain askeleena eteenpäin.',
+          impactCta: 'Katso kaikki referenssit →',
+          metrics: [
+            {
+              value: '15+ vuotta',
+              desc: 'Pohjoismaista ja aasialaista rajat ylittävää liiketoiminta- ja neuvonantokokemusta'
+            },
+            {
+              value: '3 pilaria',
+              desc: 'Rajat ylittävä liiketoiminta ja koulutus, pohjoismainen arkkitehtuuri ja muotoilu sekä tekoälyagentit ja -sovellukset'
+            },
+            {
+              value: '2 maanosaa',
+              desc: 'Aitoa kulttuurien välistä sillanrakennusta Euroopan ja Aasian välillä selkein strategisin tavoittein'
+            }
+          ],
+          closingTitle: 'Valmiina rakentamaan seuraavan sillan Pohjoismaiden ja Aasian välille?',
+          closingDesc: 'Ota suoraan yhteyttä Haiyang Huhun Espoossa keskustellaksesi markkinoille tulosta, arkkitehtuuriyhteistyöstä, koulutusohjelmista tai tekoälyn hyödyntämisestä.',
+          closingBtn: 'Aloita keskustelu →'
+        },
+        pillarsPage: {
+          eyebrow: 'YDINOSAAMISALUEET',
+          title: 'Pilarit',
+          subtitle: 'HY Nordics Consulting yhdistää rajat ylittävän liiketoiminta- ja koulutusneuvonnan, pohjoismaisen arkkitehtuuriajattelun ja käytännön tekoälysovellukset muuttaen vuoropuhelun konkreettiseksi toteutukseksi.',
+          deliverablesTitle: 'Keskeinen neuvonanto- ja toteutussisältö',
+          viewCasesBtn: 'Katso liittyvät referenssit →',
+          closingTitle: 'Etsitkö räätälöityä rajat ylittävää toteutusta?',
+          closingDesc: 'Jokainen toimeksianto rakennetaan selkeän institutionaalisen yhteensopivuuden, kulttuurisen ymmärryksen ja mitattavien kaupallisten tulosten ympärille.',
+          closingBtn: 'Ota yhteyttä HY Nordics Consultingiin →',
+          items: [
+            {
+              id: 'pillar-1',
+              badge: 'Pilari 1',
+              shortLabel: '1. Rajat ylittävä liiketoiminta & koulutus',
+              title: '1. Rajat ylittävä liiketoiminta & koulutus',
+              lead: 'Ohjaamme pohjoismaisia ja aasialaisia organisaatioita markkinoille tulossa, strategisten kumppaneiden valinnassa, julkisen ja yksityisen sektorin delegaatioissa sekä oppilaitosyhteistyössä.',
+              deliverables: [
+                'Markkinoille tulon strategia, kumppaniselvitykset ja konsortiorakenteet Suomen ja Aasian välillä',
+                'Korkean tason institutionaalisten ja julkisen sektorin delegaatioiden suunnittelu ja fasilitointi',
+                'Kahdenväliset K12- ja korkeakouluopintomatkat, opetussuunnitelmavaihto ja oppilaitosten MOU-sopimukset',
+                'Kaupallinen lokalisointi, tarjooman asemointi ja kulttuurien välinen neuvottelutuki'
+              ]
+            },
+            {
+              id: 'pillar-2',
+              badge: 'Pilari 2',
+              shortLabel: '2. Pohjoismainen arkkitehtuuri & muotoilu',
+              title: '2. Pohjoismainen arkkitehtuuri & muotoilu',
+              lead: 'Suomalaisen ihmislähtöisen ja kestävän suunnitteluperinteen pohjalta yhdistämme johtavat pohjoismaiset arkkitehtitoimistot kunnianhimoisiin kaupunki-, kulttuuri-, terveydenhuolto- ja talviurheiluhankkeisiin Kiinassa ja Aasiassa.',
+              deliverables: [
+                'Kansainvälisten arkkitehtuurikilpailujen koordinointi ja konsortiotiimien muodostaminen',
+                'Suunnittelutoimeksiantojen, asiakasodotusten ja esitysmateriaalien kulttuurinen ja tekninen tulkkaus',
+                'Kestävä kaupunkisuunnittelu, puu- ja biopohjaiset ratkaisut sekä pohjoismainen tilakonseptointi',
+                'Kokonaisvaltainen projektikoordinointi ensityöpajoista loppuesittelyihin'
+              ]
+            },
+            {
+              id: 'pillar-3',
+              badge: 'Pilari 3',
+              shortLabel: '3. Tekoälyagentit & -sovellukset',
+              title: '3. Tekoälyagentit & -sovellukset',
+              lead: 'Autamme pk-yrityksiä, asiantuntijatiimejä ja kansainvälisiä organisaatioita siirtymään tekoälypuheista käytännön työnkulkuihin – toteuttaen räätälöityjä tekoälyagentteja, monikielisiä tietojärjestelmiä ja älykästä automaatiota.',
+              deliverables: [
+                'Käytännönläheinen tekoälyvalmiuden arviointi ja työnkulkujen pullonkaulojen kartoitus',
+                'Räätälöidyt tekoälyagentit monikieliseen tiedonhakuun, sisältötuotantoon ja tiedonhallintaan',
+                'Tekoälypohjaisen analytiikan integrointi teollisiin ja kunnallisiin teknologiaratkaisuihin',
+                'Käytännönläheiset työpajat johdolle ja tiimeille turvallisen yritystekoälyn käyttöönottoon'
+              ]
+            }
+          ]
+        },
+        impact: {
+          eyebrow: 'VALIKOIDUT REFERENSSIT',
+          title: 'Vaikuttavuus',
+          subtitle: 'Valikoituja rajat ylittäviä hankkeita kunnallisesta älyvesiteknologiasta kahdenvälisiin koulutuskumppanuuksiin ja merkittäviin pohjoismaisiin arkkitehtuurihankkeisiin.',
+          filterAll: 'Kaikki referenssit',
+          outcomeLabel: 'Tulos:',
+          pillarBadgePrefix: 'Pilari',
+          cases: [
+            {
+              id: 'neijiang-water',
+              location: 'Neijiang, Sichuan, Kiina',
+              title: 'Suomalainen älyvesiteknologia käyttöön Neijiangissa, Kiinassa',
+              summary: 'Suomalaista älykästä vesihuoltoteknologiaa esiteltiin ja otettiin käyttöön Neijiangissa Sichuanin maakunnassa. Reaaliaikaiseen sensoriseurantaan, digitaaliseen kaksoseen ja tekoälypohjaiseen vuotoanalytiikkaan perustuva ratkaisu modernisoi kunnallisen vesihuollon tehokkuutta.',
+              outcome: 'Pohjoismaisen tekoälypohjaisen älyvesi-infrastruktuurin onnistunut käyttöönotto ja pitkäjänteinen kuntayhteistyö.',
+              pillars: ['pillar-1', 'pillar-3'],
+              image: IMAGES.caseWater,
+              fallback: SVG_FALLBACKS.forest
+            },
+            {
+              id: 'kunshan-healthcare',
+              location: 'Kunshan, Jiangsu, Kiina',
+              title: 'Kunshan Eastern Healthcare Center -kansainvälinen suunnitteluhanke',
+              summary: 'Työskennellessään helsinkiläisessä Tengbom Eriksson Architectsissa Haiyang Hu toimi avainkoordinaattorina Kunshan Eastern Healthcare Centerin kansainvälisessä arkkitehtuurihankkeessa. Hän johti yhteistyötä hankkeen käynnistyksestä suunnitteluprosessiin, kulttuuriseen yhteensovittamiseen, käännöksiin ja lopulliseen asiakasesittelyyn saakka.',
+              outcome: 'Saumaton kulttuurien välinen arkkitehtuuriyhteistyö, joka toi pohjoismaisen parantavan ympäristön suunnitteluperiaatteet merkittävään kiinalaiseen terveydenhuoltokeskukseen.',
+              pillars: ['pillar-1', 'pillar-2'],
+              image: IMAGES.caseKunshan,
+              fallback: SVG_FALLBACKS.architecture
+            },
+            {
+              id: 'chengdu-oulu-edu',
+              location: 'Oulu & Liminka, Suomi · Chengdu, Kiina',
+              title: 'Kiinalais-suomalainen K12-koulutuskumppanuus ja opintomatkamalli',
+              summary: 'Edistettiin institutionaalista yhteistyötä kolmen Chengdu Gaoxin Districtin koulun sekä Oulun ja Limingan kunnallisten koulutusjohtajien ja koulujen välillä. Rakennettiin markkinoille tulon ja pedagogisen vaihdon malli, joka toi suomalaista ilmiöpohjaista oppimista vieraileville opiskelija- ja opettajaryhmille.',
+              outcome: 'Kolmenvälisen koulujen välisen MOU-sopimuksen solmiminen ja säännöllinen pohjoismainen koulutusvaihto.',
+              pillars: ['pillar-1'],
+              image: IMAGES.caseEducation,
+              fallback: SVG_FALLBACKS.forest
+            },
+            {
+              id: 'nanjing-culture',
+              location: 'Nanjing, Jiangsu, Kiina',
+              title: 'Nanjingin kiinalais-suomalainen kulttuurivaihtokeskus',
+              summary: 'Tuettu rajat ylittävää liiketoiminnan kehitystä, asiakasvuoropuhelua ja kaksikielistä arkkitehtuurikoordinointia suomalaisen suunnittelutiimin ehdotuksessa Nanjingin kiinalais-suomalaiseksi kulttuurivaihtokeskukseksi.',
+              outcome: '3. palkinto kansainvälisessä arkkitehtuurikilpailussa ja kahdenvälisten kulttuurisuhteiden vahvistuminen.',
+              pillars: ['pillar-2'],
+              image: IMAGES.caseNanjing,
+              fallback: SVG_FALLBACKS.architecture
+            },
+            {
+              id: 'beijing-olympic',
+              location: 'Zhangjiakou, Hebei, Kiina',
+              title: 'Pekingin talviolympiakylän kansainvälinen suunnittelukilpailu',
+              summary: 'Koordinoitiin konsortioviestintää, kulttuurista viitekehystä ja johdon neuvotteluja suomalaisen arkkitehtikonsortion ehdotuksessa Zhangjiakoun talviolympiakylän kansainväliseen suunnittelukilpailuun.',
+              outcome: 'Kokonaisvaltainen suomalaisen konsortion kilpailuehdotus, joka esitteli kestävää pohjoismaista talviarkkitehtuuria kansainvälisellä näyttämöllä.',
+              pillars: ['pillar-1', 'pillar-2'],
+              image: IMAGES.caseOlympic,
+              fallback: SVG_FALLBACKS.architecture
+            }
+          ]
+        },
+        about: {
+          eyebrow: 'Meidän henkemme',
+          title: 'Pohjoismainen tapa',
+          subtitle: 'Suomalaisen selkeyden, insinööritarkkuuden ja pitkäjänteisen luottamuksen pohjalta – käytännön siltoja Pohjois-Euroopan ja Aasian välille.',
+          leadershipEyebrow: 'PERUSTAJA & PÄÄKONSULTTI',
+          leadershipTitle: 'Haiyang Hu',
+          leadershipRole: 'Perustaja & johtava konsultti · HY Nordics Consulting',
+          leadershipBody: [
+            'Haiyang Hu on Suomessa asuva kaksikulttuurinen kaupallinen strategi, portfolionjohtaja ja rajat ylittävän liiketoiminnan neuvonantaja, jolla on yli 15 vuoden kokemus pohjoismaisen huippuosaamisen yhdistämisestä Kiinan ja Aasian kasvumarkkinoihin.',
+            'Hän perusti HY Nordics Consultingin vuosien koulutusviennin, julkishallinnon sekä yritysjohtamisen kokemuksen pohjalta hankittuaan käytännön taidot ja syvän ymmärryksen siitä, miten asiat saadaan vietyä maaliin – soveltaakseen niitä suoraan konkreettiseen liiketoiminnan kasvuun sekä alojen, kulttuurien ja ihmisten yhdistämiseen.',
+            'Hänen akateeminen taustansa yhdistää insinööritarkkuuden ja kestävän kehityksen: hän suoritti paperitekniikan insinööritutkinnon (B.Eng.) Saimaan ammattikorkeakoulussa Imatralla (2007–2010), missä hän oli myös käynnistämässä korkeakoulutusvientiä ja oppilaitosyhteistyötä kiinalaisten kumppaniyliopistojen kanssa, ja jatkoi metsäekologian maisteriksi (M.Sc.) Helsingin yliopistossa (2011–2015) keskittyen metsäbiotalouteen, kiertotalousjärjestelmiin ja teollisiin arvoketjuihin.',
+            'Helsingissä vuosina 2012–2017 hän koordinoi kansainvälistä liiketoimintaa ja arkkitehtuurihankkeita Eriksson Architects / Tengbom Eriksson Architects Oy:ssä tukien markkinoille tuloa, johdon neuvotteluja sekä merkittäviä kahdenvälisiä hankkeita, kuten Nanjingin kiinalais-suomalaista kulttuurivaihtokeskusta (3. palkinto, kesä 2016) ja Pekingin vuoden 2022 talviolympiakylän kansainvälistä suunnittelukilpailua Zhangjiakoussa (suomalaisen konsortion ehdotus). Vuosina 2017–2018 hän toimi erityisasiantuntijana työ- ja elinkeinoministeriössä (TEM) neuvoen ministeriön johtoa Suomen ja Kiinan kaupassa, investoinneissa, älykkäässä energiayhteistyössä ja korkean tason delegaatiohankkeissa. Vuosina 2019–2026 KONE Oyj:ssä Espoossa hän johti globaaleja kaupallisia tuotelanseerauksia, mukaan lukien globaalit volyymihissi- ja liukuporrasjulkaisut, tarjoomanhallinnan, alueellisen lokalisoinnin, monikanavaisen markkinoinnin hallinnan, sisällöntuotantoprosessit sekä monikanavaisen digitaalisen aineistonhallinnan (DAM) strategian B2B-yritysportfoliossa.',
+            'HY Nordics Consultingin kautta Haiyang yhdistää insinööritarkkuuden, laajan pohjoismaisten arkkitehtien verkoston, julkisen ja yksityisen sektorin diplomatian sekä globaalin kaupallisen toteutuskyvyn vauhdittaakseen konkreettista kasvua ja yhdistääkseen ihmisiä yli rajojen.'
+          ],
+          companyCardTitle: 'Yritystiedot',
+          companyDetails: [
+            { label: 'Virallinen nimi', value: 'HY Nordics Consulting' },
+            { label: 'Y-tunnus', value: '3674427-1' },
+            { label: 'Kotipaikka', value: 'Espoo, Suomi' },
+            { label: 'Työkielet', value: 'Englanti, suomi, mandariinikiina' }
+          ],
+          principlesCardTitle: 'Toimintatapamme',
+          principles: [
+            { label: 'Selkeys ensin', value: 'Selkeästi rajatut tavoitteet, läpinäkyvät odotukset ilman turhaa monimutkaisuutta.' },
+            { label: 'Kaksikulttuurinen sujuvuus', value: 'Käännämme sanojen lisäksi institutionaalisen logiikan ja päätöksentekokulttuurin.' },
+            { label: 'Käytännön toteutus', value: 'Mukana strategiasta kumppaneiden sitouttamiseen ja käytännön läpivientiin.' }
+          ]
+        },
+        contact: {
+          eyebrow: 'OTA YHTEYTTÄ',
+          title: 'Yhteystiedot',
+          subtitle: 'Suunnitteletpa markkinoille tuloa Pohjoismaiden ja Aasian välillä, arkkitehtuuriyhteistyötä, koulutusvaihtoa tai tekoälyn hyödyntämistä, keskustelemme mielellämme suoraan.',
+          directTitle: 'Suorat yhteystiedot',
+          emailLabel: 'Sähköposti',
+          emailValue: 'haiyang.hu@hynordics.fi',
+          locationLabel: 'Sijainti',
+          locationValue: 'Espoo, pääkaupunkiseutu, Suomi',
+          businessIdLabel: 'Y-tunnus',
+          businessIdValue: '3674427-1',
+          formTitle: 'Lähetä viesti',
+          nameLabel: 'Nimesi',
+          namePlaceholder: 'Matti Meikäläinen',
+          orgLabel: 'Organisaatio',
+          orgPlaceholder: 'Yritys, toimisto tai oppilaitos',
+          emailInputLabel: 'Sähköpostiosoite',
+          emailPlaceholder: 'nimi@organisaatio.fi',
+          topicLabel: 'Kiinnostuksen kohde',
+          topics: [
+            '1. Rajat ylittävä liiketoiminta & koulutus',
+            '2. Pohjoismainen arkkitehtuuri & muotoilu',
+            '3. Tekoälyagentit & -sovellukset',
+            'Yleinen neuvonantotiedustelu'
+          ],
+          messageLabel: 'Hankkeen tai tiedustelun kuvaus',
+          messagePlaceholder: 'Kuvaile lyhyesti tavoitteesi, aikataulusi ja miten voimme tehdä yhteistyötä...',
+          submitBtn: 'Lähetä tiedustelu →',
+          feedbackMsg: 'Kiitos viestistäsi. Tiedustelusi on kirjattu – voit myös ottaa suoraan yhteyttä Haiyang Huhun osoitteessa haiyang.hu@hynordics.fi.'
+        },
+        footer: {
+          tagline: 'Yhdistämme pohjoismaisen selkeyden, muotoiluperinnön ja käytännön tekoälyinnovaatiot Aasian kasvumarkkinoihin.',
+          navTitle: 'Navigaatio',
+          contactTitle: 'Yhteystiedot',
+          rights: '© 2026 HY Nordics Consulting (Y-tunnus: 3674427-1). Kaikki oikeudet pidätetään.',
+          location: 'Espoo, Suomi'
+        }
+      },
+
+      zh: {
+        nav: {
+          home: '首页',
+          pillars: '核心支柱',
+          impact: '实践成果',
+          about: '关于我们',
+          contact: '联系我们'
+        },
+        brand: {
+          name: 'HY Nordics Consulting',
+          cn: '合一北欧咨询事务所'
+        },
+        home: {
+          eyebrow: '芬兰 · 北欧 · 亚洲',
+          title: '以北欧之明晰，连接亚洲新增长。',
+          subtitle: 'HY Nordics Consulting（合一北欧咨询事务所）携手科技企业、建筑设计机构、教育院校及公共部门领导者，将跨境合作愿景转化为结构化、可落地的实际成果。',
+          primaryCta: '探索核心支柱 →',
+          secondaryCta: '查看实践案例',
+          pillarsEyebrow: '核心业务',
+          pillarsTitle: '三大协同业务支柱',
+          pillarsSubtitle: '融合商业战略、北欧设计传承与务实人工智能应用，创造持久的双边合作价值。',
+          pillarsLearnMore: '了解支柱详情 →',
+          impactEyebrow: '实践与案例',
+          impactTitle: '所有值得庆贺的过往成就，皆为迈向更远未来的起点。',
+          impactCta: '浏览全部实践案例 →',
+          metrics: [
+            {
+              value: '15+ 年',
+              desc: '北欧与亚洲跨境商业及咨询实战经验'
+            },
+            {
+              value: '3 大支柱',
+              desc: '跨境商业与教育、北欧建筑与设计、人工智能体与应用'
+            },
+            {
+              value: '2 大洲',
+              desc: '以真实增长、相互欣赏与清晰战略目标为驱动的欧亚深度跨文化桥梁'
+            }
+          ],
+          closingTitle: '准备好搭建您的下一个北欧—亚洲合作桥梁了吗？',
+          closingDesc: '欢迎与位于芬兰埃斯波的胡海洋（Haiyang Hu）直接沟通，探讨市场进入、建筑设计合作、国际教育交流或务实 AI 落地。',
+          closingBtn: '开启对话 →'
+        },
+        pillarsPage: {
+          eyebrow: '核心专业领域',
+          title: '核心支柱',
+          subtitle: 'HY Nordics Consulting（合一北欧咨询事务所）整合跨境商业与教育咨询、北欧建筑设计思维以及务实人工智能应用，将双边对话转化为结构化的实地执行。',
+          deliverablesTitle: '核心咨询与执行范围',
+          viewCasesBtn: '查看相关案例 →',
+          closingTitle: '正在寻找量身定制的跨境执行方案？',
+          closingDesc: '每一项委托均围绕清晰的机构协同、跨文化沟通力与可衡量的商业成果而构建。',
+          closingBtn: '联系 HY Nordics Consulting →',
+          items: [
+            {
+              id: 'pillar-1',
+              badge: '支柱 1',
+              shortLabel: '1. 跨境商业与教育',
+              title: '1. 跨境商业与教育',
+              lead: '我们协助北欧与亚洲机构推进市场准入、战略合作伙伴遴选、政企代表团治理以及国际教育合作。从市政合作框架到 K12 及高等教育交流项目，确保从高层决策到一线执行的高度协同。',
+              deliverables: [
+                '芬兰与亚洲之间的市场进入战略、合作伙伴尽职调查及联合体架构设计',
+                '高规格机构、市政及政企代表团规划与高层沟通促成',
+                '双边 K12 及高等教育研学交流、课程合作与校际合作备忘录（MOU）落地',
+                '商业本地化、产品与服务定位及跨文化商务谈判支持'
+              ]
+            },
+            {
+              id: 'pillar-2',
+              badge: '支柱 2',
+              shortLabel: '2. 北欧建筑与设计',
+              title: '2. 北欧建筑与设计',
+              lead: '植根于芬兰以人为本、可持续且注重功能美学的建筑传统，我们将领先的北欧建筑设计事务所与中国及亚洲的城市更新、文化地标、医疗康养及冰雪运动开发项目精准连接。',
+              deliverables: [
+                '国际建筑设计竞赛协调与跨国联合体团队组建',
+                '设计任务书、业主需求及技术汇报方案的跨文化深度转译',
+                '可持续城市规划、木结构与生物基设计理念及北欧空间品牌塑造',
+                '从前期概念工作坊到最终评审汇报的全流程项目管理'
+              ]
+            },
+            {
+              id: 'pillar-3',
+              badge: '支柱 3',
+              shortLabel: '3. 人工智能体与应用',
+              title: '3. 人工智能体与应用',
+              lead: '我们帮助中小企业、咨询团队及跨境运营组织超越概念炒作，迈向高回报的务实工作流——部署定制化 AI 智能体、多语言知识库系统与智能自动化工具。',
+              deliverables: [
+                '面向运营团队的务实 AI 成熟度评估与工作流瓶颈梳理',
+                '用于多语言调研、商业内容运营与知识管理的定制 AI 智能体设计',
+                '将 AI 监测与数据分析能力融入工业及市政科技解决方案',
+                '聚焦安全、可控企业级 AI 落地的管理层与团队实战工作坊'
+              ]
+            }
+          ]
+        },
+        impact: {
+          eyebrow: '精选实践案例',
+          title: '实践成果',
+          subtitle: '精选跨境合作项目，涵盖市政智慧水务部署、双边教育伙伴关系以及标杆性北欧建筑设计协作。',
+          filterAll: '全部案例',
+          outcomeLabel: '项目成果：',
+          pillarBadgePrefix: '支柱',
+          cases: [
+            {
+              id: 'neijiang-water',
+              location: '中国四川 · 内江',
+              title: '芬兰智慧水务技术在四川内江落地实施',
+              summary: '芬兰智慧水务管理技术成功引入并部署于四川省内江市。该项目依托实时传感器监测、水力数字孪生建模与 AI 漏损分析，全面提升了城市供水效率与水资源可持续发展水平。',
+              outcome: '成功部署北欧 AI 驱动智慧水务基础设施，并建立起持续的市政技术合作机制。',
+              pillars: ['pillar-1', 'pillar-3'],
+              image: IMAGES.caseWater,
+              fallback: SVG_FALLBACKS.forest
+            },
+            {
+              id: 'kunshan-healthcare',
+              location: '中国江苏 · 昆山',
+              title: '昆山东部医疗中心国际建筑设计项目',
+              summary: '在赫尔辛基 Tengbom Eriksson 建筑事务所任职期间，胡海洋担任昆山东部医疗中心国际建筑设计项目的核心协调人。从项目初期立项到多轮深化设计，他全程统筹跨文化需求对接、技术与设计理念翻译，并协助设计团队圆满完成最终客户汇报。',
+              outcome: '实现了顺畅的跨文化建筑设计协作，将北欧疗愈环境设计理念成功融入中国大型医疗地标项目。',
+              pillars: ['pillar-1', 'pillar-2'],
+              image: IMAGES.caseKunshan,
+              fallback: SVG_FALLBACKS.architecture
+            },
+            {
+              id: 'chengdu-oulu-edu',
+              location: '芬兰奥卢与利明卡 · 中国成都',
+              title: '中芬 K12 教育合作伙伴关系与研学交流体系',
+              summary: '促成成都高新区三所学校与芬兰北部奥卢及利明卡市教育主管部门和当地学校的机构合作，构建了系统的市场引入与教学交流模式，将芬兰现象式教学法带给到访师生代表团。',
+              outcome: '正式签署三方校际合作备忘录，并建立常态化北欧教育研学交流项目。',
+              pillars: ['pillar-1'],
+              image: IMAGES.caseEducation,
+              fallback: SVG_FALLBACKS.forest
+            },
+            {
+              id: 'nanjing-culture',
+              location: '中国江苏 · 南京',
+              title: '南京中芬文化交流中心国际建筑设计',
+              summary: '为芬兰建筑设计团队参与南京中芬文化交流中心项目提供跨境商务拓展、高层客户沟通及双语建筑设计协调支持，将北欧空间秩序感与本地文化语境有机融合。',
+              outcome: '荣获国际建筑设计竞赛三等奖，并进一步深化了双边文化交流纽带。',
+              pillars: ['pillar-2'],
+              image: IMAGES.caseNanjing,
+              fallback: SVG_FALLBACKS.architecture
+            },
+            {
+              id: 'beijing-olympic',
+              location: '中国河北 · 张家口',
+              title: '北京冬奥村（张家口）国际建筑设计竞赛',
+              summary: '负责芬兰建筑联合体参与张家口冬奥村国际建筑设计竞赛的团队沟通协调、文化理念阐释与高层商务洽谈，充分展现北欧冬季人居与可持续山地规划智慧。',
+              outcome: '高质量完成芬兰联合体参赛方案交付，在国际舞台展现可持续北欧冬季建筑理念。',
+              pillars: ['pillar-1', 'pillar-2'],
+              image: IMAGES.caseOlympic,
+              fallback: SVG_FALLBACKS.architecture
+            }
+          ]
+        },
+        about: {
+          eyebrow: '我们的精神',
+          title: '北欧之道',
+          subtitle: '植根于芬兰的明晰理性、工程严谨与长期信任——在北欧与亚洲之间架设务实可靠的合作桥梁。',
+          leadershipEyebrow: '创始人兼首席顾问',
+          leadershipTitle: '胡海洋（Haiyang Hu）',
+          leadershipRole: '创始人兼首席顾问 · HY Nordics Consulting（合一北欧咨询事务所）',
+          leadershipBody: [
+            '胡海洋（Haiyang Hu）是一位常驻芬兰的跨文化商业战略专家、产品组合负责人及跨境业务顾问，拥有超过15年连接北欧卓越产业与中国及亚洲增长市场的实战经验。',
+            '在积累了多年教育出口、公共与政府事务以及跨国企业管理经验后，他创立了 HY Nordics Consulting（合一北欧咨询事务所），将务实的方法论与对“如何把事情做成”的深刻理解，直接转化为具体的业务增长，并促进跨领域、跨文化与人与人之间的深度连接。',
+            '他的学术背景融合了工程严谨性与可持续发展视野：他于伊马特拉的塞马应用科学大学（Saimaa University of Applied Sciences，2007-2010）获得造纸技术工学学士学位（B.Eng.），期间积极推动芬兰高等教育出口及与中国合作院校的机构合作；随后于赫尔辛基大学（University of Helsinki，2011-2015）获得森林生态学理学硕士学位（M.Sc.），专注于森林生物经济、循环系统与工业价值链研究。',
+            '2012年至2017年，他在赫尔辛基的 Eriksson Architects / Tengbom Eriksson Architects Oy 负责国际业务拓展与建筑项目协调，支持市场进入、高层商务谈判以及多项标志性双边项目，包括南京中芬文化交流中心（2016年夏荣获三等奖）和北京2022年冬奥会张家口冬奥村国际建筑设计竞赛（芬兰联合体参赛方案）。2017年至2018年，他任职于芬兰经济事务与就业部（TEM）担任专家，就芬中贸易、双向投资、智慧能源合作及高层代表团访问等事务向部委领导提供咨询建议。2019年至2026年，他在埃斯波的通力集团（KONE Corporation）领导全球商业产品发布（包括全球主力电梯与自动扶梯产品发布），同时负责产品组合管理、区域本地化、通力全系产品全渠道营销治理、内容创作流程以及面向 B2B 企业级产品组合的多渠道数字资产管理（DAM）战略。',
+            '通过 HY Nordics Consulting（合一北欧咨询事务所），胡海洋将工程级精准度、广泛的北欧建筑师网络、政企跨界沟通力以及全球商业执行力融为一体，助力企业实现切实增长并连接跨境合作网络。'
+          ],
+          companyCardTitle: '公司信息',
+          companyDetails: [
+            { label: '公司名称', value: 'HY Nordics Consulting（合一北欧咨询事务所）' },
+            { label: '芬兰商业注册号 (Y-tunnus)', value: '3674427-1' },
+            { label: '所在地', value: '芬兰 · 埃斯波 (Espoo)' },
+            { label: '工作语言', value: '英语、芬兰语、中文' }
+          ],
+          principlesCardTitle: '工作准则',
+          principles: [
+            { label: '明晰为先', value: '清晰界定合作范围与预期，摒弃冗余复杂流程。' },
+            { label: '双文化贯通', value: '不仅翻译语言，更精准传递制度逻辑与决策文化。' },
+            { label: '务实落地', value: '从前期战略规划到伙伴对齐与项目交付全程深度参与。' }
+          ]
+        },
+        contact: {
+          eyebrow: '联系我们',
+          title: '联系与合作',
+          subtitle: '无论您正在探索北欧—亚洲市场拓展、建筑设计合作、国际教育交流还是务实 AI 应用，我们都期待与您直接交流。',
+          directTitle: '直接联系方式',
+          emailLabel: '电子邮箱',
+          emailValue: 'haiyang.hu@hynordics.fi',
+          locationLabel: '所在地区',
+          locationValue: '芬兰赫尔辛基大区 · 埃斯波 (Espoo)',
+          businessIdLabel: '商业注册号',
+          businessIdValue: '3674427-1',
+          formTitle: '在线留言',
+          nameLabel: '您的姓名',
+          namePlaceholder: '请输入姓名',
+          orgLabel: '所属机构',
+          orgPlaceholder: '公司、设计事务所或院校名称',
+          emailInputLabel: '电子邮箱',
+          emailPlaceholder: 'name@organization.com',
+          topicLabel: '关注领域',
+          topics: [
+            '1. 跨境商业与教育',
+            '2. 北欧建筑与设计',
+            '3. 人工智能体与应用',
+            '综合咨询与合作洽谈'
+          ],
+          messageLabel: '项目或合作需求简述',
+          messagePlaceholder: '请简要介绍您的合作目标、时间规划以及期望推进的方向...',
+          submitBtn: '发送咨询 →',
+          feedbackMsg: '感谢您的留言。您的咨询信息已准备就绪——您也可以直接发送邮件至 haiyang.hu@hynordics.fi 与胡海洋取得联系。'
+        },
+        footer: {
+          tagline: '以北欧之明晰、设计传承与务实人工智能创新，连接亚洲增长市场。',
+          navTitle: '网站导航',
+          contactTitle: '联系方式',
+          rights: '© 2026 HY Nordics Consulting（合一北欧咨询事务所，商业注册号：3674427-1）。保留所有权利。',
+          location: '芬兰 · 埃斯波'
+        }
+      }
+    };
+
+    const state = {
+      currentLang: 'en',
+      currentView: 'home',
+      activeFilter: 'all',
+      pendingAnchor: null
+    };
+
+    function getLocale() {
+      return DATA[state.currentLang] || DATA.en;
+    }
+
+    function renderBrandMark(locale) {
+      const cnSub = state.currentLang === 'zh' && locale.brand.cn
+        ? `<span class="brand-cn">${locale.brand.cn}</span>`
+        : '';
+      return `
+        <span class="brand-mark">HY</span>
+        <span class="brand-text-wrap">
+          <span class="brand-name">${locale.brand.name}</span>
+          ${cnSub}
+        </span>
+      `;
+    }
+
+    function renderHeader() {
+      const locale = getLocale();
+      const brandEl = document.getElementById('header-brand');
+      if (brandEl) {
+        brandEl.innerHTML = renderBrandMark(locale);
+      }
+
+      const navEl = document.getElementById('main-nav');
+      if (navEl) {
+        const items = [
+          { key: 'home', label: locale.nav.home },
+          { key: 'pillars', label: locale.nav.pillars },
+          { key: 'impact', label: locale.nav.impact },
+          { key: 'about', label: locale.nav.about },
+          { key: 'contact', label: locale.nav.contact }
+        ];
+        navEl.innerHTML = items.map(item => `
+          <button type="button" class="nav-item ${state.currentView === item.key ? 'active' : ''}" data-view="${item.key}">
+            ${item.label}
+          </button>
+        `).join('');
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === state.currentLang);
+      });
+    }
+
+    function renderFooter() {
+      const locale = getLocale();
+      const footerEl = document.getElementById('site-footer');
+      if (!footerEl) return;
+
+      footerEl.innerHTML = `
+        <div class="container">
+          <div class="footer-grid">
+            <div>
+              <a href="#home" class="brand-link" data-view="home">
+                ${renderBrandMark(locale)}
+              </a>
+              <p class="footer-desc">${locale.footer.tagline}</p>
+            </div>
+            <div class="footer-col">
+              <h4>${locale.footer.navTitle}</h4>
+              <ul class="footer-links">
+                <li><button type="button" data-view="home">${locale.nav.home}</button></li>
+                <li><button type="button" data-view="pillars">${locale.nav.pillars}</button></li>
+                <li><button type="button" data-view="impact">${locale.nav.impact}</button></li>
+                <li><button type="button" data-view="about">${locale.nav.about}</button></li>
+                <li><button type="button" data-view="contact">${locale.nav.contact}</button></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h4>${locale.footer.contactTitle}</h4>
+              <ul class="footer-links">
+                <li><a href="mailto:${locale.contact.emailValue}">${locale.contact.emailValue}</a></li>
+                <li>${locale.footer.location}</li>
+                <li>Business ID: 3674427-1</li>
+              </ul>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <span>${locale.footer.rights}</span>
+            <span>${locale.footer.location}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHomeView(locale) {
+      const h = locale.home;
+      const pillars = locale.pillarsPage.items;
+
+      return `
+        <section class="hero-banner">
+          <img class="banner-bg-img" src="${IMAGES.heroNordic}" alt="Nordic landscape" onerror="this.onerror=null;this.src='${SVG_FALLBACKS.forest}';" />
+          <div class="banner-overlay"></div>
+          <div class="container banner-content">
+            <div class="hero-grid">
+              <span class="eyebrow">${h.eyebrow}</span>
+              <h1>${h.title}</h1>
+              <p class="hero-sub">${h.subtitle}</p>
+              <div class="hero-actions">
+                <button type="button" class="btn btn-primary" data-view="pillars">${h.primaryCta}</button>
+                <button type="button" class="btn btn-secondary" data-view="impact">${h.secondaryCta}</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="section-header">
+              <span class="eyebrow">${h.pillarsEyebrow}</span>
+              <h2>${h.pillarsTitle}</h2>
+              <p>${h.pillarsSubtitle}</p>
+            </div>
+            <div class="pillars-grid">
+              ${pillars.map((p, idx) => `
+                <article class="pillar-card">
+                  <div>
+                    <span class="pillar-num">0${idx + 1}</span>
+                    <h3>${p.title}</h3>
+                    <p>${p.lead}</p>
+                  </div>
+                  <button type="button" class="card-link" data-view="pillars" data-anchor="${p.id}">
+                    ${h.pillarsLearnMore}
+                  </button>
+                </article>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="impact-home-banner">
+          <img class="banner-bg-img" src="${IMAGES.impactForest}" alt="Nordic evergreen forest" onerror="this.onerror=null;this.src='${SVG_FALLBACKS.forest}';" />
+          <div class="banner-overlay"></div>
+          <div class="container banner-content">
+            <div class="impact-home-top">
+              <span class="eyebrow">${h.impactEyebrow}</span>
+              <h2>${h.impactTitle}</h2>
+              <button type="button" class="btn btn-primary" data-view="impact">${h.impactCta}</button>
+            </div>
+            <div class="metrics-grid">
+              ${h.metrics.map(m => `
+                <div class="metric-card">
+                  <div class="metric-value">${m.value}</div>
+                  <p class="metric-desc">${m.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="cta-strip">
+              <div>
+                <h2>${h.closingTitle}</h2>
+                <p>${h.closingDesc}</p>
+              </div>
+              <button type="button" class="btn btn-light" data-view="contact">${h.closingBtn}</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderUnifiedFocusView(locale) {
+      const pPage = locale.pillarsPage;
+      return `
+        <section class="page-banner">
+          <img class="banner-bg-img" src="${IMAGES.pillarsAurora}" alt="Nordic Northern Lights" onerror="this.onerror=null;this.src='${SVG_FALLBACKS.forest}';" />
+          <div class="banner-overlay"></div>
+          <div class="container banner-content">
+            <span class="eyebrow">${pPage.eyebrow}</span>
+            <h1>${pPage.title}</h1>
+            <p class="page-banner-sub">${pPage.subtitle}</p>
+            <div class="anchor-pills">
+              ${pPage.items.map(item => `
+                <a href="#${item.id}" class="anchor-pill">${item.shortLabel}</a>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="pillar-detail-stack">
+              ${pPage.items.map(item => `
+                <article class="pillar-detail-card" id="${item.id}">
+                  <div class="pillar-detail-header">
+                    <div>
+                      <span class="pillar-tag">${item.badge}</span>
+                      <h2>${item.title}</h2>
+                    </div>
+                  </div>
+                  <div class="pillar-detail-body">
+                    <div>
+                      <p class="pillar-lead">${item.lead}</p>
+                      <div class="pillar-detail-actions">
+                        <button type="button" class="btn btn-primary btn-sm" data-view="impact" data-filter="${item.id}">
+                          ${pPage.viewCasesBtn}
+                        </button>
+                      </div>
+                    </div>
+                    <div class="pillar-deliverables">
+                      <h4>${pPage.deliverablesTitle}</h4>
+                      <ul class="deliverable-list">
+                        ${item.deliverables.map(d => `<li>${d}</li>`).join('')}
+                      </ul>
+                    </div>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+
+            <div class="cta-strip" style="margin-top: 56px;">
+              <div>
+                <h2>${pPage.closingTitle}</h2>
+                <p>${pPage.closingDesc}</p>
+              </div>
+              <button type="button" class="btn btn-light" data-view="contact">${pPage.closingBtn}</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderImpactView(locale) {
+      const imp = locale.impact;
+      const pillars = locale.pillarsPage.items;
+      const filteredCases = state.activeFilter === 'all'
+        ? imp.cases
+        : imp.cases.filter(c => c.pillars.includes(state.activeFilter));
+
+      const getPillarBubbleLabel = (pillarId) => {
+        const num = pillarId.replace('pillar-', '');
+        return `${imp.pillarBadgePrefix} ${num}`;
+      };
+
+      return `
+        <section class="page-banner">
+          <img class="banner-bg-img" src="${IMAGES.impactForest}" alt="Nordic evergreen forest" onerror="this.onerror=null;this.src='${SVG_FALLBACKS.forest}';" />
+          <div class="banner-overlay"></div>
+          <div class="container banner-content">
+            <span class="eyebrow">${imp.eyebrow}</span>
+            <h1>${imp.title}</h1>
+            <p class="page-banner-sub">${imp.subtitle}</p>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="filter-bar" role="group" aria-label="Filter cases by pillar">
+              <button type="button" class="filter-pill ${state.activeFilter === 'all' ? 'active' : ''}" data-filter-btn="all">
+                ${imp.filterAll}
+              </button>
+              ${pillars.map(p => `
+                <button type="button" class="filter-pill ${state.activeFilter === p.id ? 'active' : ''}" data-filter-btn="${p.id}">
+                  ${p.shortLabel}
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="cases-stack">
+              ${filteredCases.map(c => `
+                <article class="case-card">
+                  <div class="case-media">
+                    <img src="${c.image}" alt="${c.title}" onerror="this.onerror=null;this.src='${c.fallback}';" />
+                    <div class="case-media-overlay"></div>
+                    <span class="case-location-tag">${c.location}</span>
+                  </div>
+                  <div class="case-body">
+                    <h3 class="case-title">${c.title}</h3>
+                    <p class="case-summary">${c.summary}</p>
+                    <p class="case-outcome">${imp.outcomeLabel} ${c.outcome}</p>
+                    <div class="case-pillars-row">
+                      ${c.pillars.map(pid => `
+                        <span class="pillar-bubble-tag">${getPillarBubbleLabel(pid)}</span>
+                      `).join('')}
+                    </div>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderAboutView(locale) {
+      const ab = locale.about;
+      return `
+        <section class="page-banner">
+          <img class="banner-bg-img" src="${IMAGES.aboutTurku}" alt="Turku Cathedral and Aura River in Finland" onerror="this.onerror=null;this.src='${SVG_FALLBACKS.forest}';" />
+          <div class="banner-overlay"></div>
+          <div class="container banner-content">
+            <span class="eyebrow">${ab.eyebrow}</span>
+            <h1>${ab.title}</h1>
+            <p class="page-banner-sub">${ab.subtitle}</p>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="about-grid">
+              <div>
+                <span class="eyebrow">${ab.leadershipEyebrow}</span>
+                <h2>${ab.leadershipTitle}</h2>
+                <p style="color: var(--cobalt-600); font-weight: 600; font-size: 15px; margin-top: 6px;">${ab.leadershipRole}</p>
+                <div class="bio-paragraphs">
+                  ${ab.leadershipBody.map(paragraph => `<p>${paragraph}</p>`).join('')}
+                </div>
+              </div>
+
+              <aside class="about-sidebar">
+                <div class="info-card">
+                  <h3>${ab.companyCardTitle}</h3>
+                  <ul class="info-list">
+                    ${ab.companyDetails.map(item => `
+                      <li>
+                        <strong>${item.label}</strong>
+                        <span>${item.value}</span>
+                      </li>
+                    `).join('')}
+                  </ul>
+                </div>
+
+                <div class="info-card">
+                  <h3>${ab.principlesCardTitle}</h3>
+                  <ul class="info-list">
+                    ${ab.principles.map(item => `
+                      <li>
+                        <strong>${item.label}</strong>
+                        <span>${item.value}</span>
+                      </li>
+                    `).join('')}
+                  </ul>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderContactView(locale) {
+      const ct = locale.contact;
+      return `
+        <section class="page-banner">
+          <img class="banner-bg-img" src="${IMAGES.heroNordic}" alt="Nordic coastline" onerror="this.onerror=null;this.src='${SVG_FALLBACKS.forest}';" />
+          <div class="banner-overlay"></div>
+          <div class="container banner-content">
+            <span class="eyebrow">${ct.eyebrow}</span>
+            <h1>${ct.title}</h1>
+            <p class="page-banner-sub">${ct.subtitle}</p>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="contact-grid">
+              <div class="info-card">
+                <h3>${ct.directTitle}</h3>
+                <ul class="info-list" style="margin-top: 18px;">
+                  <li>
+                    <strong>${ct.emailLabel}</strong>
+                    <a href="mailto:${ct.emailValue}" style="color: var(--cobalt-600); font-weight: 600;">${ct.emailValue}</a>
+                  </li>
+                  <li>
+                    <strong>${ct.locationLabel}</strong>
+                    <span>${ct.locationValue}</span>
+                  </li>
+                  <li>
+                    <strong>${ct.businessIdLabel}</strong>
+                    <span>${ct.businessIdValue}</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="contact-card">
+                <h3 style="margin-bottom: 20px;">${ct.formTitle}</h3>
+                <form id="contact-form">
+                  <div class="form-group">
+                    <label for="cf-name">${ct.nameLabel}</label>
+                    <input type="text" id="cf-name" class="form-control" placeholder="${ct.namePlaceholder}" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="cf-org">${ct.orgLabel}</label>
+                    <input type="text" id="cf-org" class="form-control" placeholder="${ct.orgPlaceholder}" />
+                  </div>
+                  <div class="form-group">
+                    <label for="cf-email">${ct.emailInputLabel}</label>
+                    <input type="email" id="cf-email" class="form-control" placeholder="${ct.emailPlaceholder}" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="cf-topic">${ct.topicLabel}</label>
+                    <select id="cf-topic" class="form-control">
+                      ${ct.topics.map(t => `<option value="${t}">${t}</option>`).join('')}
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="cf-message">${ct.messageLabel}</label>
+                    <textarea id="cf-message" class="form-control" placeholder="${ct.messagePlaceholder}" required></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary">${ct.submitBtn}</button>
+                  <div class="form-feedback" id="form-feedback">${ct.feedbackMsg}</div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderApp() {
+      const locale = getLocale();
+      document.documentElement.lang = state.currentLang === 'zh' ? 'zh-CN' : state.currentLang;
+
+      renderHeader();
+      renderFooter();
+
+      const root = document.getElementById('app-root');
+      if (!root) return;
+
+      if (state.currentView === 'pillars') {
+        root.innerHTML = renderUnifiedFocusView(locale);
+      } else if (state.currentView === 'impact') {
+        root.innerHTML = renderImpactView(locale);
+      } else if (state.currentView === 'about') {
+        root.innerHTML = renderAboutView(locale);
+      } else if (state.currentView === 'contact') {
+        root.innerHTML = renderContactView(locale);
+      } else {
+        root.innerHTML = renderHomeView(locale);
+      }
+
+      bindDynamicEvents();
+
+      if (state.pendingAnchor) {
+        const target = document.getElementById(state.pendingAnchor);
+        state.pendingAnchor = null;
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+          return;
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function bindDynamicEvents() {
+      document.querySelectorAll('[data-view]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          const view = el.getAttribute('data-view');
+          const anchor = el.getAttribute('data-anchor');
+          const filter = el.getAttribute('data-filter');
+
+          if (view) {
+            state.currentView = view;
+          }
+          if (filter) {
+            state.activeFilter = filter;
+          } else if (view === 'impact') {
+            state.activeFilter = 'all';
+          }
+          if (anchor) {
+            state.pendingAnchor = anchor;
+          }
+
+          const navEl = document.getElementById('main-nav');
+          if (navEl) navEl.classList.remove('open');
+
+          renderApp();
+        });
+      });
+
+      document.querySelectorAll('[data-filter-btn]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeFilter = btn.getAttribute('data-filter-btn') || 'all';
+          renderApp();
+        });
+      });
+
+      const contactForm = document.getElementById('contact-form');
+      if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const feedback = document.getElementById('form-feedback');
+          if (feedback) {
+            feedback.style.display = 'block';
+          }
+          contactForm.reset();
+        });
+      }
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const lang = btn.getAttribute('data-lang');
+        if (lang && DATA[lang]) {
+          state.currentLang = lang;
+          renderApp();
+        }
+      });
+    });
+
+    const mobileToggle = document.getElementById('mobile-toggle');
+    if (mobileToggle) {
+      mobileToggle.addEventListener('click', () => {
+        const navEl = document.getElementById('main-nav');
+        if (navEl) navEl.classList.toggle('open');
+      });
+    }
+
+    renderApp();
+  </script>
+</body>
+</html>
