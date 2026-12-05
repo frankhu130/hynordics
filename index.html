@@ -441,13 +441,13 @@
             position: relative;
             background-color: var(--nordic-surface-tint);
             border-bottom: 1px solid var(--nordic-border);
-            padding: 4.5rem 0 2.75rem;
+            padding: 6.25rem 0 5.5rem;
             overflow: hidden;
         }
 
         @media (min-width: 768px) {
             .hero-nordic {
-                padding: 5.5rem 0 3.25rem;
+                padding: 8.5rem 0 7rem;
             }
         }
 
@@ -485,8 +485,30 @@
            3 CORE PILLARS ON PURE WHITE (#FFFFFF) WITH FROSTED PHOTO CARDS
            ===================================================================== */
         .pillars-section {
-            padding: 3rem 0 5rem;
+            padding: 4.5rem 0 5rem;
             background-color: #FFFFFF;
+        }
+
+        .pillars-section-head {
+            max-width: 46rem;
+        }
+
+        @media (min-width: 900px) {
+            .hero-nordic {
+                min-height: calc(100vh - 74px - 11.5rem);
+                display: flex;
+                align-items: center;
+                padding: 4.5rem 0;
+            }
+
+            .pillars-section {
+                padding-top: 2.25rem;
+            }
+
+            .pillars-section-head {
+                min-height: 7.25rem;
+                padding-bottom: 2rem;
+            }
         }
 
         .pillars-three-grid {
@@ -3076,7 +3098,7 @@
                     <!-- 2. THREE CORE PILLARS ON PURE WHITE (#FFFFFF) -->
                     <section class="pillars-section">
                         <div class="container-wrap">
-                            <div style="max-width:46rem;">
+                            <div class="pillars-section-head">
                                 <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
                                     ${esc(pack.pillarsSection.eyebrow)}
                                 </div>
