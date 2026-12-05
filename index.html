@@ -1245,27 +1245,6 @@
             // -----------------------------------------------------------------
             function renderHeroBackdropSvg() {
                 return `
-                    <svg class="hero-backdrop-svg" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                        <defs>
-                            <linearGradient id="nordicGraniteSky" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0%" stop-color="#F8FBFF"/>
-                                <stop offset="55%" stop-color="#EBF3FC"/>
-                                <stop offset="100%" stop-color="#DCE9F8"/>
-                            </linearGradient>
-                            <linearGradient id="balticWater" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#C9DEF4" stop-opacity="0.65"/>
-                                <stop offset="100%" stop-color="#E8EFF7" stop-opacity="0.35"/>
-                            </linearGradient>
-                        </defs>
-                        <rect width="1440" height="560" fill="url(#nordicGraniteSky)"/>
-                        <path d="M680 355 L860 285 L1035 320 L1210 250 L1440 295 L1440 370 L680 370 Z" fill="#0C3B78" opacity="0.09"/>
-                        <path d="M760 370 L930 315 L1120 340 L1320 290 L1440 315 L1440 370 Z" fill="#2AB5DF" opacity="0.11"/>
-                        <rect x="790" y="210" width="90" height="145" rx="3" fill="#0C3B78" opacity="0.06"/>
-                        <rect x="895" y="185" width="110" height="170" rx="3" fill="#2AB5DF" opacity="0.07"/>
-                        <rect x="1025" y="225" width="130" height="130" rx="3" fill="#0C3B78" opacity="0.06"/>
-                        <rect x="0" y="370" width="1440" height="190" fill="url(#balticWater)"/>
-                        <line x1="0" y1="370" x2="1440" y2="370" stroke="#93C5FD" stroke-width="1" opacity="0.55"/>
-                    </svg>
                     <img
                         class="hero-photo-layer"
                         src="https://afasiaarchzine.com/wp-content/uploads/2025/06/undisclosed-contender-.-architecture-museum-.-Helsinki-afasia-7-1024x1024.jpg"
@@ -1275,6 +1254,20 @@
                     />
                     <div class="hero-frosted-wash" aria-hidden="true"></div>
                 `;
+            }
+
+            // -----------------------------------------------------------------
+            // NORTHERN LIGHTS RIBBON OVER SNOWY MOUNTAINS & CALM WATER BACKDROP
+            // -----------------------------------------------------------------
+            function renderAuroraMountainWaterSvg() {
+                return ``;
+            }
+
+            // -----------------------------------------------------------------
+            // INLINE SVG NORDIC EVERGREEN PINE FOREST & LAKESIDE BACKDROP
+            // -----------------------------------------------------------------
+            function renderNordicForestBackdropSvg() {
+                return ``;
             }
 
             // -----------------------------------------------------------------
@@ -2367,7 +2360,7 @@
                     },
                     pillarsSection: {
                         eyebrow: '核心业务',
-                        heading: '源于本土直觉与一线亲身实践的业务与领域',
+                        heading: '源于本土商业直觉\n与一线亲身实践的业务与领域',
                         pageEyebrow: '核心实践领域',
                         pageTitle: '核心业务',
                         pageSubtitle: '合一北欧咨询事务所整合跨境商务与教育咨询、北欧建筑设计思维以及实用人工智能应用，将双边对话转化为扎实落地的执行成果。',
@@ -2684,7 +2677,7 @@
                     about: {
                         eyebrow: '我们的精神',
                         heading: '北欧之道，东方智慧',
-                        lead: '北欧式的成功之道，凝聚着清晰透明、坦诚对话与不懈坚持的“Sisu”精神。Alongside founder Haiyang\'s initials，公司名称“HY”更承载着中文“合一”的深意，源自中国古典哲学智慧“知行合一”：所思与所行必须高度统一，不止于言辞构想，更在于为了共同目标脚踏实地、笃行致远。',
+                        lead: '北欧式的成功之道，凝聚着清晰透明、坦诚对话与不懈坚持的“Sisu”精神。除呼应创始人胡海洋（Haiyang）的名字首字母外，公司名称“HY”更承载着中文“合一”的深意，源自中国古典哲学智慧“知行合一”：所思与所行必须高度统一，不止于言辞构想，更在于为了共同目标脚踏实地、笃行致远。',
                         valuesHeading: '指引我们前行的核心价值',
                         values: [
                             { title: '清晰与坦诚', desc: '植根于芬兰透明务实文化的直接建议、合理里程碑与相互尊重。' },
@@ -3439,16 +3432,15 @@
                 const posts = pack.blog.posts || [];
 
                 return `
-                    <section class="track-record-band" style="padding:3.5rem 0;">
+                    <section class="track-record-band" style="padding:3.5rem 0; background-color:#FFFFFF;">
                         <img
                             class="track-record-photo-layer"
-                            src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1600&q=85"
+                            src="https://images.pexels.com/photos/4065894/pexels-photo-4065894.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200"
                             alt=""
                             aria-hidden="true"
-                            style="opacity:0.5; object-fit:cover; object-position:center;"
+                            style="opacity:0.24; object-fit:cover; object-position:center 58%;"
                             onerror="this.style.display='none';"
                         />
-                        <div class="track-record-frosted-wash" aria-hidden="true" style="background:linear-gradient(125deg, rgba(235, 243, 250, 0.88) 0%, rgba(242, 247, 252, 0.80) 55%, rgba(255, 255, 255, 0.68) 100%);"></div>
 
                         <div class="container-wrap" style="position:relative; z-index:2;">
                             <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
@@ -3589,21 +3581,71 @@
             }
 
             // -----------------------------------------------------------------
-            // ABOUT VIEW (#about) WITH PUNKAHARJU LAKELAND RIDGE AERIAL BACKDROP
+            // INLINE SVG WINTER LAPLAND SNOW-COVERED TREES (TYKKY) FALLBACK
+            // -----------------------------------------------------------------
+            function renderWinterLaplandBackdropSvg() {
+                return `
+                    <svg class="track-record-photo-layer" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="opacity:0.5;">
+                        <defs>
+                            <linearGradient id="laplandWinterSky" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#8FA6C4"/>
+                                <stop offset="48%" stop-color="#C8D6E8"/>
+                                <stop offset="100%" stop-color="#E6EEF7"/>
+                            </linearGradient>
+                            <linearGradient id="laplandFrozenLake" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0%" stop-color="#D7E5F4" stop-opacity="0.85"/>
+                                <stop offset="50%" stop-color="#EEF5FC" stop-opacity="0.9"/>
+                                <stop offset="100%" stop-color="#D2E1F2" stop-opacity="0.85"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="1440" height="520" fill="url(#laplandWinterSky)"/>
+                        <!-- Distant frozen fells and lake basin -->
+                        <path d="M0 245 Q 360 225, 740 240 T 1440 228 L1440 375 L0 375 Z" fill="#A9BDD6" opacity="0.5"/>
+                        <path d="M120 285 Q 480 265, 860 292 T 1360 272 L1360 365 L120 365 Z" fill="url(#laplandFrozenLake)"/>
+                        <path d="M240 302 Q 460 294, 680 308 T 1140 296" fill="none" stroke="#89A3C2" stroke-width="4" opacity="0.45"/>
+                        <!-- Foreground snow-laden Lapland tykky spruce silhouettes -->
+                        <g fill="#F8FBFF" stroke="#B6C8DF" stroke-width="1.2">
+                            <path d="M35 520 L42 405 Q 52 385 62 405 L70 520 Z"/>
+                            <path d="M82 520 L92 380 Q 105 355 118 380 L128 520 Z"/>
+                            <path d="M142 520 L150 412 Q 160 392 170 412 L178 520 Z"/>
+                            <path d="M195 520 L206 368 Q 220 340 234 368 L246 520 Z"/>
+                            <path d="M262 520 L271 398 Q 282 378 293 398 L302 520 Z"/>
+                            <path d="M320 520 L332 362 Q 346 335 360 362 L372 520 Z"/>
+                            <path d="M390 520 L398 405 Q 409 385 420 405 L428 520 Z"/>
+                            <path d="M446 520 L458 372 Q 472 346 486 372 L498 520 Z"/>
+                            <path d="M518 520 L526 408 Q 536 388 546 408 L554 520 Z"/>
+                            <path d="M574 520 L586 358 Q 600 330 614 358 L626 520 Z"/>
+                            <path d="M644 520 L653 395 Q 664 374 675 395 L684 520 Z"/>
+                            <path d="M704 520 L716 366 Q 730 338 744 366 L756 520 Z"/>
+                            <path d="M775 520 L784 402 Q 795 382 806 402 L815 520 Z"/>
+                            <path d="M835 520 L847 360 Q 862 332 877 360 L889 520 Z"/>
+                            <path d="M908 520 L917 396 Q 928 376 939 396 L948 520 Z"/>
+                            <path d="M968 520 L980 370 Q 994 344 1008 370 L1020 520 Z"/>
+                            <path d="M1040 520 L1049 406 Q 1060 386 1071 406 L1080 520 Z"/>
+                            <path d="M1098 520 L1110 356 Q 1125 328 1140 356 L1152 520 Z"/>
+                            <path d="M1170 520 L1179 398 Q 1190 378 1201 398 L1210 520 Z"/>
+                            <path d="M1230 520 L1242 368 Q 1256 342 1270 368 L1282 520 Z"/>
+                            <path d="M1302 520 L1311 404 Q 1322 384 1333 404 L1342 520 Z"/>
+                            <path d="M1360 520 L1372 374 Q 1386 348 1400 374 L1412 520 Z"/>
+                        </g>
+                    </svg>
+                `;
+            }
+
+            // -----------------------------------------------------------------
+            // ABOUT VIEW (#about) WITH WINTER LAPLAND SNOW-COVERED TREES (TYKKY) BACKDROP
             // -----------------------------------------------------------------
             function renderAboutView(pack) {
                 return `
-                    <section class="track-record-band" style="padding:3.5rem 0;">
-                        ${renderNordicForestBackdropSvg()}
+                    <section class="track-record-band" style="padding:3.5rem 0; background-color:#FFFFFF;">
                         <img
                             class="track-record-photo-layer"
-                            src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1800&q=85"
+                            src="https://lighthunterslapland.fi/_astro/riisitunturi-snow-monsters-blue-sky.DudQ9pQ8_Z1G30FH.webp"
                             alt=""
                             aria-hidden="true"
-                            style="opacity:0.5; object-fit:cover; object-position:center;"
+                            style="opacity:0.24; object-fit:cover; object-position:center 28%;"
                             onerror="this.style.display='none';"
                         />
-                        <div class="track-record-frosted-wash" aria-hidden="true"></div>
 
                         <div class="container-wrap" style="position:relative; z-index:2;">
                             <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
