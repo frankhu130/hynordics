@@ -664,7 +664,7 @@
             height: 100%;
             object-fit: cover;
             object-position: center;
-            opacity: 0.34;
+            opacity: 0.5;
             filter: saturate(0.95) contrast(1.03);
             pointer-events: none;
             z-index: 0;
@@ -673,7 +673,7 @@
         .track-record-frosted-wash {
             position: absolute;
             inset: 0;
-            background: linear-gradient(120deg, rgba(232, 239, 247, 0.90) 0%, rgba(244, 248, 253, 0.78) 52%, rgba(220, 233, 248, 0.68) 100%);
+            background: linear-gradient(120deg, rgba(232, 239, 247, 0.86) 0%, rgba(244, 248, 253, 0.74) 52%, rgba(220, 233, 248, 0.64) 100%);
             pointer-events: none;
             z-index: 1;
         }
@@ -758,7 +758,7 @@
         }
 
         /* =====================================================================
-           BLOG EDITORIAL GRID & YLE-INSPIRED CARDS + SINGLE-POST VIEW
+           BLOG EDITORIAL GRID & SINGLE-POST VIEW
            ===================================================================== */
         .blog-grid {
             display: grid;
@@ -1141,7 +1141,7 @@
         (function () {
             'use strict';
 
-            // Sanitize user/content strings before injecting into HTML
+            // Sanitize content strings before injecting into HTML
             function esc(str) {
                 return String(str === null || str === undefined ? '' : str)
                     .replace(/&/g, '&amp;')
@@ -1151,7 +1151,7 @@
                     .replace(/'/g, '&#39;');
             }
 
-            // Shared image error handler with automatic fallback chain so no broken image leaves an empty box
+            // Shared image error handler with fallback chain
             window.handleImgFallback = function (imgEl, primaryFallbackUrl) {
                 if (!imgEl) return;
                 const stage = parseInt(imgEl.dataset.fbStage || '0', 10);
@@ -1265,11 +1265,49 @@
             }
 
             // -----------------------------------------------------------------
+            // NORTHERN LIGHTS RIBBON OVER SNOWY MOUNTAINS & CALM WATER BACKDROP
+            // -----------------------------------------------------------------
+            function renderAuroraMountainWaterSvg() {
+                return `
+                    <svg class="track-record-photo-layer" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="opacity:0.5;">
+                        <defs>
+                            <linearGradient id="auroraNordicSky" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#DCEAF6"/>
+                                <stop offset="50%" stop-color="#CBE2F2"/>
+                                <stop offset="100%" stop-color="#B6D6EB"/>
+                            </linearGradient>
+                            <linearGradient id="auroraSilkRibbon" x1="0" y1="0" x2="1" y2="0.4">
+                                <stop offset="0%" stop-color="#2AB5DF" stop-opacity="0.34"/>
+                                <stop offset="48%" stop-color="#34D399" stop-opacity="0.28"/>
+                                <stop offset="100%" stop-color="#0C3B78" stop-opacity="0.22"/>
+                            </linearGradient>
+                            <linearGradient id="auroraCalmWater" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#8BBCE0" stop-opacity="0.45"/>
+                                <stop offset="100%" stop-color="#C9E0F2" stop-opacity="0.25"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="1440" height="520" fill="url(#auroraNordicSky)"/>
+                        <path d="M0 155 C 240 85, 480 210, 760 120 C 1020 40, 1240 165, 1440 105 L1440 210 C 1220 240, 990 135, 740 205 C 470 280, 230 165, 0 225 Z" fill="url(#auroraSilkRibbon)"/>
+                        <polygon points="0,355 190,220 390,355" fill="#3B6E8C" opacity="0.22"/>
+                        <polygon points="190,220 155,246 185,254 205,242 225,255 245,244 190,220" fill="#FFFFFF" opacity="0.55"/>
+                        <polygon points="310,355 560,185 820,355" fill="#235775" opacity="0.24"/>
+                        <polygon points="560,185 512,218 552,228 575,212 602,228 625,216 560,185" fill="#FFFFFF" opacity="0.6"/>
+                        <polygon points="880,355 1140,205 1440,355" fill="#1E4E6B" opacity="0.22"/>
+                        <polygon points="1140,205 1095,232 1132,240 1152,226 1178,240 1202,228 1140,205" fill="#FFFFFF" opacity="0.55"/>
+                        <rect x="0" y="355" width="1440" height="165" fill="url(#auroraCalmWater)"/>
+                        <line x1="0" y1="355" x2="1440" y2="355" stroke="#7FB3D5" stroke-width="1.2" opacity="0.55"/>
+                        <line x1="180" y1="388" x2="540" y2="388" stroke="#FFFFFF" stroke-width="1.2" opacity="0.45"/>
+                        <line x1="780" y1="405" x2="1220" y2="405" stroke="#FFFFFF" stroke-width="1.2" opacity="0.42"/>
+                    </svg>
+                `;
+            }
+
+            // -----------------------------------------------------------------
             // INLINE SVG NORDIC EVERGREEN PINE FOREST & LAKESIDE BACKDROP
             // -----------------------------------------------------------------
             function renderNordicForestBackdropSvg() {
                 return `
-                    <svg class="track-record-photo-layer" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="opacity:0.55;">
+                    <svg class="track-record-photo-layer" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="opacity:0.5;">
                         <defs>
                             <linearGradient id="nordicForestSky" x1="0" y1="0" x2="1" y2="1">
                                 <stop offset="0%" stop-color="#DCEAF6"/>
@@ -1442,8 +1480,6 @@
                             <circle cx="275" cy="72" r="88" fill="#2AB5DF" opacity="0.22"/>
                             <path d="M14 148 Q 92 104, 178 140 T 346 112" fill="none" stroke="#BAE6FD" stroke-width="2.2" opacity="0.6"/>
                             <path d="M14 174 Q 98 130, 184 166 T 346 138" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.4"/>
-                            <circle cx="178" cy="140" r="6" fill="#BAE6FD" opacity="0.85"/>
-                            <circle cx="262" cy="126" r="5" fill="#FFFFFF" opacity="0.75"/>
                         </svg>
                     `;
                 }
@@ -1459,9 +1495,6 @@
                             </defs>
                             <rect width="360" height="230" fill="url(#kunshanGrad)"/>
                             <rect x="44" y="106" width="272" height="72" rx="10" fill="#FFFFFF" opacity="0.14" stroke="#BAE6FD" stroke-width="1.3"/>
-                            <line x1="112" y1="106" x2="112" y2="178" stroke="#BAE6FD" stroke-width="1" opacity="0.45"/>
-                            <line x1="180" y1="106" x2="180" y2="178" stroke="#BAE6FD" stroke-width="1" opacity="0.45"/>
-                            <line x1="248" y1="106" x2="248" y2="178" stroke="#BAE6FD" stroke-width="1" opacity="0.45"/>
                             <path d="M24 192 Q 180 168, 336 192" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.45"/>
                         </svg>
                     `;
@@ -1479,7 +1512,6 @@
                             <rect width="360" height="230" fill="url(#awardGrad)"/>
                             <circle cx="255" cy="96" r="68" fill="#2AB5DF" opacity="0.18"/>
                             <circle cx="255" cy="96" r="44" fill="none" stroke="#BAE6FD" stroke-width="1.6" opacity="0.55"/>
-                            <polygon points="255,74 261,88 276,90 265,100 268,115 255,107 242,115 245,100 234,90 249,88" fill="#BAE6FD" opacity="0.5"/>
                         </svg>
                     `;
                 }
@@ -1495,7 +1527,6 @@
                             </defs>
                             <rect width="360" height="230" fill="url(#olympicGrad)"/>
                             <polygon points="0,190 95,105 180,165 260,88 360,175 360,230 0,230" fill="#FFFFFF" opacity="0.12"/>
-                            <polygon points="62,188 118,136 174,188" fill="#BAE6FD" opacity="0.28"/>
                         </svg>
                     `;
                 }
@@ -1510,7 +1541,6 @@
                         </defs>
                         <rect width="360" height="230" fill="url(#nordicNatureGrad)"/>
                         <circle cx="268" cy="68" r="34" fill="#2AB5DF" opacity="0.22"/>
-                        <path d="M18 118 Q 145 58, 338 96" fill="none" stroke="#2AB5DF" stroke-width="2" stroke-dasharray="5 4" opacity="0.55"/>
                     </svg>
                 `;
             }
@@ -1562,7 +1592,6 @@
 
             // -----------------------------------------------------------------
             // TRILINGUAL CONTENT DICTIONARY (EN / FIN / CN)
-            // Zero em-dashes ("—") in any visible text string.
             // -----------------------------------------------------------------
             const DATA = {
                 en: {
@@ -1577,7 +1606,8 @@
                         languageTitle: 'Language'
                     },
                     hero: {
-                        headline: 'Success, the Nordic way.',
+                        headlineLine1: 'Success',
+                        headlineLine2: 'the Nordic way.',
                         subcopy: 'Rooted in Finland with a global outlook,\nfocused on three pillars, clear targets, and achieving authentic, genuine mutual growth together.',
                         primaryCta: 'Explore Our Pillars',
                         secondaryCta: 'Contact'
@@ -1946,7 +1976,8 @@
                         languageTitle: 'Kieli'
                     },
                     hero: {
-                        headline: 'Menestystä pohjoismaisella tavalla.',
+                        headlineLine1: 'Menestystä',
+                        headlineLine2: 'pohjoismaisella tavalla.',
                         subcopy: 'Juuret Suomessa ja katse maailmalla: keskitymme kolmeen pilariin, selkeisiin tavoitteisiin sekä aitoon, vilpittömään yhteiseen kasvuun.',
                         primaryCta: 'Tutustu osa-alueisiin',
                         secondaryCta: 'Ota yhteyttä'
@@ -2315,7 +2346,8 @@
                         languageTitle: '语言'
                     },
                     hero: {
-                        headline: '成就，以北欧之道。',
+                        headlineLine1: '成就',
+                        headlineLine2: '以北欧之道。',
                         subcopy: '立足芬兰，放眼全球\n聚焦三大核心支柱与明确目标，以真诚务实的合作实现共同成长。',
                         primaryCta: '探索核心业务',
                         secondaryCta: '联系方式'
@@ -2325,7 +2357,7 @@
                         pageEyebrow: '核心实践领域',
                         pageTitle: '核心业务',
                         pageSubtitle: '合一北欧咨询事务所整合跨境商务与教育咨询、北欧建筑设计思维以及实用人工智能应用，将双边对话转化为扎实落地的执行成果。',
-                        heading: '以本土商业直觉与一线经验驱动核心业务领域',
+                        heading: '以本土商业直觉与一线经验\n驱动核心业务领域',
                         explore: '深入了解',
                         pillarLabel: '核心业务',
                         scopeHeading: '核心服务范围与能力',
@@ -2387,7 +2419,7 @@
                     ],
                     trackRecord: {
                         eyebrow: '案例展示',
-                        headline: '值得铭记的故事与里程碑，只为迈向下一个成功。',
+                        headline: '值得铭记的故事与里程碑，\n只为迈向下一个成功。',
                         cta: '查看全部实践案例',
                         metrics: [
                             { value: '15+ 年', label: '北欧与亚洲跨境商业及战略咨询实战经验' },
@@ -2397,7 +2429,7 @@
                     },
                     perspectives: {
                         eyebrow: '核心理念',
-                        heading: '以人为本的真诚交流，跨越文化的长期信任\n携手共赢。',
+                        heading: '以人为本的真诚交流，\n跨越文化的长期信任\n携手共赢。',
                         blogCta: '阅读随笔与博客 ->',
                         cards: [
                             {
@@ -2480,7 +2512,7 @@
                             {
                                 id: 'grounded-enterprise-marketing-never-walk-in-the-air',
                                 date: '2026年12月5日',
-                                readTime: '7 分钟阅读',
+                                readTime: '阅读约 7 分钟',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/kone_welcome_card.JPG',
                                 fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/kunshan_eastern_healthcare_center.jpg',
                                 title: '该出彩时绝不逊色，但永远脚踏实地：全球产品营销带给我的启示',
@@ -2539,7 +2571,7 @@
                     impact: {
                         eyebrow: '案例展示',
                         pageTitle: '案例展示',
-                        heading: '值得铭记的故事与里程碑，只为迈向下一个成功。',
+                        heading: '值得铭记的故事与里程碑，\n只为迈向下一个成功。',
                         subtitle: '涵盖跨境商务与教育合作、北欧建筑设计输出及实用人工智能应用的代表性项目里程碑。',
                         allFilter: '全部业务领域',
                         pillarPrefix: '核心支柱：',
@@ -2639,7 +2671,7 @@
                     about: {
                         eyebrow: '我们的精神',
                         heading: '北欧之道，东方智慧',
-                        lead: '北欧式的成功之道，凝聚着清晰透明、坦诚对话与不懈坚持的“Sisu”精神。公司名称“HY”不仅源于创始人胡海洋（Haiyang Hu）的名字缩写，更承载着中文“合一”的深意，源自中国古典哲学智慧“知行合一”：所思与所行必须高度统一，不止于言辞构想，更在于为了共同目标脚踏实地、笃行致远。',
+                        lead: '北欧式的成功之道，凝聚着清晰透明、坦诚对话与不懈坚持的“Sisu”精神。Alongside founder Haiyang\'s initials，公司名称“HY”更承载着中文“合一”的深意，源自中国古典哲学智慧“知行合一”：所思与所行必须高度统一，不止于言辞构想，更在于为了共同目标脚踏实地、笃行致远。',
                         valuesHeading: '指引我们前行的核心价值',
                         values: [
                             { title: '清晰与坦诚', desc: '植根于芬兰透明务实文化的直接建议、合理里程碑与相互尊重。' },
@@ -2674,7 +2706,7 @@
             };
 
             // -----------------------------------------------------------------
-            // APPLICATION STATE & ROUTER HELPERS
+            // APPLICATION STATE & ROUTER HELPERS (#home, #pillars, #cases, #blog, #about, #contact)
             // -----------------------------------------------------------------
             const state = {
                 currentLang: 'en',
@@ -2684,23 +2716,42 @@
                 activePostId: null
             };
 
+            function viewToHash(view, anchor, postId) {
+                if (view === 'focus' || view === 'pillars') {
+                    return anchor ? `pillars/${anchor}` : 'pillars';
+                }
+                if (view === 'post' && postId) {
+                    return `blog/${postId}`;
+                }
+                if (view === 'blog') {
+                    return postId ? `blog/${postId}` : 'blog';
+                }
+                if (view === 'impact' || view === 'cases') {
+                    return 'cases';
+                }
+                if (view === 'about') {
+                    return 'about';
+                }
+                if (view === 'contact') {
+                    return 'contact';
+                }
+                return 'home';
+            }
+
             function parseHashRoute(hashStr) {
                 const clean = String(hashStr || '').replace(/^#/, '').trim();
                 if (!clean || clean === 'home') return { view: 'home', anchor: null, postId: null };
                 if (clean === 'focus' || clean === 'pillars') return { view: 'focus', anchor: null, postId: null };
                 if (clean.startsWith('focus/')) {
-                    const slug = clean.slice('focus/'.length);
-                    return { view: 'focus', anchor: slug || null, postId: null };
+                    return { view: 'focus', anchor: clean.slice('focus/'.length) || null, postId: null };
                 }
                 if (clean.startsWith('pillars/')) {
-                    const slug = clean.slice('pillars/'.length);
-                    return { view: 'focus', anchor: slug || null, postId: null };
+                    return { view: 'focus', anchor: clean.slice('pillars/'.length) || null, postId: null };
                 }
                 if (clean === 'impact' || clean === 'cases') return { view: 'impact', anchor: null, postId: null };
                 if (clean === 'blog') return { view: 'blog', anchor: null, postId: null };
                 if (clean.startsWith('blog/')) {
-                    const slug = clean.slice('blog/'.length);
-                    return { view: 'post', anchor: null, postId: slug || null };
+                    return { view: 'post', anchor: null, postId: clean.slice('blog/'.length) || null };
                 }
                 if (clean === 'about') return { view: 'about', anchor: null, postId: null };
                 if (clean === 'contact') return { view: 'contact', anchor: null, postId: null };
@@ -2723,7 +2774,7 @@
                     state.currentView = 'focus';
                     state.focusAnchor = anchor;
                     state.activePostId = null;
-                    window.location.hash = anchor ? `focus/${anchor}` : 'focus';
+                    window.location.hash = viewToHash('focus', anchor, null);
                     renderChrome();
                     renderView();
                     if (anchor) {
@@ -2738,7 +2789,7 @@
                     state.currentView = 'post';
                     state.focusAnchor = null;
                     state.activePostId = param;
-                    window.location.hash = `blog/${param}`;
+                    window.location.hash = viewToHash('post', null, param);
                     renderChrome();
                     renderView();
                     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2750,7 +2801,7 @@
                     state.currentView = postId ? 'post' : 'blog';
                     state.focusAnchor = null;
                     state.activePostId = postId;
-                    window.location.hash = postId ? `blog/${postId}` : 'blog';
+                    window.location.hash = viewToHash('blog', null, postId);
                     renderChrome();
                     renderView();
                     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2767,7 +2818,7 @@
                 state.currentView = normalizedView;
                 state.focusAnchor = null;
                 state.activePostId = null;
-                window.location.hash = normalizedView === 'home' ? '' : normalizedView;
+                window.location.hash = viewToHash(normalizedView, null, null);
                 renderChrome();
                 renderView();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2783,7 +2834,7 @@
 
             window.jumpToFocusPillar = function (anchorId) {
                 state.focusAnchor = anchorId;
-                window.location.hash = `focus/${anchorId}`;
+                window.location.hash = viewToHash('focus', anchorId, null);
                 scrollToFocusAnchor(anchorId);
             };
 
@@ -2988,9 +3039,14 @@
             }
 
             // -----------------------------------------------------------------
-            // HOME VIEW (STREAMLINED: HERO -> PILLARS -> IMPACT -> PERSPECTIVES -> CONNECT)
+            // HOME VIEW (HERO -> PILLARS -> IMPACT -> PERSPECTIVES -> CONNECT)
             // -----------------------------------------------------------------
             function renderHomeView(pack) {
+                const alignmentCard = pack.perspectives.cards[2] || {
+                    title: 'Alignment of Idea and Actions',
+                    body: 'Turning clear ideas and shared intent into consistent daily execution so commitments hold up in real practice.'
+                };
+
                 return `
                     <!-- 1. HERO BANNER WITH FROSTED NORDIC ARCHITECTURAL BACKDROP -->
                     <section class="hero-nordic">
@@ -2998,7 +3054,8 @@
                         <div class="container-wrap" style="position:relative; z-index:2;">
                             <div style="max-width:44rem;">
                                 <h1 style="margin:0; font-size:clamp(2.35rem, 5vw, 3.85rem); line-height:1.12; font-weight:400; color:var(--brand-cobalt-deep);">
-                                    ${esc(pack.hero.headline)}
+                                    <span style="display:block;">${esc(pack.hero.headlineLine1)}</span>
+                                    <span style="display:block; margin-top:0.35rem;">${esc(pack.hero.headlineLine2)}</span>
                                 </h1>
                                 <p style="margin:1.35rem 0 0; font-size:clamp(1.05rem, 1.8vw, 1.22rem); font-weight:300; line-height:1.68; color:var(--nordic-ink); max-width:39rem;">
                                     ${esc(pack.hero.subcopy).replace(/\n/g, '<br>')}
@@ -3023,8 +3080,8 @@
                                 <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
                                     ${esc(pack.pillarsSection.eyebrow)}
                                 </div>
-                                <h2 style="margin:0.55rem 0 0; font-size:clamp(1.75rem, 3.4vw, 2.55rem); line-height:1.22; font-weight:400; color:var(--brand-cobalt);">
-                                    ${esc(pack.pillarsSection.heading)}
+                                <h2 style="margin:0.55rem 0 0; font-size:clamp(1.75rem, 3.4vw, 2.55rem); line-height:1.25; font-weight:400; color:var(--brand-cobalt);">
+                                    ${esc(pack.pillarsSection.heading).replace(/\n/g, '<br>')}
                                 </h2>
                             </div>
 
@@ -3053,6 +3110,20 @@
                                     </button>
                                 `).join('')}
                             </div>
+
+                            <div style="margin-top:1.5rem;">
+                                <div class="perspective-card" style="width:100%;">
+                                    ${renderPerspectivePhotoLayer(2)}
+                                    <div class="perspective-card-body">
+                                        <h3 style="margin:0; font-size:1.12rem; font-weight:500; color:var(--brand-cobalt);">
+                                            ${esc(alignmentCard.title)}
+                                        </h3>
+                                        <p style="margin:0.45rem 0 0; font-size:0.94rem; font-weight:300; line-height:1.65; color:var(--nordic-ink);">
+                                            ${esc(alignmentCard.body)}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </section>
 
@@ -3074,8 +3145,8 @@
                                     <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
                                         ${esc(pack.trackRecord.eyebrow)}
                                     </div>
-                                    <h2 style="margin:0.55rem 0 0; font-size:clamp(1.75rem, 3.2vw, 2.45rem); line-height:1.22; font-weight:400; color:var(--brand-cobalt);">
-                                        ${esc(pack.trackRecord.headline)}
+                                    <h2 style="margin:0.55rem 0 0; font-size:clamp(1.75rem, 3.2vw, 2.45rem); line-height:1.25; font-weight:400; color:var(--brand-cobalt);">
+                                        ${esc(pack.trackRecord.headline).replace(/\n/g, '<br>')}
                                     </h2>
                                 </div>
                                 <button type="button" class="btn-primary-navy" style="padding:0.8rem 1.5rem;" onclick="navigateTo('impact')">
@@ -3103,7 +3174,7 @@
                                     <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
                                         ${esc(pack.perspectives.eyebrow)}
                                     </div>
-                                    <h2 style="margin:0.5rem 0 0; font-size:clamp(1.7rem, 3.1vw, 2.35rem); font-weight:400; color:var(--brand-cobalt);">
+                                    <h2 style="margin:0.5rem 0 0; font-size:clamp(1.7rem, 3.1vw, 2.35rem); line-height:1.3; font-weight:400; color:var(--brand-cobalt);">
                                         ${esc(pack.perspectives.heading).replace(/\n/g, '<br>')}
                                     </h2>
                                 </div>
@@ -3163,17 +3234,19 @@
             }
 
             // -----------------------------------------------------------------
-            // PILLARS VIEW (#focus) WITH SILK-LIKE NORTHERN LIGHTS BANNER
+            // PILLARS VIEW (#pillars) WITH HALF-TRANSPARENT NORTHERN LIGHTS RIBBON OVER SNOWY MOUNTAINS & CALM WATER
             // -----------------------------------------------------------------
             function renderPillarsView(pack) {
                 return `
                     <section class="track-record-band" style="padding:3.5rem 0;">
+                        ${renderAuroraMountainWaterSvg()}
                         <img
                             class="track-record-photo-layer"
-                            src="https://cdn.mos.cms.futurecdn.net/Yog9c4aaEHkry6sh4UhcmJ-1200-80.jpg"
+                            src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1800&q=80"
                             alt=""
                             aria-hidden="true"
-                            onerror="if (!this.dataset.step) { this.dataset.step='1'; this.src='https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1800&q=80'; } else { this.style.display='none'; }"
+                            style="opacity:0.5;"
+                            onerror="this.style.display='none';"
                         />
                         <div class="track-record-frosted-wash" aria-hidden="true"></div>
 
@@ -3282,7 +3355,7 @@
             }
 
             // -----------------------------------------------------------------
-            // IMPACT & CASES VIEW (#impact) WITH NORDIC EVERGREEN FOREST BANNER
+            // IMPACT & CASES VIEW (#cases) WITH NORDIC EVERGREEN FOREST BANNER
             // -----------------------------------------------------------------
             function renderImpactView(pack) {
                 const filtered = pack.impact.cases.filter(c => matchesImpactFilter(c, state.impactFilter));
@@ -3395,11 +3468,11 @@
                     <section class="track-record-band" style="padding:3.5rem 0;">
                         <img
                             class="track-record-photo-layer"
-                            src="https://images.stockcake.com/public/5/3/a/53af3f44-73b2-41bd-a6fa-5d3b83e770e5_large/morning-writing-ritual-stockcake.jpg"
+                            src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1600&q=85"
                             alt=""
                             aria-hidden="true"
                             style="opacity:0.5; object-fit:cover; object-position:center;"
-                            onerror="if (!this.dataset.fb) { this.dataset.fb='1'; this.src='https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1600&q=85'; } else { this.style.display='none'; }"
+                            onerror="this.style.display='none';"
                         />
                         <div class="track-record-frosted-wash" aria-hidden="true" style="background:linear-gradient(125deg, rgba(235, 243, 250, 0.88) 0%, rgba(242, 247, 252, 0.80) 55%, rgba(255, 255, 255, 0.68) 100%);"></div>
 
@@ -3542,20 +3615,13 @@
             }
 
             // -----------------------------------------------------------------
-            // ABOUT VIEW (#about) WITH TURKU CATHEDRAL & AURA RIVER BANNER
+            // ABOUT VIEW (#about) WITH NORDIC ARCHITECTURAL & WATER BACKDROP
             // -----------------------------------------------------------------
             function renderAboutView(pack) {
                 return `
                     <section class="track-record-band" style="padding:3.5rem 0;">
-                        <img
-                            class="track-record-photo-layer"
-                            src="https://commons.wikimedia.org/wiki/Special:FilePath/Turku_Cathedral_and_Aura_River.jpg?width=1600"
-                            alt=""
-                            aria-hidden="true"
-                            style="opacity:0.34; object-fit:cover; object-position:center; filter:saturate(1.04) contrast(1.02);"
-                            onerror="if (!this.dataset.step) { this.dataset.step='1'; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Turku_Cathedral_and_Aura_River.jpg/1600px-Turku_Cathedral_and_Aura_River.jpg'; } else if (this.dataset.step === '1') { this.dataset.step='2'; this.src='https://techfinland100.fi/wp-content/uploads/2024/11/jamo-images-OjRlFFuynik-unsplash-scaled.jpg'; } else { this.style.display='none'; }"
-                        />
-                        <div class="track-record-frosted-wash" aria-hidden="true" style="background:linear-gradient(125deg, rgba(235, 243, 250, 0.86) 0%, rgba(242, 247, 252, 0.78) 55%, rgba(255, 255, 255, 0.64) 100%);"></div>
+                        ${renderHeroBackdropSvg()}
+                        <div class="track-record-frosted-wash" aria-hidden="true"></div>
 
                         <div class="container-wrap" style="position:relative; z-index:2;">
                             <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
@@ -3777,6 +3843,9 @@
             });
 
             (function initApp() {
+                if (!window.location.hash) {
+                    window.location.hash = 'home';
+                }
                 const parsed = parseHashRoute(window.location.hash);
                 state.currentView = parsed.view;
                 state.focusAnchor = parsed.anchor;
