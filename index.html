@@ -100,7 +100,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Inline SVG Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CclipPath id='pillFav'%3E%3Crect x='24' y='6' width='16' height='52' rx='8'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23pillFav)'%3E%3Crect x='24' y='6' width='16' height='26' fill='%230C3B78'/%3E%3Crect x='24' y='32' width='16' height='26' fill='%232AB5DF'/%3E%3C/g%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='5' y='8' width='4.5' height='21' fill='%23123678'/%3E%3Crect x='2' y='40' width='4.5' height='21' fill='%233DB7E4'/%3E%3Crect x='13' y='13.5' width='4.5' height='21' fill='%23123678'/%3E%3Crect x='9.5' y='34.5' width='4.5' height='21' fill='%233DB7E4'/%3E%3Crect x='21' y='17' width='4.5' height='21' fill='%23123678'/%3E%3Crect x='17' y='31' width='4.5' height='21' fill='%233DB7E4'/%3E%3Crect x='29' y='20' width='4.5' height='21' fill='%23123678'/%3E%3Crect x='25' y='28' width='4.5' height='21' fill='%233DB7E4'/%3E%3Crect x='37' y='22' width='4.5' height='21' fill='%23123678'/%3E%3Crect x='33' y='26' width='4.5' height='21' fill='%233DB7E4'/%3E%3Crect x='45' y='23.5' width='4.5' height='21' fill='%23123678'/%3E%3Crect x='41' y='25' width='4.5' height='21' fill='%233DB7E4'/%3E%3Crect x='53' y='24' width='4.5' height='21' fill='%23123678'/%3E%3Crect x='49' y='24' width='4.5' height='21' fill='%233DB7E4'/%3E%3Crect x='57' y='24' width='4.5' height='21' fill='%233DB7E4'/%3E%3C/svg%3E">
 
     <style>
         /* =====================================================================
@@ -1180,46 +1180,59 @@
             function renderBrandMark(placement) {
                 const isFooter = placement === 'footer';
                 const isZh = state.currentLang === 'zh';
-                const pillW = isFooter ? 5 : 4.5;
-                const pillH = isFooter ? 30 : 25;
-                const svgW = isFooter ? 124 : 108;
-                const svgH = isFooter ? 34 : 28;
-                const topFontSize = isFooter ? 13.2 : 11.4;
-                const botFontSize = isFooter ? 12.4 : 10.7;
-                const wordWidth = isFooter ? 108 : 94;
-                const clipId = isFooter ? 'hyPillFooter' : 'hyPillHeader';
+                const svgW = isFooter ? 174 : 154;
+                const svgH = isFooter ? 38 : 34;
 
                 return `
                     <button type="button" class="brand-lockup-btn" onclick="navigateTo('home')" aria-label="HY Nordics Consulting Home">
-                        <svg width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}" role="img" aria-hidden="true" style="display:block; overflow:visible;">
-                            <defs>
-                                <clipPath id="${clipId}">
-                                    <rect x="0" y="${(svgH - pillH) / 2}" width="${pillW}" height="${pillH}" rx="${pillW / 2}" />
-                                </clipPath>
-                            </defs>
-                            <g clip-path="url(#${clipId})">
-                                <rect x="0" y="${(svgH - pillH) / 2}" width="${pillW}" height="${pillH / 2}" fill="#0C3B78" />
-                                <rect x="0" y="${(svgH - pillH) / 2 + pillH / 2}" width="${pillW}" height="${pillH / 2}" fill="#2AB5DF" />
-                            </g>
+                        <svg width="${svgW}" height="${svgH}" viewBox="0 0 288 64" role="img" aria-hidden="true" style="display:block; overflow:visible;">
+                            <!-- 9 converging & interlocking vertical bar columns -->
+                            <rect x="4" y="4" width="4.2" height="22" fill="#123678" />
+                            <rect x="0.8" y="38" width="4.2" height="22" fill="#3DB7E4" />
+
+                            <rect x="13" y="10" width="4.2" height="22" fill="#123678" />
+                            <rect x="8.8" y="32" width="4.2" height="22" fill="#3DB7E4" />
+
+                            <rect x="22" y="13.5" width="4.2" height="22" fill="#123678" />
+                            <rect x="17.8" y="28.5" width="4.2" height="22" fill="#3DB7E4" />
+
+                            <rect x="31" y="16.5" width="4.2" height="22" fill="#123678" />
+                            <rect x="26.8" y="25.5" width="4.2" height="22" fill="#3DB7E4" />
+
+                            <rect x="40" y="18.5" width="4.2" height="22" fill="#123678" />
+                            <rect x="35.8" y="23.5" width="4.2" height="22" fill="#3DB7E4" />
+
+                            <rect x="49" y="20.2" width="4.2" height="22" fill="#123678" />
+                            <rect x="44.8" y="22.2" width="4.2" height="22" fill="#3DB7E4" />
+
+                            <rect x="53.8" y="21" width="4.2" height="22" fill="#3DB7E4" />
+                            <rect x="58.6" y="21" width="4.2" height="22" fill="#123678" />
+
+                            <rect x="63.4" y="21" width="4.2" height="22" fill="#3DB7E4" />
+                            <rect x="68.2" y="21" width="4.2" height="22" fill="#123678" />
+
+                            <rect x="73" y="21" width="4.2" height="22" fill="#3DB7E4" />
+
+                            <!-- Stacked Two-Line Wordmark -->
                             <text
-                                x="${pillW + 9}"
-                                y="${isFooter ? 13.5 : 11.4}"
-                                textLength="${wordWidth}"
-                                lengthAdjust="spacing"
-                                fill="#0C3B78"
+                                x="91"
+                                y="28.5"
+                                textLength="193"
+                                lengthAdjust="spacingAndGlyphs"
+                                fill="#123678"
                                 font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-                                font-size="${topFontSize}"
+                                font-size="29.5"
                                 font-weight="700"
                             >HY NORDICS</text>
                             <text
-                                x="${pillW + 9}"
-                                y="${isFooter ? 29.5 : 24.8}"
-                                textLength="${wordWidth}"
-                                lengthAdjust="spacing"
-                                fill="#2AB5DF"
+                                x="91.5"
+                                y="56.5"
+                                textLength="192"
+                                lengthAdjust="spacingAndGlyphs"
+                                fill="#3DB7E4"
                                 font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-                                font-size="${botFontSize}"
-                                font-weight="500"
+                                font-size="27"
+                                font-weight="400"
                             >CONSULTING</text>
                         </svg>
                         ${isZh ? `<span style="font-size:${isFooter ? '0.82rem' : '0.75rem'}; font-weight:500; color:#1E3A5F; letter-spacing:0.04em; padding-left:0.55rem; border-left:1px solid #CBD5E1; white-space:nowrap;">合一北欧咨询事务所</span>` : ''}
@@ -1614,6 +1627,7 @@
                     },
                     pillarsSection: {
                         eyebrow: 'PILLARS',
+                        heading: 'Businesses and domains driven by native instinct and firsthand, in-person experience',
                         pageEyebrow: 'CORE PRACTICE AREAS',
                         pageTitle: 'Pillars',
                         pageSubtitle: 'HY Nordics Consulting integrates cross-border business and educational advisory, Nordic architectural design thinking, and practical AI applications, turning bilateral dialogue into structured, real-world execution.',
@@ -1983,6 +1997,7 @@
                     },
                     pillarsSection: {
                         eyebrow: 'OSA-ALUEET',
+                        heading: 'Liiketoiminta-alueita, joita ohjaavat syvä paikallistuntemus ja omakohtainen kokemus',
                         pageEyebrow: 'YDINOSAAMISALUEET',
                         pageTitle: 'Osa-alueet',
                         pageSubtitle: 'HY Nordics Consulting yhdistää kansainvälisen liiketoiminnan ja koulutuksen neuvonannon, pohjoismaisen arkkitehtuurisuunnittelun sekä käytännön tekoälysovellukset muuttaen vuoropuhelun konkreettiseksi toteutukseksi.',
@@ -2352,6 +2367,7 @@
                     },
                     pillarsSection: {
                         eyebrow: '核心业务',
+                        heading: '源于本土直觉与一线亲身实践的业务与领域',
                         pageEyebrow: '核心实践领域',
                         pageTitle: '核心业务',
                         pageSubtitle: '合一北欧咨询事务所整合跨境商务与教育咨询、北欧建筑设计思维以及实用人工智能应用，将双边对话转化为扎实落地的执行成果。',
@@ -3237,9 +3253,6 @@
                             <p style="margin:1rem 0 0; font-size:1.05rem; font-weight:300; line-height:1.7; color:var(--nordic-ink); max-width:48rem;">
                                 ${esc(pack.pillarsSection.pageSubtitle)}
                             </p>
-                            <p style="margin:0.85rem 0 0; font-size:0.98rem; font-weight:400; line-height:1.6; color:var(--brand-cobalt); max-width:48rem;">
-                                ${esc(pack.pillarsSection.heading).replace(/\n/g, '<br>')}
-                            </p>
 
                             <div style="margin-top:1.75rem; display:flex; flex-wrap:wrap; gap:0.6rem;">
                                 ${pack.pillars.map(p => `
@@ -3730,21 +3743,10 @@
                                         </div>
                                     </div>
 
-                                    ${isZh ? `
-                                        <div style="display:flex; flex-direction:column; gap:0.35rem; padding-left:0.25rem;">
-                                            <a href="mailto:haiyang.hu@hynordics.fi" style="font-size:0.82rem; font-weight:400; color:#64748B; text-decoration:none; word-break:break-all;">haiyang.hu@hynordics.fi</a>
-                                            <a href="tel:+358440963820" style="font-size:0.82rem; font-weight:400; color:#64748B; text-decoration:none;">+358 440 963 820</a>
-                                        </div>
-                                    ` : `
-                                        <div style="background:var(--white); border:1px solid var(--nordic-border); border-radius:1.25rem; padding:1.65rem; display:flex; flex-direction:column; gap:0.7rem;">
-                                            <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.14em; text-transform:uppercase; color:var(--brand-cyan-mid);">
-                                                ${esc(pack.contact.directCardTitle)}
-                                            </div>
-                                            <div style="font-size:0.95rem; font-weight:500; color:var(--brand-cobalt);">${esc(pack.footer.location)}</div>
-                                            <a href="mailto:haiyang.hu@hynordics.fi" style="font-size:0.9rem; font-weight:400; color:var(--brand-cyan-mid); text-decoration:none; word-break:break-all;">haiyang.hu@hynordics.fi</a>
-                                            <a href="tel:+358440963820" style="font-size:0.9rem; font-weight:400; color:var(--brand-cobalt); text-decoration:none;">+358 440 963 820</a>
-                                        </div>
-                                    `}
+                                    <div style="background:var(--white); border:1px solid var(--nordic-border); border-radius:1.25rem; padding:1.35rem 1.65rem; display:flex; flex-direction:column; gap:0.4rem;">
+                                        <a href="mailto:haiyang.hu@hynordics.fi" style="font-size:0.82rem; font-weight:400; color:#64748B; text-decoration:none; word-break:break-all;">haiyang.hu@hynordics.fi</a>
+                                        <a href="tel:+358440963820" style="font-size:0.82rem; font-weight:400; color:#64748B; text-decoration:none;">+358 440 963 820</a>
+                                    </div>
                                 </div>
                             </div>
                         </div>
