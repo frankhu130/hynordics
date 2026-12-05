@@ -495,10 +495,10 @@
 
         @media (min-width: 900px) {
             .hero-nordic {
-                min-height: calc(100vh - 74px - 11.5rem);
+                min-height: clamp(390px, calc(100vh - 285px), 560px);
                 display: flex;
                 align-items: center;
-                padding: 4.5rem 0;
+                padding: 4.5rem 0 4.25rem;
             }
 
             .pillars-section {
@@ -506,8 +506,7 @@
             }
 
             .pillars-section-head {
-                min-height: 7.25rem;
-                padding-bottom: 2rem;
+                margin-bottom: clamp(4.25rem, 8vh, 6rem);
             }
         }
 
