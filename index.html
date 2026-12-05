@@ -15,22 +15,21 @@
 
     <style>
         /* =====================================================================
-           DESIGN TOKENS (#0C3B78 DEEP COBALT & #2AB5DF NORDIC CYAN)
+           DESIGN TOKENS & NORDIC PALETTE
            ===================================================================== */
         :root {
+            --white: #FFFFFF;
             --brand-cobalt: #0C3B78;
             --brand-cobalt-deep: #092B59;
             --brand-cyan: #2AB5DF;
             --brand-cyan-mid: #1982B8;
             --brand-cyan-deep: #0E7490;
-            --brand-cyan-soft: #BAE6FD;
-            --nordic-ink: #1E3A5F;
-            --nordic-muted: #4A6582;
+            --nordic-ink: #1E293B;
+            --nordic-muted: #64748B;
             --nordic-border: #E2EAF4;
+            --nordic-surface-soft: #F8FAFC;
+            --nordic-surface-tint: #F4F8FD;
             --nordic-ice: #E8EFF7;
-            --nordic-surface-soft: #F4F8FC;
-            --nordic-surface-tint: #F8FBFF;
-            --white: #FFFFFF;
         }
 
         *, *::before, *::after {
@@ -127,7 +126,7 @@
         .desktop-nav {
             display: none;
             align-items: center;
-            gap: 1.75rem;
+            gap: 1.5rem;
         }
 
         .desktop-controls {
@@ -149,7 +148,7 @@
             cursor: pointer;
         }
 
-        @media (min-width: 860px) {
+        @media (min-width: 900px) {
             .desktop-nav {
                 display: flex;
             }
@@ -170,6 +169,7 @@
             color: var(--nordic-ink);
             cursor: pointer;
             position: relative;
+            white-space: nowrap;
             transition: color 0.18s ease;
         }
 
@@ -490,7 +490,7 @@
         }
 
         /* =====================================================================
-           PERSPECTIVES (PURE WHITE #FFFFFF), VOICES (#F4F8FC), IMPACT & FOUNDER
+           PERSPECTIVES (PURE WHITE #FFFFFF), IMPACT & FOUNDER
            ===================================================================== */
         .perspectives-band {
             position: relative;
@@ -558,12 +558,6 @@
         .perspective-card-body {
             position: relative;
             z-index: 2;
-        }
-
-        .voices-band {
-            background-color: #F4F8FC;
-            border-bottom: 1px solid var(--nordic-border);
-            padding: 4rem 0;
         }
 
         .track-record-band {
@@ -672,6 +666,117 @@
             .case-card-row {
                 grid-template-columns: 21rem 1fr;
             }
+        }
+
+        /* =====================================================================
+           BLOG EDITORIAL GRID & YLE-INSPIRED CARDS + SINGLE-POST VIEW
+           ===================================================================== */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.75rem;
+        }
+
+        @media (min-width: 780px) {
+            .blog-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .yle-blog-card {
+            background: var(--white);
+            border: 1px solid var(--nordic-border);
+            border-radius: 1rem;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            text-align: left;
+            padding: 0;
+            box-shadow: 0 8px 24px -14px rgba(12, 59, 120, 0.12);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+
+        .yle-blog-card:hover,
+        .yle-blog-card:focus-visible {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 34px -16px rgba(12, 59, 120, 0.18);
+            border-color: var(--brand-cyan);
+            outline: none;
+        }
+
+        .yle-card-media {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            background: var(--nordic-ice);
+            position: relative;
+        }
+
+        .yle-card-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .yle-blog-card:hover .yle-card-media img {
+            transform: scale(1.03);
+        }
+
+        .yle-card-body {
+            padding: 1.45rem 1.65rem 1.55rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+            gap: 1rem;
+            background: var(--white);
+        }
+
+        .yle-card-title {
+            margin: 0;
+            font-size: 1.35rem;
+            font-weight: 700;
+            line-height: 1.35;
+            color: #0F294A;
+        }
+
+        .yle-blog-card:hover .yle-card-title {
+            color: var(--brand-cobalt);
+        }
+
+        .yle-card-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 13px;
+            font-weight: 400;
+            color: #64748B;
+        }
+
+        .blog-post-article {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .blog-post-hero-img {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 1.15rem;
+            overflow: hidden;
+            background: var(--nordic-ice);
+            border: 1px solid var(--nordic-border);
+            margin: 1.75rem 0 2.25rem;
+            position: relative;
+        }
+
+        .blog-post-hero-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
 
         .filter-chip-btn {
@@ -786,6 +891,8 @@
                 <button type="button" id="navPillarsBtn" class="nav-link-btn" onclick="navigateTo('focus')">Pillars</button>
                 <button type="button" id="navImpactBtn" class="nav-link-btn" onclick="navigateTo('impact')">Impact</button>
                 <button type="button" id="navAboutBtn" class="nav-link-btn" onclick="navigateTo('about')">About</button>
+                <button type="button" id="navBlogBtn" class="nav-link-btn" onclick="navigateTo('blog')">Blog</button>
+                <button type="button" id="navContactBtn" class="nav-link-btn" onclick="navigateTo('contact')">Contact</button>
             </nav>
 
             <div class="desktop-controls">
@@ -821,10 +928,6 @@
                         </button>
                     </div>
                 </div>
-
-                <button type="button" id="headerCtaBtn" class="btn-primary-navy" onclick="navigateTo('contact')">
-                    Contact
-                </button>
             </div>
 
             <button
@@ -861,12 +964,8 @@
                 <button type="button" id="mNavFocus" class="dropdown-item-btn" onclick="navigateTo('focus'); closeMobileDrawer();">Pillars</button>
                 <button type="button" id="mNavImpact" class="dropdown-item-btn" onclick="navigateTo('impact'); closeMobileDrawer();">Impact</button>
                 <button type="button" id="mNavAbout" class="dropdown-item-btn" onclick="navigateTo('about'); closeMobileDrawer();">About</button>
-            </div>
-
-            <div style="margin-top:1rem;">
-                <button type="button" id="mCtaBtn" class="btn-primary-navy" style="width:100%;" onclick="navigateTo('contact'); closeMobileDrawer();">
-                    Contact
-                </button>
+                <button type="button" id="mNavBlog" class="dropdown-item-btn" onclick="navigateTo('blog'); closeMobileDrawer();">Blog</button>
+                <button type="button" id="mNavContact" class="dropdown-item-btn" onclick="navigateTo('contact'); closeMobileDrawer();">Contact</button>
             </div>
         </div>
     </header>
@@ -928,6 +1027,7 @@
         (function () {
             'use strict';
 
+            // Sanitize user/content strings before injecting into HTML
             function esc(str) {
                 return String(str === null || str === undefined ? '' : str)
                     .replace(/&/g, '&amp;')
@@ -936,6 +1036,29 @@
                     .replace(/"/g, '&quot;')
                     .replace(/'/g, '&#39;');
             }
+
+            // Shared image error handler with automatic fallback chain so no broken image leaves an empty box
+            window.handleImgFallback = function (imgEl, primaryFallbackUrl) {
+                if (!imgEl) return;
+                const stage = parseInt(imgEl.dataset.fbStage || '0', 10);
+                if (stage === 0 && primaryFallbackUrl && imgEl.src !== primaryFallbackUrl) {
+                    imgEl.dataset.fbStage = '1';
+                    imgEl.src = primaryFallbackUrl;
+                    return;
+                }
+                if (stage <= 1) {
+                    const genericFallback = 'https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=1200&q=80';
+                    if (primaryFallbackUrl !== genericFallback && imgEl.src !== genericFallback) {
+                        imgEl.dataset.fbStage = '2';
+                        imgEl.src = genericFallback;
+                        return;
+                    }
+                }
+                imgEl.style.display = 'none';
+                if (imgEl.nextElementSibling) {
+                    imgEl.nextElementSibling.style.display = 'block';
+                }
+            };
 
             // -----------------------------------------------------------------
             // COMPACT BRAND IDENTITY LOCKUP (SHOW CHINESE NAME ONLY ON CN VERSION)
@@ -1305,7 +1428,7 @@
                                     src="${esc(photoUrl)}"
                                     alt="${esc(caseItem.title)}"
                                     style="width:100%; height:100%; object-fit:cover; object-position:${objPosition}; display:block;"
-                                    onerror="this.style.display='none'; if (this.nextElementSibling) { this.nextElementSibling.style.display='block'; }"
+                                    onerror="handleImgFallback(this, 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80');"
                                 />
                                 <div style="display:none; width:100%; height:100%;">
                                     ${renderCaseIllustrationSvg(caseItem.illustrationKey)}
@@ -1325,7 +1448,7 @@
 
             // -----------------------------------------------------------------
             // TRILINGUAL CONTENT DICTIONARY (EN / FIN / CN)
-            // ZERO EM-DASHES OR EN-DASHES (EXCEPT "Finland-China Cooperation" / "Finland-China")
+            // Zero em-dashes ("—") in any visible text string.
             // -----------------------------------------------------------------
             const DATA = {
                 en: {
@@ -1335,6 +1458,7 @@
                         about: 'About',
                         pillars: 'Pillars',
                         impact: 'Impact',
+                        blog: 'Blog',
                         cta: 'Contact',
                         languageTitle: 'Language'
                     },
@@ -1365,11 +1489,11 @@
                             focusAnchor: 'focus-1',
                             num: 1,
                             code: '01',
-                            title: '1. Cross-Border Business & Education',
+                            title: 'Cross-Border Business & Education',
                             plainTitle: 'Cross-Border Business & Education',
                             cardSummary: 'Bidirectional market entry, hands-on localization support, commercial partnerships, and academic cooperation across the Nordics and China, Vietnam, and India.',
                             heroLead: 'Uniting cross-border business development, bidirectional market entry, localization support, educational cooperation, and delegation facilitation across the Nordics and China, Vietnam, and India.',
-                            description: 'We help both sides enter each other’s markets, supporting Nordic organizations expanding into China, Vietnam, and India, while guiding Asian enterprises, universities, and institutions entering Finland and the Nordics, and accompany partners throughout the localization process. We serve enterprises, universities, municipalities, and innovation ecosystems seeking structured bidirectional market entry, localization, and long-term institutional partnerships.',
+                            description: 'We help both sides enter each other\'s markets, supporting Nordic organizations expanding into China, Vietnam, and India, while guiding Asian enterprises, universities, and institutions entering Finland and the Nordics, and accompany partners throughout the localization process. We serve enterprises, universities, municipalities, and innovation ecosystems seeking structured bidirectional market entry, localization, and long-term institutional partnerships.',
                             scope: [
                                 'Bidirectional market entry roadmaps and hands-on localization support, aligning local partners, commercial positioning, and cross-cultural adaptation between the Nordics and China, Vietnam, and India',
                                 'University joint programs, academic exchanges, and Nordic vocational & higher education export',
@@ -1381,7 +1505,7 @@
                             focusAnchor: 'focus-2',
                             num: 2,
                             code: '02',
-                            title: '2. Nordic Architecture & Design',
+                            title: 'Nordic Architecture & Design',
                             plainTitle: 'Nordic Architecture & Design',
                             cardSummary: 'A broad network of Nordic architects delivering international design export, design competitions, academic conferences, and our signature ArchiTalk forum.',
                             heroLead: 'Connecting our extensive network of Nordic architects and urban specialists with international initiatives through design export, design competitions, academic conferences, and ArchiTalk.',
@@ -1397,7 +1521,7 @@
                             focusAnchor: 'focus-3',
                             num: 3,
                             code: '03',
-                            title: '3. AI Agents & Applications',
+                            title: 'AI Agents & Applications',
                             plainTitle: 'AI Agents & Applications',
                             cardSummary: 'Practical AI enablement, training organizational staff in AI awareness and designing, building, and training tailored AI agents for real business workflows.',
                             heroLead: 'Empowering organizations to adopt applied AI practically through structured staff AI awareness training and the design, building, and training of tailored AI agents.',
@@ -1422,6 +1546,7 @@
                     perspectives: {
                         eyebrow: 'PERSPECTIVES',
                         heading: 'Human to human interaction, long-term trust, across cultures and succeed together.',
+                        blogCta: 'Read Reflections & Blog ->',
                         cards: [
                             {
                                 title: 'Human-to-Human Interaction',
@@ -1439,23 +1564,80 @@
                                 title: 'Bridging Cultures & Domains',
                                 body: 'We connect business, education, architecture, and applied AI across Finland, the Nordics, China, Vietnam, and India.'
                             }
-                        ],
-                        testimonialsTitle: 'Voices & Reflections',
-                        testimonials: [
+                        ]
+                    },
+                    blog: {
+                        eyebrow: 'BLOG & REFLECTIONS',
+                        pageTitle: 'Blog',
+                        subtitle: 'Business is never just numbers. It is built on real human interactions, lived stories, and shared experiences. Here, Haiyang reflects on his core principles and perspectives to keep learning and inspiring.',
+                        backToAll: 'Back to Blog',
+                        bylinePrefix: 'By',
+                        emptyState: 'No articles published yet.',
+                        posts: [
                             {
-                                quote: '“Haiyang combines deep Nordic commercial instinct with a rare ability to translate architectural and business vision across cultures, turning ambitious bilateral conversations into trusted, enduring partnerships.”',
-                                author: 'Patrick Eriksson',
-                                role: 'Founder & Principal Architect, Eriksson Architects Ltd / Tengbom Eriksson'
+                                id: 'neijiang-smart-water-intention-executed-right',
+                                date: 'December 6, 2026',
+                                readTime: '6 min read',
+                                image: 'https://github.com/frankhu130/hynordics/blob/main/neijiang_fwf_newspaper_2.jpg',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/neijiang_fwf_newspaper_2.jpg',
+                                title: 'business, is bascially when intention got executed right',
+                                body: [
+                                    'Whenever I reflect on our smart water cooperation in Neijiang, Sichuan, I feel a quiet sense of gratitude that goes deeper than any single project milestone. Working closely with the Ministry of Agriculture and Forestry of Finland to introduce Finnish smart water solutions to Neijiang made the collaboration deeply meaningful and genuinely successful. It showed me what happens when public-sector vision, proven technical capability, and human trust come together around a real need.',
+                                    'Neijiang is affectionately known as the "City of Sweetness" (甜城), a nickname rooted in its historic sugar cane heritage and warm local spirit. When we talked about smarter, cleaner, and more resilient water management for the city, I could not help but think how fitting it was: dependable, smart water makes the City of Sweetness even sweeter for the people who live and work there every day.',
+                                    'If I point to why this cooperation worked so well, it comes down to two hands clasping together. On one side, Neijiang had a clear, genuine intention to upgrade its municipal water system and strengthen long-term resilience. On the other side, Finland brought world-class water expertise, a strong desire to export proven solutions, and a sincere openness to international cooperation. Like two hands meeting with purpose, those two intentions aligned without friction.',
+                                    'In my daily reflections, I keep coming back to a simple principle: making good business is not about forcing sales. Pushing a product before you understand someone\'s reality rarely builds anything lasting. To me, real business is about discovering genuine needs, thoughtfully allocating capable providers, and making sure the right people meet, discuss openly, design together, and execute step by step.',
+                                    'There is also a deeply personal meaning in this story. Neijiang sits right next to my hometown of Chengdu in Sichuan. Being able to connect my home region with Finland, which I consider my second home, makes me feel extremely proud. Standing between two places that shaped who I am, and helping them turn shared intention into practical results, is something I cherish deeply.'
+                                ]
                             },
                             {
-                                quote: '“Working with Haiyang brings calm clarity, genuine commitment, and hands-on follow-through. He understands how both Finnish and Chinese organizations think, decide, and collaborate.”',
-                                author: 'Jonna',
-                                role: 'Senior Corporate Partner, Nordic CleanTech & Smart Infrastructure Delegation'
+                                id: 'grounded-enterprise-marketing-never-walk-in-the-air',
+                                date: 'December 5, 2026',
+                                readTime: '6 min read',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/kone_welcome_card.JPG',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/kunshan_eastern_healthcare_center.jpg',
+                                title: 'Go Fancy When Needed, Never Walk in the Air: Lessons from Global Product Marketing',
+                                body: [
+                                    'When people hear that you worked in global marketing for a major international enterprise, they often imagine glossy brand campaigns, big stage keynotes, and buzzwords floating far above everyday business reality. During my time at KONE, we certainly had high-level product launches and multi-channel marketing campaigns running across regions and countries. Yet I also saw how easily outsiders, and sometimes insiders too, assume global marketing is mostly about looking trendy or impressive.',
+                                    'My conviction has always been the exact opposite: the closer you are to your customer, the better you should know what they really want to know, use, and read. Sometimes, less fancy tasks bring the most practical and visible value to end customers.',
+                                    'Alongside high-level product releases and multi-channel marketing campaigns across regions and countries, I managed our marketing material portfolio, including essential brochure and factsheet updates in every release cycle. Updating materials is just one part of the work. Knowing that those materials deliver solid value, and seeing customers actually decide to buy based on them, is what real success looks like to me.',
+                                    'Alongside printed and digital collateral, I also managed material samples that physically show the materials, such as real finishes, textures, and surfaces. In an increasingly digital world, I believe physical material samples are even more essential and critical for customers to understand what they buy, and they help sales succeed. At the end of the day, customers buy tangible stuff from a manufacturing company.',
+                                    'When local offices and sales teams actively requested every release update and material sample, and when those practical tools helped customers buy with confidence, I always felt proud that my work gave them solid, meaningful, value-adding support.',
+                                    'That experience shaped one of my core operating principles: business is not just about being fancy or trendy. Knowing exactly what customers want is far more valuable than what you think is important. Go fancy when needed, but never, never walk in the air.'
+                                ]
                             },
                             {
-                                quote: '“From initial strategic alignment to on-the-ground execution, Haiyang bridges universities, public institutions, and industry leaders with authentic human trust.”',
-                                author: 'Pirjo',
-                                role: 'Academic & Innovation Partner'
+                                id: 'ai-era-consulting-cloud-innovation-base',
+                                date: 'December 5, 2026',
+                                readTime: '5 min read',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/China_cloud_computing_innovation_base.JPG',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/China_Finland_innovative_committee.avif',
+                                title: 'From Cloud Infrastructure to the AI Era: Why Authentic Consulting Shines Brighter',
+                                body: [
+                                    'Not long ago, I visited the China Cloud Computing Innovation Base together with some of the AI startups in Finland. Walking through the halls, infrastructure hubs, and labs together, what stood out most to me was how amazingly fast AI development is moving.',
+                                    'Just a few years back, we talked about cloud computing connecting everything across industries and operations, and suddenly AI is right on top of that foundation. Cloud connects everything, and AI accelerates the transition of industry across manufacturing, energy, services, and daily life.',
+                                    'Seeing Finnish AI startups exchange ideas with ecosystem leaders in person made this acceleration feel immediate. As industry transforms so quickly, it inevitably changes human society as well, shifting how people work, learn, decide, and collaborate.',
+                                    'Many people say consulting is going to be replaced in the AI era. From my experience across cultures and businesses, I believe the opposite: instead of being replaced, it is even more important to have human-to-human interaction.',
+                                    'When AI can generate summaries and answers instantly, genuine human conversation, cultural understanding, and personal trust become even more vital. You cannot automate sitting across from partners, reading real context, and building confidence between people.',
+                                    'That is why I believe authentic consulting will actually stand out even more brightly in the AI era, grounded in real human connection, practical judgment, and walking alongside people through change.'
+                                ]
+                            },
+                            {
+                                id: 'sisu-vs-guanxi',
+                                date: 'December 4, 2026',
+                                readTime: '5 min read',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/shijiazhuang_conference.jpg',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/pe_hebei_friendship_prize.JPG',
+                                title: 'Sisu vs. Guanxi: How Finnish Get-It-Done Spirit Meets Relationship-Driven Business',
+                                body: [
+                                    'Whenever people ask me what it takes to do business between Finland and China, the conversation often turns to two familiar ideas: sisu and guanxi. On one side, Finnish sisu reflects quiet determination, directness, technical precision, and a get-it-done spirit. On the other side, guanxi reflects patient, personal trust-building over time, where a contract is often the start of a relationship rather than the finish line.',
+                                    'I noticed early on that when Finnish colleagues hear the word guanxi, it can sound a bit strong, overly political, or even less than trustworthy, as if decisions happen behind closed doors rather than on merit. Whenever I sense that feeling, I try to gently describe what guanxi really means: human-to-human connection. Before people stake their reputation on a project, they want to know who you are as a person and whether they can rely on you when challenges arise.',
+                                    'I experienced this vividly when connecting Finnish cleantech firms with partners in Shijiazhuang, the capital of Hebei province in northern China. Shijiazhuang faced heavy pressure to improve air quality, upgrade district heating, and modernize industrial energy, while Finnish cleantech firms brought strong, proven engineering solutions.',
+                                    'Yet when everyone first sat down together, there was an unspoken gap between fast technical execution and careful relationship trust.',
+                                    'My Finnish colleagues wanted to dive straight into data, technical specs, and piloting. Meanwhile, our hosts in Shijiazhuang carried real personal and institutional responsibility when adopting unfamiliar technology, so they first needed human comfort and mutual trust.',
+                                    'In those moments, my role went beyond translating words. I focused on creating space where people could connect on a cultural and human level, with no rush and no pressure, so everyone felt comfortable and could easily understand each other.',
+                                    'Once that unhurried human connection kicked in, everything clicked. Finnish colleagues saw that building relationships was not a distraction from work, and partners in Shijiazhuang saw Finnish sisu in action when our team stood by every commitment until the solution worked.',
+                                    'Looking back, Shijiazhuang reminded me that when you take away the rush and connect people as human beings first, guanxi opens the door with warmth and sisu carries the work through to real results.'
+                                ]
                             }
                         ]
                     },
@@ -1562,7 +1744,7 @@
                                 location: 'Helsinki & Espoo, Finland',
                                 title: 'Neijiang Municipal Delegation Visit to Finnish Water Forum (FWF)',
                                 summary: 'Hosted and facilitated an official delegation from Neijiang City to the Finnish Water Forum and leading Finnish clean-tech organizations, advancing technical workshops on smart water systems, circular economy, and industrial digitalization.',
-                                outcome: 'Outcome: Deepened municipal and technical partnership pathways between Sichuan Province and Finland’s water innovation ecosystem.'
+                                outcome: 'Outcome: Deepened municipal and technical partnership pathways between Sichuan Province and Finland\'s water innovation ecosystem.'
                             }
                         ]
                     },
@@ -1610,6 +1792,7 @@
                         about: 'Tietoa meistä',
                         pillars: 'Osa-alueet',
                         impact: 'Vaikuttavuus',
+                        blog: 'Blogi',
                         cta: 'Ota yhteyttä',
                         languageTitle: 'Kieli'
                     },
@@ -1640,7 +1823,7 @@
                             focusAnchor: 'focus-1',
                             num: 1,
                             code: '01',
-                            title: '1. Kansainvälinen liiketoiminta & koulutus',
+                            title: 'Kansainvälinen liiketoiminta & koulutus',
                             plainTitle: 'Kansainvälinen liiketoiminta & koulutus',
                             cardSummary: 'Kaksisuuntainen markkinoille tulo, käytännön lokalisointituki, kaupalliset kumppanuudet ja akateeminen yhteistyö Pohjoismaiden sekä Kiinan, Vietnamin ja Intian välillä.',
                             heroLead: 'Yhdistämme kansainvälisen liiketoiminnan kehittämisen, kaksisuuntaisen markkinoille tulon, lokalisointituen, koulutusyhteistyön ja delegaatiot Pohjoismaiden sekä Kiinan, Vietnamin ja Intian välillä.',
@@ -1656,7 +1839,7 @@
                             focusAnchor: 'focus-2',
                             num: 2,
                             code: '02',
-                            title: '2. Pohjoismainen arkkitehtuuri & muotoilu',
+                            title: 'Pohjoismainen arkkitehtuuri & muotoilu',
                             plainTitle: 'Pohjoismainen arkkitehtuuri & muotoilu',
                             cardSummary: 'Laaja pohjoismaisten arkkitehtien verkosto: kansainvälinen suunnitteluvienti, arkkitehtuurikilpailut, akateemiset konferenssit ja ArchiTalk-foorumi.',
                             heroLead: 'Yhdistämme laajan pohjoismaisten arkkitehtien ja kaupunkisuunnittelijoiden verkostomme kansainvälisiin hankkeisiin suunnitteluviennin, kilpailujen, konferenssien ja ArchiTalk-foorumin kautta.',
@@ -1672,7 +1855,7 @@
                             focusAnchor: 'focus-3',
                             num: 3,
                             code: '03',
-                            title: '3. Tekoälyagentit & sovellukset',
+                            title: 'Tekoälyagentit & sovellukset',
                             plainTitle: 'Tekoälyagentit & sovellukset',
                             cardSummary: 'Käytännönläheinen tekoälyn käyttöönotto: henkilöstön tekoälyosaamisen valmennus sekä räätälöityjen tekoälyagenttien suunnittelu, rakentaminen ja kouluttaminen.',
                             heroLead: 'Autamme organisaatioita ottamaan tekoälyn käytäntöön henkilöstön tekoälyvalmennuksen sekä räätälöityjen tekoälyagenttien suunnittelun, rakentamisen ja kouluttamisen avulla.',
@@ -1697,6 +1880,7 @@
                     perspectives: {
                         eyebrow: 'NÄKÖKULMAT',
                         heading: 'Ihmiseltä ihmiselle tapahtuva vuorovaikutus, pitkäaikainen luottamus ja yhdessä onnistuminen.',
+                        blogCta: 'Lue pohdintoja & blogi ->',
                         cards: [
                             {
                                 title: 'Ihmiseltä ihmiselle',
@@ -1714,23 +1898,80 @@
                                 title: 'Kulttuurien ja alojen yhdistäjä',
                                 body: 'Yhdistämme liiketoiminnan, koulutuksen, arkkitehtuurin ja soveltavan tekoälyn Suomen, Pohjoismaiden, Kiinan, Vietnamin ja Intian välillä.'
                             }
-                        ],
-                        testimonialsTitle: 'Ääniä & kokemuksia',
-                        testimonials: [
+                        ]
+                    },
+                    blog: {
+                        eyebrow: 'BLOGI & POHDINNAT',
+                        pageTitle: 'Blogi',
+                        subtitle: 'Liiketoiminta ei ole koskaan pelkkiä numeroita. Se rakentuu aidoista kohtaamisista, eletyistä tarinoista ja jaetuista kokemuksista. Täällä Haiyang jakaa pohdintojaan periaatteistaan ja näkökulmistaan oppiakseen ja inspiroidakseen.',
+                        backToAll: 'Takaisin blogiin',
+                        bylinePrefix: 'Kirjoittaja:',
+                        emptyState: 'Ei vielä julkaistuja kirjoituksia.',
+                        posts: [
                             {
-                                quote: '“Haiyang yhdistää syvän pohjoismaisen liiketoimintavaiston harvinaiseen kykyyn tulkita arkkitehtonista ja strategista visiota kulttuurien välillä.”',
-                                author: 'Patrick Eriksson',
-                                role: 'Perustaja & pääarkkitehti, Eriksson Architects Ltd / Tengbom Eriksson'
+                                id: 'neijiang-smart-water-intention-executed-right',
+                                date: '6. joulukuuta 2026',
+                                readTime: '6 min lukuaika',
+                                image: 'https://github.com/frankhu130/hynordics/blob/main/neijiang_fwf_newspaper_2.jpg',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/neijiang_fwf_newspaper_2.jpg',
+                                title: 'Liiketoiminta on pohjimmiltaan sitä, kun aikomus toteutuu oikein',
+                                body: [
+                                    'Aina kun muistelen Neijiangin älyvesiyhteistyötä Sichuanissa, tunnen hiljaista kiitollisuutta, joka ulottuu yksittäistä hankevirstanpylvästä syvemmälle. Yhteistyö maa- ja metsätalousministeriön kanssa suomalaisten älyvesiratkaisujen tuomiseksi Neijiangiin teki kokonaisuudesta poikkeuksellisen merkityksellisen ja aidosti onnistuneen. Se osoitti, mitä syntyy, kun julkisen sektorin näkemys, tekninen osaaminen ja inhimillinen luottamus kohtaavat todellisen tarpeen ympärillä.',
+                                    'Neijiang tunnetaan lempinimellä "makeiskaupunki" (甜城), joka juontaa juurensa kaupungin sokeriruokoperinteeseen ja lämpimään ilmapiiriin. Kun keskustelimme puhtaammasta, älykkäämmästä ja varmemmasta vesihuollosta kaupungille, ajattelin usein, miten luontevalta se tuntui: luotettava ja älykäs vesi tekee makeiskaupungista entistä makeamman asukkaille, jotka elävät ja tekevät työtä kaupungissa joka päivä.',
+                                    'Jos minun pitäisi nimetä yhteistyön onnistumisen ydin, se on kahden käden yhteen lyöminen. Toisella puolella Neijiangilla oli selkeä ja aito aikomus uudistaa vesijärjestelmäänsä ja rakentaa pitkäjänteistä toimintavarmuutta. Toisella puolella Suomella oli huipputason vesiosaamista, halu viedä todennettuja ratkaisuja kansainvälisesti ja aito tahto kansainväliseen yhteistyöhön. Kuin kaksi kättä, jotka tarttuvat toisiinsa, nämä kaksi aikomusta kohtasivat selkeällä päämäärällä ilman turhaa kitkaa.',
+                                    'Päivittäisissä pohdinnoissani palaan yhä uudelleen yksinkertaiseen periaatteeseen: hyvä liiketoiminta ei ole myynnin pakottamista. Ratkaisun puskeminen eteenpäin ennen kuin ymmärtää toisen todellisen tilanteen luo harvoin kestävää arvoa. Minulle aito liiketoiminta on todellisten tarpeiden löytämistä, osaavien ratkaisutoimittajien kokoamista ja sen varmistamista, että oikeat ihmiset kohtaavat, keskustelevat avoimesti, suunnittelevat yhdessä ja vievät asiat käytäntöön askel askeleelta.',
+                                    'Tähän matkaan liittyi myös hyvin henkilökohtainen ulottuvuus. Neijiang sijaitsee hyvin lähellä kotikaupunkiani Chengdua. Se, että sain olla mukana yhdistämässä kotiseutuani Lounais-Kiinassa Suomeen, jota pidän toisena kotinani, täytti minut suurella ylpeydellä. Seistä kahden minua muovanneen paikan välissä ja auttaa niitä rakentamaan jotakin konkreettista yhdessä on etuoikeus, jota arvostan syvästi.'
+                                ]
                             },
                             {
-                                quote: '“Yhteistyö Haiyangin kanssa tuo rauhallista selkeyttä, aitoa sitoutumista ja käytännön toteutusvoimaa. Hän ymmärtää, miten suomalaiset ja kiinalaiset organisaatiot ajattelevat ja tekevät päätöksiä.”',
-                                author: 'Jonna',
-                                role: 'Senior Corporate Partner, Nordic CleanTech & Smart Infrastructure Delegation'
+                                id: 'grounded-enterprise-marketing-never-walk-in-the-air',
+                                date: '5. joulukuuta 2026',
+                                readTime: '6 min lukuaika',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/kone_welcome_card.JPG',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/kunshan_eastern_healthcare_center.jpg',
+                                title: 'Näyttävyyttä tarvittaessa, jalat aina maassa: oppeja globaalista tuotemarkkinoinnista',
+                                body: [
+                                    'Kun ihmiset kuulevat, että olet työskennellyt suuren kansainvälisen konsernin globaalissa markkinoinnissa, he kuvittelevat usein kiiltäviä brändikampanjoita, suuria lanseerauslavoja ja trendisanoja, jotka leijailevat kaukana asiakkaiden arjesta. Vuosinani KONEella meillä oli toki korkean tason tuotelanseerauksia ja monikanavaisia markkinointikampanjoita eri alueilla ja maissa. Silti huomasin hyvin nopeasti, miten helposti ulkopuolelta, ja joskus sisältäkin, ajatellaan globaalin markkinoinnin olevan lähinnä näyttävää viestintää.',
+                                    'Oma vakaumukseni on kuitenkin aina ollut päinvastainen: mitä lähempänä asiakasta pysyt, sitä paremmin ymmärrät, mitä heidän todella tarvitsee tietää, lukea ja kokea voidakseen tehdä varman päätöksen. Joskus juuri vähemmän näyttävä työ tuo loppukäyttäjille kaikkein käytännöllisimmän ja näkyvimmän arvon.',
+                                    'Globaalien tuotelanseerausten sekä eri alueiden ja maiden monikanavaisten kampanjoiden rinnalla keskeinen osa tehtävääni oli markkinointimateriaaliportfolion hallinta, mukaan lukien tuote-esitteiden ja teknisten faktalehtien päivittäminen jokaisessa julkaisusyklissä. Materiaalien päivittäminen on kuitenkin vain yksi osa työtä. Todellinen merkitys syntyy tiedosta, että nämä aineistot tuottavat vankkaa arvoa ja että asiakkaat tekevät todellisia ostopäätöksiä niiden pohjalta. Minulle juuri se on aidon onnistumisen mittari.',
+                                    'Painettujen ja digitaalisten esitteiden rinnalla hallinnoin myös fyysisiä materiaalinäytteitä, jotka näyttävät materiaalit konkreettisesti, kuten aidot pinnat, tekstuurit ja viimeistelyt. Yhä digitaalisemmassa maailmassa fyysiset materiaalinäytteet ovat mielestäni entistäkin olennaisempia ja kriittisempiä, jotta asiakkaat ymmärtävät, mitä he ostavat, ja jotta myynti onnistuu. Loppujen lopuksi asiakkaat ostavat valmistavalta yritykseltä konkreettisia, käsin kosketeltavia tuotteita.',
+                                    'Se, että paikalliset maayhtiöt ja myyntitiimit pyysivät aktiivisesti jokaista päivitystä ja materiaalinäytettä, ja tieto siitä, että nämä työkalut auttoivat asiakkaita tekemään ostopäätöksen, oli minulle aina ylpeydenaihe.',
+                                    'Tästä kokemuksesta syntyi yksi keskeisistä toimintaperiaatteistani: liiketoiminnassa ei ole kyse pelkästä näyttävyydestä tai trendikkyydestä. Se, että tiedät tarkasti, mitä asiakkaat haluavat, on paljon arvokkaampaa kuin se, minkä ajattelet olevan tärkeää. Ole näyttävä silloin kun tarvitaan, mutta älä koskaan, koskaan leiju ilmassa.'
+                                ]
                             },
                             {
-                                quote: '“Strategisesta linjauksesta käytännön toteutukseen Haiyang yhdistää yliopistot, julkiset toimijat ja yritykset aidolla luottamuksella.”',
-                                author: 'Pirjo',
-                                role: 'Akateeminen ja innovaatiokumppani'
+                                id: 'ai-era-consulting-cloud-innovation-base',
+                                date: '5. joulukuuta 2026',
+                                readTime: '5 min lukuaika',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/China_cloud_computing_innovation_base.JPG',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/China_Finland_innovative_committee.avif',
+                                title: 'Pilvi-infrastruktuurista tekoälyaikaan: Miksi aito konsultointi erottuu entistä kirkkaammin',
+                                body: [
+                                    'Vierailin hiljattain yhdessä muutamien suomalaisten tekoäly-startupien kanssa China Cloud Computing Innovation Base -innovaatiokeskuksessa. Kävellessämme yhdessä näyttelytiloissa, laskentakeskuksissa ja laboratorioissa minuun teki suurimman vaikutuksen se, miten hämmästyttävän nopeaa tekoälyn kehitys on.',
+                                    'Muutama vuosi sitten puhuimme pilvipalveluista, jotka yhdistävät kaiken, ja yhtäkkiä pilven päälle on rakentunut tekoäly. Pilvi yhdistää kaiken, ja tekoäly vauhdittaa toimialojen murrosta valmistavasta teollisuudesta energiaan, palveluihin ja arkeen.',
+                                    'Kun näin suomalaisten tekoäly-startupien keskustelevan paikan päällä alan toimijoiden kanssa, kehityksen vauhti tuntui todella konkreettiselta. Toimialojen murros muuttaa väistämättä myös ihmisyhteiskuntaa, tapaamme työskennellä, oppia ja tehdä päätöksiä.',
+                                    'Monet sanovat, että tekoäly korvaa konsultoinnin uudella aikakaudella. Oman kokemukseni pohjalta uskon päinvastoin: sen sijaan, että konsultointi korvautuisi, on entistä tärkeämpää, että ihmiset kohtaavat ihmisinä.',
+                                    'Kun tekoäly tuottaa tiivistelmiä ja vastauksia silmänräpäyksessä, aito ihmiseltä ihmiselle tapahtuva vuorovaikutus, kulttuurinen ymmärrys ja henkilökohtainen luottamus nousevat entistä suurempaan arvoon.',
+                                    'Siksi uskon, että tekoälyajalla aito konsultointi erottuu entistä kirkkaammin, kun se nojaa inhimilliseen kohtaamiseen, käytännön harkintaan ja rinnalla kulkemiseen.'
+                                ]
+                            },
+                            {
+                                id: 'sisu-vs-guanxi',
+                                date: '4. joulukuuta 2026',
+                                readTime: '5 min lukuaika',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/shijiazhuang_conference.jpg',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/pe_hebei_friendship_prize.JPG',
+                                title: 'Sisu ja guanxi: kun suomalainen tekemisen meininki kohtaa inhimillisen luottamuksen',
+                                body: [
+                                    'Aina kun minulta kysytään, mitä liiketoiminta Suomen ja Kiinan välillä vaatii, keskustelu kääntyy usein kahteen sanaan: sisuun ja guanxiin. Toisella puolella suomalainen sisu merkitsee hiljaista päättäväisyyttä, suoruutta, teknistä tarkkuutta ja tekemisen meininkiä. Toisella puolella guanxi merkitsee pitkäjänteistä luottamuksen rakentamista, jossa sopimus on usein vasta yhteistyön alku, ei maaliviiva.',
+                                    'Huomasin jo varhain, että kun suomalaiset kollegat kuulevat sanan guanxi, se voi kuulostaa heistä raskaalta, liian poliittiselta tai jopa vaikeasti luotettavalta, ikään kuin asiat ratkaistaisiin suljettujen ovien takana asiaperusteiden sijaan. Kun aistin tuon epäröinnin, pyrin kuvaamaan guanxia lempeästi ja selkeästi: pohjimmiltaan kyse on ihmisten välisestä yhteydestä. Ennen kuin kukaan sitoutuu isoon hankkeeseen, hän haluaa tuntea vastapuolen ihmisenä ja tietää, voiko häneen luottaa haasteiden keskellä.',
+                                    'Näin tämän selvästi, kun yhdistin suomalaisia cleantech-yrityksiä kumppaneihin Shijiazhuangissa, Pohjois-Kiinan Hebein maakunnan pääkaupungissa. Shijiazhuangissa oli kova tarve parantaa ilmanlaatua, uudistaa kaukolämpöä ja modernisoida teollisuuden energiaa, ja suomalaisilla cleantech-yrityksillä oli vahvat, todennetut ratkaisut.',
+                                    'Silti ensimmäisissä tapaamisissa huoneessa oli näkymätön ero ripeän teknisen etenemisen ja huolellisen luottamuksen rakentamisen välillä.',
+                                    'Suomalaiset kollegani halusivat edetä suoraan dataan, teknisiin yksityiskohtiin ja pilotointiin. Samaan aikaan isäntämme Shijiazhuangissa kantoivat todellista henkilökohtaista ja organisaatiotason vastuuta uuden teknologian käyttöönotossa, joten he tarvitsivat ensin inhimillistä luontevuutta ja keskinäistä ymmärrystä.',
+                                    'Silloin tehtäväni oli paljon enemmän kuin sanojen kääntämistä. Keskityin luomaan tilan, jossa ihmiset voivat kohdata kulttuurisesti ja inhimillisesti ilman kiirettä tai painetta, niin että kaikilla on mukava olla ja toisen ajatukset on helppo ymmärtää.',
+                                    'Kun tuo kiireetön ihmiseltä ihmiselle -yhteys syntyi, kaikki loksahti kohdalleen. Suomalaiset kollegat näkivät, ettei suhteiden rakentaminen ollut pois varsinaisesta työstä, ja kumppanit Shijiazhuangissa näkivät suomalaisen sisun käytännössä, kun tiimi seisoi lupaustensa takana, kunnes ratkaisu toimi.',
+                                    'Kun kiire otetaan pois ja ihmiset kohtaavat ensin ihmisinä, guanxi avaa oven lämmöllä ja sisu vie työn maaliin saakka.'
+                                ]
                             }
                         ]
                     },
@@ -1885,6 +2126,7 @@
                         about: '关于我们',
                         pillars: '核心业务',
                         impact: '实践成果',
+                        blog: '博客',
                         cta: '联系我们',
                         languageTitle: '语言'
                     },
@@ -1915,7 +2157,7 @@
                             focusAnchor: 'focus-1',
                             num: 1,
                             code: '01',
-                            title: '1. 跨境商务与教育合作',
+                            title: '跨境商务与教育合作',
                             plainTitle: '跨境商务与教育合作',
                             cardSummary: '连接北欧与中国、越南及印度的双向市场准入、本土化落地支持、商业合作与高等教育交流。',
                             heroLead: '统筹北欧与中国、越南及印度之间的跨境业务拓展、双向市场准入、本土化落地支持、教育合作及高层代表团互访。',
@@ -1931,7 +2173,7 @@
                             focusAnchor: 'focus-2',
                             num: 2,
                             code: '02',
-                            title: '2. 北欧建筑与设计',
+                            title: '北欧建筑与设计',
                             plainTitle: '北欧建筑与设计',
                             cardSummary: '依托广泛的北欧建筑师网络，开展国际设计输出、国际设计竞赛、建筑学术会议及标志性 ArchiTalk 论坛。',
                             heroLead: '依托广泛的北欧建筑师与城市规划专家网络，通过国际设计输出、设计竞赛、学术会议与 ArchiTalk 论坛连接国际项目。',
@@ -1947,7 +2189,7 @@
                             focusAnchor: 'focus-3',
                             num: 3,
                             code: '03',
-                            title: '3. AI 智能体与应用',
+                            title: 'AI 智能体与应用',
                             plainTitle: 'AI 智能体与应用',
                             cardSummary: '务实的人工智能赋能：为企业团队提供 AI 认知与实战培训，并围绕真实业务流程设计、构建与训练定制化 AI 智能体。',
                             heroLead: '通过系统化的团队 AI 认知培训以及定制化 AI 智能体的设计、构建与训练，助力组织务实落地人工智能应用。',
@@ -1972,6 +2214,7 @@
                     perspectives: {
                         eyebrow: '核心理念',
                         heading: '以人为本的真诚交流，跨越文化的长期信任，携手共赢。',
+                        blogCta: '阅读随笔与博客 ->',
                         cards: [
                             {
                                 title: '以人为本的交流',
@@ -1989,23 +2232,80 @@
                                 title: '连接文化与领域',
                                 body: '连接芬兰、北欧与中国、越南及印度的商业、教育、建筑设计与实用人工智能生态。'
                             }
-                        ],
-                        testimonialsTitle: '伙伴声音与评价',
-                        testimonials: [
+                        ]
+                    },
+                    blog: {
+                        eyebrow: '博客与随笔',
+                        pageTitle: '博客',
+                        subtitle: '商业从来不只是冰冷的数字，而是源于真诚的人际互动、鲜活的实践故事与共同经历。在这里，胡海洋（Haiyang Hu）分享他围绕商业原则与跨文化视角的思考与感悟，持续学习，彼此启发。',
+                        backToAll: '返回博客列表',
+                        bylinePrefix: '作者：',
+                        emptyState: '暂无已发布的文章。',
+                        posts: [
                             {
-                                quote: '“Haiyang 兼具深厚的北欧商业直觉与跨越文化诠释建筑及商业愿景的稀缺能力，将富有远见的双边对话转化为值得信赖的长期合作。”',
-                                author: 'Patrick Eriksson',
-                                role: '创始人兼首席建筑师，Eriksson Architects Ltd / Tengbom Eriksson'
+                                id: 'neijiang-smart-water-intention-executed-right',
+                                date: '2026年12月6日',
+                                readTime: '阅读约 6 分钟',
+                                image: 'https://github.com/frankhu130/hynordics/blob/main/neijiang_fwf_newspaper_2.jpg',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/neijiang_fwf_newspaper_2.jpg',
+                                title: '商业，本质上就是当善意与意图被真正执行到位',
+                                body: [
+                                    '每当我回想起在四川内江推进智慧水务合作的经历，心中总会涌起一种安静而深厚的感触，这早已超越了一个普通项目里程碑的意义。我们与芬兰农林部（Ministry of Agriculture and Forestry of Finland）携手，把芬兰的智慧水务解决方案引入内江，让这段合作显得格外有分量，也取得了实实在在的成功。它让我看到，当公共部门的视野、扎实的技术能力与人与人之间的信任围绕真实需求走到一起时，能够迸发出怎样的力量。',
+                                    '内江有着“甜城”的美誉，这份昵称既源于它悠久的甘蔗与制糖历史，也带着一座城市特有的温润气质。当我们与当地探讨更清洁、更智能、更有韧性的水务系统时，我常常在想，稳定而智慧的水源，正是让这座“甜城”变得更甜、更滋润日常生活的底色。',
+                                    '如果说这段合作为什么能够顺畅推进，关键在于“两只手紧紧握在了一起”。一边是内江希望升级水务系统、提升城市基础设施能力的清晰意愿；另一边是芬兰希望把成熟方案推向国际、积极寻求跨国合作的开放心态。就像两只手自然相扣，双方的意图在同向而行中找到了契合点，而不是彼此推诿或强行磨合。',
+                                    '在日常的思考与实践中，我越来越觉得，好的商业从来不是硬逼着去成交。在没有真正读懂对方处境之前急着推销，很难留下长久的价值。对我而言，商业更像是一场踏实的陪伴：去发现真实存在的需求，匹配真正有能力的方案提供方，并确保大家坐下来见面、深入沟通、共同设计，最后一步步把方案执行落地。',
+                                    '对内江的这份感情，还有一层格外私人的缘分。内江离我的家乡成都很近。能够把我在中国西南的家乡，与我视作第二故乡的芬兰连接在一起，我内心充满了由衷的自豪。站在两片塑造了今天的我的土地之间，促成看得见、摸得着的合作，对我来说是一份无比珍贵的荣幸。'
+                                ]
                             },
                             {
-                                quote: '“与 Haiyang 合作带来沉稳的清晰度、真诚的投入以及扎实的落地执行。他深谙芬兰与中国组织的思维方式、决策逻辑与协作之道。”',
-                                author: 'Jonna',
-                                role: '高级企业合伙人，北欧清洁技术与智慧基础设施代表团'
+                                id: 'grounded-enterprise-marketing-never-walk-in-the-air',
+                                date: '2026年12月5日',
+                                readTime: '阅读约 6 分钟',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/kone_welcome_card.JPG',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/kunshan_eastern_healthcare_center.jpg',
+                                title: '该出彩时绝不逊色，但永远脚踏实地：全球产品营销带给我的启示',
+                                body: [
+                                    '当人们听说你曾在一家大型跨国企业的全球市场部工作时，脑海里浮现的往往是光鲜亮丽的品牌大片、宏大的发布会舞台，以及各种听起来高深却离日常客户颇为遥远的时髦词汇。在通力（KONE）期间，我们也确实开展过不少高规格的产品发布，以及跨越不同区域与国家的多渠道营销战役。不过，我深切体会到外界，甚至有时包括内部同事，很容易把全球市场工作等同于包装概念与追求视觉炫目。',
+                                    '然而，我内心始终笃信一条截然相反的道理：你离客户越近，就越应该清楚他们真正想了解什么、阅读什么、以及亲身体验什么。有时候，那些看似不那么花哨的任务，反而能为终端客户带来最实际、最看得见的价值。',
+                                    '除了高规格的产品发布与跨区域、跨国家的多渠道营销活动之外，我工作中的一项核心职责是管理营销资料组合，包括在每一个发布周期中完成产品手册与技术参数表等基础而关键的更新。更新资料只是工作的一部分，真正让我感到成功的，是知道这些资料传递着扎实的价值，并且看到客户真正依据这些内容做出购买决策。',
+                                    '除了纸质与数字手册之外，我还管理能够实物展示材质的材料样板（Material Samples）。在如今这个数字化的世界里，我认为实体材料样板对于客户理解自己所购买的产品更加不可或缺、更加关键，也能帮助销售团队更有效地成交。归根结底，客户从制造型企业购买的是实实在在的实体产品。',
+                                    '看到各地分支机构和销售团队主动需求这些资料与样板，想到它们切实帮助客户做出购买决定，我始终为能够提供扎实、有意义、真正增值的材料而感到自豪。',
+                                    '这段经历塑造了我的一条核心行事原则：商业不只是为了追求花哨或潮流，精准知道客户想要什么，远比你自认为什么重要更有价值。该出彩时不妨出彩，但永远、永远不要浮在半空中。'
+                                ]
                             },
                             {
-                                quote: '“从初期的战略对齐到一线的落地实施，Haiyang 以真诚的人际信任连接高校、公共机构与行业领军者。”',
-                                author: 'Pirjo',
-                                role: '学术与创新合作伙伴'
+                                id: 'ai-era-consulting-cloud-innovation-base',
+                                date: '2026年12月5日',
+                                readTime: '阅读约 5 分钟',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/China_cloud_computing_innovation_base.JPG',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/China_Finland_innovative_committee.avif',
+                                title: '从云计算底座到 AI 时代：为何真诚的顾问咨询反而更加熠熠生辉',
+                                body: [
+                                    '前不久，我与几家芬兰的 AI 初创企业一同参访了中国云计算创新基地。和大家一起走进园区与交流时，我最深的感受是 AI 的发展速度实在惊人。',
+                                    '几年前我们还在聊云计算如何连接万物，转眼之间 AI 就叠加在了云计算之上。云把一切连接起来，而 AI 正在加速各行各业的转型升级。',
+                                    '亲眼看到芬兰 AI 创业者与产业伙伴面对面交流，这种节奏让人印象深刻。产业的加速转型也在深刻改变人类社会，影响着人们的工作方式、学习方式与协作关系。',
+                                    '很多人说在 AI 时代咨询会被取代，但在我看来恰恰相反：与其说被取代，不如说人与人之间的真诚互动变得比以往任何时候都更加重要。',
+                                    '当工具可以快速生成信息时，面对面的沟通、文化理解与彼此之间的信任显得更加珍贵。真正的合作需要人去倾听、去判断、去建立连接。',
+                                    '因此我相信，在 AI 时代，真诚而有温度的咨询不仅不会被取代，反而会绽放出更加耀眼的光芒。'
+                                ]
+                            },
+                            {
+                                id: 'sisu-vs-guanxi',
+                                date: '2026年12月4日',
+                                readTime: '阅读约 5 分钟',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/shijiazhuang_conference.jpg',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/pe_hebei_friendship_prize.JPG',
+                                title: '坚韧（Sisu）与关系（Guanxi）：当芬兰式务实精神遇见东方人情温度',
+                                body: [
+                                    '每当有人问我，在芬兰和中国之间做生意需要什么，话题常常会聊到两个词：Sisu 和 关系（Guanxi）。一边是芬兰的 Sisu，代表着沉静的决心、直率的沟通、严谨的技术精度与把事情做成的行动力；另一边是中国的 关系，代表着在时间中耐心建立个人信任，合同往往只是合作的开始，而不是终点。',
+                                    '我很早就发现，当芬兰同事听到“关系”这个词时，有时会觉得它听起来有些沉重、过于讲究人情世故，甚至让人觉得不够踏实，仿佛事情不是靠实力，而是在暗箱里决定的。每当察觉到这种顾虑，我都会温和地向他们解释：其实“关系”并没有那么复杂，它本质上就是人与人之间的连接。在人们把声誉押在一个项目上之前，他们想先了解坐在对面的是怎样的人，以及遇到困难时是否靠得住。',
+                                    '在协助芬兰清洁技术企业对接中国北方城市石家庄的合作中，我对此体会尤深。当时石家庄面临着改善空气质量、升级集中供暖与改造工业能源的紧迫需求，而芬兰清洁技术企业拥有经过验证的扎实方案。',
+                                    '然而，当大家最初坐在一起时，快速推进技术方案与审慎建立信任之间存在着无形的隔阂。',
+                                    '芬兰同事习惯直奔数据、技术细节与试点落地，而石家庄的合作伙伴在引入陌生技术时承担着切实的个人与机构责任，需要先感受到人与人之间的自在与信任。',
+                                    '在那样的时刻，我的工作远不止翻译语言。我更在意营造一个自然、放松的交流氛围，不仅介绍业务，也从文化与生活层面连接彼此，不急不躁，让每个人都能感到舒服，彼此更容易听懂对方。',
+                                    '当这种不紧不慢的人际连接建立起来后，一切都顺畅了许多。芬兰同事看到建立关系并非偏离正轨，石家庄的伙伴也在项目推进中亲眼见证了芬兰团队的 Sisu，大家守住承诺直到系统真正运行。',
+                                    '回看石家庄的经历，当少了急躁、先以“人”的身份彼此走近时，关系推开了沟通的大门，Sisu 则把合作稳稳带向成果。'
+                                ]
                             }
                         ]
                     },
@@ -2161,21 +2461,27 @@
                 currentLang: 'en',
                 currentView: 'home',
                 focusAnchor: null,
-                impactFilter: 'all'
+                impactFilter: 'all',
+                activePostId: null
             };
 
             function parseHashRoute(hashStr) {
                 const clean = String(hashStr || '').replace(/^#/, '').trim();
-                if (!clean || clean === 'home') return { view: 'home', anchor: null };
-                if (clean === 'focus') return { view: 'focus', anchor: null };
+                if (!clean || clean === 'home') return { view: 'home', anchor: null, postId: null };
+                if (clean === 'focus') return { view: 'focus', anchor: null, postId: null };
                 if (clean.startsWith('focus/')) {
                     const slug = clean.slice('focus/'.length);
-                    return { view: 'focus', anchor: slug || null };
+                    return { view: 'focus', anchor: slug || null, postId: null };
                 }
-                if (clean === 'impact') return { view: 'impact', anchor: null };
-                if (clean === 'about') return { view: 'about', anchor: null };
-                if (clean === 'contact') return { view: 'contact', anchor: null };
-                return { view: 'home', anchor: null };
+                if (clean === 'impact') return { view: 'impact', anchor: null, postId: null };
+                if (clean === 'blog') return { view: 'blog', anchor: null, postId: null };
+                if (clean.startsWith('blog/')) {
+                    const slug = clean.slice('blog/'.length);
+                    return { view: 'post', anchor: null, postId: slug || null };
+                }
+                if (clean === 'about') return { view: 'about', anchor: null, postId: null };
+                if (clean === 'contact') return { view: 'contact', anchor: null, postId: null };
+                return { view: 'home', anchor: null, postId: null };
             }
 
             function scrollToFocusAnchor(anchorId) {
@@ -2193,6 +2499,7 @@
                     const anchor = param || null;
                     state.currentView = 'focus';
                     state.focusAnchor = anchor;
+                    state.activePostId = null;
                     window.location.hash = anchor ? `focus/${anchor}` : 'focus';
                     renderChrome();
                     renderView();
@@ -2204,6 +2511,29 @@
                     return;
                 }
 
+                if (view === 'post' && param) {
+                    state.currentView = 'post';
+                    state.focusAnchor = null;
+                    state.activePostId = param;
+                    window.location.hash = `blog/${param}`;
+                    renderChrome();
+                    renderView();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    return;
+                }
+
+                if (view === 'blog') {
+                    const postId = param || null;
+                    state.currentView = postId ? 'post' : 'blog';
+                    state.focusAnchor = null;
+                    state.activePostId = postId;
+                    window.location.hash = postId ? `blog/${postId}` : 'blog';
+                    renderChrome();
+                    renderView();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    return;
+                }
+
                 if (view === 'impact' && param) {
                     state.impactFilter = param;
                 } else if (view === 'impact' && !param) {
@@ -2212,10 +2542,19 @@
 
                 state.currentView = view;
                 state.focusAnchor = null;
+                state.activePostId = null;
                 window.location.hash = view === 'home' ? '' : view;
                 renderChrome();
                 renderView();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            window.openBlogPost = function (postId) {
+                navigateTo('post', postId);
+            };
+
+            window.closeBlogPost = function () {
+                navigateTo('blog');
             };
 
             window.jumpToFocusPillar = function (anchorId) {
@@ -2339,7 +2678,8 @@
                 const navPillars = document.getElementById('navPillarsBtn');
                 const navImpact = document.getElementById('navImpactBtn');
                 const navAbout = document.getElementById('navAboutBtn');
-                const headerCta = document.getElementById('headerCtaBtn');
+                const navBlog = document.getElementById('navBlogBtn');
+                const navContact = document.getElementById('navContactBtn');
                 const langCode = document.getElementById('langCodeDisplay');
 
                 if (navHome) {
@@ -2358,8 +2698,13 @@
                     navAbout.textContent = pack.nav.about;
                     navAbout.classList.toggle('is-active', state.currentView === 'about');
                 }
-                if (headerCta) {
-                    headerCta.textContent = pack.nav.cta;
+                if (navBlog) {
+                    navBlog.textContent = pack.nav.blog;
+                    navBlog.classList.toggle('is-active', state.currentView === 'blog' || state.currentView === 'post');
+                }
+                if (navContact) {
+                    navContact.textContent = pack.nav.cta;
+                    navContact.classList.toggle('is-active', state.currentView === 'contact');
                 }
                 if (langCode) {
                     langCode.textContent = pack.langLabel;
@@ -2370,14 +2715,16 @@
                 const mNavFocus = document.getElementById('mNavFocus');
                 const mNavImpact = document.getElementById('mNavImpact');
                 const mNavAbout = document.getElementById('mNavAbout');
-                const mCtaBtn = document.getElementById('mCtaBtn');
+                const mNavBlog = document.getElementById('mNavBlog');
+                const mNavContact = document.getElementById('mNavContact');
 
                 if (mLangLabel) mLangLabel.textContent = pack.nav.languageTitle;
                 if (mNavHome) mNavHome.textContent = pack.nav.home;
                 if (mNavFocus) mNavFocus.textContent = pack.nav.pillars;
                 if (mNavImpact) mNavImpact.textContent = pack.nav.impact;
                 if (mNavAbout) mNavAbout.textContent = pack.nav.about;
-                if (mCtaBtn) mCtaBtn.textContent = pack.nav.cta;
+                if (mNavBlog) mNavBlog.textContent = pack.nav.blog;
+                if (mNavContact) mNavContact.textContent = pack.nav.cta;
 
                 document.querySelectorAll('[data-m-lang]').forEach(btn => {
                     btn.classList.toggle('is-selected', btn.getAttribute('data-m-lang') === state.currentLang);
@@ -2399,6 +2746,7 @@
                         <button type="button" class="footer-link-btn" onclick="navigateTo('focus')">${esc(pack.nav.pillars)}</button>
                         <button type="button" class="footer-link-btn" onclick="navigateTo('impact')">${esc(pack.nav.impact)}</button>
                         <button type="button" class="footer-link-btn" onclick="navigateTo('about')">${esc(pack.nav.about)}</button>
+                        <button type="button" class="footer-link-btn" onclick="navigateTo('blog')">${esc(pack.nav.blog)}</button>
                         <button type="button" class="footer-link-btn" onclick="navigateTo('contact')">${esc(pack.nav.cta)}</button>
                     `;
                 }
@@ -2412,25 +2760,25 @@
             }
 
             // -----------------------------------------------------------------
-            // HOME VIEW (#home)
+            // HOME VIEW (STREAMLINED: HERO -> PILLARS -> IMPACT -> PERSPECTIVES -> CONNECT)
             // -----------------------------------------------------------------
             function renderHomeView(pack) {
                 return `
-                    <!-- 1. HERO BANNER -->
+                    <!-- 1. HERO BANNER WITH FROSTED NORDIC ARCHITECTURAL BACKDROP -->
                     <section class="hero-nordic">
                         ${renderHeroBackdropSvg()}
                         <div class="container-wrap" style="position:relative; z-index:2;">
                             <div style="max-width:44rem;">
-                                <h1 style="margin:0; font-size:clamp(2.25rem, 5vw, 3.65rem); font-weight:400; line-height:1.12; color:var(--brand-cobalt-deep);">
+                                <h1 style="margin:0; font-size:clamp(2.35rem, 5vw, 3.85rem); line-height:1.12; font-weight:400; color:var(--brand-cobalt-deep);">
                                     ${esc(pack.hero.headline)}
                                 </h1>
-                                <p style="margin:1.25rem 0 0; font-size:clamp(1.02rem, 1.4vw, 1.18rem); font-weight:300; line-height:1.72; color:var(--nordic-ink); max-width:39rem;">
+                                <p style="margin:1.35rem 0 0; font-size:clamp(1.05rem, 1.8vw, 1.22rem); font-weight:300; line-height:1.68; color:var(--nordic-ink); max-width:39rem;">
                                     ${esc(pack.hero.subcopy)}
                                 </p>
-                                <div style="margin-top:2rem; display:flex; flex-wrap:wrap; gap:0.85rem;">
-                                    <button type="button" class="btn-primary-navy" style="padding:0.82rem 1.65rem; font-size:0.94rem;" onclick="navigateTo('focus')">
+                                <div style="margin-top:2.1rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.85rem;">
+                                    <button type="button" class="btn-primary-navy" style="padding:0.85rem 1.7rem; font-size:0.95rem;" onclick="navigateTo('focus')">
                                         <span>${esc(pack.hero.primaryCta)}</span>
-                                        <span aria-hidden="true">→</span>
+                                        <span aria-hidden="true">-></span>
                                     </button>
                                     <button type="button" class="btn-outline-light" onclick="navigateTo('contact')">
                                         ${esc(pack.hero.secondaryCta)}
@@ -2440,37 +2788,38 @@
                         </div>
                     </section>
 
-                    <!-- 2. PILLARS SECTION ON PURE WHITE (#FFFFFF) -->
+                    <!-- 2. THREE CORE PILLARS ON PURE WHITE (#FFFFFF) -->
                     <section class="pillars-section">
                         <div class="container-wrap">
                             <div style="max-width:46rem;">
-                                <div style="font-size:0.74rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
+                                <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
                                     ${esc(pack.pillarsSection.eyebrow)}
                                 </div>
-                                <h2 style="margin:0.5rem 0 0; font-size:clamp(1.6rem, 3.2vw, 2.3rem); font-weight:400; line-height:1.25; color:var(--brand-cobalt);">
+                                <h2 style="margin:0.55rem 0 0; font-size:clamp(1.75rem, 3.4vw, 2.55rem); line-height:1.22; font-weight:400; color:var(--brand-cobalt);">
                                     ${esc(pack.pillarsSection.heading)}
                                 </h2>
                             </div>
 
                             <div class="pillars-three-grid">
                                 ${pack.pillars.map(p => `
-                                    <button type="button" class="pillar-card" onclick="navigateTo('focus', '${esc(p.focusAnchor)}')">
+                                    <button
+                                        type="button"
+                                        class="pillar-card"
+                                        onclick="navigateTo('focus', '${esc(p.focusAnchor)}')"
+                                    >
                                         ${renderPillarMotifLayer(p.num)}
                                         <div class="pillar-content">
                                             <div>
-                                                <div style="font-size:0.74rem; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--brand-cyan-mid);">
-                                                    ${esc(pack.pillarsSection.pillarLabel)} ${esc(p.code)}
-                                                </div>
-                                                <h3 style="margin:0.55rem 0 0; font-size:1.3rem; font-weight:500; line-height:1.3; color:var(--brand-cobalt);">
+                                                <h3 style="margin:0; font-size:1.45rem; line-height:1.3; font-weight:500; color:var(--brand-cobalt);">
                                                     ${esc(p.title)}
                                                 </h3>
-                                                <p style="margin:0.8rem 0 0; font-size:0.94rem; font-weight:300; line-height:1.65; color:var(--nordic-ink);">
+                                                <p style="margin:0.8rem 0 0; font-size:0.95rem; line-height:1.65; font-weight:300; color:var(--nordic-ink);">
                                                     ${esc(p.cardSummary)}
                                                 </p>
                                             </div>
-                                            <div style="display:inline-flex; align-items:center; gap:0.4rem; font-size:0.86rem; font-weight:500; color:var(--brand-cobalt);">
+                                            <div style="display:flex; align-items:center; gap:0.45rem; font-size:0.88rem; font-weight:500; color:var(--brand-cobalt);">
                                                 <span>${esc(pack.pillarsSection.explore)}</span>
-                                                <span aria-hidden="true">→</span>
+                                                <span aria-hidden="true">-></span>
                                             </div>
                                         </div>
                                     </button>
@@ -2479,7 +2828,7 @@
                         </div>
                     </section>
 
-                    <!-- 3. IMPACT & CASES BANNER WITH FROSTED NORDIC EVERGREEN FOREST & LAKESIDE BACKDROP -->
+                    <!-- 3. IMPACT & CASES WITH NORDIC EVERGREEN FOREST & LAKESIDE PHOTOGRAPH -->
                     <section class="track-record-band">
                         ${renderNordicForestBackdropSvg()}
                         <img
@@ -2492,132 +2841,91 @@
                         <div class="track-record-frosted-wash" aria-hidden="true"></div>
 
                         <div class="container-wrap" style="position:relative; z-index:2;">
-                            <div style="max-width:46rem;">
-                                <div style="font-size:0.74rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
-                                    ${esc(pack.trackRecord.eyebrow)}
+                            <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:1.5rem;">
+                                <div style="max-width:44rem;">
+                                    <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
+                                        ${esc(pack.trackRecord.eyebrow)}
+                                    </div>
+                                    <h2 style="margin:0.55rem 0 0; font-size:clamp(1.75rem, 3.2vw, 2.45rem); line-height:1.22; font-weight:400; color:var(--brand-cobalt);">
+                                        ${esc(pack.trackRecord.headline)}
+                                    </h2>
                                 </div>
-                                <h2 style="margin:0.5rem 0 0; font-size:clamp(1.6rem, 3.2vw, 2.35rem); font-weight:400; line-height:1.25; color:var(--brand-cobalt);">
-                                    ${esc(pack.trackRecord.headline)}
-                                </h2>
-                                <div style="margin-top:1.4rem;">
-                                    <button type="button" class="btn-primary-navy" style="padding:0.75rem 1.45rem;" onclick="navigateTo('impact')">
-                                        <span>${esc(pack.trackRecord.cta)}</span>
-                                        <span aria-hidden="true">→</span>
-                                    </button>
-                                </div>
+                                <button type="button" class="btn-primary-navy" style="padding:0.8rem 1.5rem;" onclick="navigateTo('impact')">
+                                    <span>${esc(pack.trackRecord.cta)}</span>
+                                    <span aria-hidden="true">-></span>
+                                </button>
                             </div>
 
                             <div class="metrics-grid">
                                 ${pack.trackRecord.metrics.map(m => `
                                     <div class="metric-card-light">
-                                        <div style="font-size:clamp(1.65rem, 2.8vw, 2.15rem); font-weight:500; color:var(--brand-cobalt); letter-spacing:-0.02em;">
-                                            ${esc(m.value)}
-                                        </div>
-                                        <p style="margin:0.5rem 0 0; font-size:0.92rem; font-weight:300; line-height:1.6; color:var(--nordic-ink);">
-                                            ${esc(m.label)}
-                                        </p>
+                                        <div style="font-size:2rem; font-weight:500; color:var(--brand-cobalt);">${esc(m.value)}</div>
+                                        <div style="margin-top:0.35rem; font-size:0.92rem; font-weight:300; line-height:1.55; color:var(--nordic-ink);">${esc(m.label)}</div>
                                     </div>
                                 `).join('')}
                             </div>
                         </div>
                     </section>
 
-                    <!-- 4. PERSPECTIVES SECTION ON PURE WHITE (#FFFFFF) WITH 4 FROSTED PHOTO CARDS -->
+                    <!-- 4. PERSPECTIVES SECTION ON PURE WHITE (#FFFFFF) WITH BLOG CTA -->
                     <section class="perspectives-band">
                         <div class="container-wrap">
-                            <div style="max-width:46rem;">
-                                <div style="font-size:0.74rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
-                                    ${esc(pack.perspectives.eyebrow)}
+                            <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:1.5rem;">
+                                <div style="max-width:44rem;">
+                                    <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
+                                        ${esc(pack.perspectives.eyebrow)}
+                                    </div>
+                                    <h2 style="margin:0.5rem 0 0; font-size:clamp(1.7rem, 3.1vw, 2.35rem); font-weight:400; color:var(--brand-cobalt);">
+                                        ${esc(pack.perspectives.heading)}
+                                    </h2>
                                 </div>
-                                <h2 style="margin:0.5rem 0 0; font-size:clamp(1.6rem, 3.2vw, 2.3rem); font-weight:400; line-height:1.25; color:var(--brand-cobalt);">
-                                    ${esc(pack.perspectives.heading)}
-                                </h2>
+                                <button type="button" class="btn-outline-light" onclick="navigateTo('blog')">
+                                    ${esc(pack.perspectives.blogCta)}
+                                </button>
                             </div>
 
                             <div class="perspectives-grid">
                                 ${pack.perspectives.cards.map((card, idx) => `
-                                    <article class="perspective-card">
+                                    <div class="perspective-card">
                                         ${renderPerspectivePhotoLayer(idx)}
                                         <div class="perspective-card-body">
-                                            <h3 style="margin:0; font-size:1.12rem; font-weight:500; line-height:1.35; color:var(--brand-cobalt);">
+                                            <h3 style="margin:0; font-size:1.08rem; font-weight:500; color:var(--brand-cobalt);">
                                                 ${esc(card.title)}
                                             </h3>
-                                            <p style="margin:0.7rem 0 0; font-size:0.92rem; font-weight:300; line-height:1.65; color:var(--nordic-ink);">
+                                            <p style="margin:0.5rem 0 0; font-size:0.9rem; font-weight:300; line-height:1.65; color:var(--nordic-ink);">
                                                 ${esc(card.body)}
                                             </p>
                                         </div>
-                                    </article>
+                                    </div>
                                 `).join('')}
                             </div>
                         </div>
                     </section>
 
-                    <!-- 5. VOICES & REFLECTIONS ON SOFT ICE-BLUE (#F4F8FC) -->
-                    <section class="voices-band">
-                        <div class="container-wrap">
-                            <h2 style="margin:0 0 1.65rem; font-size:1.45rem; font-weight:400; color:var(--brand-cobalt);">
-                                ${esc(pack.perspectives.testimonialsTitle)}
-                            </h2>
-                            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.35rem;">
-                                ${pack.perspectives.testimonials.map(t => `
-                                    <blockquote style="margin:0; background:var(--white); border:1px solid var(--nordic-border); border-radius:1.2rem; padding:1.75rem; display:flex; flex-direction:column; justify-content:space-between; gap:1.15rem; box-shadow:0 10px 24px -16px rgba(12, 59, 120, 0.1);">
-                                        <p style="margin:0; font-size:0.95rem; font-weight:300; line-height:1.7; color:var(--nordic-ink);">
-                                            ${esc(t.quote)}
-                                        </p>
-                                        <footer style="border-top:1px solid var(--nordic-border); padding-top:0.85rem;">
-                                            <div style="font-size:0.95rem; font-weight:500; color:var(--brand-cobalt);">
-                                                ${esc(t.author)}
-                                            </div>
-                                            <div style="font-size:0.82rem; font-weight:400; color:var(--brand-cyan-mid); margin-top:0.15rem;">
-                                                ${esc(t.role)}
-                                            </div>
-                                        </footer>
-                                    </blockquote>
-                                `).join('')}
-                            </div>
-                        </div>
-                    </section>
-
-                    <!-- 6. FOUNDER & CONNECT BAND -->
+                    <!-- 5. LET'S CONNECT & FOUNDER PROFILE ON WHITE -->
                     <section class="founder-contact-band">
                         <div class="container-wrap">
                             <div class="founder-grid">
                                 <div>
-                                    <h2 style="margin:0; font-size:clamp(1.75rem, 3.2vw, 2.45rem); font-weight:400; color:var(--brand-cobalt);">
+                                    <h2 style="margin:0; font-size:clamp(1.75rem, 3.2vw, 2.5rem); line-height:1.2; font-weight:400; color:var(--brand-cobalt);">
                                         ${esc(pack.founderContact.headline)}
                                     </h2>
-                                    <p style="margin:1rem 0 0; font-size:1rem; font-weight:300; line-height:1.75; color:var(--nordic-ink); max-width:38rem;">
+                                    <p style="margin:1rem 0 0; font-size:1.02rem; font-weight:300; line-height:1.72; color:var(--nordic-ink); max-width:36rem;">
                                         ${esc(pack.founderContact.body)}
                                     </p>
                                     <div style="margin-top:1.75rem;">
-                                        <button type="button" class="btn-primary-navy" style="padding:0.85rem 1.75rem; letter-spacing:0.06em;" onclick="navigateTo('contact')">
+                                        <button type="button" class="btn-primary-navy" style="padding:0.85rem 1.75rem;" onclick="navigateTo('contact')">
                                             <span>${esc(pack.founderContact.cta)}</span>
-                                            <span aria-hidden="true">→</span>
+                                            <span aria-hidden="true">-></span>
                                         </button>
                                     </div>
                                 </div>
 
                                 <div class="founder-card">
                                     ${renderHaiyangPortrait()}
-                                    <div style="margin-top:1rem; display:flex; align-items:center; justify-content:space-between; gap:0.75rem;">
-                                        <div>
-                                            <div style="font-size:1.18rem; font-weight:500; color:var(--brand-cobalt);">
-                                                ${esc(pack.founderContact.name)}
-                                            </div>
-                                            <div style="font-size:0.86rem; font-weight:400; color:var(--brand-cyan-mid);">
-                                                ${esc(pack.founderContact.role)}
-                                            </div>
-                                        </div>
-                                        <a
-                                            href="https://www.linkedin.com/in/haiyanghu/"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            aria-label="Haiyang Hu on LinkedIn"
-                                            title="LinkedIn"
-                                            style="width:2rem; height:2rem; border-radius:0.45rem; background:var(--brand-cobalt); color:#FFFFFF; display:inline-flex; align-items:center; justify-content:center; font-size:0.85rem; font-weight:700; text-decoration:none; flex-shrink:0;"
-                                        >
-                                            in
-                                        </a>
+                                    <div style="margin-top:1rem;">
+                                        <div style="font-size:1.2rem; font-weight:500; color:var(--brand-cobalt);">${esc(pack.founderContact.name)}</div>
+                                        <div style="font-size:0.88rem; font-weight:400; color:var(--brand-cyan-mid);">${esc(pack.founderContact.role)}</div>
                                     </div>
                                 </div>
                             </div>
@@ -2627,7 +2935,7 @@
             }
 
             // -----------------------------------------------------------------
-            // PILLARS VIEW (#focus) WITH NORTHERN LIGHTS BANNER & NO BREADCRUMB
+            // PILLARS VIEW (#focus) WITH NORTHERN LIGHTS BANNER
             // -----------------------------------------------------------------
             function renderPillarsView(pack) {
                 return `
@@ -2696,7 +3004,10 @@
                                             <div style="margin-top:1.5rem; display:flex; flex-wrap:wrap; gap:0.75rem;">
                                                 <button type="button" class="btn-primary-navy" onclick="navigateTo('impact', '${esc(pillar.id)}')">
                                                     <span>${esc(pack.pillarsSection.exploreImpactCta)}</span>
-                                                    <span aria-hidden="true">→</span>
+                                                    <span aria-hidden="true">-></span>
+                                                </button>
+                                                <button type="button" class="btn-outline-light" onclick="navigateTo('blog')">
+                                                    ${esc(pack.perspectives.blogCta)}
                                                 </button>
                                             </div>
                                         </div>
@@ -2731,7 +3042,7 @@
                             <div style="display:flex; flex-wrap:wrap; gap:0.85rem;">
                                 <button type="button" class="btn-primary-navy" onclick="navigateTo('impact')">
                                     <span>${esc(pack.pillarsSection.exploreImpactCta)}</span>
-                                    <span aria-hidden="true">→</span>
+                                    <span aria-hidden="true">-></span>
                                 </button>
                                 <button type="button" class="btn-outline-light" onclick="navigateTo('contact')">
                                     ${esc(pack.pillarsSection.startConversation)}
@@ -2749,7 +3060,6 @@
                 const filtered = pack.impact.cases.filter(c => matchesImpactFilter(c, state.impactFilter));
 
                 return `
-                    <!-- IMPACT & CASES HEADER BANNER WITH FROSTED NORDIC EVERGREEN FOREST & LAKESIDE BACKDROP -->
                     <section class="track-record-band">
                         ${renderNordicForestBackdropSvg()}
                         <img
@@ -2831,6 +3141,174 @@
             }
 
             // -----------------------------------------------------------------
+            // BLOG LIST VIEW (#blog) WITH PEN-ON-NOTEBOOK BANNER & YLE CARDS
+            // -----------------------------------------------------------------
+            function renderBlogCardFallbackSvg() {
+                return `
+                    <svg viewBox="0 0 800 500" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display:block;">
+                        <defs>
+                            <linearGradient id="yleCardFallbackGrad" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#092B59"/>
+                                <stop offset="55%" stop-color="#0C3B78"/>
+                                <stop offset="100%" stop-color="#2AB5DF"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="800" height="500" fill="url(#yleCardFallbackGrad)"/>
+                        <circle cx="620" cy="140" r="140" fill="#2AB5DF" opacity="0.18"/>
+                        <path d="M0 360 Q 240 270, 520 330 T 800 280 L800 500 L0 500 Z" fill="#FFFFFF" opacity="0.1"/>
+                    </svg>
+                `;
+            }
+
+            function renderBlogView(pack) {
+                const posts = pack.blog.posts || [];
+
+                return `
+                    <section class="track-record-band" style="padding:3.5rem 0;">
+                        <img
+                            class="track-record-photo-layer"
+                            src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1800&q=80"
+                            alt=""
+                            aria-hidden="true"
+                            style="opacity:0.34; object-fit:cover; object-position:center;"
+                            onerror="if (!this.dataset.fb) { this.dataset.fb='1'; this.src='https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1800&q=80'; } else { this.style.display='none'; }"
+                        />
+                        <div class="track-record-frosted-wash" aria-hidden="true" style="background:linear-gradient(125deg, rgba(235, 243, 250, 0.88) 0%, rgba(242, 247, 252, 0.80) 55%, rgba(255, 255, 255, 0.68) 100%);"></div>
+
+                        <div class="container-wrap" style="position:relative; z-index:2;">
+                            <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
+                                ${esc(pack.blog.eyebrow)}
+                            </div>
+                            <h1 style="margin:0.5rem 0 0; font-size:clamp(2rem, 4.2vw, 3rem); font-weight:400; color:var(--brand-cobalt); max-width:46rem;">
+                                ${esc(pack.blog.pageTitle)}
+                            </h1>
+                            <p style="margin:1rem 0 0; font-size:1.05rem; font-weight:300; line-height:1.7; color:var(--nordic-ink); max-width:48rem;">
+                                ${esc(pack.blog.subtitle)}
+                            </p>
+                        </div>
+                    </section>
+
+                    <section style="padding:3.75rem 0 4.5rem; background:var(--white);">
+                        <div class="container-wrap">
+                            ${posts.length === 0 ? `
+                                <p style="margin:0; font-size:0.98rem; font-weight:300; color:var(--nordic-muted);">
+                                    ${esc(pack.blog.emptyState)}
+                                </p>
+                            ` : `
+                                <div class="blog-grid">
+                                    ${posts.map(post => `
+                                        <button
+                                            type="button"
+                                            class="yle-blog-card"
+                                            onclick="openBlogPost('${esc(post.id)}')"
+                                            aria-label="${esc(post.title)}"
+                                        >
+                                            <div class="yle-card-media">
+                                                <img
+                                                    src="${esc(post.image)}"
+                                                    alt="${esc(post.title)}"
+                                                    onerror="handleImgFallback(this, '${esc(post.fallbackImage || '')}');"
+                                                />
+                                                <div style="display:none; width:100%; height:100%;">
+                                                    ${renderBlogCardFallbackSvg()}
+                                                </div>
+                                            </div>
+                                            <div class="yle-card-body">
+                                                <h2 class="yle-card-title">${esc(post.title)}</h2>
+                                                <div class="yle-card-meta">
+                                                    <span>${esc(post.date)}</span>
+                                                </div>
+                                            </div>
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            `}
+                        </div>
+                    </section>
+                `;
+            }
+
+            // -----------------------------------------------------------------
+            // DEDICATED SINGLE-POST VIEW (#blog/<postId>)
+            // -----------------------------------------------------------------
+            function renderSinglePostView(pack) {
+                const posts = pack.blog.posts || [];
+                const activePost = posts.find(p => p.id === state.activePostId) || posts[0];
+
+                if (!activePost) {
+                    return renderBlogView(pack);
+                }
+
+                return `
+                    <section style="padding:2.75rem 0 4.75rem; background:var(--white);">
+                        <div class="container-wrap">
+                            <article class="blog-post-article">
+                                <div style="margin-bottom:1.5rem;">
+                                    <button
+                                        type="button"
+                                        class="filter-chip-btn"
+                                        onclick="closeBlogPost()"
+                                        style="display:inline-flex; align-items:center; gap:0.45rem;"
+                                    >
+                                        <span aria-hidden="true">&lt;-</span>
+                                        <span>${esc(pack.blog.backToAll)}</span>
+                                    </button>
+                                </div>
+
+                                <h1 style="margin:0; font-size:clamp(1.85rem, 3.8vw, 2.65rem); font-weight:700; line-height:1.22; color:#0F294A;">
+                                    ${esc(activePost.title)}
+                                </h1>
+
+                                <div style="margin-top:0.95rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.55rem; font-size:0.88rem; font-weight:400; color:#64748B;">
+                                    <span>${esc(pack.blog.bylinePrefix)} ${esc(pack.founderContact.name)}</span>
+                                    <span aria-hidden="true">·</span>
+                                    <span>${esc(activePost.date)}</span>
+                                    <span aria-hidden="true">·</span>
+                                    <span>${esc(activePost.readTime)}</span>
+                                </div>
+
+                                <div class="blog-post-hero-img">
+                                    <img
+                                        src="${esc(activePost.image)}"
+                                        alt="${esc(activePost.title)}"
+                                        onerror="handleImgFallback(this, '${esc(activePost.fallbackImage || '')}');"
+                                    />
+                                    <div style="display:none; width:100%; height:100%;">
+                                        ${renderBlogCardFallbackSvg()}
+                                    </div>
+                                </div>
+
+                                <div style="display:flex; flex-direction:column; gap:1.3rem; font-size:1.05rem; font-weight:300; line-height:1.85; color:var(--nordic-ink);">
+                                    ${activePost.body.map(paragraph => `<p style="margin:0;">${esc(paragraph)}</p>`).join('')}
+                                </div>
+
+                                <div style="margin-top:2.75rem; padding-top:1.5rem; border-top:1px solid var(--nordic-border); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+                                    <button
+                                        type="button"
+                                        class="filter-chip-btn"
+                                        onclick="closeBlogPost()"
+                                        style="display:inline-flex; align-items:center; gap:0.45rem;"
+                                    >
+                                        <span aria-hidden="true">&lt;-</span>
+                                        <span>${esc(pack.blog.backToAll)}</span>
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        class="btn-primary-navy"
+                                        onclick="navigateTo('contact')"
+                                    >
+                                        <span>${esc(pack.nav.cta)}</span>
+                                        <span aria-hidden="true">-></span>
+                                    </button>
+                                </div>
+                            </article>
+                        </div>
+                    </section>
+                `;
+            }
+
+            // -----------------------------------------------------------------
             // ABOUT VIEW (#about) WITH TURKU CATHEDRAL & AURA RIVER BANNER
             // -----------------------------------------------------------------
             function renderAboutView(pack) {
@@ -2884,7 +3362,7 @@
                                     <div style="margin-top:1.6rem;">
                                         <button type="button" class="btn-primary-navy" onclick="navigateTo('contact')">
                                             <span>${esc(pack.nav.cta)}</span>
-                                            <span aria-hidden="true">→</span>
+                                            <span aria-hidden="true">-></span>
                                         </button>
                                     </div>
                                 </div>
@@ -2982,6 +3460,7 @@
                                             <a href="mailto:haiyang.hu@hynordics.fi" style="font-size:13.5px; font-weight:500; color:#0F294A; line-height:1.5; text-decoration:none;">haiyang.hu@hynordics.fi</a>
                                             <a href="https://www.hynordics.fi" target="_blank" rel="noopener noreferrer" style="font-size:13.5px; font-weight:500; color:#0F294A; line-height:1.5; text-decoration:none;">www.hynordics.fi</a>
                                             <a href="tel:+358440963820" style="font-size:13.5px; font-weight:500; color:#0F294A; line-height:1.5; text-decoration:none;">+358 44 096 3820</a>
+                                            <span style="font-size:13px; font-weight:400; color:#475569; line-height:1.5;">${esc(pack.footer.location)}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -3006,6 +3485,10 @@
                     html = renderPillarsView(pack);
                 } else if (state.currentView === 'impact') {
                     html = renderImpactView(pack);
+                } else if (state.currentView === 'blog') {
+                    html = renderBlogView(pack);
+                } else if (state.currentView === 'post') {
+                    html = renderSinglePostView(pack);
                 } else if (state.currentView === 'about') {
                     html = renderAboutView(pack);
                 } else if (state.currentView === 'contact') {
@@ -3021,10 +3504,12 @@
             window.addEventListener('hashchange', function () {
                 const parsed = parseHashRoute(window.location.hash);
                 const viewChanged = parsed.view !== state.currentView;
+                const postChanged = parsed.postId !== state.activePostId;
                 state.currentView = parsed.view;
                 state.focusAnchor = parsed.anchor;
+                state.activePostId = parsed.postId;
                 closeAllDropdowns();
-                if (viewChanged) {
+                if (viewChanged || postChanged) {
                     renderChrome();
                     renderView();
                 }
@@ -3040,6 +3525,7 @@
             const initialRoute = parseHashRoute(window.location.hash);
             state.currentView = initialRoute.view;
             state.focusAnchor = initialRoute.anchor;
+            state.activePostId = initialRoute.postId;
             renderChrome();
             renderView();
             if (initialRoute.view === 'focus' && initialRoute.anchor) {
