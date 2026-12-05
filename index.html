@@ -1636,7 +1636,7 @@
                         headlineLine1: 'Success',
                         headlineLine2: 'the Nordic way.',
                         subcopy: 'Rooted in Finland with a global outlook,\nfocused on three pillars, clear targets, and achieving authentic, genuine mutual growth together.',
-                        primaryCta: 'Explore Our Pillars',
+                        primaryCta: 'Explore Pillars',
                         secondaryCta: 'Contact'
                     },
                     pillarsSection: {
@@ -2864,6 +2864,13 @@
                 scrollToFocusAnchor(anchorId);
             };
 
+            window.scrollToHomePillars = function () {
+                const target = document.getElementById('homePillarsSection');
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            };
+
             window.setLanguage = function (lang) {
                 if (!DATA[lang]) return;
                 state.currentLang = lang;
@@ -3082,7 +3089,7 @@
                                     ${esc(pack.hero.subcopy).replace(/\n/g, '<br>')}
                                 </p>
                                 <div style="margin-top:2.1rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.85rem;">
-                                    <button type="button" class="btn-primary-navy" style="padding:0.85rem 1.7rem; font-size:0.95rem;" onclick="navigateTo('focus')">
+                                    <button type="button" class="btn-primary-navy" style="padding:0.85rem 1.7rem; font-size:0.95rem;" onclick="scrollToHomePillars()">
                                         <span>${esc(pack.hero.primaryCta)}</span>
                                         <span aria-hidden="true">-></span>
                                     </button>
@@ -3095,7 +3102,7 @@
                     </section>
 
                     <!-- 2. THREE CORE PILLARS ON PURE WHITE (#FFFFFF) -->
-                    <section class="pillars-section">
+                    <section id="homePillarsSection" class="pillars-section" style="scroll-margin-top:82px;">
                         <div class="container-wrap">
                             <div class="pillars-section-head">
                                 <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
