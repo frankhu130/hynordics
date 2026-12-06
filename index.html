@@ -1324,134 +1324,36 @@
             // -----------------------------------------------------------------
             function renderAuroraMountainWaterSvg() {
                 return `
-                    <img
-                        class="track-record-photo-layer"
-                        src="https://raw.githubusercontent.com/frankhu130/hynordics/main/northern_light.jpg"
-                        alt=""
-                        aria-hidden="true"
-                        style="opacity:0.40; object-fit:cover; object-position:center center;"
-                        onerror="if (!this.dataset.fb) { this.dataset.fb='1'; this.src='./northern_light.jpg'; } else { this.style.display='none'; if (this.nextElementSibling) { this.nextElementSibling.style.display='block'; } }"
-                    />
-                    <svg
-                        viewBox="0 0 1440 460"
-                        preserveAspectRatio="xMidYMid slice"
-                        aria-hidden="true"
-                        style="display:none; position:absolute; inset:0; width:100%; height:100%; opacity:0.40; pointer-events:none; z-index:0;"
-                    >
+                    <svg class="track-record-photo-layer" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="opacity:0.5;">
                         <defs>
-                            <linearGradient id="askainenSky" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0%" stop-color="#061329"/>
-                                <stop offset="52%" stop-color="#0A1E3D"/>
-                                <stop offset="100%" stop-color="#0E2A47"/>
+                            <linearGradient id="auroraNordicSky" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#DCEAF6"/>
+                                <stop offset="50%" stop-color="#CBE2F2"/>
+                                <stop offset="100%" stop-color="#B6D6EB"/>
                             </linearGradient>
-                            <linearGradient id="auroraEmeraldCurtain" x1="0" y1="1" x2="0.25" y2="0">
-                                <stop offset="0%" stop-color="#10B981" stop-opacity="0.92"/>
-                                <stop offset="45%" stop-color="#34D399" stop-opacity="0.65"/>
-                                <stop offset="85%" stop-color="#6EE7B7" stop-opacity="0.18"/>
-                                <stop offset="100%" stop-color="#6EE7B7" stop-opacity="0"/>
+                            <linearGradient id="auroraSilkRibbon" x1="0" y1="0" x2="1" y2="0.4">
+                                <stop offset="0%" stop-color="#2AB5DF" stop-opacity="0.34"/>
+                                <stop offset="48%" stop-color="#34D399" stop-opacity="0.28"/>
+                                <stop offset="100%" stop-color="#0C3B78" stop-opacity="0.22"/>
                             </linearGradient>
-                            <linearGradient id="auroraVioletCrown" x1="0" y1="1" x2="0" y2="0">
-                                <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.55"/>
-                                <stop offset="65%" stop-color="#A78BFA" stop-opacity="0.32"/>
-                                <stop offset="100%" stop-color="#C4B5FD" stop-opacity="0"/>
+                            <linearGradient id="auroraCalmWater" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#8BBCE0" stop-opacity="0.45"/>
+                                <stop offset="100%" stop-color="#C9E0F2" stop-opacity="0.25"/>
                             </linearGradient>
-                            <linearGradient id="askainenSea" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#071934"/>
-                                <stop offset="45%" stop-color="#0B2748"/>
-                                <stop offset="100%" stop-color="#06142A"/>
-                            </linearGradient>
-                            <linearGradient id="seaAuroraReflect" x1="0" y1="0" x2="1" y2="0">
-                                <stop offset="0%" stop-color="#10B981" stop-opacity="0.08"/>
-                                <stop offset="55%" stop-color="#34D399" stop-opacity="0.46"/>
-                                <stop offset="82%" stop-color="#8B5CF6" stop-opacity="0.30"/>
-                                <stop offset="100%" stop-color="#10B981" stop-opacity="0.18"/>
-                            </linearGradient>
-                            <filter id="auroraSoftBlur" x="-10%" y="-10%" width="120%" height="120%">
-                                <feGaussianBlur stdDeviation="7"/>
-                            </filter>
                         </defs>
-
-                        <!-- Nordic Twilight Sky -->
-                        <rect width="1440" height="335" fill="url(#askainenSky)"/>
-
-                        <!-- Crisp Starfield Speckles -->
-                        <g fill="#FFFFFF" opacity="0.72">
-                            <circle cx="140" cy="48" r="1.2"/>
-                            <circle cx="265" cy="82" r="1.5"/>
-                            <circle cx="390" cy="36" r="1.1"/>
-                            <circle cx="515" cy="64" r="1.4"/>
-                            <circle cx="645" cy="28" r="1.2"/>
-                            <circle cx="770" cy="54" r="1.6"/>
-                            <circle cx="895" cy="32" r="1.2"/>
-                            <circle cx="1015" cy="70" r="1.5"/>
-                            <circle cx="1140" cy="42" r="1.3"/>
-                            <circle cx="1275" cy="62" r="1.6"/>
-                            <circle cx="1365" cy="35" r="1.1"/>
-                            <circle cx="840" cy="108" r="1.2"/>
-                            <circle cx="1095" cy="112" r="1.4"/>
-                            <circle cx="1310" cy="118" r="1.2"/>
-                        </g>
-
-                        <!-- Upper Violet-Magenta Aurora Crown -->
-                        <path
-                            d="M 320 190 C 520 115, 720 165, 930 85 C 1120 15, 1290 75, 1440 35 L 1440 165 C 1270 195, 1110 135, 920 195 C 710 260, 510 205, 320 250 Z"
-                            fill="url(#auroraVioletCrown)"
-                            filter="url(#auroraSoftBlur)"
-                        />
-
-                        <!-- Sweeping Luminous Emerald-Green Aurora Borealis Curtains -->
-                        <path
-                            d="M 180 255 C 390 165, 610 235, 840 135 C 1050 45, 1250 115, 1440 60 L 1440 230 C 1240 270, 1040 195, 830 270 C 600 345, 385 275, 180 315 Z"
-                            fill="url(#auroraEmeraldCurtain)"
-                            filter="url(#auroraSoftBlur)"
-                        />
-                        <path
-                            d="M 420 270 C 620 190, 820 245, 1030 150 C 1190 78, 1325 125, 1440 88 L 1440 245 C 1315 275, 1180 225, 1020 285 C 815 350, 615 295, 420 325 Z"
-                            fill="url(#auroraEmeraldCurtain)"
-                        />
-
-                        <!-- Vertical Aurora Light Rays -->
-                        <g stroke="#6EE7B7" stroke-linecap="round" opacity="0.34">
-                            <line x1="690" y1="145" x2="695" y2="255" stroke-width="2.2"/>
-                            <line x1="745" y1="125" x2="752" y2="245" stroke-width="3"/>
-                            <line x1="810" y1="102" x2="818" y2="235" stroke-width="2.5"/>
-                            <line x1="875" y1="88" x2="884" y2="225" stroke-width="3.5"/>
-                            <line x1="945" y1="74" x2="954" y2="215" stroke-width="2.4"/>
-                            <line x1="1015" y1="68" x2="1025" y2="210" stroke-width="4"/>
-                            <line x1="1085" y1="62" x2="1095" y2="205" stroke-width="2.8"/>
-                            <line x1="1155" y1="56" x2="1166" y2="202" stroke-width="3.6"/>
-                            <line x1="1225" y1="52" x2="1236" y2="198" stroke-width="2.6"/>
-                            <line x1="1295" y1="48" x2="1306" y2="195" stroke-width="3.8"/>
-                            <line x1="1365" y1="44" x2="1376" y2="192" stroke-width="2.5"/>
-                        </g>
-
-                        <!-- Calm Baltic Sea Surface (Askainen Coastline) -->
-                        <rect x="0" y="332" width="1440" height="128" fill="url(#askainenSea)"/>
-
-                        <!-- Shimmering Emerald & Violet Aurora Reflections on Water -->
-                        <ellipse cx="960" cy="392" rx="460" ry="44" fill="url(#seaAuroraReflect)" filter="url(#auroraSoftBlur)"/>
-                        <g stroke="#6EE7B7" stroke-linecap="round" opacity="0.42">
-                            <line x1="640" y1="352" x2="880" y2="352" stroke-width="2"/>
-                            <line x1="780" y1="368" x2="1140" y2="368" stroke-width="2.6"/>
-                            <line x1="850" y1="386" x2="1280" y2="386" stroke-width="3"/>
-                            <line x1="720" y1="406" x2="1220" y2="406" stroke-width="2.2"/>
-                            <line x1="890" y1="426" x2="1350" y2="426" stroke-width="2.8"/>
-                        </g>
-                        <g stroke="#A78BFA" stroke-linecap="round" opacity="0.32">
-                            <line x1="820" y1="360" x2="1060" y2="360" stroke-width="1.8"/>
-                            <line x1="940" y1="396" x2="1310" y2="396" stroke-width="2.2"/>
-                        </g>
-
-                        <!-- Low Finnish Archipelago / Askainen Pine-Island Silhouette -->
-                        <path
-                            d="M 0 334 L 0 322 Q 85 316, 175 324 L 220 315 L 232 302 L 244 316 L 260 300 L 274 318 Q 365 326, 460 332 L 560 333 Q 670 324, 765 328 L 782 312 L 795 296 L 808 313 L 824 294 L 838 314 L 854 301 L 868 318 Q 950 326, 1040 332 L 1110 332 Q 1190 320, 1265 324 L 1282 306 L 1296 289 L 1310 307 L 1326 291 L 1340 309 L 1356 296 L 1372 314 Q 1410 320, 1440 322 L 1440 334 Z"
-                            fill="#040D1E"
-                        />
+                        <rect width="1440" height="520" fill="url(#auroraNordicSky)"/>
+                        <path d="M0 155 C 240 85, 480 210, 760 120 C 1020 40, 1240 165, 1440 105 L1440 210 C 1220 240, 990 135, 740 205 C 470 280, 230 165, 0 225 Z" fill="url(#auroraSilkRibbon)"/>
+                        <polygon points="0,355 190,220 390,355" fill="#3B6E8C" opacity="0.22"/>
+                        <polygon points="190,220 155,246 185,254 205,242 225,255 245,244 190,220" fill="#FFFFFF" opacity="0.55"/>
+                        <polygon points="310,355 560,185 820,355" fill="#235775" opacity="0.24"/>
+                        <polygon points="560,185 512,218 552,228 575,212 602,228 625,216 560,185" fill="#FFFFFF" opacity="0.6"/>
+                        <polygon points="880,355 1140,205 1440,355" fill="#1E4E6B" opacity="0.22"/>
+                        <polygon points="1140,205 1095,232 1132,240 1152,226 1178,240 1202,228 1140,205" fill="#FFFFFF" opacity="0.55"/>
+                        <rect x="0" y="355" width="1440" height="165" fill="url(#auroraCalmWater)"/>
+                        <line x1="0" y1="355" x2="1440" y2="355" stroke="#7FB3D5" stroke-width="1.2" opacity="0.55"/>
+                        <line x1="180" y1="388" x2="540" y2="388" stroke="#FFFFFF" stroke-width="1.2" opacity="0.45"/>
+                        <line x1="780" y1="405" x2="1220" y2="405" stroke="#FFFFFF" stroke-width="1.2" opacity="0.42"/>
                     </svg>
-                    <div
-                        aria-hidden="true"
-                        style="position:absolute; inset:0; background:linear-gradient(90deg, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.28) 52%, rgba(255,255,255,0.06) 100%); pointer-events:none; z-index:1;"
-                    ></div>
                 `;
             }
 
@@ -3477,8 +3379,16 @@
             // -----------------------------------------------------------------
             function renderPillarsView(pack) {
                 return `
-                    <section class="track-record-band" style="position:relative; overflow:hidden; padding:3.5rem 0; background-color:#FFFFFF;">
-                        ${renderAuroraMountainWaterSvg()}
+                    <section class="track-record-band" style="padding:3.5rem 0;">
+                        <img
+                            class="track-record-photo-layer"
+                            src="https://raw.githubusercontent.com/frankhu130/hynordics/main/finnish_flag.jpg"
+                            alt=""
+                            aria-hidden="true"
+                            style="opacity:0.46; object-fit:cover; object-position:center;"
+                            onerror="this.onerror=null; this.src='./finnish_flag.jpg';"
+                        />
+                        <div class="track-record-frosted-wash" aria-hidden="true" style="background:linear-gradient(90deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.45) 55%, rgba(255, 255, 255, 0.08) 100%);"></div>
 
                         <div class="container-wrap" style="position:relative; z-index:2;">
                             <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
@@ -3592,15 +3502,15 @@
 
                 return `
                     <section class="track-record-band">
-                        ${renderNordicForestBackdropSvg()}
                         <img
                             class="track-record-photo-layer"
-                            src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1800&q=80"
+                            src="https://raw.githubusercontent.com/frankhu130/hynordics/main/snow_forest.jpg"
                             alt=""
                             aria-hidden="true"
-                            onerror="this.style.display='none';"
+                            style="opacity:0.46; object-fit:cover; object-position:center;"
+                            onerror="this.onerror=null; this.src='./snow_forest.jpg';"
                         />
-                        <div class="track-record-frosted-wash" aria-hidden="true"></div>
+                        <div class="track-record-frosted-wash" aria-hidden="true" style="background:linear-gradient(90deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.45) 55%, rgba(255, 255, 255, 0.08) 100%);"></div>
 
                         <div class="container-wrap" style="position:relative; z-index:2;">
                             <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
@@ -3676,15 +3586,16 @@
                 const posts = pack.blog.posts || [];
 
                 return `
-                    <section class="track-record-band" style="padding:3.5rem 0; background-color:#FFFFFF;">
+                    <section class="track-record-band" style="padding:3.5rem 0;">
                         <img
                             class="track-record-photo-layer"
-                            src="https://images.pexels.com/photos/4065894/pexels-photo-4065894.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200"
+                            src="https://raw.githubusercontent.com/frankhu130/hynordics/main/kantarell.jpg"
                             alt=""
                             aria-hidden="true"
-                            style="opacity:0.11; object-fit:cover; object-position:center 58%;"
-                            onerror="this.style.display='none';"
+                            style="opacity:0.46; object-fit:cover; object-position:center;"
+                            onerror="this.onerror=null; this.src='./kantarell.jpg';"
                         />
+                        <div class="track-record-frosted-wash" aria-hidden="true" style="background:linear-gradient(90deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.45) 55%, rgba(255, 255, 255, 0.08) 100%);"></div>
 
                         <div class="container-wrap" style="position:relative; z-index:2;">
                             <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
