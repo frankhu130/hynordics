@@ -1053,8 +1053,9 @@
                 <button type="button" id="navPillarsBtn" class="nav-link-btn" onclick="navigateTo('focus')">Pillars</button>
                 <button type="button" id="navImpactBtn" class="nav-link-btn" onclick="navigateTo('impact')">Impact</button>
                 <button type="button" id="navAboutBtn" class="nav-link-btn" onclick="navigateTo('about')">About</button>
-                <button type="button" id="navBlogBtn" class="nav-link-btn" onclick="navigateTo('blog')">Blog</button>
                 <button type="button" id="navContactBtn" class="nav-link-btn" onclick="navigateTo('contact')">Contact</button>
+                <span aria-hidden="true" style="display:inline-block; width:1px; height:16px; background-color:var(--nordic-border); margin-left:0.35rem; margin-right:0.2rem;"></span>
+                <button type="button" id="navBlogBtn" class="nav-link-btn" style="margin-right:0.65rem;" onclick="navigateTo('blog')">Blog</button>
             </nav>
 
             <div class="desktop-controls">
@@ -1126,8 +1127,9 @@
                 <button type="button" id="mNavFocus" class="dropdown-item-btn" onclick="navigateTo('focus'); closeMobileDrawer();">Pillars</button>
                 <button type="button" id="mNavImpact" class="dropdown-item-btn" onclick="navigateTo('impact'); closeMobileDrawer();">Impact</button>
                 <button type="button" id="mNavAbout" class="dropdown-item-btn" onclick="navigateTo('about'); closeMobileDrawer();">About</button>
-                <button type="button" id="mNavBlog" class="dropdown-item-btn" onclick="navigateTo('blog'); closeMobileDrawer();">Blog</button>
                 <button type="button" id="mNavContact" class="dropdown-item-btn" onclick="navigateTo('contact'); closeMobileDrawer();">Contact</button>
+                <div style="border-top:1px solid var(--nordic-border); margin:0.45rem 0 0.25rem;"></div>
+                <button type="button" id="mNavBlog" class="dropdown-item-btn" onclick="navigateTo('blog'); closeMobileDrawer();">Blog</button>
             </div>
         </div>
     </header>
@@ -2963,7 +2965,7 @@
                     },
                     contact: {
                         eyebrow: '联系方式',
-                        heading: '开启一场真诚而富有深度的对话。',
+                        heading: '开启一场真诚\n而富有深度的对话。',
                         subtitle: '欢迎您简要介绍您的机构与合作目标，或通过电子邮件及电话与位于芬兰埃斯波的胡海洋取得联系。',
                         formName: '您的姓名',
                         formEmail: '电子邮箱',
@@ -3508,11 +3510,13 @@
                                     </div>
                                 </div>
 
-                                <div class="founder-card">
-                                    ${renderHaiyangPortrait()}
-                                    <div style="background:var(--white); border:1px solid var(--nordic-border); border-radius:1.25rem; padding:1.65rem; display:flex; flex-direction:column; gap:0.5rem;">
-                                        <a href="mailto:haiyang.hu@hynordics.fi" style="font-size:0.82rem; font-weight:400; color:#64748B; text-decoration:none; word-break:break-all;">haiyang.hu@hynordics.fi</a>
-                                        <a href="tel:+358440963820" style="font-size:0.82rem; font-weight:400; color:#64748B; text-decoration:none;">+358 440 963 820</a>
+                                <div class="founder-card" style="max-width:20rem; padding:1.25rem; margin-left:auto; margin-right:auto;">
+                                    <div style="max-width:15.5rem; margin:0 auto;">
+                                        ${renderHaiyangPortrait()}
+                                    </div>
+                                    <div style="margin-top:0.9rem; background:var(--white); border:1px solid var(--nordic-border); border-radius:1rem; padding:1.1rem 1.25rem; display:flex; flex-direction:column; gap:0.35rem;">
+                                        <a href="mailto:haiyang.hu@hynordics.fi" style="font-size:0.8rem; font-weight:400; color:#64748B; text-decoration:none; word-break:break-all;">haiyang.hu@hynordics.fi</a>
+                                        <a href="tel:+358440963820" style="font-size:0.8rem; font-weight:400; color:#64748B; text-decoration:none;">+358 440 963 820</a>
                                     </div>
                                 </div>
                             </div>
@@ -3993,7 +3997,7 @@
                                 ${esc(pack.contact.eyebrow)}
                             </div>
                             <h1 style="margin:0.5rem 0 0; font-size:clamp(2rem, 4.2vw, 3rem); font-weight:400; color:var(--brand-cobalt); max-width:44rem;">
-                                ${esc(pack.contact.heading)}
+                                ${esc(pack.contact.heading).replace(/\n/g, '<br>')}
                             </h1>
                             <p style="margin:1rem 0 0; font-size:1.05rem; font-weight:300; line-height:1.7; color:var(--nordic-ink); max-width:44rem;">
                                 ${esc(pack.contact.subtitle)}
