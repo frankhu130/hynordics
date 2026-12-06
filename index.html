@@ -6,8 +6,8 @@
     <title>HY Nordics Consulting | Finland-China Cross-Border Business, Nordic Architecture &amp; AI Advisory</title>
 
     <!-- Primary SEO Meta Tags (Trilingual: EN / FIN / CN) -->
-    <meta name="description" content="HY Nordics Consulting (Espoo, Finland, Business ID: 3674427-1), founded by Haiyang Hu, bridges Finland and China across cross-border business and education export, Nordic architecture and design (ArchiTalk), smart water and cleantech cooperation, global B2B product marketing, and practical AI agents for elderly care and enterprises.">
-    <meta name="keywords" content="Haiyang, Haiyang Hu, Sino-Finnish business consulting, HY Nordics Consulting, Finland China consulting, Nordic China business advisory, Espoo consulting Finland, Finland education export China, Nordic architecture design export, ArchiTalk Finland, Sino-Finnish business cooperation, Finnish smart water cleantech China, AI agents elderly home care Finland, voice AI healthcare Finland, B2B global product marketing localization, Kiina Suomi konsultointi, pohjoismainen arkkitehtuuri vienti, tekoäly kotihoito Suomi, 合一北欧咨询事务所, 胡海洋, 芬兰中国商务咨询, 北欧建筑设计, 芬兰教育出口, 智慧水务合作, 居家养老AI智能体">
+    <meta name="description" content="HY Nordics Consulting (Espoo, Finland, Business ID: 3674427-1), founded by Haiyang Hu, bridges Finland and China across cross-border business and education export, Nordic architecture and design (ArchiTalks), smart water and cleantech cooperation, global B2B product marketing, and practical AI agents for elderly care and enterprises.">
+    <meta name="keywords" content="Haiyang, Haiyang Hu, Sino-Finnish business consulting, HY Nordics Consulting, Finland China consulting, Nordic China business advisory, Espoo consulting Finland, Finland education export China, Nordic architecture design export, ArchiTalks Finland, Sino-Finnish business cooperation, Finnish smart water cleantech China, AI agents elderly home care Finland, voice AI healthcare Finland, B2B global product marketing localization, Kiina Suomi konsultointi, pohjoismainen arkkitehtuuri vienti, tekoäly kotihoito Suomi, 合一北欧咨询事务所, 胡海洋, 芬兰中国商务咨询, 北欧建筑设计, 芬兰教育出口, 智慧水务合作, 居家养老AI智能体">
     <meta name="author" content="Haiyang Hu">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <link rel="canonical" href="https://www.hynordics.fi/">
@@ -48,7 +48,7 @@
           "url": "https://www.hynordics.fi/",
           "logo": "https://raw.githubusercontent.com/frankhu130/hynordics/main/Haiyang_Hu_image.jpg",
           "image": "https://raw.githubusercontent.com/frankhu130/hynordics/main/Haiyang_Hu_image.jpg",
-          "description": "Espoo, Finland-based Sino-Finnish business consulting practice founded by Haiyang Hu, bridging Finland and China across cross-border business and education cooperation, Nordic architecture and design export (ArchiTalk), and practical AI agent applications.",
+          "description": "Espoo, Finland-based Sino-Finnish business consulting practice founded by Haiyang Hu, bridging Finland and China across cross-border business and education cooperation, Nordic architecture and design export (ArchiTalks), and practical AI agent applications.",
           "taxID": "3674427-1",
           "email": "haiyang.hu@hynordics.fi",
           "telephone": "+358440963820",
@@ -71,7 +71,7 @@
             "Bidirectional Market Entry and Localization",
             "Nordic Education Export",
             "Nordic Architecture and Urban Design",
-            "ArchiTalk Design Forum",
+            "ArchiTalks Design Forum",
             "Smart Water and Cleantech Cooperation",
             "Applied AI Agents and Enterprise AI Training",
             "Voice-Driven AI Agents in Elderly Home Care",
@@ -128,7 +128,6 @@
             --nordic-surface-soft: #F8FAFC;
             --nordic-surface-tint: #F4F8FD;
             --nordic-ice: #E8EFF7;
-            /* Single source of truth for Home Hero Banner across PC, Tablet, Mobile & EN/FIN/CN */
             --hero-banner-url: url('https://raw.githubusercontent.com/frankhu130/hynordics/main/Helsinki_Cathedral.jpg');
             --hero-banner-fallback-url: url('./Helsinki_Cathedral.jpg');
         }
@@ -461,15 +460,6 @@
             .hero-nordic {
                 padding: 8.5rem 0 7rem;
             }
-        }
-
-        .hero-backdrop-svg {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
         }
 
         .hero-photo-layer {
@@ -1150,7 +1140,7 @@
     <!-- =====================================================================
          PURE WHITE FOOTER (#FFFFFF WITH #E2EAF4 BORDER)
          ===================================================================== -->
-                    <footer class="site-footer">
+    <footer class="site-footer">
         <div class="container-wrap">
             <div class="footer-top-bar">
                 <div id="footerBrandMount"></div>
@@ -1199,7 +1189,6 @@
         (function () {
             'use strict';
 
-            // Sanitize content strings before injecting into HTML
             function esc(str) {
                 return String(str === null || str === undefined ? '' : str)
                     .replace(/&/g, '&amp;')
@@ -1209,7 +1198,6 @@
                     .replace(/'/g, '&#39;');
             }
 
-            // Shared image error handler with fallback chain
             window.handleImgFallback = function (imgEl, primaryFallbackUrl) {
                 if (!imgEl) return;
                 const stage = parseInt(imgEl.dataset.fbStage || '0', 10);
@@ -1233,7 +1221,7 @@
             };
 
             // -----------------------------------------------------------------
-            // COMPACT BRAND IDENTITY LOCKUP (SHOW CHINESE NAME ONLY ON CN VERSION)
+            // COMPACT BRAND IDENTITY LOCKUP
             // -----------------------------------------------------------------
             function renderBrandMark(placement) {
                 const isFooter = placement === 'footer';
@@ -1244,7 +1232,6 @@
                 return `
                     <button type="button" class="brand-lockup-btn" onclick="navigateTo('home')" aria-label="HY Nordics Consulting Home">
                         <svg width="${svgW}" height="${svgH}" viewBox="0 0 288 64" role="img" aria-hidden="true" style="display:block; overflow:visible;">
-                            <!-- 9 converging & interlocking vertical bar columns -->
                             <rect x="4" y="4" width="4.2" height="22" fill="#123678" />
                             <rect x="0.8" y="38" width="4.2" height="22" fill="#3DB7E4" />
 
@@ -1271,7 +1258,6 @@
 
                             <rect x="73" y="21" width="4.2" height="22" fill="#3DB7E4" />
 
-                            <!-- Stacked Two-Line Wordmark -->
                             <text
                                 x="91"
                                 y="28.5"
@@ -1311,58 +1297,6 @@
                         onerror="this.onerror=null;this.src='./Helsinki_Cathedral.jpg';"
                     />
                     <div class="hero-frosted-wash" aria-hidden="true"></div>
-                `;
-            }
-
-            // -----------------------------------------------------------------
-            // NORTHERN LIGHTS RIBBON OVER SNOWY MOUNTAINS & CALM WATER BACKDROP
-            // -----------------------------------------------------------------
-            function renderAuroraMountainWaterSvg() {
-                return ``;
-            }
-
-            // -----------------------------------------------------------------
-            // INLINE SVG NORDIC EVERGREEN PINE FOREST & LAKESIDE BACKDROP
-            // -----------------------------------------------------------------
-            function renderNordicForestBackdropSvg() {
-                return ``;
-            }
-
-            // -----------------------------------------------------------------
-            // NORTHERN LIGHTS RIBBON OVER SNOWY MOUNTAINS & CALM WATER BACKDROP
-            // -----------------------------------------------------------------
-            function renderAuroraMountainWaterSvg() {
-                return `
-                    <svg class="track-record-photo-layer" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="opacity:0.5;">
-                        <defs>
-                            <linearGradient id="auroraNordicSky" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0%" stop-color="#DCEAF6"/>
-                                <stop offset="50%" stop-color="#CBE2F2"/>
-                                <stop offset="100%" stop-color="#B6D6EB"/>
-                            </linearGradient>
-                            <linearGradient id="auroraSilkRibbon" x1="0" y1="0" x2="1" y2="0.4">
-                                <stop offset="0%" stop-color="#2AB5DF" stop-opacity="0.34"/>
-                                <stop offset="48%" stop-color="#34D399" stop-opacity="0.28"/>
-                                <stop offset="100%" stop-color="#0C3B78" stop-opacity="0.22"/>
-                            </linearGradient>
-                            <linearGradient id="auroraCalmWater" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#8BBCE0" stop-opacity="0.45"/>
-                                <stop offset="100%" stop-color="#C9E0F2" stop-opacity="0.25"/>
-                            </linearGradient>
-                        </defs>
-                        <rect width="1440" height="520" fill="url(#auroraNordicSky)"/>
-                        <path d="M0 155 C 240 85, 480 210, 760 120 C 1020 40, 1240 165, 1440 105 L1440 210 C 1220 240, 990 135, 740 205 C 470 280, 230 165, 0 225 Z" fill="url(#auroraSilkRibbon)"/>
-                        <polygon points="0,355 190,220 390,355" fill="#3B6E8C" opacity="0.22"/>
-                        <polygon points="190,220 155,246 185,254 205,242 225,255 245,244 190,220" fill="#FFFFFF" opacity="0.55"/>
-                        <polygon points="310,355 560,185 820,355" fill="#235775" opacity="0.24"/>
-                        <polygon points="560,185 512,218 552,228 575,212 602,228 625,216 560,185" fill="#FFFFFF" opacity="0.6"/>
-                        <polygon points="880,355 1140,205 1440,355" fill="#1E4E6B" opacity="0.22"/>
-                        <polygon points="1140,205 1095,232 1132,240 1152,226 1178,240 1202,228 1140,205" fill="#FFFFFF" opacity="0.55"/>
-                        <rect x="0" y="355" width="1440" height="165" fill="url(#auroraCalmWater)"/>
-                        <line x1="0" y1="355" x2="1440" y2="355" stroke="#7FB3D5" stroke-width="1.2" opacity="0.55"/>
-                        <line x1="180" y1="388" x2="540" y2="388" stroke="#FFFFFF" stroke-width="1.2" opacity="0.45"/>
-                        <line x1="780" y1="405" x2="1220" y2="405" stroke="#FFFFFF" stroke-width="1.2" opacity="0.42"/>
-                    </svg>
                 `;
             }
 
@@ -1495,7 +1429,7 @@
             }
 
             // -----------------------------------------------------------------
-            // FOUNDER PORTRAIT FRAME (GITHUB RAW URL + SVG FALLBACK)
+            // FOUNDER PORTRAIT FRAME
             // -----------------------------------------------------------------
             function renderHaiyangPortrait() {
                 return `
@@ -1610,7 +1544,7 @@
             }
 
             // -----------------------------------------------------------------
-            // CLEAN CASE ILLUSTRATION FRAME
+            // CLEAN CASE ILLUSTRATION FRAME (WITHOUT PILLAR BUBBLES)
             // -----------------------------------------------------------------
             function renderCaseIllustrationFrame(caseItem) {
                 const casePhotoMap = {
@@ -1713,15 +1647,15 @@
                             focusAnchor: 'focus-2',
                             num: 2,
                             code: '02',
-                            title: 'Nordic Architecture Export & ArchiTalk Forum',
-                            plainTitle: 'Nordic Architecture Export & ArchiTalk Forum',
-                            cardSummary: 'A broad network of Nordic architects delivering international design export, design competitions, academic conferences, and our signature ArchiTalk forum.',
-                            heroLead: 'Connecting our extensive network of Nordic architects and urban specialists with international initiatives through design export, design competitions, academic conferences, and ArchiTalk.',
-                            description: 'Backed by a large network of Nordic architects, our services encompass international design export, invited and open international design competitions, architectural academic conferences, and our signature forum "ArchiTalk", where our partner designers take the stage to share perspectives on design, life, and the future of society. We partner with leading Finnish and Nordic architectural practices, urban developers, cultural institutions, and smart-building innovators on international competitions, consortium bids, and curated design forums.',
+                            title: 'Nordic Architecture Export & ArchiTalks Forum',
+                            plainTitle: 'Nordic Architecture Export & ArchiTalks Forum',
+                            cardSummary: 'A broad network of Nordic architects delivering international design export, design competitions, academic conferences, and our signature ArchiTalks forum.',
+                            heroLead: 'Connecting our extensive network of Nordic architects and urban specialists with international initiatives through design export, design competitions, academic conferences, and ArchiTalks.',
+                            description: 'Backed by a large network of Nordic architects, our services encompass international design export, invited and open international design competitions, architectural academic conferences, and our signature forum "ArchiTalks", where our partner designers take the stage to share perspectives on design, life, and the future of society. We partner with leading Finnish and Nordic architectural practices, urban developers, cultural institutions, and smart-building innovators on international competitions, consortium bids, and curated design forums.',
                             scope: [
                                 'International design export, consortium coordination, and invited or open international architectural & urban design competitions',
                                 'Architectural academic conferences, curated exhibitions, and bilateral design dialogues',
-                                '"ArchiTalk" Forum: our signature stage where partner designers speak on design, life, and the future of society'
+                                '"ArchiTalks" Forum: our signature stage where partner designers speak on design, life, and the future of society'
                             ]
                         },
                         {
@@ -1783,10 +1717,26 @@
                         emptyState: 'No articles published yet.',
                         posts: [
                             {
+                                id: 'beijing-to-helsinki-geopolitics-and-new-pathways',
+                                date: 'December 2026',
+                                category: 'Geopolitics & Cross-Border Strategy',
+                                readTime: '7 min read',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/cz_flight_787.jpg',
+                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/cz_flight_787.jpg?raw=true',
+                                title: 'Geopolitics Matters, Big Time: Reflections From Beijing to Helsinki After a Fruitful Visit',
+                                body: [
+                                    'Sitting onboard a China Southern Airlines flight heading back from Beijing to Helsinki after a fruitful visit, looking out over the changing skies, one reality stands out with unmistakable clarity: geopolitics matters, big time. When you work across borders every day, international tensions are never abstract headlines in a morning briefing; they shape flight paths, travel times, cost structures, partner sentiment, and the everyday rhythm of doing business between Europe and Asia.',
+                                    'Looking back over the years, I flew between Finland and China very frequently with Finnair. For a long time, Finnair\'s Asian network was widely seen as a flagship growth engine—often described informally as a "cash cow"—built on a distinct geographical advantage: offering the shortest, most direct route connecting Europe and Asia through Helsinki. When airspace restrictions closed off direct overflight routes across Russia and forced longer northern detours toward the top of the world to reach Asian destinations, the impact was dramatic. Longer flight hours and higher operating costs squeezed route economics and directly disrupted the very geographic shortcut that once set Helsinki apart as a natural crossroads between two continents.',
+                                    'The commercial and operational ripple effects have been substantial, yet I still see strong reason to believe that geopolitical tensions will eventually ease. History moves in cycles, and pragmatic interests—trade, technology, education, tourism, and everyday human connection—rarely disappear permanently even during periods of strain. Over time, the atmosphere around cross-border connection, business development, open communication, and seamless transportation can improve again.',
+                                    'Being high above the ground also invites a wider look at how much our world has shifted since I first arrived in Finland in 2007. Over nearly two decades, the broader geopolitical and business atmosphere has evolved dramatically. New technologies and new markets have opened remarkable business potential, while regulatory friction, shifting trust dynamics, and operational obstacles have become far more complex than they once were. Nothing about cross-border work today is automatic or effortless.',
+                                    'Even so, I do not view current headwinds as a reason to retreat into pessimism. Quite the opposite: as long as we take the time to genuinely understand today\'s issues and real-world challenges—without illusions or wishful thinking—and stay confident enough to explore new solutions, allocate resources thoughtfully, and spot emerging opportunities, we can build a new way forward. Better yet, practical, trust-based cross-border collaboration can play a small but meaningful part in helping the wider world recover, reconnect, and move toward steadier ground.'
+                                ]
+                            },
+                            {
                                 id: 'leadership-global-vision-president-alexander-stubb',
                                 date: 'December 2026',
                                 category: 'Leadership & Perspective',
-                                readTime: '7 min read',
+                                readTime: '8 min read',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/haiyang_met_stubb.jpg',
                                 fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/haiyang_met_stubb.jpg?raw=true',
                                 title: 'Reflections on Leadership, Global Vision, and Three Encounters with President Alexander Stubb',
@@ -1794,6 +1744,7 @@
                                     'Nearly a decade ago, while flying between Finland and China on business trips, I began following Alexander Stubb\'s leadership columns in Finnair\'s inflight magazine, Blue Wings. High above Eurasia, his reflections on international leadership, personal discipline, and global affairs resonated deeply with the cross-border work I was building on the ground, leaving a lasting impression through his strategic vision, multilingual fluency, and unmistakable personal style.',
                                     'Over the years, I had the privilege of meeting him in person on three distinct occasions: at a press conference, a book signing, and during his presidential election campaign. Each encounter offered a closer look at his authenticity, sharp analytical clarity, intellectual rigor, and signature blend of calm optimism, approachability, and poise in engaging with people from all walks of life.',
                                     'What stands out most to me about his statesmanship is how naturally he brings people together across borders. Fluent across multiple languages and deeply versed in international affairs, he demonstrates that modern leadership is neither loud nor divisive. Instead, it is anchored in listening carefully, communicating with clarity, and maintaining an open, forward-looking worldview even when global dynamics grow complex.',
+                                    'In today\'s world, I also see why a country like Finland needs a leader like Stubb not only to lead, but also to market Finland—to show the world Finland\'s presence, influence, and impact as a physically small country packed with strengths, ideas, and practical know-how that the wider world can benefit and learn from.',
                                     'Taking him as a personal role model has directly shaped my own continuous self-development. His example reinforces the daily habits that sustain meaningful long-term work: physical and mental discipline, relentless intellectual curiosity, crisp communication across languages, and composure under pressure. It reminds me that credibility is earned through consistent preparation and genuine respect for every person in the room.',
                                     'Just as importantly, this inspiration carries directly into how I operate and lead HY Nordics Consulting. In my daily work, I strive to embody that same spirit, serving as a true global business enabler and an authentic bridge between different cultures, markets, and mindsets across Finland, Europe, and Asia. By uniting multilingual fluency, grounded real-world action, and clear strategic vision, especially around shifting geopolitics and the evolving relationship between Europe and Asia, we help partners turn cross-cultural understanding into lasting, mutual growth.'
                                 ]
@@ -1801,6 +1752,7 @@
                             {
                                 id: 'ai-agent-elderly-home-care-finland',
                                 date: 'December 2026',
+                                category: 'AI & Elderly Care',
                                 readTime: '8 min read',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/elderly_care.jpg',
                                 fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/elderly_care.jpg?raw=true',
@@ -1840,11 +1792,11 @@
                                 readTime: '7 min read',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/ArchiTalk_session_1.jpg',
                                 fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/tengbom_eriksson_nanjing_sino_finnish_center.avif',
-                                title: 'Why ArchiTalk Exists: Turning Nordic Architectural Dialogue into Lasting Collaboration',
+                                title: 'Why ArchiTalks Exists: Turning Nordic Architectural Dialogue into Lasting Collaboration',
                                 body: [
                                     'Across the Nordics, architecture and urban design have long been shaped by daylight, timber and stone craft, human scale, and a deep respect for public life and surrounding nature. When architects and urban thinkers gather to talk about how a neighborhood feels at dusk or how a civic space welcomes everyday people, the conversation naturally moves beyond square meters and render angles into how society actually lives.',
                                     'Over the years working alongside Nordic architects and international partners on cross-border architectural competitions and urban projects, I saw how valuable it is to create an open, thoughtful space where designers can speak candidly about design, everyday life, and the future of society. That is why I started the ArchiTalks, and I look forward to pushing it higher with a growing number of architects joining our forum.',
-                                    'In ArchiTalk, we do not just talk about design itself. We explore everything around it and use this platform to spread design brilliance across borders. We help train and guide enterprises on how design influences or interacts with their products, build bridges linking design institutions internationally, and support Finnish design to be exported into real global opportunities.',
+                                    'In ArchiTalks, we do not just talk about design itself. We explore everything around it and use this platform to spread design brilliance across borders. We help train and guide enterprises on how design influences or interacts with their products, build bridges linking design institutions internationally, and support Finnish design to be exported into real global opportunities.',
                                     'For HY Nordics Consulting, architecture and design are never just a standalone category. They connect directly with cross-border business, civic vision, and human experience, helping Nordic design talent and international partners build real understanding, mutual respect, and enduring projects together.'
                                 ]
                             },
@@ -1866,6 +1818,7 @@
                             {
                                 id: 'neijiang-smart-water-intention-executed-right',
                                 date: 'December 2026',
+                                category: 'Smart Water & Execution',
                                 readTime: '7 min read',
                                 image: 'https://github.com/frankhu130/hynordics/blob/main/neijiang_fwf_newspaper_2.jpg',
                                 fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/neijiang_fwf_newspaper_2.jpg',
@@ -1899,6 +1852,7 @@
                             {
                                 id: 'grounded-enterprise-marketing-never-walk-in-the-air',
                                 date: 'December 2026',
+                                category: 'Global Marketing & Execution',
                                 readTime: '7 min read',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/kone_welcome_card.JPG',
                                 fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/kunshan_eastern_healthcare_center.jpg',
@@ -1915,6 +1869,7 @@
                             {
                                 id: 'ai-era-consulting-cloud-innovation-base',
                                 date: 'December 2026',
+                                category: 'AI & Consulting',
                                 readTime: '6 min read',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/China_cloud_computing_innovation_base.JPG',
                                 fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/China_Finland_innovative_committee.avif',
@@ -1931,6 +1886,7 @@
                             {
                                 id: 'sisu-vs-guanxi',
                                 date: 'December 2026',
+                                category: 'Cross-Cultural Insights',
                                 readTime: '6 min read',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/shijiazhuang_conference.jpg',
                                 fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/pe_hebei_friendship_prize.JPG',
@@ -1969,7 +1925,7 @@
                                 illustrationKey: 'hebei-award',
                                 location: 'Hebei Province, China',
                                 title: 'Hebei Provincial Government Friendship Award (Yanshan Friendship Award)',
-                                summary: 'Recognized for sustained contributions to international architectural, engineering, and winter-sports infrastructure cooperation in Hebei Province, honoring long-term dedication to cross-border trust and professional excellence.',
+                                summary: 'Recognized for sustained contributions to international architectural, engineering, and winter-sports infrastructure cooperation in Hebei Province, honoring long-term dedication to cross-border trust and professional excellence. Working closely alongside Finnish design teams, provincial authorities, and local partners, Haiyang helped bridge technical standards, executive communications, and bilateral project delivery across multi-year initiatives.',
                                 outcome: 'Outcome: Prestigious provincial recognition for advancing bilateral collaboration between the Nordics and Hebei.'
                             },
                             {
@@ -1977,8 +1933,8 @@
                                 tag: '1, 2',
                                 illustrationKey: 'architalk-session-1',
                                 location: 'Nordics & International',
-                                title: 'ArchiTalk Session 1: Nordic Architectural Dialogue Beyond Borders',
-                                summary: 'Launched the first ArchiTalk forum bringing together Nordic architects and partners to discuss architecture, everyday life, design export, and how design shapes future communities.',
+                                title: 'ArchiTalks Session 1: Nordic Architectural Dialogue Beyond Borders',
+                                summary: 'Launched the first ArchiTalks forum bringing together Nordic architects and partners to discuss architecture, everyday life, design export, and how design shapes future communities. Haiyang curated the speaker lineup, moderated the dialogue, and framed how Nordic architectural thinking can be communicated clearly and exported into international urban and commercial collaborations.',
                                 outcome: 'Outcome: Established a recurring platform connecting Nordic architectural voices with international partners and enterprises.'
                             },
                             {
@@ -1987,7 +1943,7 @@
                                 illustrationKey: 'nanjing-center',
                                 location: 'Nanjing, Jiangsu, China',
                                 title: 'Nanjing Sino-Finnish Culture Exchange Centre (Tengbom Eriksson)',
-                                summary: 'Coordinated international architectural project work and cross-border communication for the Nanjing Sino-Finnish Culture Exchange Centre competition entry, bridging Nordic architectural craft with cultural exchange.',
+                                summary: 'Coordinated international architectural project work and cross-border communication for the Nanjing Sino-Finnish Culture Exchange Centre competition entry, bridging Nordic architectural craft with cultural exchange. Haiyang aligned Finnish architectural design concepts with local cultural context, managed bilingual technical documentation, and facilitated communication between Helsinki and Nanjing stakeholders.',
                                 outcome: 'Outcome: Awarded 3rd Prize in the international competition in Summer 2016.'
                             },
                             {
@@ -1996,7 +1952,7 @@
                                 illustrationKey: 'neijiang-water',
                                 location: 'Neijiang, Sichuan, China',
                                 title: 'Finnish Smart Water Cooperation in Neijiang, China',
-                                summary: 'Collaborated with the Ministry of Agriculture and Forestry of Finland and the Finnish water innovation ecosystem to introduce Finnish smart water solutions to Neijiang, advancing cleaner water management and resource efficiency.',
+                                summary: 'Collaborated with the Ministry of Agriculture and Forestry of Finland and the Finnish water innovation ecosystem to introduce Finnish smart water solutions to Neijiang, advancing cleaner water management and resource efficiency. Haiyang connected municipal decision-makers and water utility engineers in his home province of Sichuan with Finnish cleantech specialists, translating operational priorities into concrete pilot discussions.',
                                 outcome: 'Outcome: Strengthened bilateral smart-water dialogue and practical technical collaboration between Finland and Sichuan.'
                             },
                             {
@@ -2005,7 +1961,7 @@
                                 illustrationKey: 'kunshan-healthcare',
                                 location: 'Kunshan, Jiangsu, China',
                                 title: 'Kunshan Eastern Healthcare Center',
-                                summary: 'Supported cross-border architectural, planning, and international collaboration around the Kunshan Eastern Healthcare Center, bringing together human-centered design and modern healthcare facility standards.',
+                                summary: 'Supported cross-border architectural, planning, and international collaboration around the Kunshan Eastern Healthcare Center, bringing together human-centered design and modern healthcare facility standards. Haiyang facilitated communication between Nordic healthcare design specialists and Chinese project teams to align patient-focused spatial flow with local clinical requirements.',
                                 outcome: 'Outcome: Advanced international healthcare architecture exchange and cross-border project coordination.'
                             },
                             {
@@ -2014,7 +1970,7 @@
                                 illustrationKey: 'nanjing-qinhuai-conference',
                                 location: 'Qinhuai District, Nanjing, China',
                                 title: 'Nanjing Qinhuai District Sino-Finnish Cooperation Exchange',
-                                summary: 'Facilitated urban, architectural, and business dialogue in Nanjing\'s Qinhuai District, connecting Finnish expertise with local urban renewal, cultural heritage, and commercial priorities.',
+                                summary: 'Facilitated urban, architectural, and business dialogue in Nanjing\'s Qinhuai District, connecting Finnish expertise with local urban renewal, cultural heritage, and commercial priorities. Haiyang organized on-site exchanges and matched Nordic design and sustainability capabilities with district-level revitalization plans.',
                                 outcome: 'Outcome: Built direct institutional and project connections between Finnish practitioners and Qinhuai stakeholders.'
                             },
                             {
@@ -2023,7 +1979,7 @@
                                 illustrationKey: 'china-finland-committee',
                                 location: 'Finland & China',
                                 title: 'China-Finland Committee for Innovative Business Cooperation',
-                                summary: 'Supported bilateral innovation and business cooperation initiatives connecting Finnish companies, institutions, and ecosystem leaders with Chinese partners across sustainable and smart technologies.',
+                                summary: 'Supported bilateral innovation and business cooperation initiatives connecting Finnish companies, institutions, and ecosystem leaders with Chinese partners across sustainable and smart technologies. Haiyang helped prepare executive briefings, coordinate delegation dialogues, and identify complementary strengths across Finnish cleantech, digitalization, and Chinese industrial applications.',
                                 outcome: 'Outcome: Expanded high-level bilateral engagement and practical cross-border innovation pathways.'
                             },
                             {
@@ -2032,7 +1988,7 @@
                                 illustrationKey: 'pe-international-talent-cover',
                                 location: 'China & Finland',
                                 title: 'Patrick Eriksson Interviewed & Featured on Cover of International Talent Magazine',
-                                summary: 'Patrick Eriksson was interviewed and featured on the cover of the Chinese magazine International Talent in recognition of years of dedicated work exporting Finnish architectural and design excellence to China, carried forward with Haiyang\'s support and coordination.',
+                                summary: 'Patrick Eriksson was interviewed and featured on the cover of the Chinese magazine International Talent in recognition of years of dedicated work exporting Finnish architectural and design excellence to China, carried forward with Haiyang\'s support and coordination. Haiyang coordinated the media engagement, contextualized the firm\'s landmark Sino-Finnish projects, and helped articulate the Nordic design philosophy for a broad Chinese readership.',
                                 outcome: 'Outcome: Highlighted long-term Finnish design export and bilateral cultural resonance in Chinese media.'
                             },
                             {
@@ -2041,7 +1997,7 @@
                                 illustrationKey: 'olympic-2022',
                                 location: 'Zhangjiakou, Hebei, China',
                                 title: 'Beijing 2022 Winter Olympic Village Design Competition (Zhangjiakou)',
-                                summary: 'Supported international consortium coordination and winter-sports architectural presentation for the Beijing 2022 Winter Olympic Village competition in Zhangjiakou using Finnish cold-climate and sports-venue expertise.',
+                                summary: 'Supported international consortium coordination and winter-sports architectural presentation for the Beijing 2022 Winter Olympic Village competition in Zhangjiakou using Finnish cold-climate and sports-venue expertise. Haiyang worked closely with Finnish architects and consortium partners to structure the competition narrative, coordinate cross-border deliverables, and communicate Nordic winter durability.',
                                 outcome: 'Outcome: Showcased Finnish winter-sports architectural know-how for one of the world\'s premier winter Olympic stages.'
                             },
                             {
@@ -2050,7 +2006,7 @@
                                 illustrationKey: 'chinese-embassy-reception',
                                 location: 'Helsinki, Finland',
                                 title: 'Embassy of China in Finland Diplomatic & Business Exchange',
-                                summary: 'Participated in diplomatic and business exchange engagements in Helsinki supporting constructive dialogue, mutual understanding, and bilateral cooperation between Finland and China.',
+                                summary: 'Participated in diplomatic and business exchange engagements in Helsinki supporting constructive dialogue, mutual understanding, and bilateral cooperation between Finland and China. Drawing on deep roots in both countries, Haiyang contributed perspectives on trade, education, and design cooperation that foster practical, trust-based links between Finnish and Chinese communities.',
                                 outcome: 'Outcome: Strengthened institutional rapport and ongoing cross-border business dialogue in Finland.'
                             },
                             {
@@ -2059,7 +2015,7 @@
                                 illustrationKey: 'neijiang-delegation-fwf',
                                 location: 'Helsinki & Espoo, Finland',
                                 title: 'Neijiang Municipal Delegation Visit to Finnish Water Forum (FWF)',
-                                summary: 'Hosted and facilitated an official delegation from Neijiang City to the Finnish Water Forum and leading Finnish clean-tech organizations, advancing technical workshops on smart water systems, circular economy, and industrial digitalization.',
+                                summary: 'Hosted and facilitated an official delegation from Neijiang City to the Finnish Water Forum and leading Finnish clean-tech organizations, advancing technical workshops on smart water systems, circular economy, and industrial digitalization. Haiyang designed the visit agenda, accompanied municipal leaders across Helsinki and Espoo, and bridged technical discussions with Finnish water experts.',
                                 outcome: 'Outcome: Deepened municipal and technical partnership pathways between Sichuan Province and Finland\'s water innovation ecosystem.'
                             }
                         ]
@@ -2155,15 +2111,15 @@
                             focusAnchor: 'focus-2',
                             num: 2,
                             code: '02',
-                            title: 'Pohjoismainen arkkitehtuurivienti & ArchiTalk-foorumi',
-                            plainTitle: 'Pohjoismainen arkkitehtuurivienti & ArchiTalk-foorumi',
-                            cardSummary: 'Laaja pohjoismaisten arkkitehtien verkosto: kansainvälinen suunnitteluvienti, arkkitehtuurikilpailut, akateemiset konferenssit ja ArchiTalk-foorumi.',
-                            heroLead: 'Yhdistämme laajan pohjoismaisten arkkitehtien ja kaupunkisuunnittelijoiden verkostomme kansainvälisiin hankkeisiin suunnitteluviennin, kilpailujen, konferenssien ja ArchiTalk-foorumin kautta.',
-                            description: 'Laajan pohjoismaisen arkkitehtiverkostomme tuella palvelumme kattavat kansainvälisen suunnitteluviennin, kutsutut ja avoimet kansainväliset suunnittelukilpailut, arkkitehtuurin akateemiset konferenssit sekä ArchiTalk-foorumimme, jossa kumppanisuunnittelijamme jakavat näkemyksiään muotoilusta, elämästä ja yhteiskunnan tulevaisuudesta.',
+                            title: 'Pohjoismainen arkkitehtuurivienti & ArchiTalks-foorumi',
+                            plainTitle: 'Pohjoismainen arkkitehtuurivienti & ArchiTalks-foorumi',
+                            cardSummary: 'Laaja pohjoismaisten arkkitehtien verkosto: kansainvälinen suunnitteluvienti, arkkitehtuurikilpailut, akateemiset konferenssit ja ArchiTalks-foorumi.',
+                            heroLead: 'Yhdistämme laajan pohjoismaisten arkkitehtien ja kaupunkisuunnittelijoiden verkostomme kansainvälisiin hankkeisiin suunnitteluviennin, kilpailujen, konferenssien ja ArchiTalks-foorumin kautta.',
+                            description: 'Laajan pohjoismaisen arkkitehtiverkostomme tuella palvelumme kattavat kansainvälisen suunnitteluviennin, kutsutut ja avoimet kansainväliset suunnittelukilpailut, arkkitehtuurin akateemiset konferenssit sekä ArchiTalks-foorumimme, jossa kumppanisuunnittelijamme jakavat näkemyksiään muotoilusta, elämästä ja yhteiskunnan tulevaisuudesta.',
                             scope: [
                                 'Kansainvälinen suunnitteluvienti, konsortioiden koordinointi sekä kutsutut ja avoimet arkkitehtuuri- ja kaupunkisuunnittelukilpailut',
                                 'Arkkitehtuurin akateemiset konferenssit, näyttelyt ja kahdenväliset suunnitteluvuoropuhelut',
-                                'ArchiTalk-foorumi: foorumimme, jossa kumppanisuunnittelijat puhuvat muotoilusta, elämästä ja yhteiskunnan tulevaisuudesta'
+                                'ArchiTalks-foorumi: foorumimme, jossa kumppanisuunnittelijat puhuvat muotoilusta, elämästä ja yhteiskunnan tulevaisuudesta'
                             ]
                         },
                         {
@@ -2225,10 +2181,26 @@
                         emptyState: 'Ei vielä julkaistuja kirjoituksia.',
                         posts: [
                             {
+                                id: 'beijing-to-helsinki-geopolitics-and-new-pathways',
+                                date: 'Joulukuu 2026',
+                                category: 'Geopolitiikka & kansainvälinen strategia',
+                                readTime: '7 min lukuaika',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/cz_flight_787.jpg',
+                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/cz_flight_787.jpg?raw=true',
+                                title: 'Geopolitiikalla on valtava merkitys: ajatuksia lennolla Pekingistä Helsinkiin onnistuneen vierailun jälkeen',
+                                body: [
+                                    'Istuessani China Southern Airlinesin lennolla matkalla Pekingistä takaisin Helsinkiin antoisan vierailun jälkeen yksi asia nousee esiin poikkeuksellisen selkeänä: geopolitiikalla on todella suuri merkitys. Kun tekee työtä yli rajojen päivittäin, kansainväliset jännitteet eivät ole vain etäisiä uutisotsikoita, vaan ne muovaavat lentoreittejä, matka-aikoja, kustannusrakenteita, kumppanien ilmapiiriä ja arjen liiketoimintaa Euroopan ja Aasian välillä.',
+                                    'Kun muistelen aiempia vuosia, lensin Suomen ja Kiinan välillä hyvin usein Finnairilla. Pitkään Finnairin Aasian-verkostoa pidettiin keskeisenä menestystekijänä – usein arkikielessä "lypsylehmänä" – joka nojasi selkeään maantieteelliseen etuun: lyhimpään reittiin, joka yhdistää Euroopan ja Aasian Helsingin kautta. Kun ilmatilarajoitukset sulkivat suorat ylilennot Venäjän yli ja pakottivat kiertämään pohjoisempana kohti maailman huippua Aasian kohteisiin, vaikutus oli dramaattinen. Pidemmät lentoajat ja kasvaneet operatiiviset kustannukset heikensivät reittitaloutta ja murensivat konkreettisesti juuri sitä maantieteellistä etua, johon Helsingin asema kahden mantereen solmukohtana oli pitkälti perustunut.',
+                                    'Taloudelliset ja operatiiviset vaikutukset ovat olleet merkittäviä, mutta minulla on silti perusteltuja syitä uskoa, että geopoliittinen tilanne helpottaa aikanaan. Käytännölliset tarpeet – kauppa, teknologia, koulutus, matkailu ja aito inhimillinen kanssakäyminen – eivät katoa pysyvästi edes vaikeampina kausina. Ajan myötä ilmapiiri yhteydenpidolle, liiketoiminnan kehittämiselle, avoimelle vuoropuhelulle ja sujuvalle liikkumiselle voi parantua jälleen.',
+                                    'Pilvien yläpuolella on myös luontevaa pysähtyä miettimään, miten paljon maailmamme on muuttunut sen jälkeen, kun tulin Suomeen vuonna 2007. Yleinen ilmapiiri, liiketoimintapotentiaali ja operatiiviset haasteet ovat muuttuneet kahdessa vuosikymmenessä huomattavasti. Uudet teknologiat ja kasvavat markkinat ovat tuoneet merkittäviä mahdollisuuksia, samalla kun sääntely, luottamuksen rakentaminen ja käytännön toteutuksen esteet ovat käyneet aiempaa monimutkaisemmiksi.',
+                                    'Juuri siksi en näe nykyisiä haasteita syynä vetäytyä tai luovuttaa. Päinvastoin: niin kauan kuin ymmärrämme rehellisesti nykytilanteen ongelmat ja haasteet – ja etsimme luottavaisesti uusia ratkaisuja, kohdistamme voimavaroja viisaasti ja tunnistamme uusia mahdollisuuksia – voimme luoda uuden tavan toimia ja samalla auttaa nykymaailmaa toipumaan ja löytämään vakaamman suunnan.'
+                                ]
+                            },
+                            {
                                 id: 'leadership-global-vision-president-alexander-stubb',
                                 date: 'Joulukuu 2026',
                                 category: 'Johtajuus & Näkökulma',
-                                readTime: '7 min lukuaika',
+                                readTime: '8 min lukuaika',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/haiyang_met_stubb.jpg',
                                 fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/haiyang_met_stubb.jpg?raw=true',
                                 title: 'Ajatuksia johtajuudesta, globaalista visiosta ja kolmesta kohtaamisesta presidentti Alexander Stubbin kanssa',
@@ -2236,6 +2208,7 @@
                                     'Lähes kymmenen vuotta sitten, matkustaessani työmatkoilla Suomen ja Kiinan välillä, aloin seurata Alexander Stubbin johtajuuskolumneja Finnairin Blue Wings -matkustamolehdessä. Korkealla Euraasian yllä hänen pohdintansa kansainvälisestä johtajuudesta, kurinalaisuudesta ja maailmanpolitiikasta puhuttelivat syvästi omaa rajat ylittävää työtäni, ja hänen strateginen visionsa, kielitaitonsa sekä luonteva esiintymistyylinsä tekivät minuun pysyvän vaikutuksen.',
                                     'Vuosien varrella minulla on ollut etuoikeus tavata hänet henkilökohtaisesti kolmessa eri tilaisuudessa: lehdistötilaisuudessa, kirjan signeerauksessa sekä hänen presidentinvaalikampanjansa aikana. Jokainen kohtaaminen syvensi ymmärrystäni hänen aitoudestaan, terävästä analyyttisestä selkeydestään sekä rauhallisen optimistisesta ja lähestyttävästä tavastaan kohdata kaikenlaiset ihmiset.',
                                     'Hänen valtiomiestaidossaan minuun on tehnyt suurimman vaikutuksen se, kuinka luontevasti hän rakentaa yhteyksiä yli rajojen. Useita kieliä sujuvasti hallitsevana ja kansainvälisiin suhteisiin syvällisesti perehtyneenä johtajana hän osoittaa, ettei nykyaikainen johtajuus vaadi äänekkyyttä. Sen sijaan se perustuu tarkkaavaiseen kuunteluun, selkeään viestintään ja avoimeen maailmankuvaan silloinkin, kun kansainvälinen toimintaympäristö muuttuu monimutkaiseksi.',
+                                    'Nykymaailmassa näen myös selvästi, miksi Suomen kaltaisen maan tarvitsee Stubbin kaltaisen johtajan paitsi johtamaan, myös markkinoimaan Suomea – näyttämään maailmalle Suomen olemassaolon, vaikutusvallan ja merkityksen fyysisesti pienenä maana, joka on täynnä vahvuuksia, oivalluksia ja osaamista, joista muu maailma voi hyötyä ja ottaa opiksi.',
                                     'Hänen pitämisensä henkilökohtaisena esikuvana on vaikuttanut suoraan omaan jatkuvaan itseni kehittämiseen. Hänen esimerkkinsä muistuttaa arjen kurinalaisuuden, jatkuvan uteliaisuuden, selkeän monikielisen viestinnän ja paineensietokyvyn merkityksestä. Uskottavuus rakentuu pitkäjänteisestä valmistautumisesta ja aidosta arvostuksesta jokaista keskustelukumppania kohtaan.',
                                     'Yhtä lailla tämä inspiraatio heijastuu suoraan tapaani johtaa ja kehittää HY Nordics Consultingin toimintaa. Haluan omassa työssäni toimia aitona globaalin liiketoiminnan mahdollistajana ja luotettavana sillanrakentajana eri kulttuurien, markkinoiden ja ajattelutapojen välillä Suomessa, Euroopassa ja Aasiassa. Yhdistämällä kielitaidon, käytännönläheisen tekemisen ja selkeän strategisen näkemyksen, erityisesti muuttuvan geopolitiikan sekä Euroopan ja Aasian tulevien suhteiden äärellä, autamme kumppaneitamme muuttamaan kulttuurien välisen ymmärryksen kestäväksi yhteiseksi kasvuksi.'
                                 ]
@@ -2243,6 +2216,7 @@
                             {
                                 id: 'ai-agent-elderly-home-care-finland',
                                 date: 'Joulukuu 2026',
+                                category: 'Tekoäly & Kotihoito',
                                 readTime: '8 min lukuaika',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/elderly_care.jpg',
                                 fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/elderly_care.jpg?raw=true',
@@ -2282,11 +2256,11 @@
                                 readTime: '7 min lukuaika',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/ArchiTalk_session_1.jpg',
                                 fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/tengbom_eriksson_nanjing_sino_finnish_center.avif',
-                                title: 'Miksi ArchiTalk on olemassa: pohjoismaisesta arkkitehtuurikeskustelusta kestävään yhteistyöhön',
+                                title: 'Miksi ArchiTalks on olemassa: pohjoismaisesta arkkitehtuurikeskustelusta kestävään yhteistyöhön',
                                 body: [
                                     'Pohjoismaissa arkkitehtuuria ja kaupunkisuunnittelua ovat pitkään muovanneet luonnonvalo, puun ja kiven käsityötaito, inhimillinen mittakaava sekä kunnioitus julkista elämää ja luontoa kohtaan. Kun arkkitehdit ja kaupunkikehittäjät keskustelevat siitä, miltä kaupunginosa tuntuu iltahämärässä tai miten julkinen tila kutsuu ihmiset yhteen, puhe siirtyy neliöistä ja visualisoinneista siihen, millaista arki todellisuudessa on.',
-                                    'Työskennellessäni vuosien varrella pohjoismaisten arkkitehtien ja kansainvälisten kumppaneiden parissa rajat ylittävissä suunnittelukilpailuissa ja kaupunkihankkeissa näin, kuinka arvokasta on luoda avoin foorumi muotoilusta, elämästä ja yhteiskunnan tulevaisuudesta. Siksi käynnistin ArchiTalk-keskustelut, ja odotan innolla niiden nostamista uudelle tasolle, kun yhä useampi arkkitehti liittyy foorumiimme.',
-                                    'ArchiTalkissa emme puhu vain itse muotoilusta, vaan kaikesta sen ympärillä, ja käytämme foorumia muotoilun erinomaisuuden levittämiseen, yritysten valmentamiseen siinä, miten muotoilu vaikuttaa ja on vuorovaikutuksessa niiden tuotteiden kanssa, muotoiluinstituutioiden kansainvälisen sillanrakentamisen tukemiseen sekä suomalaisen muotoilun viennin edistämiseen.',
+                                    'Työskennellessäni vuosien varrella pohjoismaisten arkkitehtien ja kansainvälisten kumppaneiden parissa rajat ylittävissä suunnittelukilpailuissa ja kaupunkihankkeissa näin, kuinka arvokasta on luoda avoin foorumi muotoilusta, elämästä ja yhteiskunnan tulevaisuudesta. Siksi käynnistin ArchiTalks-keskustelut, ja odotan innolla niiden nostamista uudelle tasolle, kun yhä useampi arkkitehti liittyy foorumiimme.',
+                                    'ArchiTalksissa emme puhu vain itse muotoilusta, vaan kaikesta sen ympärillä, ja käytämme foorumia muotoilun erinomaisuuden levittämiseen, yritysten valmentamiseen siinä, miten muotoilu vaikuttaa ja on vuorovaikutuksessa niiden tuotteiden kanssa, muotoiluinstituutioiden kansainvälisen sillanrakentamisen tukemiseen sekä suomalaisen muotoilun viennin edistämiseen.',
                                     'HY Nordics Consultingissa arkkitehtuuri ja muotoilu liittyvät tiiviisti kansainväliseen liiketoimintaan, inhimilliseen kokemukseen ja pitkäjänteiseen kumppanuuteen eri kulttuurien välillä.'
                                 ]
                             },
@@ -2308,6 +2282,7 @@
                             {
                                 id: 'neijiang-smart-water-intention-executed-right',
                                 date: 'Joulukuu 2026',
+                                category: 'Älyvesi & toteutus',
                                 readTime: '7 min lukuaika',
                                 image: 'https://github.com/frankhu130/hynordics/blob/main/neijiang_fwf_newspaper_2.jpg',
                                 fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/neijiang_fwf_newspaper_2.jpg',
@@ -2316,7 +2291,7 @@
                                     'Aina kun muistelen Neijiangin älyvesiyhteistyötä Sichuanissa, tunnen hiljaista kiitollisuutta, joka ulottuu yksittäistä hankevirstanpylvästä syvemmälle. Yhteistyö maa- ja metsätalousministeriön sekä suomalaisen vesialan innovaatioekosysteemin kanssa suomalaisten älyvesiratkaisujen tuomiseksi Neijiangiin teki kokonaisuudesta poikkeuksellisen merkityksellisen ja aidosti onnistuneen. Se osoitti, mitä syntyy, kun julkisen sektorin näkemys, tekninen osaaminen ja inhimillinen luottamus kohtaavat todellisen tarpeen ympärillä.',
                                     'Neijiang tunnetaan lempinimellä "makeiskaupunki" (甜城), joka juontaa juurensa kaupungin sokeriruokoperinteeseen ja lämpimään ilmapiiriin. Kun keskustelimme paikallisten päättäjien ja insinöörien kanssa puhtaammasta, älykkäämmästä ja varmemmasta vesihuollosta, vuotohallinnasta ja reaaliaikaisesta verkostoseurannasta, ajattelin usein, miten luontevalta se tuntui: luotettava ja älykäs vesi tekee makeiskaupungista entistä makeamman asukkaille, jotka elävät ja tekevät työtä kaupungissa joka päivä.',
                                     'Jos minun pitäisi nimetä yhteistyön onnistumisen ydin, se on kahden käden yhteen lyöminen. Toisella puolella Neijiangilla oli selkeä ja aito aikomus uudistaa vesijärjestelmäänsä, parantaa resurssitehokkuutta ja rakentaa pitkäjänteistä toimintavarmuutta. Toisella puolella Suomella oli huipputason vesiosaamista, halu viedä todennettuja ratkaisuja kansainvälisesti ja aito tahto kansainväliseen yhteistyöhön. Kuin kaksi kättä, jotka tarttuvat toisiinsa, nämä kaksi aikomusta kohtasivat selkeällä päämäärällä ilman turhaa kitkaa.',
-                                    'Onnistumisen taustalla oli huolellinen valmistelu molemmin puolin: tekniset työpajat, avoin keskustelu kaupungin insinöörien ja suomalaisten asiantuntijoiden välillä, delegaatiovierailut sekä operatiivisten tavoitteiden kääntäminen konkreettisiksi pilottiaskeliksi.',
+                                    'Onnistumisen taustalla oli huolellinen valmistelu molemmin puolin: tekniset työpajat, avoin keskustelu kaupungin insinöörien ja suomalaisten asiantuntuntuntijoiden välillä, delegaatiovierailut sekä operatiivisten tavoitteiden kääntäminen konkreettisiksi pilottiaskeliksi.',
                                     'Päivittäisissä pohdinnoissani palaan yhä uudelleen yksinkertaiseen periaatteeseen: hyvä liiketoiminta ei ole myynnin pakottamista. Ratkaisun puskeminen eteenpäin ennen kuin ymmärtää toisen todellisen tilanteen luo harvoin kestävää arvoa. Minulle aito liiketoiminta on todellisten tarpeiden löytämistä, osaavien ratkaisutoimittajien kokoamista ja sen varmistamista, että oikeat ihmiset kohtaavat, keskustelevat avoimesti, suunnittelevat yhdessä ja vievät asiat käytäntöön askel askeleelta.',
                                     'Tähän matkaan liittyi myös hyvin henkilökohtainen ulottuvuus. Neijiang sijaitsee hyvin lähellä kotikaupunkiani Chengdua. Se, että sain olla mukana yhdistämässä kotiseutuani Lounais-Kiinassa Suomeen, jota pidän toisena kotinani, täytti minut suurella ylpeydellä. Seistä kahden minua muovanneen paikan välissä ja auttaa niitä rakentamaan jotakin konkreettista yhdessä on etuoikeus, jota arvostan syvästi.'
                                 ]
@@ -2341,6 +2316,7 @@
                             {
                                 id: 'grounded-enterprise-marketing-never-walk-in-the-air',
                                 date: 'Joulukuu 2026',
+                                category: 'Globaali markkinointi & toteutus',
                                 readTime: '7 min lukuaika',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/kone_welcome_card.JPG',
                                 fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/kunshan_eastern_healthcare_center.jpg',
@@ -2357,6 +2333,7 @@
                             {
                                 id: 'ai-era-consulting-cloud-innovation-base',
                                 date: 'Joulukuu 2026',
+                                category: 'Tekoäly & Konsultointi',
                                 readTime: '6 min lukuaika',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/China_cloud_computing_innovation_base.JPG',
                                 fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/China_Finland_innovative_committee.avif',
@@ -2373,6 +2350,7 @@
                             {
                                 id: 'sisu-vs-guanxi',
                                 date: 'Joulukuu 2026',
+                                category: 'Kulttuurienvälinen näkemys',
                                 readTime: '6 min lukuaika',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/shijiazhuang_conference.jpg',
                                 fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/pe_hebei_friendship_prize.JPG',
@@ -2411,7 +2389,7 @@
                                 illustrationKey: 'hebei-award',
                                 location: 'Hebein maakunta, Kiina',
                                 title: 'Hebein maakuntahallinnon ystävyyspalkinto (Yanshan Friendship Award)',
-                                summary: 'Tunnustus pitkäjänteisestä työstä kansainvälisen arkkitehtuuri-, insinööri- ja talviurheiluinfrastruktuuriyhteistyön edistämiseksi Hebein maakunnassa.',
+                                summary: 'Tunnustus pitkäjänteisestä työstä kansainvälisen arkkitehtuuri-, insinööri- ja talviurheiluinfrastruktuuriyhteistyön edistämiseksi Hebein maakunnassa. Työskennellessään tiiviisti suomalaisten suunnittelutiimien, maakunnan viranomaisten ja paikallisten kumppaneiden rinnalla Haiyang yhdisti tekniset standardit, johdon viestinnän ja monivuotisten hankkeiden toteutuksen.',
                                 outcome: 'Tulos: Arvostettu maakunnallinen tunnustus Pohjoismaiden ja Hebein välisen yhteistyön rakentamisesta.'
                             },
                             {
@@ -2419,8 +2397,8 @@
                                 tag: '1, 2',
                                 illustrationKey: 'architalk-session-1',
                                 location: 'Pohjoismaat & kansainvälinen',
-                                title: 'ArchiTalk Session 1: Pohjoismainen arkkitehtuurikeskustelu yli rajojen',
-                                summary: 'Käynnistimme ensimmäisen ArchiTalk-keskustelutilaisuuden, jossa pohjoismaiset arkkitehdit ja kumppanit keskustelivat arkkitehtuurista, arjesta, muotoiluviennistä ja tulevaisuuden yhteisöistä.',
+                                title: 'ArchiTalks Session 1: Pohjoismainen arkkitehtuurikeskustelu yli rajojen',
+                                summary: 'Käynnistimme ensimmäisen ArchiTalks-keskustelutilaisuuden, jossa pohjoismaiset arkkitehdit ja kumppanit keskustelivat arkkitehtuurista, arjesta, muotoiluviennistä ja tulevaisuuden yhteisöistä. Haiyang kokosi puhujakattauksen, moderoi keskustelua ja hahmotteli, miten pohjoismaista arkkitehtuuriajattelua viedään kansainvälisiin kaupunki- ja yrityshankkeisiin.',
                                 outcome: 'Tulos: Loi jatkuvan foorumin, joka yhdistää pohjoismaisen arkkitehtuuriosaamisen kansainvälisiin kumppaneihin ja yrityksiin.'
                             },
                             {
@@ -2429,7 +2407,7 @@
                                 illustrationKey: 'nanjing-center',
                                 location: 'Nanjing, Jiangsu, Kiina',
                                 title: 'Nanjingin kiinalais-suomalainen kulttuurivaihtokeskus (Tengbom Eriksson)',
-                                summary: 'Koordinoimme kansainvälistä arkkitehtuuriprojektia ja rajat ylittävää viestintää Nanjingin kiinalais-suomalaisen kulttuurivaihtokeskuksen kilpailuehdotuksessa.',
+                                summary: 'Koordinoimme kansainvälistä arkkitehtuuriprojektia ja rajat ylittävää viestintää Nanjingin kiinalais-suomalaisen kulttuurivaihtokeskuksen kilpailuehdotuksessa. Haiyang sovitti yhteen suomalaisen arkkitehtuurin suunnitteluideat ja paikallisen kulttuurikontekstin, vastasi kaksikielisestä dokumentaatiosta sekä tuki Helsingin ja Nanjingin sidosryhmien vuoropuhelua.',
                                 outcome: 'Tulos: 3. palkinto kansainvälisessä suunnittelukilpailussa kesällä 2016.'
                             },
                             {
@@ -2438,7 +2416,7 @@
                                 illustrationKey: 'neijiang-water',
                                 location: 'Neijiang, Sichuan, Kiina',
                                 title: 'Suomalainen älyvesiyhteistyö Neijiangissa, Kiinassa',
-                                summary: 'Teimme yhteistyötä maa- ja metsätalousministeriön sekä suomalaisen vesialan innovaatioekosysteemin kanssa suomalaisten älyvesiratkaisujen tuomiseksi Neijiangiin ja puhtaamman vesihuollon edistämiseksi.',
+                                summary: 'Teimme yhteistyötä maa- ja metsätalousministeriön sekä suomalaisen vesialan innovaatioekosysteemin kanssa suomalaisten älyvesiratkaisujen tuomiseksi Neijiangiin ja puhtaamman vesihuollon edistämiseksi. Haiyang yhdisti kotimaakuntansa Sichuanin kunnalliset päättäjät ja vesilaitosinsinöörit suomalaisiin cleantech-asiantuntijoihin muuntaen operatiiviset tarpeet konkreettisiksi pilottikeskusteluiksi.',
                                 outcome: 'Tulos: Vahvisti kahdenvälistä älyvesivuoropuhelua ja käytännön teknistä yhteistyötä Suomen ja Sichuanin välillä.'
                             },
                             {
@@ -2447,7 +2425,7 @@
                                 illustrationKey: 'kunshan-healthcare',
                                 location: 'Kunshan, Jiangsu, Kiina',
                                 title: 'Kunshan Eastern Healthcare Center',
-                                summary: 'Toimme yhteen kansainvälistä arkkitehtuuri- ja suunnitteluosaamista sekä rajat ylittävää hankekoordinointia Kunshan Eastern Healthcare Centerin kehittämisessä.',
+                                summary: 'Toimme yhteen kansainvälistä arkkitehtuuri- ja suunnitteluosaamista sekä rajat ylittävää hankekoordinointia Kunshan Eastern Healthcare Centerin kehittämisessä. Haiyang tuki pohjoismaisten terveydenhuollon suunnitteluasiantuntijoiden ja kiinalaisten projektitiimien yhteistyötä ihmislähtöisen tilasuunnittelun ja paikallisten kliinisten vaatimusten yhteensovittamiseksi.',
                                 outcome: 'Tulos: Edisti kansainvälistä terveysarkkitehtuurin vuoropuhelua ja kahdenvälistä projektikoordinointia.'
                             },
                             {
@@ -2456,7 +2434,7 @@
                                 illustrationKey: 'nanjing-qinhuai-conference',
                                 location: 'Qinhuain kaupunginosa, Nanjing, Kiina',
                                 title: 'Nanjingin Qinhuain kaupunginosan suomalais-kiinalainen yhteistyöfoorumi',
-                                summary: 'Edistimme kaupunkikehityksen, arkkitehtuurin ja liiketoiminnan vuoropuhelua Nanjingin Qinhuain kaupunginosassa yhdistäen suomalaista asiantuntemusta paikallisiin hankkeisiin.',
+                                summary: 'Edistimme kaupunkikehityksen, arkkitehtuurin ja liiketoiminnan vuoropuhelua Nanjingin Qinhuain kaupunginosassa yhdistäen suomalaista asiantuntemusta paikallisiin hankkeisiin. Haiyang järjesti paikan päällä tapahtuneita keskusteluja ja yhdisti pohjoismaisen suunnittelu- ja kestävän kehityksen osaamisen alueen uudistamistavoitteisiin.',
                                 outcome: 'Tulos: Rakensi suoria kontakteja suomalaisten asiantuntijoiden ja Qinhuain toimijoiden välille.'
                             },
                             {
@@ -2465,7 +2443,7 @@
                                 illustrationKey: 'china-finland-committee',
                                 location: 'Suomi & Kiina',
                                 title: 'Suomen ja Kiinan innovatiivisen liiketoimintayhteistyön komitea',
-                                summary: 'Edistimme kahdenvälistä innovaatio- ja yritysyhteistyötä yhdistäen suomalaisia yrityksiä, instituutioita ja ekosysteemitoimijoita kiinalaisiin kumppaneihin.',
+                                summary: 'Edistimme kahdenvälistä innovaatio- ja yritysyhteistyötä yhdistäen suomalaisia yrityksiä, instituutioita ja ekosysteemitoimijoita kiinalaisiin kumppaneihin. Haiyang valmisteli johdon taustamateriaaleja, koordinoi delegaatiokeskusteluja ja kartoitti yhteisiä vahvuuksia suomalaisen cleantechin, digitalisaation ja kiinalaisten teollisten sovellusten välillä.',
                                 outcome: 'Tulos: Vahvisti korkean tason kahdenvälistä vuoropuhelua ja käytännön innovaatioyhteistyön polkuja.'
                             },
                             {
@@ -2474,7 +2452,7 @@
                                 illustrationKey: 'pe-international-talent-cover',
                                 location: 'Kiina & Suomi',
                                 title: 'Patrick Eriksson haastateltavana ja kiinalaisen International Talent -lehden kannessa',
-                                summary: 'Patrick Eriksson haastateltiin ja nostettiin kiinalaisen International Talent -lehden kanteen tunnustuksena pitkäjänteisestä työstä suomalaisen arkkitehtuurin ja muotoilun viennissä Kiinaan, jota tuettiin ja koordinoitiin Haiyangin myötävaikutuksella.',
+                                summary: 'Patrick Eriksson haastateltiin ja nostettiin kiinalaisen International Talent -lehden kanteen tunnustuksena pitkäjänteisestä työstä suomalaisen arkkitehtuurin ja muotoilun viennissä Kiinaan, jota tuettiin ja koordinoitiin Haiyangin myötävaikutuksella. Haiyang koordinoi mediayhteistyötä, taustoitti toimiston keskeisiä suomalais-kiinalaisia hankkeita ja auttoi sanoittamaan pohjoismaisen muotoilufilosofian kiinalaiselle lukijakunnalle.',
                                 outcome: 'Tulos: Näkyvyyttä suomalaisen muotoiluviennin ja kahdenvälisen yhteistyön merkitykselle kiinalaisessa mediassa.'
                             },
                             {
@@ -2483,7 +2461,7 @@
                                 illustrationKey: 'olympic-2022',
                                 location: 'Zhangjiakou, Hebei, Kiina',
                                 title: 'Pekingin 2022 talviolympialaisten olympiakylän suunnittelukilpailu (Zhangjiakou)',
-                                summary: 'Koordinoimme kansainvälistä konsortioyhteistyötä ja talviurheiluarkkitehtuurin esittelyä Pekingin 2022 talviolympialaisten Zhangjiakoun olympiakylän kilpailussa suomalaisen talviosaamisen pohjalta.',
+                                summary: 'Koordinoimme kansainvälistä konsortioyhteistyötä ja talviurheiluarkkitehtuurin esittelyä Pekingin 2022 talviolympialaisten Zhangjiakoun olympiakylän kilpailussa suomalaisen talviosaamisen pohjalta. Haiyang työskenteli tiiviisti suomalaisten arkkitehtien ja konsortiokumppaneiden kanssa kilpailutarinan jäsentämiseksi ja pohjoismaisen talvikestävyyden viestimiseksi.',
                                 outcome: 'Tulos: Esitteli suomalaista talviurheiluarkkitehtuurin osaamista kansainvälisellä olympianäyttämöllä.'
                             },
                             {
@@ -2492,7 +2470,7 @@
                                 illustrationKey: 'chinese-embassy-reception',
                                 location: 'Helsinki, Suomi',
                                 title: 'Kiinan suurlähetystön diplomaatti- ja yritysvaihto Helsingissä',
-                                summary: 'Osallistuimme diplomaatti- ja yritysvaihtotapahtumiin Helsingissä tukien avointa vuoropuhelua ja kahdenvälistä yhteistyötä Suomen ja Kiinan välillä.',
+                                summary: 'Osallistuimme diplomaatti- ja yritysvaihtotapahtumiin Helsingissä tukien avointa vuoropuhelua ja kahdenvälistä yhteistyötä Suomen ja Kiinan välillä. Molempien maiden syvään tuntemukseen nojaten Haiyang toi keskusteluihin näkökulmia kaupan, koulutuksen ja muotoilun yhteistyöstä, joka vahvistaa luottamukseen perustuvia siteitä.',
                                 outcome: 'Tulos: Vahvisti institutionaalisia suhteita ja jatkuvaa liiketoimintavuoropuhelua Suomessa.'
                             },
                             {
@@ -2501,7 +2479,7 @@
                                 illustrationKey: 'neijiang-delegation-fwf',
                                 location: 'Helsinki & Espoo, Suomi',
                                 title: 'Neijiangin kaupungin delegaation vierailu Finnish Water Forumissa (FWF)',
-                                summary: 'Isännöimme ja koordinoimme Neijiangin kaupungin virallisen delegaation vierailun Finnish Water Forumiin ja suomalaisiin cleantech-organisaatioihin.',
+                                summary: 'Isännöimme ja koordinoimme Neijiangin kaupungin virallisen delegaation vierailun Finnish Water Forumiin ja suomalaisiin cleantech-organisaatioihin, edistäen työpajoja älykkäistä vesijärjestelmistä, kiertotaloudesta ja teollisesta digitalisaatiosta. Haiyang suunnitteli vierailuohjelman, seurasi kaupungin johtoa Helsingissä ja Espoossa sekä tulkkasi tekniset keskustelut suomalaisten vesiasiantuntijoiden kanssa.',
                                 outcome: 'Tulos: Syvensi Sichuanin maakunnan ja Suomen vesiteknologiaekosysteemin kumppanuutta.'
                             }
                         ]
@@ -2597,15 +2575,15 @@
                             focusAnchor: 'focus-2',
                             num: 2,
                             code: '02',
-                            title: '北欧建筑输出与 ArchiTalk 建筑设计论坛',
-                            plainTitle: '北欧建筑输出与 ArchiTalk 建筑设计论坛',
-                            cardSummary: '依托广泛的北欧建筑师网络，开展国际设计输出、国际设计竞赛、建筑学术会议及标志性 ArchiTalk 建筑设计论坛。',
-                            heroLead: '依托广泛的北欧建筑师与城市规划专家网络，通过国际设计输出、设计竞赛、学术会议与 ArchiTalk 建筑设计论坛连接国际项目。',
-                            description: '依托庞大的北欧建筑师网络，我们的服务涵盖国际建筑与城市设计输出、受邀及公开国际设计竞赛、建筑学术会议，以及我们的标志性论坛“ArchiTalk 建筑设计论坛”，由合作设计师登台分享关于设计、生活与社会未来的深度思考。',
+                            title: '北欧建筑输出与 ArchiTalks 建筑设计论坛',
+                            plainTitle: '北欧建筑输出与 ArchiTalks 建筑设计论坛',
+                            cardSummary: '依托广泛的北欧建筑师网络，开展国际设计输出、国际设计竞赛、建筑学术会议及标志性 ArchiTalks 建筑设计论坛。',
+                            heroLead: '依托广泛的北欧建筑师与城市规划专家网络，通过国际设计输出、设计竞赛、学术会议与 ArchiTalks 建筑设计论坛连接国际项目。',
+                            description: '依托庞大的北欧建筑师网络，我们的服务涵盖国际建筑与城市设计输出、受邀及公开国际设计竞赛、建筑学术会议，以及我们的标志性论坛“ArchiTalks 建筑设计论坛”，由合作设计师登台分享关于设计、生活与社会未来的深度思考。',
                             scope: [
                                 '国际建筑与城市设计输出、设计联合体协调以及受邀或公开国际设计竞赛',
                                 '建筑学术会议、主题设计展览与双边设计对话活动',
-                                '“ArchiTalk 建筑设计论坛”：由北欧合作设计师主讲设计、生活与未来社会的标志性舞台'
+                                '“ArchiTalks 建筑设计论坛”：由北欧合作设计师主讲设计、生活与未来社会的标志性舞台'
                             ]
                         },
                         {
@@ -2667,10 +2645,26 @@
                         emptyState: '暂无已发布的文章。',
                         posts: [
                             {
+                                id: 'beijing-to-helsinki-geopolitics-and-new-pathways',
+                                date: '2026年12月',
+                                category: '地缘政治与跨境战略',
+                                readTime: '阅读约 7 分钟',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/cz_flight_787.jpg',
+                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/cz_flight_787.jpg?raw=true',
+                                title: '地缘政治的影响极其深远：结束充实行程自北京飞往赫尔辛基途中的思考',
+                                body: [
+                                    '结束了一次收获颇丰的行程，搭乘中国南方航空的航班从北京飞往赫尔辛基途中，俯瞰窗外不断变换的天空，一个现实变得格外清晰：地缘政治的影响极其深远。当一个人长期从事跨境工作时，国际局势从来不是晨间新闻里遥远的文字，它会直接影响航线走向、旅途时长、成本结构、合作伙伴心态，以及欧亚之间日常商务推进的节奏。',
+                                    '回望过去许多年，我往返于芬兰与中国之间时非常频繁地乘坐芬兰航空（Finnair）。在很长一段时间里，芬航的亚洲航线都是极具代表性的核心支柱，甚至常被称为“现金牛”，其核心优势在于依托赫尔辛基的地理位置，提供连接欧洲与亚洲的“最短航线”。然而，由于众所周知的原因，芬航无法飞越俄罗斯领空，或必须绕行更偏北、接近世界顶端的航线前往亚洲目的地，这不仅大幅拉低了相关航线的收入与经济性，更在很大程度上削弱了它原本“连接亚欧最短航线”这一核心差异化优势。',
+                                    '这种冲击无疑是巨大的，但我依然有理由相信，地缘政治局势终将逐步缓和。经贸往来、技术创新、教育交流、人员流动与沟通连接，始终有着现实而持久的内生需求。随着时间推移，围绕跨境联结、业务拓展、坦诚沟通与顺畅出行的整体氛围，终究会再次向好。',
+                                    '身处万米高空，也让人不禁顺便感慨，自2007年我来到芬兰以来，我们的世界发生了多么深刻的变化。无论是整体外部氛围、市场商业潜力，还是实际落地中的运营障碍，都在这些年中经历了显著演进：一方面，新的产业与技术带来了广阔空间；另一方面，外部环境变化、信任建立成本与执行中的现实阻力也比过去更为复杂。',
+                                    '但正因如此，面对当下的起伏与挑战，关键不在于抱怨或止步。只要我们真正看清眼前的症结与现实难题，并保持信心去探索新方案、合理调配资源、发掘新机遇，我们就一定能够开辟出新的路径，同时也在一定程度上为当下世界的复苏与重连贡献一份务实的力量。'
+                                ]
+                            },
+                            {
                                 id: 'leadership-global-vision-president-alexander-stubb',
                                 date: '2026年12月',
                                 category: '领导力与全球视野',
-                                readTime: '阅读约 7 分钟',
+                                readTime: '阅读约 8 分钟',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/haiyang_met_stubb.jpg',
                                 fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/haiyang_met_stubb.jpg?raw=true',
                                 title: '关于领导力、全球视野以及与芬兰总统亚历山大·斯图布三次会面的思考',
@@ -2678,6 +2672,7 @@
                                     '近十年前，在往返芬兰与中国出差的航班上，我开始在芬兰航空机上杂志《Blue Wings》中阅读亚历山大·斯图布（Alexander Stubb）撰写的领导力专栏。在亚欧大陆上空的航程中，他对国际领导力、自律精神与全球事务的深度思考，与我正在一线推进的跨境合作产生强烈共鸣；他卓越的战略视野、多语言驾驭能力以及独特的个人风范令我印象深刻、深受启发。',
                                     '这些年来，我有幸在三个不同的场合与他面对面交流，包括新闻发布会、新书签售会以及他的总统竞选活动。每一次近距离接触，都让我对他的真诚务实、敏锐严谨的分析洞察，以及兼具沉稳乐观、亲和力与从容气度的沟通风范有了更深的体会。',
                                     '他作为政治家的风范中最打动我的，是他跨越国界凝聚共识的自然力量。凭借出色的多语言能力和对国际事务的深厚积淀，他展现出真正的现代领导力并非依靠喧嚣或对立，而是建立在耐心倾听、清晰表达，以及在复杂变局中依然保持开放、前瞻的全球视野之上。',
+                                    '在当今的世界格局下，我也深切感受到，像芬兰这样的国家需要斯图布这样的领导人——不仅要做好治理与领导，更要主动“营销芬兰”，向世界展现芬兰的存在、影响力与价值：作为一个国土面积虽小却蕴藏着丰富优势、理念与务实专长的国家，芬兰有许多值得世界借鉴与受益的地方。',
                                     '将他视为个人榜样，也深刻影响着我自身的持续成长与自我要求。他的言行不断提醒我在日常工作与生活中坚守自律、保持终身学习的好奇心、锤炼跨语言清晰沟通的能力，并在压力之下保持沉着定力，因为真正的公信力源于日复一日的扎实准备与对每一位交流对象的真诚尊重。',
                                     '同样重要的是，这份启发也直接融入了合一北欧咨询事务所（HY Nordics Consulting）的运营理念与商业实践之中。在日常工作中，我始终致力于成为真正的全球商业赋能者，以多语言沟通能力、脚踏实地的行动力与清晰的长期战略视野，在芬兰、欧洲与亚洲之间搭建连接不同文化、市场与思维方式的真实桥梁。通过持续关注地缘政治演变与欧亚未来关系，我们助力合作伙伴将跨文化理解转化为持久而共赢的商业增长。'
                                 ]
@@ -2685,6 +2680,7 @@
                             {
                                 id: 'ai-agent-elderly-home-care-finland',
                                 date: '2026年12月',
+                                category: 'AI与居家养老',
                                 readTime: '阅读约 8 分钟',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/elderly_care.jpg',
                                 fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/elderly_care.jpg?raw=true',
@@ -2724,11 +2720,11 @@
                                 readTime: '阅读约 7 分钟',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/ArchiTalk_session_1.jpg',
                                 fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/tengbom_eriksson_nanjing_sino_finnish_center.avif',
-                                title: '为何创办 ArchiTalk 建筑设计论坛：让北欧建筑对话走向持久跨界合作',
+                                title: '为何创办 ArchiTalks 建筑设计论坛：让北欧建筑对话走向持久跨界合作',
                                 body: [
                                     '在北欧，建筑与城市设计长期受到自然光影、木石工艺、人性化尺度以及对公共生活与自然环境的尊重所塑造。当建筑师与城市规划者探讨黄昏时分街区的氛围，或公共空间如何自然凝聚日常人群时，交流便超越了面积数字与效果图，走向真实的生活方式与社会未来。',
-                                    '多年来，在参与跨境建筑竞赛与城市项目的过程中，我深刻体会到为设计师打造一个真诚、开放交流舞台的价值，去探讨设计、生活与社会未来。这正是我创办 ArchiTalk 建筑设计论坛的初衷，我也期待随着越来越多建筑师加入我们的论坛，将其推向更高的高度。',
-                                    '在 ArchiTalk 建筑设计论坛中，我们不仅谈论设计本身，更探讨设计周围的一切，并以此传播设计的卓越光芒、赋能并培训企业理解设计如何影响和融入其产品、搭建连接国际设计机构的桥梁，以及推动芬兰设计走向海外输出。',
+                                    '多年来，在参与跨境建筑竞赛与城市项目的过程中，我深刻体会到为设计师打造一个真诚、开放交流舞台的价值，去探讨设计、生活与社会未来。这正是我创办 ArchiTalks 建筑设计论坛的初衷，我也期待随着越来越多建筑师加入我们的论坛，将其推向更高的高度。',
+                                    '在 ArchiTalks 建筑设计论坛中，我们不仅谈论设计本身，更探讨设计周围的一切，并以此传播设计的卓越光芒、赋能并培训企业理解设计如何影响和融入其产品、搭建连接国际设计机构的桥梁，以及推动芬兰设计走向海外输出。',
                                     '在合一北欧咨询事务所，建筑与设计始终与跨境商业、以人为本的体验紧密相连，助力北欧设计力量与国际伙伴在深度理解与互信中共同推进长远项目。'
                                 ]
                             },
@@ -2750,6 +2746,7 @@
                             {
                                 id: 'neijiang-smart-water-intention-executed-right',
                                 date: '2026年12月',
+                                category: '智慧水务与落地执行',
                                 readTime: '阅读约 7 分钟',
                                 image: 'https://github.com/frankhu130/hynordics/blob/main/neijiang_fwf_newspaper_2.jpg',
                                 fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/neijiang_fwf_newspaper_2.jpg',
@@ -2783,12 +2780,13 @@
                             {
                                 id: 'grounded-enterprise-marketing-never-walk-in-the-air',
                                 date: '2026年12月',
+                                category: '全球产品营销与落地',
                                 readTime: '阅读约 7 分钟',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/kone_welcome_card.JPG',
                                 fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/kunshan_eastern_healthcare_center.jpg',
                                 title: '该出彩时绝不逊色，但永远脚踏实地：全球产品营销带给我的启示',
                                 body: [
-                                    '当人们听说你曾在一家大型跨国企业的全球市场部工作时，脑海里浮现的往往是光鲜亮丽的品牌大片、宏大的发布会舞台，以及各种听起来高深却离日常客户颇为遥远的时髦词汇。在埃斯波通力集团（KONE）工作期间，我们也确实开展过不少高规格的产品发布，以及跨越不同区域与国家的多渠道营销战役。不过，我深切体会到外界，甚至有时包括内部同事，很容易把全球市场工作等同于包装概念与追求视觉炫目。',
+                                    '当人们听说你曾在一家大型跨国企业的全球市场部工作时，脑海里浮现的往往是光鲜亮丽的品牌大片、宏大的发布会舞台，以及各种听起来高深却离日常客户颇为遥远的时髦词汇。在通力集团（KONE）工作期间，我们也确实开展过不少高规格的产品发布，以及跨越不同区域与国家的多渠道营销战役。不过，我深切体会到外界，甚至有时包括内部同事，很容易把全球市场工作等同于包装概念与追求视觉炫目。',
                                     '然而，我内心始终笃信一条截然相反的道理：你离客户与一线销售团队越近，就越应该清楚他们真正想了解什么、阅读什么、触摸什么以及亲身体验什么。有时候，那些看似不那么花哨的任务，反而能为终端客户带来最实际、最持久、最看得见的价值。',
                                     '除了高规格的产品发布与跨区域、跨国家的多渠道营销活动之外，我工作中的一项核心职责是管理营销资料组合，包括在每一个发布周期中完成产品手册、选型指南与技术参数表等基础而关键的更新。更新全球市场资料只是起点，确保信息准确、清晰且贴合本地需求，让这些资料传递扎实的价值，并看到客户真正依据这些内容做出购买决策，才是我眼中真正的成功。',
                                     '除了纸质与数字手册之外，我还管理能够实物展示材质的材料样板（Material Samples），包括真实的不锈钢拉丝工艺、饰面质感、层压板与表面纹理。在如今这个日益数字化的世界里，我认为实体材料样板对于建筑师、开发商与客户真正理解自己所购买的产品更加不可或缺、更加关键，也能帮助销售团队更有底气地成交。归根结底，客户从制造型企业购买的是实实在在的建筑实体产品，亲手触摸真实材质所建立的信任感，是任何屏幕效果图都无法完全替代的。',
@@ -2799,6 +2797,7 @@
                             {
                                 id: 'ai-era-consulting-cloud-innovation-base',
                                 date: '2026年12月',
+                                category: 'AI与咨询实践',
                                 readTime: '阅读约 6 分钟',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/China_cloud_computing_innovation_base.JPG',
                                 fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/China_Finland_innovative_committee.avif',
@@ -2815,7 +2814,8 @@
                             {
                                 id: 'sisu-vs-guanxi',
                                 date: '2026年12月',
-                                readTime: '6 min read',
+                                category: '跨文化洞见',
+                                readTime: '阅读约 6 分钟',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/shijiazhuang_conference.jpg',
                                 fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/pe_hebei_friendship_prize.JPG',
                                 title: '坚韧（Sisu）与关系（Guanxi）：当芬兰式务实精神遇见东方人情温度',
@@ -2853,7 +2853,7 @@
                                 illustrationKey: 'hebei-award',
                                 location: '中国河北省',
                                 title: '河北省政府外国专家荣誉奖（燕山友谊奖）',
-                                summary: '因长期致力于推动河北省国际建筑工程设计及冰雪运动基础设施合作而获颁省级外国专家荣誉表彰，彰显对跨境互信与专业卓越的长期投入。',
+                                summary: '因长期致力于推动河北省国际建筑工程设计及冰雪运动基础设施合作而获颁省级外国专家荣誉表彰，彰显对跨境互信与专业卓越的长期投入。在多年合作中，海洋紧密协同芬兰设计团队、河北省相关部门与本地合作伙伴，统筹技术标准对接、高层沟通与项目落地执行。',
                                 outcome: '成果：获得省级权威荣誉认可，表彰推动北欧与河北双边合作的重要贡献。'
                             },
                             {
@@ -2861,8 +2861,8 @@
                                 tag: '1, 2',
                                 illustrationKey: 'architalk-session-1',
                                 location: '北欧与国际舞台',
-                                title: 'ArchiTalk 建筑设计论坛第一期：跨越国界的北欧建筑对话',
-                                summary: '发起并举办首期 ArchiTalk 建筑设计论坛，汇聚北欧建筑师与合作伙伴，围绕建筑设计、日常生活、设计输出以及建筑如何塑造未来社会展开探讨。',
+                                title: 'ArchiTalks 建筑设计论坛第一期：跨越国界的北欧建筑对话',
+                                summary: '发起并举办首期 ArchiTalks 建筑设计论坛，汇聚北欧建筑师与合作伙伴，围绕建筑设计、日常生活、设计输出以及建筑如何塑造未来社会展开探讨。海洋负责嘉宾策划与主题引导，推动北欧建筑设计理念更清晰地走向国际城市与商业合作舞台。',
                                 outcome: '成果：搭建起连接北欧建筑设计师、国际机构与企业客户的常态化交流平台。'
                             },
                             {
@@ -2871,7 +2871,7 @@
                                 illustrationKey: 'nanjing-center',
                                 location: '中国江苏省南京市',
                                 title: '南京中芬文化交流中心国际设计竞赛（Tengbom Eriksson）',
-                                summary: '协调南京中芬文化交流中心设计竞赛方案的国际项目沟通与跨文化协作，将北欧建筑营造理念融入文化交流空间设计。',
+                                summary: '协调南京中芬文化交流中心设计竞赛方案的国际项目沟通与跨文化协作，将北欧建筑营造理念融入文化交流空间设计。海洋将芬兰建筑设计理念与南京本地文化语境深度结合，统筹双语技术文件准备，并促成赫尔辛基与南京双方团队的高效协同。',
                                 outcome: '成果：荣获2016年夏季国际设计竞赛三等奖。'
                             },
                             {
@@ -2880,7 +2880,7 @@
                                 illustrationKey: 'neijiang-water',
                                 location: '中国四川省内江市',
                                 title: '芬兰智慧水务走进四川内江',
-                                summary: '携手芬兰农林部（Ministry of Agriculture and Forestry of Finland）及芬兰水务创新生态系统，将芬兰智慧水务解决方案引入内江，助力提升水务治理水平与资源利用效率。',
+                                summary: '携手芬兰农林部（Ministry of Agriculture and Forestry of Finland）及芬兰水务创新生态系统，将芬兰智慧水务解决方案引入内江，助力提升水务治理水平与资源利用效率。海洋将家乡四川省内江市的市政决策者与水务工程师和芬兰清洁技术专家精准对接，把一线治理需求转化为务实的试点合作。',
                                 outcome: '成果：深化了芬兰与四川之间在智慧水务领域的技术交流与务实合作。'
                             },
                             {
@@ -2889,7 +2889,7 @@
                                 illustrationKey: 'kunshan-healthcare',
                                 location: '中国江苏省昆山市',
                                 title: '昆山东部医疗中心跨境建筑与合作支持',
-                                summary: '围绕昆山东部医疗中心开展跨境建筑规划与国际合作协调，融合以人为本的空间理念与现代医疗设施标准。',
+                                summary: '围绕昆山东部医疗中心开展跨境建筑规划与国际合作协调，融合以人为本的空间理念与现代医疗设施标准。海洋在北欧医疗建筑设计专家与中国项目团队之间搭建沟通桥梁，推动以患者体验为核心的空间流线设计与本地临床运营需求有机融合。',
                                 outcome: '成果：推动了中欧医疗建筑设计经验交流与跨国项目协同推进。'
                             },
                             {
@@ -2898,7 +2898,7 @@
                                 illustrationKey: 'nanjing-qinhuai-conference',
                                 location: '中国江苏省南京市秦淮区',
                                 title: '南京秦淮区中芬城市与产业合作交流',
-                                summary: '在南京秦淮区推进城市更新、建筑设计与商业合作交流，将芬兰专业经验与地方发展及文化传承需求相衔接。',
+                                summary: '在南京秦淮区推进城市更新、建筑设计与商业合作交流，将芬兰专业经验与地方发展及文化传承需求相衔接。海洋统筹实地交流与专题对接，将北欧可持续设计与城市营造能力精准匹配至秦淮区的片区更新规划之中。',
                                 outcome: '成果：促成了芬兰专业机构与秦淮区相关部门及企业的直接对接。'
                             },
                             {
@@ -2907,7 +2907,7 @@
                                 illustrationKey: 'china-finland-committee',
                                 location: '芬兰与中国',
                                 title: '中芬创新企业合作委员会相关活动',
-                                summary: '参与并支持连接芬兰企业、研究与创新机构及中国合作伙伴的双边交流活动，拓展绿色与智能领域合作渠道。',
+                                summary: '参与并支持连接芬兰企业、研究与创新机构及中国合作伙伴的双边交流活动，拓展绿色与智能领域合作渠道。海洋协助筹备高层交流议题、协调代表团对话，并梳理芬兰清洁技术、数字化专长与中国产业应用场景之间的互补契合点。',
                                 outcome: '成果：拓展了中芬双边创新对话与务实合作网络。'
                             },
                             {
@@ -2916,7 +2916,7 @@
                                 illustrationKey: 'pe-international-talent-cover',
                                 location: '中国与芬兰',
                                 title: 'Patrick Eriksson 受访并登上中国杂志《国际人才交流》封面',
-                                summary: 'Patrick Eriksson 接受中国杂志《国际人才交流》专访并登上封面，表彰其多年来在推动芬兰设计与建筑走向中国市场方面取得的突出成果，相关工作亦得到了海洋的支持与统筹协调。',
+                                summary: 'Patrick Eriksson 接受中国杂志《国际人才交流》专访并登上封面，表彰其多年来在推动芬兰设计与建筑走向中国市场方面取得的突出成果，相关工作亦得到了海洋的支持与统筹协调。海洋统筹协调了此次媒体专访，系统梳理中芬代表性合作项目，向广大中国读者深入诠释北欧设计理念。',
                                 outcome: '成果：在中文媒体平台进一步展现芬兰设计输出与中芬跨文化合作的长期影响力。'
                             },
                             {
@@ -2925,7 +2925,7 @@
                                 illustrationKey: 'olympic-2022',
                                 location: '中国河北省张家口市',
                                 title: '北京2022年冬奥会张家口奥运村国际设计竞赛',
-                                summary: '结合芬兰寒地气候与冰雪场馆经验，协助推进北京2022年冬奥会张家口奥运村国际设计竞赛的联合体协调与方案呈现。',
+                                summary: '结合芬兰寒地气候与冰雪场馆经验，协助推进北京2022年冬奥会张家口奥运村国际设计竞赛的联合体协调与方案呈现。海洋与芬兰建筑师及联合体伙伴紧密配合，梳理竞赛核心叙事、统筹跨境成果交付，并充分展现北欧寒地建筑的耐久性与人性化设计。',
                                 outcome: '成果：在国际冬奥舞台上展现了芬兰冰雪运动与寒地建筑专长。'
                             },
                             {
@@ -2934,7 +2934,7 @@
                                 illustrationKey: 'chinese-embassy-reception',
                                 location: '芬兰赫尔辛基',
                                 title: '中国驻芬兰大使馆商务与人文交流活动',
-                                summary: '在赫尔辛基参与大使馆相关交流活动，支持中芬之间建设性的沟通、相互理解与务实合作。',
+                                summary: '在赫尔辛基参与大使馆相关交流活动，支持中芬之间建设性的沟通、相互理解与务实合作。依托对中芬两国社会与商业环境的深入了解，海洋围绕经贸往来、高等教育与建筑设计合作分享一线观察，助力增进两国机构与社群之间的互信联结。',
                                 outcome: '成果：巩固了在芬兰的机构交流与双边商务对话基础。'
                             },
                             {
@@ -2943,7 +2943,7 @@
                                 illustrationKey: 'neijiang-delegation-fwf',
                                 location: '芬兰赫尔辛基 & 埃斯波',
                                 title: '内江市代表团访问芬兰水务论坛（FWF）',
-                                summary: '接待并统筹四川省内江市官方代表团访问芬兰水务论坛及芬兰领先清洁技术机构，围绕智慧水务系统、循环经济与工业数字化举办专题研讨。',
+                                summary: '接待并统筹四川省内江市官方代表团访问芬兰水务论坛及芬兰领先清洁技术机构，围绕智慧水务系统、循环经济与工业数字化举办专题研讨。海洋全程策划参访日程，陪同代表团走访赫尔辛基与埃斯波多家水务与环保机构，并主持技术对接交流。',
                                 outcome: '成果：进一步深化四川省与芬兰水务创新生态系统之间的市政与技术合作。'
                             }
                         ]
@@ -2972,6 +2972,7 @@
                         generalOption: '综合跨境战略咨询',
                         formMessage: '我们如何开展合作？',
                         formSubmit: '发送信息',
+                        directCardTitle: '直接联系',
                         validationMissing: '发送前请填写您的姓名、电子邮箱及留言内容。',
                         validationEmail: '请输入有效的电子邮箱地址。',
                         successPrefix: '感谢您，',
@@ -2985,7 +2986,7 @@
             };
 
             // -----------------------------------------------------------------
-            // APPLICATION STATE & ROUTER HELPERS (#home, #pillars, #cases, #about, #blog, #contact)
+            // APPLICATION STATE & ROUTER HELPERS
             // -----------------------------------------------------------------
             const state = {
                 currentLang: 'en',
@@ -3521,7 +3522,7 @@
             }
 
             // -----------------------------------------------------------------
-            // PILLARS VIEW (#pillars) WITH HALF-TRANSPARENT NORTHERN LIGHTS RIBBON OVER SNOWY MOUNTAINS & CALM WATER
+            // PILLARS VIEW (#pillars)
             // -----------------------------------------------------------------
             function renderPillarsView(pack) {
                 return `
@@ -3641,7 +3642,7 @@
             }
 
             // -----------------------------------------------------------------
-            // IMPACT & CASES VIEW (#cases) WITH NORDIC EVERGREEN FOREST BANNER
+            // IMPACT & CASES VIEW (#cases)
             // -----------------------------------------------------------------
             function renderImpactView(pack) {
                 const filtered = pack.impact.cases.filter(c => matchesImpactFilter(c, state.impactFilter));
@@ -3693,19 +3694,6 @@
                     <section style="padding:3.5rem 0; background:var(--white);">
                         <div class="container-wrap" style="display:flex; flex-direction:column; gap:1.35rem;">
                             ${filtered.map(c => {
-                                const bubbleWord = state.currentLang === 'fi'
-                                    ? 'Pilari'
-                                    : (state.currentLang === 'zh' ? '支柱' : 'Pillar');
-                                const pillarBubblesHtml = (c.pillars || [])
-                                    .map(pid => pack.pillars.find(p => p.id === pid))
-                                    .filter(Boolean)
-                                    .map(p => `
-                                        <span style="display:inline-flex; align-items:center; padding:0.28rem 0.78rem; border-radius:999px; background-color:var(--nordic-ice); border:1px solid #C8DCF2; color:var(--brand-cobalt); font-size:0.78rem; font-weight:500; letter-spacing:0.01em;">
-                                            ${esc(bubbleWord)} ${esc(p.num)}
-                                        </span>
-                                    `)
-                                    .join('');
-
                                 return `
                                     <article class="case-card-row">
                                         ${renderCaseIllustrationFrame(c)}
@@ -3713,11 +3701,6 @@
                                             <h2 style="margin:0; font-size:1.25rem; font-weight:500; color:var(--brand-cobalt);">${esc(c.title)}</h2>
                                             <p style="margin:0; font-size:0.95rem; font-weight:300; line-height:1.65; color:var(--nordic-ink);">${esc(c.summary)}</p>
                                             <div style="padding-top:0.55rem; border-top:1px solid var(--nordic-border); font-size:0.88rem; font-weight:400; color:var(--brand-cyan-mid);">${esc(c.outcome)}</div>
-                                            ${pillarBubblesHtml ? `
-                                                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem; margin-top:0.15rem;">
-                                                    ${pillarBubblesHtml}
-                                                </div>
-                                            ` : ''}
                                         </div>
                                     </article>
                                 `;
@@ -3728,30 +3711,13 @@
             }
 
             // -----------------------------------------------------------------
-            // BLOG LIST VIEW (#blog) WITH HALF-TRANSPARENT PEN-ON-NOTEBOOK BANNER
+            // BLOG LIST VIEW (#blog)
             // -----------------------------------------------------------------
-            function renderBlogCardFallbackSvg() {
-                return `
-                    <svg viewBox="0 0 800 500" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display:block;">
-                        <defs>
-                            <linearGradient id="yleCardFallbackGrad" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0%" stop-color="#092B59"/>
-                                <stop offset="55%" stop-color="#0C3B78"/>
-                                <stop offset="100%" stop-color="#2AB5DF"/>
-                            </linearGradient>
-                        </defs>
-                        <rect width="800" height="500" fill="url(#yleCardFallbackGrad)"/>
-                        <circle cx="620" cy="140" r="140" fill="#2AB5DF" opacity="0.18"/>
-                        <path d="M0 360 Q 240 270, 520 330 T 800 280 L800 500 L0 500 Z" fill="#FFFFFF" opacity="0.1"/>
-                    </svg>
-                `;
-            }
-
             function renderBlogView(pack) {
-                const posts = pack.blog.posts || [];
+                const posts = Array.isArray(pack.blog && pack.blog.posts) ? pack.blog.posts : [];
 
                 return `
-                    <section class="track-record-band" style="padding:3.5rem 0;">
+                    <section class="track-record-band">
                         <img
                             class="track-record-photo-layer"
                             src="https://raw.githubusercontent.com/frankhu130/hynordics/main/kantarell.jpg"
@@ -3775,39 +3741,55 @@
                         </div>
                     </section>
 
-                    <section style="padding:3.75rem 0 4.5rem; background:var(--white);">
+                    <section style="padding:3.5rem 0 4.5rem; background:var(--white);">
                         <div class="container-wrap">
                             ${posts.length === 0 ? `
-                                <p style="margin:0; font-size:0.98rem; font-weight:300; color:var(--nordic-muted);">
+                                <div style="padding:3rem 1.5rem; text-align:center; border:1px solid var(--nordic-border); border-radius:1.25rem; background:var(--nordic-surface-soft); color:var(--nordic-muted); font-size:1rem;">
                                     ${esc(pack.blog.emptyState)}
-                                </p>
+                                </div>
                             ` : `
                                 <div class="blog-grid">
-                                    ${posts.map(post => `
-                                        <button
-                                            type="button"
-                                            class="yle-blog-card"
-                                            onclick="openBlogPost('${esc(post.id)}')"
-                                            aria-label="${esc(post.title)}"
-                                        >
-                                            <div class="yle-card-media">
-                                                <img
-                                                    src="${esc(post.image)}"
-                                                    alt="${esc(post.title)}"
-                                                    onerror="handleImgFallback(this, '${esc(post.fallbackImage || '')}');"
-                                                />
-                                                <div style="display:none; width:100%; height:100%;">
-                                                    ${renderBlogCardFallbackSvg()}
+                                    ${posts.map(post => {
+                                        const isStubbPost = post.id === 'leadership-global-vision-president-alexander-stubb';
+                                        const isTwentyYearsPost = post.id === 'twenty-years-in-finland-2007-to-2027';
+                                        const isElderlyCarePost = post.id === 'ai-agent-elderly-home-care-finland';
+                                        const isIntentionPost = post.id === 'neijiang-smart-water-intention-executed-right';
+                                        const isCctv5Post = post.id === 'winter-light-and-unhurried-trust-espoo-helsinki';
+                                        const isArchiTalkPost = post.id === 'architalk-nordic-design-dialogue-beyond-borders';
+                                        const imgPos = isStubbPost
+                                            ? 'center 15%'
+                                            : (isTwentyYearsPost || isCctv5Post || isArchiTalkPost)
+                                                ? 'center 25%'
+                                                : (isElderlyCarePost ? 'center 30%' : (isIntentionPost ? 'center 20%' : 'center'));
+                                        const imgStyle = isIntentionPost
+                                            ? 'object-fit:contain; object-position:center; background:#F1F5F9;'
+                                            : `object-position:${imgPos};`;
+                                        return `
+                                            <button
+                                                type="button"
+                                                class="yle-blog-card"
+                                                onclick="openBlogPost('${esc(post.id)}')"
+                                            >
+                                                <div class="yle-card-media">
+                                                    <img
+                                                        src="${esc(post.image)}"
+                                                        alt="${esc(post.title)}"
+                                                        loading="lazy"
+                                                        style="${imgStyle}"
+                                                        onerror="handleImgFallback(this, '${esc(post.fallbackImage || '')}');"
+                                                    />
+                                                    <div style="display:none; width:100%; height:100%; background:linear-gradient(135deg, #0C3B78 0%, #2AB5DF 100%);"></div>
                                                 </div>
-                                            </div>
-                                            <div class="yle-card-body">
-                                                <h2 class="yle-card-title">${esc(post.title)}</h2>
-                                                <div class="yle-card-meta">
-                                                    <span>${esc(post.date)}</span>
+                                                <div class="yle-card-body">
+                                                    <h2 class="yle-card-title">${esc(post.title)}</h2>
+                                                    <div class="yle-card-meta">
+                                                        ${post.category ? `<span>${esc(post.category)}</span><span aria-hidden="true">·</span>` : ''}
+                                                        <span>${esc(post.readTime)}</span>
+                                                    </div>
                                                 </div>
-                                            </div>
-                                        </button>
-                                    `).join('')}
+                                            </button>
+                                        `;
+                                    }).join('')}
                                 </div>
                             `}
                         </div>
@@ -3816,75 +3798,87 @@
             }
 
             // -----------------------------------------------------------------
-            // DEDICATED SINGLE-POST VIEW (#blog/<postId>)
+            // SINGLE BLOG POST VIEW (#blog/{id})
             // -----------------------------------------------------------------
-            function renderSinglePostView(pack) {
-                const posts = pack.blog.posts || [];
-                const activePost = posts.find(p => p.id === state.activePostId) || posts[0];
+            function renderBlogPostView(pack) {
+                const posts = Array.isArray(pack.blog && pack.blog.posts) ? pack.blog.posts : [];
+                const post = posts.find(p => p.id === state.activePostId) || posts[0];
 
-                if (!activePost) {
+                if (!post) {
                     return renderBlogView(pack);
                 }
 
+                const isStubbPost = post.id === 'leadership-global-vision-president-alexander-stubb';
+                const isTwentyYearsPost = post.id === 'twenty-years-in-finland-2007-to-2027';
+                const isElderlyCarePost = post.id === 'ai-agent-elderly-home-care-finland';
+                const isIntentionPost = post.id === 'neijiang-smart-water-intention-executed-right';
+                const isCctv5Post = post.id === 'winter-light-and-unhurried-trust-espoo-helsinki';
+                const isArchiTalkPost = post.id === 'architalk-nordic-design-dialogue-beyond-borders';
+                const heroPos = isStubbPost
+                    ? 'center 15%'
+                    : (isTwentyYearsPost || isCctv5Post || isArchiTalkPost)
+                        ? 'center 25%'
+                        : (isElderlyCarePost ? 'center 30%' : (isIntentionPost ? 'center 20%' : 'center'));
+                const heroBoxStyle = isIntentionPost ? 'aspect-ratio:auto; max-height:760px; background:#F8FAFC;' : '';
+                const heroImgStyle = isIntentionPost
+                    ? 'width:100%; height:auto; max-height:760px; object-fit:contain; object-position:center; margin:0 auto;'
+                    : `object-position:${heroPos};`;
+
                 return `
-                    <section style="padding:2.75rem 0 4.75rem; background:var(--white);">
+                    <section style="background:var(--white); padding:2.75rem 0 4.5rem;">
                         <div class="container-wrap">
-                            <article class="blog-post-article">
-                                <div style="margin-bottom:1.5rem;">
-                                    <button
-                                        type="button"
-                                        class="filter-chip-btn"
-                                        onclick="closeBlogPost()"
-                                        style="display:inline-flex; align-items:center; gap:0.45rem;"
-                                    >
-                                        <span aria-hidden="true">&lt;-</span>
-                                        <span>${esc(pack.blog.backToAll)}</span>
-                                    </button>
+                            <div class="blog-post-article">
+                                <button
+                                    type="button"
+                                    class="btn-outline-light"
+                                    style="padding:0.55rem 1.15rem; font-size:0.84rem;"
+                                    onclick="closeBlogPost()"
+                                >
+                                    <span aria-hidden="true"><-</span>
+                                    <span>${esc(pack.blog.backToAll)}</span>
+                                </button>
+
+                                <div style="margin-top:1.75rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.55rem; font-size:0.82rem; color:#64748B;">
+                                    ${post.category ? `<span style="font-weight:500; color:var(--brand-cyan-mid);">${esc(post.category)}</span><span aria-hidden="true">·</span>` : ''}
+                                    <span>${esc(post.readTime)}</span>
                                 </div>
 
-                                <h1 style="margin:0; font-size:clamp(1.55rem, 3.1vw, 2.15rem); font-weight:700; line-height:1.25; color:#0F294A;">
-                                    ${esc(activePost.title)}
+                                <h1 style="margin:0.65rem 0 0; font-size:clamp(1.75rem, 3.6vw, 2.55rem); line-height:1.25; font-weight:500; color:var(--brand-cobalt-deep);">
+                                    ${esc(post.title)}
                                 </h1>
 
-                                <div style="margin-top:0.95rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.55rem; font-size:0.88rem; font-weight:400; color:#64748B;">
-                                    <span>${esc(pack.blog.bylinePrefix)} ${esc(pack.founderContact.name)}</span>
-                                    <span aria-hidden="true">·</span>
-                                    <span>${esc(activePost.date)}</span>
-                                    <span aria-hidden="true">·</span>
-                                    <span>${esc(activePost.readTime)}</span>
+                                <div style="margin-top:0.85rem; font-size:0.88rem; color:#64748B;">
+                                    ${esc(pack.blog.bylinePrefix)} <strong style="font-weight:500; color:var(--brand-cobalt);">${esc(pack.founderContact.name)}</strong> · HY Nordics Consulting
                                 </div>
 
-                                <div class="blog-post-hero-img">
+                                <div class="blog-post-hero-img" style="${heroBoxStyle}">
                                     <img
-                                        src="${esc(activePost.image)}"
-                                        alt="${esc(activePost.title)}"
-                                        onerror="handleImgFallback(this, '${esc(activePost.fallbackImage || '')}');"
+                                        src="${esc(post.image)}"
+                                        alt="${esc(post.title)}"
+                                        style="${heroImgStyle}"
+                                        onerror="handleImgFallback(this, '${esc(post.fallbackImage || '')}');"
                                     />
-                                    <div style="display:none; width:100%; height:100%;">
-                                        ${renderBlogCardFallbackSvg()}
+                                    <div style="display:none; width:100%; height:100%; background:linear-gradient(135deg, #0C3B78 0%, #2AB5DF 100%);"></div>
+                                </div>
+                                ${post.credit ? `
+                                    <div style="margin:-1.65rem 0 2rem; font-size:0.78rem; color:#64748B; text-align:right;">
+                                        ${esc(post.credit)}
                                     </div>
+                                ` : ''}
+
+                                <div style="display:flex; flex-direction:column; gap:1.35rem; font-size:1.05rem; font-weight:300; line-height:1.82; color:var(--nordic-ink);">
+                                    ${post.body.map(para => `<p style="margin:0;">${esc(para)}</p>`).join('')}
                                 </div>
 
-                                <div style="display:flex; flex-direction:column; gap:1.3rem; font-size:1.05rem; font-weight:300; line-height:1.85; color:var(--nordic-ink);">
-                                    ${activePost.body.map(paragraph => `<p style="margin:0;">${esc(paragraph)}</p>`).join('')}
-                                    ${activePost.credit ? `
-                                        <p style="margin:0.45rem 0 0; font-size:0.88rem; font-weight:400; color:#64748B;">
-                                            ${esc(activePost.credit)}
-                                        </p>
-                                    ` : ''}
-                                </div>
-
-                                <div style="margin-top:2.75rem; padding-top:1.5rem; border-top:1px solid var(--nordic-border); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+                                <div style="margin-top:3rem; padding-top:1.75rem; border-top:1px solid var(--nordic-border); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
                                     <button
                                         type="button"
-                                        class="filter-chip-btn"
+                                        class="btn-outline-light"
                                         onclick="closeBlogPost()"
-                                        style="display:inline-flex; align-items:center; gap:0.45rem;"
                                     >
-                                        <span aria-hidden="true">&lt;-</span>
+                                        <span aria-hidden="true"><-</span>
                                         <span>${esc(pack.blog.backToAll)}</span>
                                     </button>
-
                                     <button
                                         type="button"
                                         class="btn-primary-navy"
@@ -3894,93 +3888,36 @@
                                         <span aria-hidden="true">-></span>
                                     </button>
                                 </div>
-                            </article>
+                            </div>
                         </div>
                     </section>
                 `;
             }
 
             // -----------------------------------------------------------------
-            // INLINE SVG WINTER LAPLAND SNOW-COVERED TREES (TYKKY) FALLBACK
-            // -----------------------------------------------------------------
-            function renderWinterLaplandBackdropSvg() {
-                return `
-                    <svg class="track-record-photo-layer" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="opacity:0.5;">
-                        <defs>
-                            <linearGradient id="laplandWinterSky" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#8FA6C4"/>
-                                <stop offset="48%" stop-color="#C8D6E8"/>
-                                <stop offset="100%" stop-color="#E6EEF7"/>
-                            </linearGradient>
-                            <linearGradient id="laplandFrozenLake" x1="0" y1="0" x2="1" y2="0">
-                                <stop offset="0%" stop-color="#D7E5F4" stop-opacity="0.85"/>
-                                <stop offset="50%" stop-color="#EEF5FC" stop-opacity="0.9"/>
-                                <stop offset="100%" stop-color="#D2E1F2" stop-opacity="0.85"/>
-                            </linearGradient>
-                        </defs>
-                        <rect width="1440" height="520" fill="url(#laplandWinterSky)"/>
-                        <!-- Distant frozen fells and lake basin -->
-                        <path d="M0 245 Q 360 225, 740 240 T 1440 228 L1440 375 L0 375 Z" fill="#A9BDD6" opacity="0.5"/>
-                        <path d="M120 285 Q 480 265, 860 292 T 1360 272 L1360 365 L120 365 Z" fill="url(#laplandFrozenLake)"/>
-                        <path d="M240 302 Q 460 294, 680 308 T 1140 296" fill="none" stroke="#89A3C2" stroke-width="4" opacity="0.45"/>
-                        <!-- Foreground snow-laden Lapland tykky spruce silhouettes -->
-                        <g fill="#F8FBFF" stroke="#B6C8DF" stroke-width="1.2">
-                            <path d="M35 520 L42 405 Q 52 385 62 405 L70 520 Z"/>
-                            <path d="M82 520 L92 380 Q 105 355 118 380 L128 520 Z"/>
-                            <path d="M142 520 L150 412 Q 160 392 170 412 L178 520 Z"/>
-                            <path d="M195 520 L206 368 Q 220 340 234 368 L246 520 Z"/>
-                            <path d="M262 520 L271 398 Q 282 378 293 398 L302 520 Z"/>
-                            <path d="M320 520 L332 362 Q 346 335 360 362 L372 520 Z"/>
-                            <path d="M390 520 L398 405 Q 409 385 420 405 L428 520 Z"/>
-                            <path d="M446 520 L458 372 Q 472 346 486 372 L498 520 Z"/>
-                            <path d="M518 520 L526 408 Q 536 388 546 408 L554 520 Z"/>
-                            <path d="M574 520 L586 358 Q 600 330 614 358 L626 520 Z"/>
-                            <path d="M644 520 L653 395 Q 664 374 675 395 L684 520 Z"/>
-                            <path d="M704 520 L716 366 Q 730 338 744 366 L756 520 Z"/>
-                            <path d="M775 520 L784 402 Q 795 382 806 402 L815 520 Z"/>
-                            <path d="M835 520 L847 360 Q 862 332 877 360 L889 520 Z"/>
-                            <path d="M908 520 L917 396 Q 928 376 939 396 L948 520 Z"/>
-                            <path d="M968 520 L980 370 Q 994 344 1008 370 L1020 520 Z"/>
-                            <path d="M1040 520 L1049 406 Q 1060 386 1071 406 L1080 520 Z"/>
-                            <path d="M1098 520 L1110 356 Q 1125 328 1140 356 L1152 520 Z"/>
-                            <path d="M1170 520 L1179 398 Q 1190 378 1201 398 L1210 520 Z"/>
-                            <path d="M1230 520 L1242 368 Q 1256 342 1270 368 L1282 520 Z"/>
-                            <path d="M1302 520 L1311 404 Q 1322 384 1333 404 L1342 520 Z"/>
-                            <path d="M1360 520 L1372 374 Q 1386 348 1400 374 L1412 520 Z"/>
-                        </g>
-                    </svg>
-                `;
-            }
-
-            // -----------------------------------------------------------------
-            // ABOUT VIEW (#about) WITH WINTER LAPLAND SNOW-COVERED TREES (TYKKY) BACKDROP
+            // ABOUT VIEW (#about)
             // -----------------------------------------------------------------
             function renderAboutView(pack) {
                 return `
-                    <section class="track-record-band" style="padding:3.5rem 0; background-color:#FFFFFF;">
+                    <section class="track-record-band">
                         <img
                             class="track-record-photo-layer"
-                            src="https://lighthunterslapland.fi/_astro/riisitunturi-snow-monsters-blue-sky.DudQ9pQ8_Z1G30FH.webp"
+                            src="https://raw.githubusercontent.com/frankhu130/hynordics/main/lapland_tree_snow.jpg"
                             alt=""
                             aria-hidden="true"
-                            style="opacity:0.11; object-fit:cover; object-position:center 28%;"
-                            onerror="this.style.display='none';"
+                            style="opacity:0.46; object-fit:cover; object-position:center;"
+                            onerror="this.onerror=null; this.src='./lapland_tree_snow.jpg';"
                         />
+                        <div class="track-record-frosted-wash" aria-hidden="true" style="background:linear-gradient(90deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.45) 55%, rgba(255, 255, 255, 0.08) 100%);"></div>
 
                         <div class="container-wrap" style="position:relative; z-index:2;">
                             <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
                                 ${esc(pack.about.eyebrow)}
                             </div>
-                            <h1 style="margin:0.5rem 0 0; font-size:clamp(2rem, 4.2vw, 3rem); line-height:1.18; font-weight:400; color:var(--brand-cobalt); max-width:46rem;">
-                                ${esc(
-                                    state.currentLang === 'fi'
-                                        ? 'Pohjoismainen tapa\nja aasialainen viisaus'
-                                        : (state.currentLang === 'zh'
-                                            ? '北欧之道\n东方智慧'
-                                            : 'The Nordic Way\nwith Asian Wisdom')
-                                ).replace(/\n/g, '<br>')}
+                            <h1 style="margin:0.5rem 0 0; font-size:clamp(2rem, 4.2vw, 3rem); font-weight:400; color:var(--brand-cobalt); max-width:46rem;">
+                                ${esc(pack.about.heading)}
                             </h1>
-                            <p style="margin:1rem 0 0; font-size:1.05rem; font-weight:300; line-height:1.7; color:var(--nordic-ink); max-width:46rem;">
+                            <p style="margin:1.1rem 0 0; font-size:1.05rem; font-weight:300; line-height:1.72; color:var(--nordic-ink); max-width:48rem;">
                                 ${esc(pack.about.lead)}
                             </p>
                         </div>
@@ -3988,50 +3925,45 @@
 
                     <section style="padding:3.75rem 0; background:var(--white);">
                         <div class="container-wrap">
-                            <h2 style="margin:0 0 1.4rem; font-size:1.5rem; font-weight:400; color:var(--brand-cobalt);">
+                            <h2 style="margin:0 0 1.35rem; font-size:1.55rem; font-weight:400; color:var(--brand-cobalt);">
                                 ${esc(pack.about.valuesHeading)}
                             </h2>
-                            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:1.25rem; margin-bottom:3.25rem;">
+                            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.25rem;">
                                 ${pack.about.values.map(v => `
-                                    <div style="background:var(--nordic-surface-soft); border:1px solid var(--nordic-border); border-radius:1.15rem; padding:1.5rem;">
-                                        <div style="font-size:1.05rem; font-weight:500; color:var(--brand-cobalt);">${esc(v.title)}</div>
-                                        <p style="margin:0.5rem 0 0; font-size:0.9rem; font-weight:300; color:var(--nordic-ink);">${esc(v.desc)}</p>
+                                    <div style="border:1px solid var(--nordic-border); border-radius:1.15rem; padding:1.65rem; background:var(--nordic-surface-soft);">
+                                        <h3 style="margin:0; font-size:1.1rem; font-weight:500; color:var(--brand-cobalt);">${esc(v.title)}</h3>
+                                        <p style="margin:0.55rem 0 0; font-size:0.93rem; font-weight:300; line-height:1.68; color:var(--nordic-ink);">${esc(v.desc)}</p>
                                     </div>
                                 `).join('')}
                             </div>
 
-                            <div class="founder-grid">
+                            <div class="founder-grid" style="margin-top:3.5rem; padding-top:3rem; border-top:1px solid var(--nordic-border);">
                                 <div>
-                                    <h2 style="margin:0; font-size:1.5rem; font-weight:400; color:var(--brand-cobalt);">
+                                    <h2 style="margin:0; font-size:1.65rem; font-weight:400; color:var(--brand-cobalt);">
                                         ${esc(pack.about.leadershipHeading)}
                                     </h2>
-                                    <div style="margin:0.75rem 0 1rem; font-size:0.98rem; font-weight:300; line-height:1.68; color:var(--nordic-ink);">
-                                        ${pack.about.leadershipBody.split('\n\n').map(para => `<p style="margin:0 0 0.85rem;">${esc(para)}</p>`).join('')}
-                                    </div>
-                                    <div style="margin-top:1.6rem;">
+                                    ${pack.about.leadershipBody.split('\n\n').map((para, idx) => `
+                                        <p style="margin:${idx === 0 ? '1rem' : '0.85rem'} 0 0; font-size:1rem; font-weight:300; line-height:1.75; color:var(--nordic-ink);">
+                                            ${esc(para)}
+                                        </p>
+                                    `).join('')}
+                                    <div style="margin-top:1.75rem;">
                                         <button type="button" class="btn-primary-navy" onclick="navigateTo('contact')">
-                                            <span>${esc(pack.nav.cta)}</span>
+                                            <span>${esc(pack.founderContact.cta)}</span>
                                             <span aria-hidden="true">-></span>
                                         </button>
                                     </div>
                                 </div>
+
                                 <div class="founder-card">
                                     ${renderHaiyangPortrait()}
-                                    <div style="margin-top:1rem; display:flex; align-items:center; justify-content:space-between; gap:0.75rem;">
-                                        <div>
-                                            <div style="font-size:1.2rem; font-weight:500; color:var(--brand-cobalt);">${esc(state.currentLang === 'zh' ? '胡海洋' : pack.founderContact.name)}</div>
-                                            <div style="font-size:0.88rem; font-weight:400; color:var(--brand-cyan-mid);">${esc(pack.founderContact.role)}</div>
+                                    <div style="margin-top:1.1rem;">
+                                        <div style="font-size:1.15rem; font-weight:500; color:var(--brand-cobalt);">${esc(pack.founderContact.name)}</div>
+                                        <div style="font-size:0.86rem; font-weight:400; color:var(--brand-cyan-mid);">${esc(pack.founderContact.role)}</div>
+                                        <div style="margin-top:0.55rem; font-size:0.82rem; color:var(--nordic-muted); display:flex; flex-direction:column; gap:0.2rem;">
+                                            <a href="mailto:haiyang.hu@hynordics.fi" style="color:var(--brand-cobalt); text-decoration:none;">haiyang.hu@hynordics.fi</a>
+                                            <a href="tel:+358440963820" style="color:var(--brand-cobalt); text-decoration:none;">+358 440 963 820</a>
                                         </div>
-                                        <a
-                                            href="https://www.linkedin.com/in/haiyanghu/"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            aria-label="Haiyang Hu on LinkedIn"
-                                            title="LinkedIn"
-                                            style="width:2rem; height:2rem; border-radius:0.45rem; background:var(--brand-cobalt); color:#FFFFFF; display:inline-flex; align-items:center; justify-content:center; font-size:0.85rem; font-weight:700; text-decoration:none; flex-shrink:0;"
-                                        >
-                                            in
-                                        </a>
                                     </div>
                                 </div>
                             </div>
@@ -4044,76 +3976,81 @@
             // CONTACT VIEW (#contact)
             // -----------------------------------------------------------------
             function renderContactView(pack) {
-                const isZh = state.currentLang === 'zh';
-
                 return `
-                    <section style="background:var(--nordic-surface-soft); padding:3.75rem 0;">
-                        <div class="container-wrap">
-                            <div style="max-width:44rem; margin-bottom:2.25rem;">
-                                <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.15em; text-transform:uppercase; color:var(--brand-cyan-mid);">
-                                    ${esc(pack.contact.eyebrow)}
-                                </div>
-                                <h1 style="margin:0.5rem 0 0; font-size:clamp(2rem, 4vw, 2.85rem); font-weight:400; color:var(--brand-cobalt);">
-                                    ${esc(pack.contact.heading)}
-                                </h1>
-                                <p style="margin:0.75rem 0 0; font-size:1rem; font-weight:300; color:var(--nordic-ink);">
-                                    ${esc(pack.contact.subtitle)}
-                                </p>
+                    <section class="track-record-band">
+                        <img
+                            class="track-record-photo-layer"
+                            src="https://raw.githubusercontent.com/frankhu130/hynordics/main/saimaa_lake.jpg"
+                            alt=""
+                            aria-hidden="true"
+                            style="opacity:0.46; object-fit:cover; object-position:center;"
+                            onerror="this.onerror=null; this.src='./saimaa_lake.jpg';"
+                        />
+                        <div class="track-record-frosted-wash" aria-hidden="true" style="background:linear-gradient(90deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.45) 55%, rgba(255, 255, 255, 0.08) 100%);"></div>
+
+                        <div class="container-wrap" style="position:relative; z-index:2;">
+                            <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
+                                ${esc(pack.contact.eyebrow)}
                             </div>
+                            <h1 style="margin:0.5rem 0 0; font-size:clamp(2rem, 4.2vw, 3rem); font-weight:400; color:var(--brand-cobalt); max-width:44rem;">
+                                ${esc(pack.contact.heading)}
+                            </h1>
+                            <p style="margin:1rem 0 0; font-size:1.05rem; font-weight:300; line-height:1.7; color:var(--nordic-ink); max-width:44rem;">
+                                ${esc(pack.contact.subtitle)}
+                            </p>
+                        </div>
+                    </section>
 
-                            <div class="founder-grid" style="align-items:start;">
-                                <form id="inquiryForm" novalidate onsubmit="handleContactSubmit(event)" style="background:var(--white); border:1px solid var(--nordic-border); border-radius:1.35rem; padding:2rem; display:flex; flex-direction:column; gap:1.1rem;">
-                                    <div>
-                                        <label for="contactNameInput" style="display:block; font-size:0.85rem; font-weight:500; color:var(--brand-cobalt); margin-bottom:0.35rem;">
-                                            ${esc(pack.contact.formName)} *
-                                        </label>
-                                        <input id="contactNameInput" type="text" style="width:100%; padding:0.72rem 0.9rem; border-radius:0.65rem; border:1px solid #CBD5E1; color:var(--brand-cobalt); font-size:0.95rem; font-weight:300;"/>
-                                    </div>
-                                    <div>
-                                        <label for="contactEmailInput" style="display:block; font-size:0.85rem; font-weight:500; color:var(--brand-cobalt); margin-bottom:0.35rem;">
-                                            ${esc(pack.contact.formEmail)} *
-                                        </label>
-                                        <input id="contactEmailInput" type="email" style="width:100%; padding:0.72rem 0.9rem; border-radius:0.65rem; border:1px solid #CBD5E1; color:var(--brand-cobalt); font-size:0.95rem; font-weight:300;"/>
-                                    </div>
-                                    <div>
-                                        <label for="contactOrgInput" style="display:block; font-size:0.85rem; font-weight:500; color:var(--brand-cobalt); margin-bottom:0.35rem;">
-                                            ${esc(pack.contact.formOrg)}
-                                        </label>
-                                        <input id="contactOrgInput" type="text" style="width:100%; padding:0.72rem 0.9rem; border-radius:0.65rem; border:1px solid #CBD5E1; color:var(--brand-cobalt); font-size:0.95rem; font-weight:300;"/>
-                                    </div>
-                                    <div>
-                                        <label for="contactPillarSelect" style="display:block; font-size:0.85rem; font-weight:500; color:var(--brand-cobalt); margin-bottom:0.35rem;">
-                                            ${esc(pack.contact.formPillar)}
-                                        </label>
-                                        <select id="contactPillarSelect" style="width:100%; padding:0.72rem 0.9rem; border-radius:0.65rem; border:1px solid #CBD5E1; color:var(--brand-cobalt); font-size:0.95rem; font-weight:300; background:#FFFFFF;">
-                                            ${pack.pillars.map(p => `<option value="${esc(p.id)}">${esc(p.plainTitle)}</option>`).join('')}
-                                            <option value="general">${esc(pack.contact.generalOption)}</option>
-                                        </select>
-                                    </div>
-                                    <div>
-                                        <label for="contactMessageInput" style="display:block; font-size:0.85rem; font-weight:500; color:var(--brand-cobalt); margin-bottom:0.35rem;">
-                                            ${esc(pack.contact.formMessage)} *
-                                        </label>
-                                        <textarea id="contactMessageInput" rows="4" style="width:100%; padding:0.72rem 0.9rem; border-radius:0.65rem; border:1px solid #CBD5E1; color:var(--brand-cobalt); font-size:0.95rem; font-weight:300; resize:vertical;"></textarea>
-                                    </div>
-                                    <button type="submit" class="btn-primary-navy" style="padding:0.85rem 1.5rem; font-size:0.95rem; width:100%;">
-                                        ${esc(pack.contact.formSubmit)}
-                                    </button>
-                                    <div id="contactFormStatus" class="hidden"></div>
-                                </form>
+                    <section style="padding:3.75rem 0; background:var(--white);">
+                        <div class="container-wrap" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:2.5rem; align-items:start;">
+                            <form onsubmit="handleContactSubmit(event)" style="border:1px solid var(--nordic-border); border-radius:1.35rem; padding:2rem; background:var(--white); box-shadow:0 12px 28px -18px rgba(12, 59, 120, 0.12); display:flex; flex-direction:column; gap:1.1rem;">
+                                <div id="contactFormStatus" class="hidden"></div>
 
-                                <div style="display:flex; flex-direction:column; gap:1.25rem;">
-                                    <div class="founder-card" style="max-width:100%;">
-                                        ${renderHaiyangPortrait()}
-                                        <div style="margin-top:1rem;">
-                                            <div style="font-size:1.2rem; font-weight:500; color:var(--brand-cobalt);">${esc(isZh ? '胡海洋' : pack.founderContact.name)}</div>
-                                            <div style="font-size:0.88rem; font-weight:400; color:var(--brand-cyan-mid);">${esc(pack.founderContact.role)}</div>
-                                        </div>
-                                    </div>
+                                <div>
+                                    <label for="contactNameInput" style="display:block; font-size:0.84rem; font-weight:500; color:var(--brand-cobalt); margin-bottom:0.35rem;">${esc(pack.contact.formName)} *</label>
+                                    <input id="contactNameInput" type="text" required style="width:100%; padding:0.72rem 0.9rem; border-radius:0.75rem; border:1px solid #CBD5E1; font-size:0.95rem;">
+                                </div>
 
-                                    <div style="background:var(--white); border:1px solid var(--nordic-border); border-radius:1.25rem; padding:1.35rem 1.65rem; display:flex; flex-direction:column; gap:0.4rem;">
-                                        <a href="mailto:haiyang.hu@hynordics.fi" style="font-size:0.82rem; font-weight:400; color:#64748B; text-decoration:none; word-break:break-all;">haiyang.hu@hynordics.fi</a>
-                                        <a href="tel:+358440963820" style="font-size:0.82rem; font-weight:400; color:#64748B; text-decoration:none;">+358 440 963 820</a>
+                                <div>
+                                    <label for="contactEmailInput" style="display:block; font-size:0.84rem; font-weight:500; color:var(--brand-cobalt); margin-bottom:0.35rem;">${esc(pack.contact.formEmail)} *</label>
+                                    <input id="contactEmailInput" type="email" required style="width:100%; padding:0.72rem 0.9rem; border-radius:0.75rem; border:1px solid #CBD5E1; font-size:0.95rem;">
+                                </div>
+
+                                <div>
+                                    <label for="contactOrgInput" style="display:block; font-size:0.84rem; font-weight:500; color:var(--brand-cobalt); margin-bottom:0.35rem;">${esc(pack.contact.formOrg)}</label>
+                                    <input id="contactOrgInput" type="text" style="width:100%; padding:0.72rem 0.9rem; border-radius:0.75rem; border:1px solid #CBD5E1; font-size:0.95rem;">
+                                </div>
+
+                                <div>
+                                    <label for="contactPillarSelect" style="display:block; font-size:0.84rem; font-weight:500; color:var(--brand-cobalt); margin-bottom:0.35rem;">${esc(pack.contact.formPillar)}</label>
+                                    <select id="contactPillarSelect" style="width:100%; padding:0.72rem 0.9rem; border-radius:0.75rem; border:1px solid #CBD5E1; font-size:0.95rem; background:var(--white);">
+                                        <option value="general">${esc(pack.contact.generalOption)}</option>
+                                        ${pack.pillars.map(p => `<option value="${esc(p.id)}">${esc(p.title)}</option>`).join('')}
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="contactMessageInput" style="display:block; font-size:0.84rem; font-weight:500; color:var(--brand-cobalt); margin-bottom:0.35rem;">${esc(pack.contact.formMessage)} *</label>
+                                    <textarea id="contactMessageInput" rows="4" required style="width:100%; padding:0.72rem 0.9rem; border-radius:0.75rem; border:1px solid #CBD5E1; font-size:0.95rem;"></textarea>
+                                </div>
+
+                                <button type="submit" class="btn-primary-navy" style="padding:0.85rem 1.5rem; margin-top:0.25rem;">
+                                    ${esc(pack.contact.formSubmit)}
+                                </button>
+                            </form>
+
+                            <div class="founder-card" style="max-width:17.5rem; padding:1.15rem;">
+                                <div style="max-width:12.5rem; margin:0 auto;">
+                                    ${renderHaiyangPortrait()}
+                                </div>
+                                <div style="margin-top:0.85rem; display:flex; flex-direction:column; gap:0.25rem;">
+                                    <div style="font-size:0.95rem; font-weight:500; color:var(--brand-cobalt);">${esc(pack.founderContact.name)}</div>
+                                    <div style="font-size:0.78rem; font-weight:400; color:#64748B;">${esc(pack.founderContact.role)}</div>
+                                    <div style="margin-top:0.35rem; font-size:0.78rem; font-weight:400; color:#64748B; display:flex; flex-direction:column; gap:0.2rem;">
+                                        <a href="mailto:haiyang.hu@hynordics.fi" style="color:#64748B; text-decoration:none; word-break:break-all;">haiyang.hu@hynordics.fi</a>
+                                        <a href="tel:+358440963820" style="color:#64748B; text-decoration:none;">+358 440 963 820</a>
+                                        <a href="https://www.hynordics.fi" target="_blank" rel="noopener noreferrer" style="color:#64748B; text-decoration:none;">www.hynordics.fi</a>
+                                        <span style="color:#64748B;">${esc(pack.footer.location)}</span>
                                     </div>
                                 </div>
                             </div>
@@ -4123,56 +4060,37 @@
             }
 
             // -----------------------------------------------------------------
-            // MASTER VIEW DISPATCHER
+            // MASTER VIEW SWITCHER & INITIALIZATION
             // -----------------------------------------------------------------
             function renderView() {
-                const mount = document.getElementById('mainViewRoot');
-                if (!mount) return;
+                const root = document.getElementById('mainViewRoot');
+                if (!root) return;
                 const pack = DATA[state.currentLang] || DATA.en;
 
                 let html = '';
-                switch (state.currentView) {
-                    case 'focus':
-                        html = renderPillarsView(pack);
-                        break;
-                    case 'impact':
-                        html = renderImpactView(pack);
-                        break;
-                    case 'blog':
-                        html = renderBlogView(pack);
-                        break;
-                    case 'post':
-                        html = renderSinglePostView(pack);
-                        break;
-                    case 'about':
-                        html = renderAboutView(pack);
-                        break;
-                    case 'contact':
-                        html = renderContactView(pack);
-                        break;
-                    case 'home':
-                    default:
-                        html = renderHomeView(pack);
-                        break;
+                if (state.currentView === 'focus') {
+                    html = renderPillarsView(pack);
+                } else if (state.currentView === 'impact') {
+                    html = renderImpactView(pack);
+                } else if (state.currentView === 'blog') {
+                    html = renderBlogView(pack);
+                } else if (state.currentView === 'post') {
+                    html = renderBlogPostView(pack);
+                } else if (state.currentView === 'about') {
+                    html = renderAboutView(pack);
+                } else if (state.currentView === 'contact') {
+                    html = renderContactView(pack);
+                } else {
+                    html = renderHomeView(pack);
                 }
 
-                mount.innerHTML = `<div class="view-enter">${html}</div>`;
+                root.innerHTML = `<div class="view-enter">${html}</div>`;
             }
 
-            // -----------------------------------------------------------------
-            // GLOBAL LISTENERS & INITIALIZATION
-            // -----------------------------------------------------------------
             document.addEventListener('click', function (ev) {
                 const langBox = document.getElementById('langDropdownBox');
                 if (langBox && !langBox.contains(ev.target)) {
                     closeAllDropdowns();
-                }
-            });
-
-            document.addEventListener('keydown', function (ev) {
-                if (ev.key === 'Escape') {
-                    closeAllDropdowns();
-                    closeMobileDrawer();
                 }
             });
 
@@ -4185,25 +4103,19 @@
                 renderView();
                 if (parsed.view === 'focus' && parsed.anchor) {
                     scrollToFocusAnchor(parsed.anchor);
-                } else {
-                    window.scrollTo({ top: 0, behavior: 'auto' });
                 }
             });
 
-            (function initApp() {
-                if (!window.location.hash) {
-                    window.location.hash = 'home';
-                }
-                const parsed = parseHashRoute(window.location.hash);
-                state.currentView = parsed.view;
-                state.focusAnchor = parsed.anchor;
-                state.activePostId = parsed.postId;
-                renderChrome();
-                renderView();
-                if (parsed.view === 'focus' && parsed.anchor) {
-                    scrollToFocusAnchor(parsed.anchor);
-                }
-            })();
+            const initialRoute = parseHashRoute(window.location.hash);
+            state.currentView = initialRoute.view;
+            state.focusAnchor = initialRoute.anchor;
+            state.activePostId = initialRoute.postId;
+
+            renderChrome();
+            renderView();
+            if (initialRoute.view === 'focus' && initialRoute.anchor) {
+                scrollToFocusAnchor(initialRoute.anchor);
+            }
         })();
     </script>
 </body>
