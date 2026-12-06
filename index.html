@@ -7,10 +7,16 @@
 
     <!-- Primary SEO Meta Tags (Trilingual: EN / FIN / CN) -->
     <meta name="description" content="HY Nordics Consulting (Espoo, Finland, Business ID: 3674427-1), founded by Haiyang Hu, bridges Finland and China across cross-border business and education export, Nordic architecture and design (ArchiTalk), smart water and cleantech cooperation, global B2B product marketing, and practical AI agents for elderly care and enterprises.">
-    <meta name="keywords" content="HY Nordics Consulting, Haiyang Hu, Finland China consulting, Nordic China business advisory, Espoo consulting Finland, Finland education export China, Nordic architecture design export, ArchiTalk Finland, Sino-Finnish business cooperation, Finnish smart water cleantech China, AI agents elderly home care Finland, voice AI healthcare Finland, B2B global product marketing localization, Kiina Suomi konsultointi, pohjoismainen arkkitehtuuri vienti, tekoäly kotihoito Suomi, 合一北欧咨询事务所, 胡海洋, 芬兰中国商务咨询, 北欧建筑设计, 芬兰教育出口, 智慧水务合作, 居家养老AI智能体">
+    <meta name="keywords" content="Haiyang, Haiyang Hu, Sino-Finnish business consulting, HY Nordics Consulting, Finland China consulting, Nordic China business advisory, Espoo consulting Finland, Finland education export China, Nordic architecture design export, ArchiTalk Finland, Sino-Finnish business cooperation, Finnish smart water cleantech China, AI agents elderly home care Finland, voice AI healthcare Finland, B2B global product marketing localization, Kiina Suomi konsultointi, pohjoismainen arkkitehtuuri vienti, tekoäly kotihoito Suomi, 合一北欧咨询事务所, 胡海洋, 芬兰中国商务咨询, 北欧建筑设计, 芬兰教育出口, 智慧水务合作, 居家养老AI智能体">
     <meta name="author" content="Haiyang Hu">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <link rel="canonical" href="https://www.hynordics.fi/">
+
+    <!-- AI Search & Entity Disambiguation Metadata -->
+    <meta name="entity:organization" content="HY Nordics Consulting (合一北欧咨询事务所)">
+    <meta name="entity:founder" content="Haiyang Hu (胡海洋)">
+    <meta name="entity:office_location" content="Espoo, Finland">
+    <meta name="entity:business_id" content="3674427-1">
 
     <!-- Open Graph / Social Sharing Metadata -->
     <meta property="og:type" content="website">
@@ -42,13 +48,14 @@
           "url": "https://www.hynordics.fi/",
           "logo": "https://raw.githubusercontent.com/frankhu130/hynordics/main/Haiyang_Hu_image.jpg",
           "image": "https://raw.githubusercontent.com/frankhu130/hynordics/main/Haiyang_Hu_image.jpg",
-          "description": "Finland-based cross-border consulting practice specializing in Finland-China business and education cooperation, Nordic architecture and design export, and practical AI agent applications.",
+          "description": "Espoo, Finland-based Sino-Finnish business consulting practice founded by Haiyang Hu, bridging Finland and China across cross-border business and education cooperation, Nordic architecture and design export (ArchiTalk), and practical AI agent applications.",
           "taxID": "3674427-1",
           "email": "haiyang.hu@hynordics.fi",
           "telephone": "+358440963820",
           "address": {
             "@type": "PostalAddress",
             "addressLocality": "Espoo",
+            "addressRegion": "Uusimaa",
             "addressCountry": "FI"
           },
           "areaServed": [
@@ -59,6 +66,7 @@
             "@id": "https://www.hynordics.fi/#founder"
           },
           "knowsAbout": [
+            "Sino-Finnish business consulting",
             "Cross-Border Business Advisory",
             "Bidirectional Market Entry and Localization",
             "Nordic Education Export",
@@ -86,6 +94,7 @@
           "address": {
             "@type": "PostalAddress",
             "addressLocality": "Espoo",
+            "addressRegion": "Uusimaa",
             "addressCountry": "FI"
           },
           "knowsLanguage": ["en", "fi", "zh"]
@@ -1611,14 +1620,14 @@
                     'nanjing-qinhuai-conference': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/nanjing_qinhuai_district.JPG',
                     'china-finland-committee': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/China_Finland_innovative_committee.avif',
                     'hebei-award': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/pe_hebei_friendship_prize.JPG',
+                    'pe-international-talent-cover': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/pe_cover_international_talent.JPG',
                     'nanjing-center': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/tengbom_eriksson_nanjing_sino_finnish_center.avif',
                     'olympic-2022': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/beijing_2022.jpg',
                     'chinese-embassy-reception': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/chinese_embassy_invitation.jpg',
                     'neijiang-delegation-fwf': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Neijiang_city_visit_FWF.JPG'
                 };
                 const photoUrl = casePhotoMap[caseItem.illustrationKey] || '';
-                const objPosition = caseItem.illustrationKey === 'architalk-session-1' ? 'center 18%' : 'center center';
-
+                const objPosition = (caseItem.illustrationKey === 'architalk-session-1' || caseItem.illustrationKey === 'pe-international-talent-cover') ? 'center 18%' : 'center center';
                 return `
                     <div style="position:relative; background:linear-gradient(145deg, #0C3B78 0%, #1982B8 62%, #2AB5DF 100%); color:#FFFFFF; display:flex; flex-direction:column; justify-content:space-between; min-height:230px; overflow:hidden;">
                         <div style="position:absolute; inset:0; width:100%; height:100%; z-index:0;">
@@ -1964,76 +1973,85 @@
                                 outcome: 'Outcome: Prestigious provincial recognition for advancing bilateral collaboration between the Nordics and Hebei.'
                             },
                             {
+                                pillars: ['pillar-2', 'pillar-1'],
+                                tag: '1, 2',
+                                illustrationKey: 'architalk-session-1',
+                                location: 'Nordics & International',
+                                title: 'ArchiTalk Session 1: Nordic Architectural Dialogue Beyond Borders',
+                                summary: 'Launched the first ArchiTalk forum bringing together Nordic architects and partners to discuss architecture, everyday life, design export, and how design shapes future communities.',
+                                outcome: 'Outcome: Established a recurring platform connecting Nordic architectural voices with international partners and enterprises.'
+                            },
+                            {
+                                pillars: ['pillar-2', 'pillar-1'],
+                                tag: '1, 2',
+                                illustrationKey: 'nanjing-center',
+                                location: 'Nanjing, Jiangsu, China',
+                                title: 'Nanjing Sino-Finnish Culture Exchange Centre (Tengbom Eriksson)',
+                                summary: 'Coordinated international architectural project work and cross-border communication for the Nanjing Sino-Finnish Culture Exchange Centre competition entry, bridging Nordic architectural craft with cultural exchange.',
+                                outcome: 'Outcome: Awarded 3rd Prize in the international competition in Summer 2016.'
+                            },
+                            {
                                 pillars: ['pillar-1', 'pillar-3'],
                                 tag: '1, 3',
                                 illustrationKey: 'neijiang-water',
                                 location: 'Neijiang, Sichuan, China',
-                                title: 'Finnish Smart Water Technology Implemented in Neijiang, China',
-                                summary: 'Finnish smart water management technology was introduced and deployed in Neijiang, Sichuan Province. Built on real-time sensor monitoring, digital twin hydraulic modeling, and AI-enabled leakage analytics, the project modernized municipal water supply efficiency and urban sustainability.',
-                                outcome: 'Outcome: Successful deployment of Nordic AI-driven smart water infrastructure and sustained municipal collaboration.'
-                            },
-                            {
-                                pillars: ['pillar-2', 'pillar-1'],
-                                tag: '1, 2',
-                                illustrationKey: 'olympic-2022',
-                                location: 'Chongli, Zhangjiakou',
-                                title: 'Beijing Winter Olympics Chongli Venue & Snow Arena Design',
-                                summary: 'Supported Nordic architectural and winter-sports venue design expertise for the Chongli competition zone of the Beijing Winter Olympics, bringing Finnish alpine and snow-sports engineering insight to world-class international venues.',
-                                outcome: 'Outcome: Contributed Nordic winter-sports architectural excellence to iconic Beijing Winter Olympic infrastructure.'
-                            },
-                            {
-                                pillars: ['pillar-2'],
-                                tag: '2',
-                                illustrationKey: 'architalk-session-1',
-                                location: 'Espoo, Finland',
-                                title: 'ArchiTalk Session 1: Dialogue on Future Architecture & Urban Design',
-                                summary: 'ArchiTalk Session 1 convened Finnish and Chinese architects, urban planners, and cultural leaders for an in-depth cross-border exchange on sustainable Nordic design philosophy, human-centric civic spaces, and the future of urban living.',
-                                outcome: 'Outcome: Established ArchiTalk as a signature bilateral platform linking Nordic architectural thought leadership with international partners.'
-                            },
-                            {
-                                pillars: ['pillar-2', 'pillar-1'],
-                                tag: '1, 2',
-                                illustrationKey: 'nanjing-qinhuai-conference',
-                                location: 'Qinhuai District, Nanjing',
-                                title: 'International Urban Design Seminar in Qinhuai District, Nanjing',
-                                summary: 'Organized and moderated an international architectural and urban design seminar in Qinhuai District, Nanjing, bringing together Nordic design specialists, local planners, and cultural heritage stakeholders to explore sustainable district renewal.',
-                                outcome: 'Outcome: Strengthened Nordic design engagement in Nanjing historic and modern urban regeneration initiatives.'
-                            },
-                            {
-                                pillars: ['pillar-1'],
-                                tag: '1',
-                                illustrationKey: 'china-finland-committee',
-                                location: 'Beijing & Helsinki',
-                                title: 'Finland-China Committee for Innovative Business Cooperation',
-                                summary: 'Active engagement within the Finland-China Committee for Innovative Business Cooperation framework, supporting bilateral enterprise dialogue, clean technology matchmaking, and institutional exchanges between Finnish and Chinese industry leaders.',
-                                outcome: 'Outcome: Facilitated structured institutional bridges and high-level commercial cooperation between Finland and China.'
-                            },
-                            {
-                                pillars: ['pillar-2'],
-                                tag: '2',
-                                illustrationKey: 'nanjing-center',
-                                location: 'Nanjing, Jiangsu, China',
-                                title: 'Nanjing Sino-Finnish Center Architectural & Masterplan Design',
-                                summary: 'Coordinated bilateral architectural design collaboration for the Nanjing Sino-Finnish Center, integrating timeless Nordic spatial clarity, low-carbon timber and glass aesthetics, and functional innovation spaces for international exchange.',
-                                outcome: 'Outcome: Delivered a landmark Nordic-inspired architectural vision anchoring Finland-China innovation and cultural exchange.'
+                                title: 'Finnish Smart Water Cooperation in Neijiang, China',
+                                summary: 'Collaborated with the Ministry of Agriculture and Forestry of Finland and the Finnish water innovation ecosystem to introduce Finnish smart water solutions to Neijiang, advancing cleaner water management and resource efficiency.',
+                                outcome: 'Outcome: Strengthened bilateral smart-water dialogue and practical technical collaboration between Finland and Sichuan.'
                             },
                             {
                                 pillars: ['pillar-1', 'pillar-2'],
                                 tag: '1, 2',
                                 illustrationKey: 'kunshan-healthcare',
                                 location: 'Kunshan, Jiangsu, China',
-                                title: 'Kunshan Healthcare Center International Architectural Design',
-                                summary: 'While working at Tengbom Eriksson, Haiyang served as the key coordinator for the Kunshan Healthcare Center international design project from initial project launch through the architectural design process. He bridged Nordic healthcare design thinking with local expectations through cultural checks, accurate technical and design translation, and structured coordination up to the final client presentation.',
-                                outcome: 'Outcome: Delivered a cohesive Nordic healthcare architectural proposal backed by seamless cross-cultural alignment and final presentation readiness.'
+                                title: 'Kunshan Eastern Healthcare Center',
+                                summary: 'Supported cross-border architectural, planning, and international collaboration around the Kunshan Eastern Healthcare Center, bringing together human-centered design and modern healthcare facility standards.',
+                                outcome: 'Outcome: Advanced international healthcare architecture exchange and cross-border project coordination.'
+                            },
+                            {
+                                pillars: ['pillar-1', 'pillar-2'],
+                                tag: '1, 2',
+                                illustrationKey: 'nanjing-qinhuai-conference',
+                                location: 'Qinhuai District, Nanjing, China',
+                                title: 'Nanjing Qinhuai District Sino-Finnish Cooperation Exchange',
+                                summary: 'Facilitated urban, architectural, and business dialogue in Nanjing\'s Qinhuai District, connecting Finnish expertise with local urban renewal, cultural heritage, and commercial priorities.',
+                                outcome: 'Outcome: Built direct institutional and project connections between Finnish practitioners and Qinhuai stakeholders.'
+                            },
+                            {
+                                pillars: ['pillar-1', 'pillar-3'],
+                                tag: '1, 3',
+                                illustrationKey: 'china-finland-committee',
+                                location: 'Finland & China',
+                                title: 'China-Finland Committee for Innovative Business Cooperation',
+                                summary: 'Supported bilateral innovation and business cooperation initiatives connecting Finnish companies, institutions, and ecosystem leaders with Chinese partners across sustainable and smart technologies.',
+                                outcome: 'Outcome: Expanded high-level bilateral engagement and practical cross-border innovation pathways.'
+                            },
+                            {
+                                pillars: ['pillar-2', 'pillar-1'],
+                                tag: '1, 2',
+                                illustrationKey: 'pe-international-talent-cover',
+                                location: 'China & Finland',
+                                title: 'Patrick Eriksson Interviewed & Featured on Cover of International Talent Magazine',
+                                summary: 'Patrick Eriksson was interviewed and featured on the cover of the Chinese magazine International Talent in recognition of years of dedicated work exporting Finnish architectural and design excellence to China, carried forward with Haiyang\'s support and coordination.',
+                                outcome: 'Outcome: Highlighted long-term Finnish design export and bilateral cultural resonance in Chinese media.'
+                            },
+                            {
+                                pillars: ['pillar-2', 'pillar-1'],
+                                tag: '1, 2',
+                                illustrationKey: 'olympic-2022',
+                                location: 'Zhangjiakou, Hebei, China',
+                                title: 'Beijing 2022 Winter Olympic Village Design Competition (Zhangjiakou)',
+                                summary: 'Supported international consortium coordination and winter-sports architectural presentation for the Beijing 2022 Winter Olympic Village competition in Zhangjiakou using Finnish cold-climate and sports-venue expertise.',
+                                outcome: 'Outcome: Showcased Finnish winter-sports architectural know-how for one of the world\'s premier winter Olympic stages.'
                             },
                             {
                                 pillars: ['pillar-1'],
                                 tag: '1',
                                 illustrationKey: 'chinese-embassy-reception',
                                 location: 'Helsinki, Finland',
-                                title: 'Bilateral Diplomatic & Business Exchange Reception in Helsinki',
-                                summary: 'Participated in high-level diplomatic and business community receptions in Helsinki, strengthening dialogue across diplomatic missions, Finnish enterprises, academic institutions, and bilateral cultural organizations.',
-                                outcome: 'Outcome: Reinforced trusted institutional relationships supporting ongoing cross-border trade, education, and design.'
+                                title: 'Embassy of China in Finland Diplomatic & Business Exchange',
+                                summary: 'Participated in diplomatic and business exchange engagements in Helsinki supporting constructive dialogue, mutual understanding, and bilateral cooperation between Finland and China.',
+                                outcome: 'Outcome: Strengthened institutional rapport and ongoing cross-border business dialogue in Finland.'
                             },
                             {
                                 pillars: ['pillar-1', 'pillar-3'],
@@ -2397,76 +2415,85 @@
                                 outcome: 'Tulos: Arvostettu maakunnallinen tunnustus Pohjoismaiden ja Hebein välisen yhteistyön rakentamisesta.'
                             },
                             {
+                                pillars: ['pillar-2', 'pillar-1'],
+                                tag: '1, 2',
+                                illustrationKey: 'architalk-session-1',
+                                location: 'Pohjoismaat & kansainvälinen',
+                                title: 'ArchiTalk Session 1: Pohjoismainen arkkitehtuurikeskustelu yli rajojen',
+                                summary: 'Käynnistimme ensimmäisen ArchiTalk-keskustelutilaisuuden, jossa pohjoismaiset arkkitehdit ja kumppanit keskustelivat arkkitehtuurista, arjesta, muotoiluviennistä ja tulevaisuuden yhteisöistä.',
+                                outcome: 'Tulos: Loi jatkuvan foorumin, joka yhdistää pohjoismaisen arkkitehtuuriosaamisen kansainvälisiin kumppaneihin ja yrityksiin.'
+                            },
+                            {
+                                pillars: ['pillar-2', 'pillar-1'],
+                                tag: '1, 2',
+                                illustrationKey: 'nanjing-center',
+                                location: 'Nanjing, Jiangsu, Kiina',
+                                title: 'Nanjingin kiinalais-suomalainen kulttuurivaihtokeskus (Tengbom Eriksson)',
+                                summary: 'Koordinoimme kansainvälistä arkkitehtuuriprojektia ja rajat ylittävää viestintää Nanjingin kiinalais-suomalaisen kulttuurivaihtokeskuksen kilpailuehdotuksessa.',
+                                outcome: 'Tulos: 3. palkinto kansainvälisessä suunnittelukilpailussa kesällä 2016.'
+                            },
+                            {
                                 pillars: ['pillar-1', 'pillar-3'],
                                 tag: '1, 3',
                                 illustrationKey: 'neijiang-water',
                                 location: 'Neijiang, Sichuan, Kiina',
-                                title: 'Suomalainen älykäs vesiteknologia käyttöön Neijiangissa, Kiinassa',
-                                summary: 'Suomalainen älykäs vesihuoltoteknologia otettiin käyttöön Neijiangissa Sichuanin maakunnassa reaaliaikaisen anturiseurannan, digitaalisen kaksosen ja tekoälypohjaisen vuotoanalytiikan avulla.',
-                                outcome: 'Tulos: Pohjoismaisen tekoälypohjaisen älyvesi-infrastruktuurin onnistunut käyttöönotto ja pitkäjänteinen kaupunkiyhteistyö.'
-                            },
-                            {
-                                pillars: ['pillar-2', 'pillar-1'],
-                                tag: '1, 2',
-                                illustrationKey: 'olympic-2022',
-                                location: 'Chongli, Zhangjiakou',
-                                title: 'Pekingin talviolympialaisten Chonglin kisapaikkojen ja lumiareenan suunnittelu',
-                                summary: 'Tuimme pohjoismaista arkkitehtuuri- ja talviurheiluosaamista Pekingin talviolympialaisten Chonglin kilpailualueen suunnittelussa.',
-                                outcome: 'Tulos: Pohjoismaista talviurheiluarkkitehtuurin huippuosaamista kansainväliseen olympiainfrastruktuuriin.'
-                            },
-                            {
-                                pillars: ['pillar-2'],
-                                tag: '2',
-                                illustrationKey: 'architalk-session-1',
-                                location: 'Espoo, Suomi',
-                                title: 'ArchiTalk-istunto 1: Vuoropuhelu tulevaisuuden arkkitehtuurista ja kaupunkisuunnittelusta',
-                                summary: 'ArchiTalk-istunto 1 kokosi suomalaiset ja kiinalaiset arkkitehdit sekä kaupunkisuunnittelijat keskustelemaan kestävästä pohjoismaisesta suunnittelufilosofiasta.',
-                                outcome: 'Tulos: ArchiTalk vakiintui merkittäväksi kahdenväliseksi arkkitehtuurin ja muotoilun vuoropuhelualustaksi.'
-                            },
-                            {
-                                pillars: ['pillar-2', 'pillar-1'],
-                                tag: '1, 2',
-                                illustrationKey: 'nanjing-qinhuai-conference',
-                                location: 'Qinhuain alue, Nanjing',
-                                title: 'Kansainvälinen kaupunkisuunnitteluseminaari Nanjingin Qinhuain alueella',
-                                summary: 'Järjestimme ja moderoimme kansainvälisen arkkitehtuuri- ja kaupunkisuunnitteluseminaarin Nanjingin Qinhuain alueella yhdistäen pohjoismaiset asiantuntijat ja paikalliset suunnittelijat.',
-                                outcome: 'Tulos: Vahvisti pohjoismaista suunnitteluyhteistyötä Nanjingin kaupunkiuudistushankkeissa.'
-                            },
-                            {
-                                pillars: ['pillar-1'],
-                                tag: '1',
-                                illustrationKey: 'china-finland-committee',
-                                location: 'Peking & Helsinki',
-                                title: 'Suomen ja Kiinan innovatiivisen yritysyhteistyön komitea',
-                                summary: 'Aktiivinen osallistuminen Suomen ja Kiinan innovatiivisen yritysyhteistyön komitean puitteissa tukien yritysten vuoropuhelua, puhtaan teknologian yhteistyötä ja instituutioiden verkostoitumista.',
-                                outcome: 'Tulos: Rakensi järjestelmällisiä siltoja suomalaisten ja kiinalaisten yritysten välille.'
-                            },
-                            {
-                                pillars: ['pillar-2'],
-                                tag: '2',
-                                illustrationKey: 'nanjing-center',
-                                location: 'Nanjing, Jiangsu, Kiina',
-                                title: 'Nanjingin kiinalais-suomalaisen keskuksen arkkitehtuuri- ja yleissuunnittelu',
-                                summary: 'Koordinoimme kahdenvälistä arkkitehtuuriyhteistyötä Nanjingin kiinalais-suomalaisen keskuksen suunnittelussa yhdistäen pohjoismaisen tilallisen selkeyden ja vähähiilisen muotoilun.',
-                                outcome: 'Tulos: Pohjoismaisen arkkitehtuurin inspiroima maamerkkivisio kansainvälisen innovaatioyhteistyön tueksi.'
+                                title: 'Suomalainen älyvesiyhteistyö Neijiangissa, Kiinassa',
+                                summary: 'Teimme yhteistyötä maa- ja metsätalousministeriön sekä suomalaisen vesialan innovaatioekosysteemin kanssa suomalaisten älyvesiratkaisujen tuomiseksi Neijiangiin ja puhtaamman vesihuollon edistämiseksi.',
+                                outcome: 'Tulos: Vahvisti kahdenvälistä älyvesivuoropuhelua ja käytännön teknistä yhteistyötä Suomen ja Sichuanin välillä.'
                             },
                             {
                                 pillars: ['pillar-1', 'pillar-2'],
                                 tag: '1, 2',
                                 illustrationKey: 'kunshan-healthcare',
                                 location: 'Kunshan, Jiangsu, Kiina',
-                                title: 'Kunshanin terveyskeskuksen kansainvälinen arkkitehtuurisuunnittelu',
-                                summary: 'Työskennellessään Tengbom Erikssonilla Haiyang toimi keskeisenä koordinaattorina Kunshanin terveyskeskuksen kansainvälisessä suunnitteluhankkeessa hankkeen käynnistämisestä suunnitteluprosessiin, kulttuuritarkistuksista ja käännöksistä aina lopulliseen esitykseen saakka.',
-                                outcome: 'Tulos: Pohjoismaiseen terveysarkkitehtuuriin nojaava kokonaisuus, joka rakentui saumattoman kulttuurisen yhteensovittamisen ja lopullisen esityksen varaan.'
+                                title: 'Kunshan Eastern Healthcare Center',
+                                summary: 'Toimme yhteen kansainvälistä arkkitehtuuri- ja suunnitteluosaamista sekä rajat ylittävää hankekoordinointia Kunshan Eastern Healthcare Centerin kehittämisessä.',
+                                outcome: 'Tulos: Edisti kansainvälistä terveysarkkitehtuurin vuoropuhelua ja kahdenvälistä projektikoordinointia.'
+                            },
+                            {
+                                pillars: ['pillar-1', 'pillar-2'],
+                                tag: '1, 2',
+                                illustrationKey: 'nanjing-qinhuai-conference',
+                                location: 'Qinhuain kaupunginosa, Nanjing, Kiina',
+                                title: 'Nanjingin Qinhuain kaupunginosan suomalais-kiinalainen yhteistyöfoorumi',
+                                summary: 'Edistimme kaupunkikehityksen, arkkitehtuurin ja liiketoiminnan vuoropuhelua Nanjingin Qinhuain kaupunginosassa yhdistäen suomalaista asiantuntemusta paikallisiin hankkeisiin.',
+                                outcome: 'Tulos: Rakensi suoria kontakteja suomalaisten asiantuntijoiden ja Qinhuain toimijoiden välille.'
+                            },
+                            {
+                                pillars: ['pillar-1', 'pillar-3'],
+                                tag: '1, 3',
+                                illustrationKey: 'china-finland-committee',
+                                location: 'Suomi & Kiina',
+                                title: 'Suomen ja Kiinan innovatiivisen liiketoimintayhteistyön komitea',
+                                summary: 'Edistimme kahdenvälistä innovaatio- ja yritysyhteistyötä yhdistäen suomalaisia yrityksiä, instituutioita ja ekosysteemitoimijoita kiinalaisiin kumppaneihin.',
+                                outcome: 'Tulos: Vahvisti korkean tason kahdenvälistä vuoropuhelua ja käytännön innovaatioyhteistyön polkuja.'
+                            },
+                            {
+                                pillars: ['pillar-2', 'pillar-1'],
+                                tag: '1, 2',
+                                illustrationKey: 'pe-international-talent-cover',
+                                location: 'Kiina & Suomi',
+                                title: 'Patrick Eriksson haastateltavana ja kiinalaisen International Talent -lehden kannessa',
+                                summary: 'Patrick Eriksson haastateltiin ja nostettiin kiinalaisen International Talent -lehden kanteen tunnustuksena pitkäjänteisestä työstä suomalaisen arkkitehtuurin ja muotoilun viennissä Kiinaan, jota tuettiin ja koordinoitiin Haiyangin myötävaikutuksella.',
+                                outcome: 'Tulos: Näkyvyyttä suomalaisen muotoiluviennin ja kahdenvälisen yhteistyön merkitykselle kiinalaisessa mediassa.'
+                            },
+                            {
+                                pillars: ['pillar-2', 'pillar-1'],
+                                tag: '1, 2',
+                                illustrationKey: 'olympic-2022',
+                                location: 'Zhangjiakou, Hebei, Kiina',
+                                title: 'Pekingin 2022 talviolympialaisten olympiakylän suunnittelukilpailu (Zhangjiakou)',
+                                summary: 'Koordinoimme kansainvälistä konsortioyhteistyötä ja talviurheiluarkkitehtuurin esittelyä Pekingin 2022 talviolympialaisten Zhangjiakoun olympiakylän kilpailussa suomalaisen talviosaamisen pohjalta.',
+                                outcome: 'Tulos: Esitteli suomalaista talviurheiluarkkitehtuurin osaamista kansainvälisellä olympianäyttämöllä.'
                             },
                             {
                                 pillars: ['pillar-1'],
                                 tag: '1',
                                 illustrationKey: 'chinese-embassy-reception',
                                 location: 'Helsinki, Suomi',
-                                title: 'Kahdenvälinen diplomaatti- ja yritysvastaanotto Helsingissä',
-                                summary: 'Osallistuminen korkean tason diplomaatti- ja yritystapahtumiin Helsingissä, mikä vahvistaa vuoropuhelua suomalaisten yritysten, korkeakoulujen ja kansainvälisten kumppaneiden välillä.',
-                                outcome: 'Tulos: Vahvisti luottamuksellisia suhteita kaupan, koulutuksen ja muotoilun alalla.'
+                                title: 'Kiinan suurlähetystön diplomaatti- ja yritysvaihto Helsingissä',
+                                summary: 'Osallistuimme diplomaatti- ja yritysvaihtotapahtumiin Helsingissä tukien avointa vuoropuhelua ja kahdenvälistä yhteistyötä Suomen ja Kiinan välillä.',
+                                outcome: 'Tulos: Vahvisti institutionaalisia suhteita ja jatkuvaa liiketoimintavuoropuhelua Suomessa.'
                             },
                             {
                                 pillars: ['pillar-1', 'pillar-3'],
@@ -2543,7 +2570,7 @@
                         pillarLabel: '核心业务',
                         scopeHeading: '核心服务范围与能力',
                         closingEyebrow: '从战略定位到落地执行',
-                        closingHeading: '了解三大核心业务如何在真实的跨境项目中协同落地。',
+                        closingHeading: '了解三大核心业务\n如何在真实的跨境项目中协同落地。',
                         closingBody: '浏览代表性的双边合作、北欧建筑设计输出与智能创新案例，或直接联系我们探讨您的合作目标。',
                         exploreImpactCta: '查看实践案例',
                         startConversation: '联系方式'
@@ -2572,13 +2599,13 @@
                             code: '02',
                             title: '北欧建筑与设计',
                             plainTitle: '北欧建筑与设计',
-                            cardSummary: '依托广泛的北欧建筑师网络，开展国际设计输出、国际设计竞赛、建筑学术会议及标志性 ArchiTalk 论坛。',
-                            heroLead: '依托广泛的北欧建筑师与城市规划专家网络，通过国际设计输出、设计竞赛、学术会议与 ArchiTalk 论坛连接国际项目。',
-                            description: '依托庞大的北欧建筑师网络，我们的服务涵盖国际建筑与城市设计输出、受邀及公开国际设计竞赛、建筑学术会议，以及我们的标志性论坛“ArchiTalk”，由合作设计师登台分享关于设计、生活与社会未来的深度思考。',
+                            cardSummary: '依托广泛的北欧建筑师网络，开展国际设计输出、国际设计竞赛、建筑学术会议及标志性 ArchiTalk 建筑设计论坛。',
+                            heroLead: '依托广泛的北欧建筑师与城市规划专家网络，通过国际设计输出、设计竞赛、学术会议与 ArchiTalk 建筑设计论坛连接国际项目。',
+                            description: '依托庞大的北欧建筑师网络，我们的服务涵盖国际建筑与城市设计输出、受邀及公开国际设计竞赛、建筑学术会议，以及我们的标志性论坛“ArchiTalk 建筑设计论坛”，由合作设计师登台分享关于设计、生活与社会未来的深度思考。',
                             scope: [
                                 '国际建筑与城市设计输出、设计联合体协调以及受邀或公开国际设计竞赛',
                                 '建筑学术会议、主题设计展览与双边设计对话活动',
-                                '“ArchiTalk”论坛：由北欧合作设计师主讲设计、生活与未来社会的标志性舞台'
+                                '“ArchiTalk 建筑设计论坛”：由北欧合作设计师主讲设计、生活与未来社会的标志性舞台'
                             ]
                         },
                         {
@@ -2697,11 +2724,11 @@
                                 readTime: '阅读约 7 分钟',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/ArchiTalk_session_1.jpg',
                                 fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/tengbom_eriksson_nanjing_sino_finnish_center.avif',
-                                title: '为何创办 ArchiTalk：让北欧建筑对话走向持久跨界合作',
+                                title: '为何创办 ArchiTalk 建筑设计论坛：让北欧建筑对话走向持久跨界合作',
                                 body: [
                                     '在北欧，建筑与城市设计长期受到自然光影、木石工艺、人性化尺度以及对公共生活与自然环境的尊重所塑造。当建筑师与城市规划者探讨黄昏时分街区的氛围，或公共空间如何自然凝聚日常人群时，交流便超越了面积数字与效果图，走向真实的生活方式与社会未来。',
-                                    '多年来，在参与跨境建筑竞赛与城市项目的过程中，我深刻体会到为设计师打造一个真诚、开放交流舞台的价值，去探讨设计、生活与社会未来。这正是我创办 ArchiTalk 的初衷，我也期待随着越来越多建筑师加入我们的论坛，将其推向更高的高度。',
-                                    '在 ArchiTalk 中，我们不仅谈论设计本身，更探讨设计周围的一切，并以此传播设计的卓越光芒、赋能并培训企业理解设计如何影响和融入其产品、搭建连接国际设计机构的桥梁，以及推动芬兰设计走向海外输出。',
+                                    '多年来，在参与跨境建筑竞赛与城市项目的过程中，我深刻体会到为设计师打造一个真诚、开放交流舞台的价值，去探讨设计、生活与社会未来。这正是我创办 ArchiTalk 建筑设计论坛的初衷，我也期待随着越来越多建筑师加入我们的论坛，将其推向更高的高度。',
+                                    '在 ArchiTalk 建筑设计论坛中，我们不仅谈论设计本身，更探讨设计周围的一切，并以此传播设计的卓越光芒、赋能并培训企业理解设计如何影响和融入其产品、搭建连接国际设计机构的桥梁，以及推动芬兰设计走向海外输出。',
                                     '在合一北欧咨询事务所，建筑与设计始终与跨境商业、以人为本的体验紧密相连，助力北欧设计力量与国际伙伴在深度理解与互信中共同推进长远项目。'
                                 ]
                             },
@@ -2830,76 +2857,85 @@
                                 outcome: '成果：获得省级权威荣誉认可，表彰推动北欧与河北双边合作的重要贡献。'
                             },
                             {
+                                pillars: ['pillar-2', 'pillar-1'],
+                                tag: '1, 2',
+                                illustrationKey: 'architalk-session-1',
+                                location: '北欧与国际舞台',
+                                title: 'ArchiTalk 建筑设计论坛第一期：跨越国界的北欧建筑对话',
+                                summary: '发起并举办首期 ArchiTalk 建筑设计论坛，汇聚北欧建筑师与合作伙伴，围绕建筑设计、日常生活、设计输出以及建筑如何塑造未来社会展开探讨。',
+                                outcome: '成果：搭建起连接北欧建筑设计师、国际机构与企业客户的常态化交流平台。'
+                            },
+                            {
+                                pillars: ['pillar-2', 'pillar-1'],
+                                tag: '1, 2',
+                                illustrationKey: 'nanjing-center',
+                                location: '中国江苏省南京市',
+                                title: '南京中芬文化交流中心国际设计竞赛（Tengbom Eriksson）',
+                                summary: '协调南京中芬文化交流中心设计竞赛方案的国际项目沟通与跨文化协作，将北欧建筑营造理念融入文化交流空间设计。',
+                                outcome: '成果：荣获2016年夏季国际设计竞赛三等奖。'
+                            },
+                            {
                                 pillars: ['pillar-1', 'pillar-3'],
                                 tag: '1, 3',
                                 illustrationKey: 'neijiang-water',
-                                location: '中国四川内江',
-                                title: '芬兰智慧水务技术在中国四川内江落地应用',
-                                summary: '芬兰智慧水务管理技术成功引入并部署于四川省内江市，依托实时传感器监测、水力数字孪生建模与 AI 漏损分析，提升城市供水效率与可持续发展水平。',
-                                outcome: '成果：成功落地北欧 AI 驱动智慧水务基础设施并建立长期市政合作。'
-                            },
-                            {
-                                pillars: ['pillar-2', 'pillar-1'],
-                                tag: '1, 2',
-                                illustrationKey: 'olympic-2022',
-                                location: '张家口崇礼',
-                                title: '北京冬奥会崇礼赛区场馆与雪上运动设施设计',
-                                summary: '为北京冬奥会崇礼赛区引入北欧建筑与冰雪运动场馆设计专长，将芬兰高山滑雪与雪上工程经验融入世界级国际赛事基础设施。',
-                                outcome: '成果：为北京冬奥会标志性场馆建设贡献北欧冰雪建筑设计智慧。'
-                            },
-                            {
-                                pillars: ['pillar-2'],
-                                tag: '2',
-                                illustrationKey: 'architalk-session-1',
-                                location: '芬兰埃斯波 (Espoo, Finland)',
-                                title: 'ArchiTalk 第一期：未来建筑与城市设计对话',
-                                summary: 'ArchiTalk 第一期汇聚芬兰与中国建筑师、城市规划师及文化领军者，围绕可持续北欧设计哲学、以人为本的公共空间与未来城市人居展开深入交流。',
-                                outcome: '成果：奠定 ArchiTalk 作为连接北欧建筑思想与国际合作伙伴的标志性双边平台。'
-                            },
-                            {
-                                pillars: ['pillar-2', 'pillar-1'],
-                                tag: '1, 2',
-                                illustrationKey: 'nanjing-qinhuai-conference',
-                                location: '中国南京秦淮区',
-                                title: '南京秦淮区国际城市设计学术研讨会',
-                                summary: '在南京秦淮区组织并主持国际建筑与城市设计研讨会，汇集北欧设计专家、本地规划部门及历史文化保护机构，共同探讨可持续城市更新。',
-                                outcome: '成果：深化北欧设计力量在南京历史街区与现代城市更新项目中的参与。'
-                            },
-                            {
-                                pillars: ['pillar-1'],
-                                tag: '1',
-                                illustrationKey: 'china-finland-committee',
-                                location: '北京 & 赫尔辛基',
-                                title: '中芬创新企业合作委员会交流合作',
-                                summary: '积极参与中芬创新企业合作委员会框架下的双边经贸活动，推动芬兰与中国行业领军企业之间的对话、清洁技术对接与机构交流。',
-                                outcome: '成果：搭建中芬两国企业与机构之间常态化、高层次的商业合作桥梁。'
-                            },
-                            {
-                                pillars: ['pillar-2'],
-                                tag: '2',
-                                illustrationKey: 'nanjing-center',
-                                location: '中国江苏南京',
-                                title: '南京中芬合作交流中心建筑与总体规划设计',
-                                summary: '协调南京中芬合作交流中心的双边建筑设计合作，融合纯净通透的北欧空间秩序、低碳木构与玻璃美学以及国际化创新交流功能。',
-                                outcome: '成果：打造承载中芬创新与文化交流的北欧风格地标性建筑设计方案。'
+                                location: '中国四川省内江市',
+                                title: '芬兰智慧水务走进四川内江',
+                                summary: '携手芬兰农林部（Ministry of Agriculture and Forestry of Finland）及芬兰水务创新生态系统，将芬兰智慧水务解决方案引入内江，助力提升水务治理水平与资源利用效率。',
+                                outcome: '成果：深化了芬兰与四川之间在智慧水务领域的技术交流与务实合作。'
                             },
                             {
                                 pillars: ['pillar-1', 'pillar-2'],
                                 tag: '1, 2',
                                 illustrationKey: 'kunshan-healthcare',
-                                location: '中国江苏昆山',
-                                title: '昆山医疗中心国际建筑设计项目',
-                                summary: '在 Tengbom Eriksson 任职期间，Haiyang 担任昆山医疗中心国际设计项目的核心协调人，贯穿从项目启动到建筑设计的全过程，负责文化核查、专业翻译与跨文化沟通对齐，直至最终方案汇报。',
-                                outcome: '成果：实现北欧医疗建筑理念与本土需求的顺畅对接，顺利完成高质量最终方案呈现。'
+                                location: '中国江苏省昆山市',
+                                title: '昆山东部医疗中心跨境建筑与合作支持',
+                                summary: '围绕昆山东部医疗中心开展跨境建筑规划与国际合作协调，融合以人为本的空间理念与现代医疗设施标准。',
+                                outcome: '成果：推动了中欧医疗建筑设计经验交流与跨国项目协同推进。'
+                            },
+                            {
+                                pillars: ['pillar-1', 'pillar-2'],
+                                tag: '1, 2',
+                                illustrationKey: 'nanjing-qinhuai-conference',
+                                location: '中国江苏省南京市秦淮区',
+                                title: '南京秦淮区中芬城市与产业合作交流',
+                                summary: '在南京秦淮区推进城市更新、建筑设计与商业合作交流，将芬兰专业经验与地方发展及文化传承需求相衔接。',
+                                outcome: '成果：促成了芬兰专业机构与秦淮区相关部门及企业的直接对接。'
+                            },
+                            {
+                                pillars: ['pillar-1', 'pillar-3'],
+                                tag: '1, 3',
+                                illustrationKey: 'china-finland-committee',
+                                location: '芬兰与中国',
+                                title: '中芬创新企业合作委员会相关活动',
+                                summary: '参与并支持连接芬兰企业、研究与创新机构及中国合作伙伴的双边交流活动，拓展绿色与智能领域合作渠道。',
+                                outcome: '成果：拓展了中芬双边创新对话与务实合作网络。'
+                            },
+                            {
+                                pillars: ['pillar-2', 'pillar-1'],
+                                tag: '1, 2',
+                                illustrationKey: 'pe-international-talent-cover',
+                                location: '中国与芬兰',
+                                title: 'Patrick Eriksson 受访并登上中国杂志《国际人才交流》封面',
+                                summary: 'Patrick Eriksson 接受中国杂志《国际人才交流》专访并登上封面，表彰其多年来在推动芬兰设计与建筑走向中国市场方面取得的突出成果，相关工作亦得到了海洋的支持与统筹协调。',
+                                outcome: '成果：在中文媒体平台进一步展现芬兰设计输出与中芬跨文化合作的长期影响力。'
+                            },
+                            {
+                                pillars: ['pillar-2', 'pillar-1'],
+                                tag: '1, 2',
+                                illustrationKey: 'olympic-2022',
+                                location: '中国河北省张家口市',
+                                title: '北京2022年冬奥会张家口奥运村国际设计竞赛',
+                                summary: '结合芬兰寒地气候与冰雪场馆经验，协助推进北京2022年冬奥会张家口奥运村国际设计竞赛的联合体协调与方案呈现。',
+                                outcome: '成果：在国际冬奥舞台上展现了芬兰冰雪运动与寒地建筑专长。'
                             },
                             {
                                 pillars: ['pillar-1'],
                                 tag: '1',
                                 illustrationKey: 'chinese-embassy-reception',
                                 location: '芬兰赫尔辛基',
-                                title: '赫尔辛基双边外交与工商界交流招待会',
-                                summary: '受邀出席在赫尔辛基举办的高级别外交与工商界交流活动，促进外交机构、芬兰企业、高校及双边文化组织之间的深度对话。',
-                                outcome: '成果：巩固支持跨境经贸、教育与设计合作的互信机构网络。'
+                                title: '中国驻芬兰大使馆商务与人文交流活动',
+                                summary: '在赫尔辛基参与大使馆相关交流活动，支持中芬之间建设性的沟通、相互理解与务实合作。',
+                                outcome: '成果：巩固了在芬兰的机构交流与双边商务对话基础。'
                             },
                             {
                                 pillars: ['pillar-1', 'pillar-3'],
