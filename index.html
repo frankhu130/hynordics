@@ -712,8 +712,8 @@
             height: 100%;
             object-fit: cover;
             object-position: center;
-            opacity: 0.5;
-            filter: saturate(0.95) contrast(1.03);
+            opacity: 0.42;
+            filter: saturate(0.92) contrast(1.02);
             pointer-events: none;
             z-index: 0;
         }
@@ -721,7 +721,7 @@
         .track-record-frosted-wash {
             position: absolute;
             inset: 0;
-            background: linear-gradient(120deg, rgba(232, 239, 247, 0.86) 0%, rgba(244, 248, 253, 0.74) 52%, rgba(220, 233, 248, 0.64) 100%);
+            background: linear-gradient(120deg, rgba(232, 239, 247, 0.68) 0%, rgba(244, 248, 253, 0.52) 55%, rgba(244, 248, 253, 0.36) 100%);
             pointer-events: none;
             z-index: 1;
         }
@@ -1958,7 +1958,7 @@
                                 tag: '1, 2',
                                 illustrationKey: 'hebei-award',
                                 location: 'Hebei Province, China',
-                                title: 'Hebei Provincial Government Friendship Award (Yanshan Friendship Award)',
+                                title: 'Hebei Provincial Government Friendship Award (Yanzhao Friendship Award)',
                                 summary: 'Recognized for sustained contributions to international architectural, engineering, and winter-sports infrastructure cooperation in Hebei Province, honoring long-term dedication to cross-border trust and professional excellence. Working closely alongside Finnish design teams, provincial authorities, and local partners, Haiyang helped bridge technical standards, executive communications, and bilateral project delivery across multi-year initiatives.',
                                 outcome: 'Outcome: Prestigious provincial recognition for advancing bilateral collaboration between the Nordics and Hebei.'
                             },
@@ -2948,7 +2948,7 @@
                                 tag: '1, 2',
                                 illustrationKey: 'hebei-award',
                                 location: '中国河北省',
-                                title: '河北省政府外国专家荣誉奖（燕山友谊奖）',
+                                title: '河北省政府外国专家荣誉奖（燕赵友谊奖）',
                                 summary: '因长期致力于推动河北省国际建筑工程设计及冰雪运动基础设施合作而获颁省级外国专家荣誉表彰，彰显对跨境互信与专业卓越的长期投入。在多年合作中，海洋紧密协同芬兰设计团队、河北省相关部门与本地合作伙伴，统筹技术标准对接、高层沟通与项目落地执行。',
                                 outcome: '成果：获得省级权威荣誉认可，表彰推动北欧与河北双边合作的重要贡献。'
                             },
@@ -3516,10 +3516,10 @@
                         ${renderNordicForestBackdropSvg()}
                         <img
                             class="track-record-photo-layer"
-                            src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1800&q=80"
+                            src="https://raw.githubusercontent.com/frankhu130/hynordics/main/valo_pe.JPG"
                             alt=""
                             aria-hidden="true"
-                            onerror="this.style.display='none';"
+                            onerror="if (!this.dataset.fb) { this.dataset.fb='1'; this.src='https://github.com/frankhu130/hynordics/blob/main/valo_pe.JPG?raw=true'; } else { this.style.display='none'; }"
                         />
                         <div class="track-record-frosted-wash" aria-hidden="true"></div>
 
