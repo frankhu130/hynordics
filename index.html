@@ -1845,6 +1845,10 @@
                             <span>FIN</span>
                             <span style="color:#64748B; font-weight:300;">Suomi</span>
                         </button>
+                        <button type="button" class="dropdown-item-btn" onclick="setLanguage('sv')">
+                            <span>SV</span>
+                            <span style="color:#64748B; font-weight:300;">Svenska</span>
+                        </button>
                         <button type="button" class="dropdown-item-btn" onclick="setLanguage('zh')">
                             <span>CN</span>
                             <span style="color:#64748B; font-weight:300;">中文</span>
@@ -1875,9 +1879,10 @@
                 <div id="mobileLangLabel" style="font-size:0.7rem; font-weight:600; text-transform:uppercase; letter-spacing:0.1em; color:#64748B;">
                     Language
                 </div>
-                <div class="mobile-lang-grid">
+                <div class="mobile-lang-grid" style="grid-template-columns: repeat(4, 1fr);">
                     <button type="button" data-m-lang="en" class="mobile-lang-choice" onclick="setLanguage('en')">EN</button>
                     <button type="button" data-m-lang="fi" class="mobile-lang-choice" onclick="setLanguage('fi')">FIN</button>
+                    <button type="button" data-m-lang="sv" class="mobile-lang-choice" onclick="setLanguage('sv')">SV</button>
                     <button type="button" data-m-lang="zh" class="mobile-lang-choice" onclick="setLanguage('zh')">CN</button>
                 </div>
             </div>
@@ -3745,6 +3750,633 @@
                     footer: {
                         location: 'Espoo, Suomi',
                         copyright: '© 2026 HY Nordics Consulting · Y-tunnus: 3674427-1'
+                    }
+                },
+
+                sv: {
+                    langLabel: 'SV',
+                    nav: {
+                        home: 'Hem',
+                        about: 'Om & Kontakt',
+                        pillars: 'Pelare',
+                        impact: 'Effekt & Case',
+                        blog: 'Blogg',
+                        cta: 'Kontakt',
+                        languageTitle: 'Språk'
+                    },
+                    hero: {
+                        headlineLine1: 'Framgång',
+                        headlineLine2: 'på nordiskt vis.',
+                        subcopy: 'Förankrad i Finland med global blick – med fokus på tre pelare, tydliga mål och genuint ömsesidigt växande tillsammans.',
+                        primaryCta: 'Utforska pelare',
+                        secondaryCta: 'Kontakt'
+                    },
+                    pillarsSection: {
+                        eyebrow: 'PELARE',
+                        heading: 'Verksamhetsområden drivna av lokal fingertoppskänsla och egen praktisk erfarenhet',
+                        pageEyebrow: 'KÄRNOMRÅDEN',
+                        pageTitle: 'Pelare',
+                        pageSubtitle: 'HY Nordics Consulting förenar gränsöverskridande affärs- och utbildningsrådgivning, nordiskt arkitektoniskt designtänkande och praktiska AI-tillämpningar – och omvandlar bilateral dialog till konkret genomförande.',
+                        explore: 'Utforska',
+                        pillarLabel: 'PELARE',
+                        scopeHeading: 'Kärnomfattning & kompetenser',
+                        methodsHeading: '4 steg från start till mål',
+                        walkTogetherCta: 'Gå stegen tillsammans -> Kontakt',
+                        closingEyebrow: 'FRÅN PELARE TILL GENOMFÖRANDE',
+                        closingHeading: 'Se hur dessa tre pelare möts i verkliga internationella milstolpar.',
+                        closingBody: 'Utforska utvalda bilaterala partnerskap, nordisk arkitekturexport och smarta innovationsinitiativ, eller hör av dig direkt för att diskutera era mål.',
+                        exploreImpactCta: 'Utforska kundcase',
+                        startConversation: 'Kontakt'
+                    },
+                    pillars: [
+                        {
+                            id: 'pillar-1',
+                            focusAnchor: 'focus-1',
+                            num: 1,
+                            code: '01',
+                            title: 'Gränsöverskridande affärer & utbildning',
+                            plainTitle: 'Gränsöverskridande affärer & utbildning',
+                            cardSummary: 'Vi möjliggör affärs-, design- och kultursamarbete mellan parterna genom ett brett och gediget nätverk av institutioner, myndigheter och partner – tillsammans med marknadsinträde, lokalisering och utbildningssamarbete.',
+                            heroLead: 'Vi möjliggör affärs-, design- och kultursamarbete mellan Norden och Asien genom ett brett och gediget nätverk av institutioner, myndigheter och partner samt marknadsinträde, lokalisering, global marknadsföring och akademiskt samarbete.',
+                            description: 'Med stöd av ett brett och starkt nätverk av institutioner, myndigheter och partner på båda sidor främjar vi affärs-, design- och kultursamarbete samt hjälper nordiska och asiatiska organisationer att bygga långsiktiga partnerskap.',
+                            scope: [
+                                'Tvåvägs marknadsinträde & lokalisering',
+                                'Global B2B-marknadsföring & lanseringar',
+                                'Universitetspartnerskap & utbildningsexport',
+                                'Ledningsdelegationer & bilaterala besök'
+                            ],
+                            methods: [
+                                {
+                                    title: 'Steg 01 · Uppstart, beredskapskoll & behovsanalys',
+                                    desc: 'Klargör mål, ömsesidig passform, tidplaner och regulatoriska ramar från början så att båda parter delar samma förväntningar.'
+                                },
+                                {
+                                    title: 'Steg 02 · Partnerkartläggning & flerkanalig workshop',
+                                    desc: 'Vi aktiverar våra nätverk inom institutioner, kommuner och universitet för att hitta rätt motparter och finslipa lokalisering och marknadspositionering.'
+                                },
+                                {
+                                    title: 'Steg 03 · Bilaterala delegationer, rundabordssamtal & programdesign',
+                                    desc: 'Vi organiserar riktade platsbesök, ledningsdialoger eller gemensamma akademiska program med full bikulturell facilitering.'
+                                },
+                                {
+                                    title: 'Steg 04 · Pilotlansering & långsiktig uppföljning',
+                                    desc: 'Vi stödjer avtalsutformning, pilotgenomförande och kontinuerlig gränsöverskridande samordning så att dialogen leder till varaktig tillväxt.'
+                                }
+                            ]
+                        },
+                        {
+                            id: 'pillar-2',
+                            focusAnchor: 'focus-2',
+                            num: 2,
+                            code: '02',
+                            title: 'Nordisk arkitekturexport & ArchiTalks-forumet',
+                            plainTitle: 'Nordisk arkitekturexport & ArchiTalks-forumet',
+                            cardSummary: 'Vi kopplar samman nordiska arkitekter med asiatiska stadsförvaltningar, offentliga organ och designinstitutioner för internationella kommersiella, arkitektoniska och kulturella samarbeten samt tävlingar och ArchiTalks.',
+                            heroLead: 'Med förtroendefulla relationer hos nordiska arkitektkontor och asiatiska stadsförvaltningar, myndigheter och designinstitutioner omvandlar vi designexport, tävlingar och ArchiTalks till långsiktiga kommersiella, kreativa och kulturella partnerskap.',
+                            description: 'Genom ett brett nätverk av nordiska arkitektkontor och långvariga relationer med asiatiska kommuner, officiella organ och designinstitut bygger vi broar mellan Europa och Asien via designexport, tävlingar och forumet ArchiTalks.',
+                            scope: [
+                                'Internationell designexport & tävlingar',
+                                'Partnerskap med städer & designinstitut',
+                                'Inkommande arkitekturbesök & utställningar',
+                                'ArchiTalks Design Forum'
+                            ],
+                            methods: [
+                                {
+                                    title: 'Steg 01 · Tolkning av uppdrag & kuratering av nordiska kontor',
+                                    desc: 'Vi översätter lokala projekt-, stads- eller forummål till en tydlig kreativ brief och matchar rätt nordiska arkitekter eller talare.'
+                                },
+                                {
+                                    title: 'Steg 02 · Tävlingsbidrag, konceptramverk & agendadesign',
+                                    desc: 'Vi strukturerar inbjudna tävlingsförslag eller utformar en ArchiTalks-session kring nordiskt rumsligt hantverk, hållbarhet och människonära vardag.'
+                                },
+                                {
+                                    title: 'Steg 03 · Livepresentation, ArchiTalks-värdskap & intressentdialog',
+                                    desc: 'Vi genomför presentationer på plats, leder ArchiTalks-forum och överbryggar kulturella och tekniska samtal med stadsföreträdare, designinstitut och media.'
+                                },
+                                {
+                                    title: 'Steg 04 · Representation efter evenemanget & projektkontinuitet',
+                                    desc: 'Vi upprätthåller en pålitlig lokal närvaro efter tävlingen eller forumet för att omsätta momentum i konkreta designuppdrag.'
+                                }
+                            ]
+                        },
+                        {
+                            id: 'pillar-3',
+                            focusAnchor: 'focus-3',
+                            num: 3,
+                            code: '03',
+                            title: 'AI-agenter & tillämpningar',
+                            plainTitle: 'AI-agenter & tillämpningar',
+                            cardSummary: 'Praktisk AI-implementering: utbildning av medarbetare i AI-förståelse samt design, utveckling och träning av skräddarsydda AI-agenter för verkliga arbetsflöden.',
+                            heroLead: 'Vi omsätter tillämpad AI i vardaglig verksamhetsnytta genom utbildning i AI-medvetenhet och skräddarsydda, domäntränade AI-agenter.',
+                            description: 'Utformat för små och medelstora företag, omsorgsaktörer och gränsöverskridande team – vi kombinerar AI-kompetens för medarbetare med skräddarsydda eller röststyrda agenter enligt nordiska integritetsstandarder.',
+                            scope: [
+                                'AI-workshops för medarbetare',
+                                'Skräddarsydda AI-agenter för arbetsflöden',
+                                'Röststyrd & flerspråkig anpassning',
+                                'Nordisk-asiatiskt AI-ekosystem & pilotbryggor'
+                            ],
+                            methods: [
+                                {
+                                    title: 'Steg 01 · Ledningsförankring & kartläggning av flaskhalsar',
+                                    desc: 'Identifiera var praktisk AI – inklusive röststyrda eller domänspecifika agenter – skapar verkligt operativt värde före teknikinvesteringar.'
+                                },
+                                {
+                                    title: 'Steg 02 · AI-medvetenhet & praktisk workshop för personalen',
+                                    desc: 'Ge teamen begriplig AI-kompetens, goda promptvanor och tydliga dataskyddsgränser i linje med nordiska och EU-baserade regler.'
+                                },
+                                {
+                                    title: 'Steg 03 · Arkitektur & domänträning av skräddarsydd AI-agent',
+                                    desc: 'Designa, bygg och träna anpassade arbetsflödes- eller röststyrda agenter på organisationens egen kunskap, språk och eskaleringsregler.'
+                                },
+                                {
+                                    title: 'Steg 04 · Kontrollerad pilot, finjustering & driftsättning',
+                                    desc: 'Testa i verkliga dagliga arbetsflöden, finjustera träffsäkerhet och användarupplevelse och lämna över ett pålitligt verktyg.'
+                                }
+                            ]
+                        }
+                    ],
+                    trackRecord: {
+                        eyebrow: 'EFFEKT & CASE',
+                        headline: 'Minnesvärda berättelser och milstolpar som banar väg för nästa framgång.',
+                        cta: 'Utforska alla case',
+                        metrics: [
+                            { value: '15+ år', label: 'Nordisk och asiatisk gränsöverskridande affärs- och rådgivningserfarenhet' },
+                            { value: '3 pelare', label: 'Gränsöverskridande affärer & utbildning, Nordisk arkitektur & design samt AI-agenter & tillämpningar' },
+                            { value: '2 kontinenter', label: 'Äkta tvärkulturellt brobyggande mellan Europa och Asien, drivet av genuint växande, ömsesidig uppskattning och tydliga strategiska mål' }
+                        ]
+                    },
+                    perspectives: {
+                        eyebrow: 'PERSPEKTIV',
+                        heading: 'Människa till människa, långsiktigt förtroende över kulturgränser och gemensam framgång.',
+                        quoteSummary: 'Verkliga gränsöverskridande framsteg byggs på förtroende mellan människor – drivet av uthållig finsk sisu och samstämmighet mellan tanke och handling tills varje åtagande levererar.',
+                        blogCta: 'Läs reflektioner & blogg ->',
+                        cards: [
+                            {
+                                title: 'Interaktion människa till människa',
+                                body: 'Verkliga framsteg över gränser börjar med människor som talar öppet, lyssnar uppmärksamt och förstår vad som är viktigt för båda sidor.'
+                            },
+                            {
+                                title: 'Sisu: Att få saker gjorda',
+                                body: 'Med finsk sisu som ledstjärna står vi stadigt genom komplexitet och för arbetet hela vägen till konkreta, pålitliga resultat.'
+                            },
+                            {
+                                title: 'Samklang mellan idé och handling',
+                                body: 'Att omsätta tydliga idéer och gemensamma intentioner i konsekvent vardagsgenomförande så att löften håller i praktiken.'
+                            },
+                            {
+                                title: 'Brobyggare mellan kulturer & områden',
+                                body: 'Vi förenar affärer, utbildning, arkitektur och tillämpad AI mellan Finland, Norden och den asiatiska marknaden.'
+                            }
+                        ]
+                    },
+                    blog: {
+                        eyebrow: 'BLOGG & REFLEKTIONER',
+                        pageTitle: 'Blogg',
+                        subtitle: 'Affärer handlar aldrig enbart om siffror. De byggs på mänskliga möten, levda berättelser och delade erfarenheter. Här reflekterar Haiyang över sina kärnprinciper och perspektiv för att fortsätta lära och inspirera.',
+                        backToAll: 'Tillbaka till bloggen',
+                        bylinePrefix: 'Av',
+                        emptyState: 'Inga publicerade artiklar ännu.',
+                        filterAll: 'Alla inlägg',
+                        filterEmptyState: 'Inga artiklar matchar detta ämne ännu.',
+                        filters: [
+                            { key: 'get-the-job-done', label: 'Så gjordes jobbet' },
+                            { key: 'reflections', label: 'Reflektioner' },
+                            { key: 'cross-border-business', label: 'Gränsöverskridande affärer' },
+                            { key: 'marketing', label: 'Marknadsföring' },
+                            { key: 'architecture-architalks', label: 'Arkitektur & ArchiTalks' },
+                            { key: 'ai', label: 'AI' }
+                        ],
+                        posts: [
+                            {
+                                id: 'how-it-was-done-nanjing-sino-finnish-culture-exchange-centre',
+                                tags: ['get-the-job-done', 'architecture-architalks', 'cross-border-business'],
+                                date: 'Publicerad i dec 2026',
+                                category: 'Så gjordes jobbet · Arkitektur',
+                                readTime: '5 min läsning',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/tengbom_eriksson_nanjing_sino_finnish_center.avif',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/nanjing_qinhuai_district.JPG',
+                                galleryImages: [
+                                    {
+                                        src: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/nanjing_competition_initiation.jpg',
+                                        fallback: 'https://github.com/frankhu130/hynordics/blob/main/nanjing_competition_initiation.jpg?raw=true',
+                                        caption: 'Bilaterala möten på plats och dialog med lokala intressenter i Nanjing'
+                                    },
+                                    {
+                                        src: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/presentation_pe_nanjing.jpg',
+                                        fallback: 'https://github.com/frankhu130/hynordics/blob/main/presentation_pe_nanjing.jpg?raw=true',
+                                        caption: 'Deltagande i Nanjings officiella presskonferens om projektet, tävlingens genomslag och hur den knöt samman Kina och Finland'
+                                    }
+                                ],
+                                title: 'Så gjordes jobbet: Att förena Helsingfors och Nanjing i arkitekttävlingen för Sino-Finnish Culture Exchange Centre',
+                                body: [
+                                    'När man ser en färdig arkitekturrendering eller läser att ett nordiskt arkitektkontor vunnit tredje pris i en internationell tävling i Kina är det lätt att föreställa sig processen som en rak linje: ett program kommer in, arkitekter skissar ett koncept, ritningar lämnas in och en jury fattar beslut. När jag ser tillbaka på vårt arbete med den inbjudna arkitekttävlingen för Nanjing Sino-Finnish Culture Exchange Centre 2016 var verkligheten bakom kulisserna betydligt rikare – och mycket mer mänsklig.',
+                                    'Ett kulturlandmärke som byggs för att symbolisera dialogen mellan Finland och Kina bär förväntningar på två nivåer samtidigt. Å ena sidan behövde projektet gestalta genuina nordiska arkitekturvärden: mänsklig skala, känslighet för dagsljus, naturliga material, hållbar prestanda och rumsligt lugn. Å andra sidan behövde det smälta in naturligt i Nanjings rika historiska stadsstruktur och medborgerliga liv, så att lokala besökare omedelbart skulle känna tillhörighet snarare än ett främmande objekt utifrån.',
+                                    'Att få dessa två världar att tala samma språk kunde aldrig uppnås enbart från ett skrivbord i Helsingfors. Under hela processen reste jag regelbundet till Nanjing för personliga möten med stadsföreträdare, tävlingsarrangörer och lokala intressenter. Att vara fysiskt närvarande på plats byggde äkta mänskliga relationer, visade långsiktigt engagemang och skapade synligt förtroende för vårt finländska team i Kina.',
+                                    'Lika viktigt var att projektet stod som ett uppmärksammat exempel på finsk-kinesiskt samarbete där även Finlands ambassad i Kina var involverad. Det diplomatiska sammanhanget innebar att mitt ansvar sträckte sig bortom teknisk samordning: jag arbetade för att Finlands röst skulle höras på den internationella scenen i varje kontaktpunkt – från livepresentationen till intervjuer i kinesiska medier.',
+                                    'När resultaten tillkännagavs i september 2016 och vårt bidrag belönades med tredje pris uppmärksammades milstolpen även i finländska riksmedier, bland annat av Yle (https://yle.fi/a/3-9147611). Även efter tävlingen fortsatte jag att representera Tengbom Eriksson i Nanjing för att vårda det förtroende vi byggt upp.',
+                                    'Nyckelinsatser & effekt:',
+                                    '• Regelbundna platsbesök i Nanjing: Träffade stadsföreträdare, tävlingsarrangörer och lokala partner ansikte mot ansikte. Effekt: Byggde personligt förtroende och avkodade kulturella förväntningar bakom tävlingsprogrammet för teamet i Helsingfors.',
+                                    '• Bikulturell översättning mellan Helsingfors & Nanjing: Förenade nordiska rumsliga värden med Nanjings historiska kontext. Effekt: Möjliggjorde ett sammanhållet tävlingsbidrag som vann 3:e pris i september 2016.',
+                                    '• Diplomatisk & offentlig representation: Samordnade presentationer och medieintervjuer i ett uppmärksammat finsk-kinesiskt projekt. Effekt: Stärkte Finlands arkitektoniska röst internationellt och gav nationell uppmärksamhet i Yle (https://yle.fi/a/3-9147611).',
+                                    '• Kontinuitet efter tävlingen: Fortsatte representera Tengbom Eriksson i Nanjing efter tävlingens slut. Effekt: Bevarade institutionellt förtroende och skapade nya samtal och samarbetsmöjligheter.'
+                                ]
+                            },
+                            {
+                                id: 'passion-for-bilateral-relations-like-instinct',
+                                tags: ['get-the-job-done', 'cross-border-business'],
+                                date: 'Publicerad i dec 2026',
+                                category: 'Så gjordes jobbet · Bilaterala relationer',
+                                readTime: '6 min läsning',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/China_Finland%20_Committee_for_innovation.jpg',
+                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/China_Finland%20_Committee_for_innovation.jpg?raw=true',
+                                title: 'Så gjordes jobbet: När passionen för bilaterala relationer känns som en instinkt (Diplomati & delegationer vid TEM)',
+                                body: [
+                                    'När jag ser tillbaka på mina olika kapitel i Finland och Kina har jag verkat på många arenor: akademiska partnerskap under studietiden, internationell arkitekturexport, rådgivning vid Finlands arbets- och näringsministerium (TEM), global produktmarknadsföring i ett storföretag och i dag brobyggande mellan Europa och Asien genom HY Nordics Consulting.',
+                                    'Tiden vid arbets- och näringsministeriet (TEM) har en alldeles särskild plats i mitt minne. Att få uppdraget att stödja officiella bilaterala relationer mellan Finland och Kina på ministerienivå var både en ära och en intensiv mästarklass i hur internationellt samarbete fungerar bakom kulisserna.',
+                                    'Att ta emot delegationer på nationell nivå kräver noggrann bakgrundsanalys av gästernas mandat och prioriteringar, sömlös protokoll- och programkoreografi samt knivskarp realtidstolkning mellan kinesiska, finska och engelska vid förhandlingsbordet – där policynyanser och teknisk precision måste bevaras utan att dialogens naturliga flöde tappas.',
+                                    'Nyckelinsatser & effekt:',
+                                    '• Bakgrunds- & delegationsprofilering: Kartlade inkommande delegationers mandat och prioriteringar och matchade dem med finländska motparter. Effekt: Säkerställde att agendorna fokuserade på konkreta, ömsesidigt relevanta frågor.',
+                                    '• Ministeriell evenemangsledning & protokoll: Samordnade högnivåmöten och rundabordssamtal i Helsingfors. Effekt: Levererade värdiga, välkoordinerade officiella program.',
+                                    '• Diplomatisk realtidstolkning: Tolkade mellan kinesiska, finska och engelska i lednings- och ministeriedialoger. Effekt: Bevarade policynyanser och möjliggjorde öppna samtal vid beslutsbordet.',
+                                    '• Fast professionalism förenad med kulturell värme: Förenade finländsk tydlighet med omtänksam kinesisk gästfrihet. Effekt: Skapade omedelbar ömsesidig respekt och stärkte det långsiktiga förtroendet.'
+                                ]
+                            },
+                            {
+                                id: 'leadership-global-vision-president-alexander-stubb',
+                                tags: ['reflections', 'cross-border-business'],
+                                date: 'Publicerad i dec 2026',
+                                category: 'Ledarskap & perspektiv',
+                                readTime: '6 min läsning',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/haiyang_meetings_stubb.jpg',
+                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/haiyang_meetings_stubb.jpg?raw=true',
+                                title: 'Reflektioner kring ledarskap, global vision och tre möten med president Alexander Stubb',
+                                body: [
+                                    'För nästan tio år sedan, på affärsresor mellan Finland och Kina, började jag följa Alexander Stubbs ledarskapskrönikor i Finnairs ombordmagasin Blue Wings. Högt över Eurasien resonerade hans tankar om internationellt ledarskap, personlig disciplin och globala frågor starkt med det gränsöverskridande arbete jag byggde upp.',
+                                    'Under åren har jag haft förmånen att möta honom personligen vid tre olika tillfällen: vid en presskonferens, en boksignering och under hans presidentvalskampanj. Varje möte gav en närmare bild av hans autenticitet, analytiska skärpa och lugna optimism.',
+                                    'I dagens värld behöver ett land som Finland en ledare som inte bara leder utan också marknadsför Finland – som visar världens scen vilken kunskap och praktisk handlingskraft ett litet land besitter. Den förebilden präglar även hur jag driver HY Nordics Consulting: som en flerspråkig, jordnära brobyggare mellan Finland, Europa och Asien.'
+                                ]
+                            },
+                            {
+                                id: 'happy-independence-day-finland-109',
+                                tags: ['reflections'],
+                                date: 'Publicerad i dec 2026',
+                                category: 'Finland & reflektioner',
+                                readTime: '3 min läsning',
+                                image: 'https://github.com/frankhu130/hynordics/blob/main/finland_109.jpg',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/finland_109.jpg',
+                                title: 'Grattis på 109-årsdagen, Finland: Sisu, nordisk enkelhet och det bästa framför oss',
+                                body: [
+                                    'Varmt grattis på 109-årsdagen till Finland. Att fira denna milstolpe väcker alltid en djup känsla av tacksamhet och stolthet, särskilt när jag ser tillbaka på alla de tillfällen då jag fått representera Finland i internationella affärsförhandlingar och kulturella sammanhang.',
+                                    'Av allt som Finland lärt mig genom åren står två egenskaper i särklass: den finska sisu-andan och nordisk enkelhet – tydlig, ärlig och rakt på sak. Varma gratulationer till Finland på 109 år av självständighet; den bästa tiden ligger fortfarande framför oss.'
+                                ]
+                            },
+                            {
+                                id: 'beijing-to-helsinki-geopolitics-and-new-pathways',
+                                tags: ['reflections', 'cross-border-business'],
+                                date: 'Publicerad i dec 2026',
+                                category: 'Geopolitik & gränsöverskridande strategi',
+                                readTime: '5 min läsning',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/cz_flight_787.jpg',
+                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/cz_flight_787.jpg?raw=true',
+                                title: 'Geopolitik spelar roll, i högsta grad: Reflektioner mellan Peking och Helsingfors efter ett givande besök',
+                                body: [
+                                    'Ombord på ett flyg med China Southern Airlines på väg tillbaka från Peking till Helsingfors efter ett givande besök framstår en verklighet med full tydlighet: geopolitik spelar en avgörande roll. När man arbetar över gränser varje dag är internationella spänningar aldrig abstrakta rubriker – de påverkar flygrutter, restider, kostnadsstrukturer och vardagens affärsrytm mellan Europa och Asien.',
+                                    'Även om omständigheterna har förändrats sedan jag kom till Finland 2007 tror jag starkt på att pragmatiska intressen inom handel, teknik, utbildning och mänskliga möten består. Genom att förstå dagens verklighet utan illusioner och utforska nya lösningar med tillförsikt kan praktiskt, förtroendebaserat samarbete bidra till att återuppbygga broar mellan kontinenterna.'
+                                ]
+                            },
+                            {
+                                id: 'neijiang-smart-water-intention-executed-right',
+                                tags: ['get-the-job-done', 'cross-border-business'],
+                                date: 'Publicerad i nov 2026',
+                                category: 'Så gjordes jobbet · Gränsöverskridande affärer',
+                                readTime: '6 min läsning',
+                                image: 'https://github.com/frankhu130/hynordics/blob/main/neijiang_fwf_newspaper_2.jpg',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/neijiang_fwf_newspaper_2.jpg',
+                                galleryImages: [
+                                    {
+                                        src: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Finnish_smart_water_in_neijiang_china.avif',
+                                        fallback: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Neijiang_city_visit_FWF.JPG',
+                                        caption: 'Introduktion av finländska smarta vattenlösningar på plats i Neijiang, Sichuan'
+                                    },
+                                    {
+                                        src: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Neijiang_city_visit_FWF.JPG',
+                                        fallback: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Finnish_smart_water_in_neijiang_china.avif',
+                                        caption: 'Värdskap för Neijiangs stadsdelegation hos Finnish Water Forum i Helsingfors och Esbo'
+                                    }
+                                ],
+                                title: 'Så gjordes jobbet: Affärer är där goda intentioner genomförs rätt (Neijiang Smart Water)',
+                                body: [
+                                    'När jag reflekterar över vårt samarbete kring smart vatten i Neijiang, Sichuan, känner jag en tacksamhet som går djupare än en enskild milstolpe. I nära samarbete med Finlands jord- och skogsbruksministerium och det finländska vatteninnovationsekosystemet introducerade vi finländska smarta vattenlösningar i Neijiang.',
+                                    'Att förena min hemregion i sydvästra Kina med Finland, mitt andra hemland, genom konkret teknisk dialog på plats i Sichuan och delegationsbesök hos Finnish Water Forum i Helsingfors och Esbo visar hur verkliga behov och beprövad ingenjörskonst möts när förtroende byggs steg för steg.'
+                                ]
+                            },
+                            {
+                                id: 'ai-agent-elderly-home-care-finland',
+                                tags: ['ai'],
+                                date: 'Publicerad i dec 2026',
+                                category: 'AI & äldreomsorg',
+                                readTime: '6 min läsning',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/elderly_care.jpg',
+                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/elderly_care.jpg?raw=true',
+                                credit: 'Fotokälla: ts.fi',
+                                title: 'Röststyrda AI-agenter i hemtjänsten: Varmt stöd innan sjuksköterskan anländer',
+                                body: [
+                                    'I mina samtal med en regional vårdaktör i södra Finland samt djupintervjuer med vårdare och hemsjuksköterskor framträdde en tydlig insikt: en skräddarsydd, röststyrd AI-agent för regional äldreomsorg i hemmet har enorm praktisk potential.',
+                                    'När vinterväder eller täta scheman försenar ett hembesök kan en röstdriven AI-agent ge lugnande närvaro, tydlig statusinformation, vänligt samtal och påminnelser på den äldres eget språk och dialekt – utan krångliga pekskärmar – medan den regionala vårdcentralen behåller full klinisk överblick och trygg datahantering.'
+                                ]
+                            },
+                            {
+                                id: 'grounded-enterprise-marketing-never-walk-in-the-air',
+                                tags: ['reflections', 'cross-border-business', 'marketing'],
+                                date: 'Publicerad i dec 2026',
+                                category: 'Global marknadsföring & genomförande',
+                                readTime: '5 min läsning',
+                                image: 'https://github.com/frankhu130/hynordics/blob/main/tm165%20brochure.jpg',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/tm165%20brochure.jpg',
+                                title: 'Var glansfull när det behövs, men sväva aldrig i det blå: Att veta vad kunden vill ha avgör alltid',
+                                body: [
+                                    'Under mina år inom global marknadsföring på KONE i Esbo arbetade vi både med stora internationella produktlanseringar och med det konkreta portföljmaterialet – broschyrer, specifikationsguider och fysiska materialprover som arkitekter och säljteam håller i handen.',
+                                    'Den viktigaste lärdomen är tidlös: inom global marknadsföring tjänar vi både våra säljteam i frontlinjen och våra slutkunder. Att leverera tydliga, pålitliga verktyg som hjälper kunder att fatta trygga beslut slår alltid tomma trender.'
+                                ]
+                            },
+                            {
+                                id: 'kone-highrise-virtual-launch-2020-teamwork',
+                                tags: ['reflections', 'marketing'],
+                                date: 'Publicerad i dec 2026',
+                                category: 'Teamwork & globala lanseringar',
+                                readTime: '4 min läsning',
+                                image: 'https://github.com/frankhu130/hynordics/blob/main/green_studio.jpg',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/green_studio.jpg',
+                                title: 'Bakom green screen-studion 2020: Vad ett hängivet team kan åstadkomma när allt blir virtuellt',
+                                body: [
+                                    'Under 2020 klev vi in i green screen-studion på KONE för att direktsända vår globala lansering för höghuslösningar när resor och fysiska mässor plötsligt stannade av.',
+                                    'Det som gjorde lanseringen oförglömlig var inte bara studiotekniken utan människorna bakom den – ett sammansvetsat team med passion, yrkesstolthet och ömsesidig omtanke.'
+                                ]
+                            },
+                            {
+                                id: 'international-education-finland-reflection',
+                                tags: ['reflections', 'cross-border-business'],
+                                date: 'Publicerad i nov 2026',
+                                category: 'Utbildning & personlig utveckling',
+                                readTime: '5 min läsning',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/university_students.jpg',
+                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/university_students.jpg?raw=true',
+                                title: 'Från egen studiebakgrund till att ge unga studenter internationell studieerfarenhet',
+                                body: [
+                                    'När jag kom från Kina till Finland 2007 för att läsa pappersteknik och senare återvände 2011 för en masterexamen i skogsekologi vid Helsingfors universitet förändrade studierna i Norden hela mitt sätt att se på världen.',
+                                    'Därför ligger utbildningssamarbete mig så varmt om hjärtat på HY Nordics Consulting: att hjälpa unga studenter uppleva internationella studier och bygga långsiktiga broar mellan finländska och kinesiska lärosäten.'
+                                ]
+                            },
+                            {
+                                id: 'architalk-nordic-design-dialogue-beyond-borders',
+                                tags: ['get-the-job-done', 'architecture-architalks', 'cross-border-business', 'marketing'],
+                                date: 'Publicerad i nov 2026',
+                                category: 'Så gjordes jobbet · Arkitektur & marknadsföring',
+                                readTime: '5 min läsning',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/ArchiTalk_session_1.jpg',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/tengbom_eriksson_nanjing_sino_finnish_center.avif',
+                                title: 'Så gjordes jobbet: Varför ArchiTalks finns till (Från KONE global marknadsföring till varaktig designdialog)',
+                                body: [
+                                    'ArchiTalks föddes under min tid på KONE när jag såg behovet av att vårt marknadsteam skulle få lära direkt av verkliga arkitekter om hur deras designprocess fungerar och påverkar beslut.',
+                                    'Från att identifiera behovet och få internt godkännande till att själv kuratera talare och moderera samtalet skapade forumet konkret kundförståelse och affärsvärde – en anda som vi nu för vidare genom HY Nordics Consulting.'
+                                ]
+                            },
+                            {
+                                id: 'winter-light-and-unhurried-trust-espoo-helsinki',
+                                tags: ['architecture-architalks', 'cross-border-business'],
+                                date: 'Publicerad i nov 2026',
+                                category: 'Arkitektur & vintersport',
+                                readTime: '5 min läsning',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/cctv_5_interview_haiyang.jpg',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/beijing_2022.jpg',
+                                title: 'Litet land, enorm kunskap: Att föra finländsk vintersportarkitektur till Peking 2022',
+                                body: [
+                                    'Under ett delegationsbesök i Peking intervjuades jag av kinesiska statstelevisionens sportkanal CCTV 5 om vintersportarkitektur, finländsk designexport och hur finländsk expertis bidrog till vinter-OS i Peking 2022.',
+                                    'Jämfört med Kinas skala är Finland litet till ytan, men kunskapen är enorm – och genom genuint samarbete och kulturell förståelse skapar finländsk design bestående värde.'
+                                ]
+                            },
+                            {
+                                id: 'how-it-was-done-saimaa-uas-china-academic-cooperation',
+                                tags: ['get-the-job-done', 'cross-border-business'],
+                                date: 'Publicerad i dec 2026',
+                                category: 'Så gjordes jobbet · Akademiskt samarbete',
+                                readTime: '5 min läsning',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/saimaa_uas_china.jpg',
+                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/saimaa_uas_china.jpg?raw=true',
+                                title: 'Så gjordes jobbet: Akademiskt samarbete mellan Saimaa UAS och Kina samt talangdialog med Stora Enso (2010–2012)',
+                                body: [
+                                    'Mellan 2010 och 2012 byggde jag akademiskt samarbete mellan Saimaa University of Applied Sciences och kinesiska partneruniversitet samt förde dialog med Stora Enso China om finländskt utbildade skogsindustritalanger.',
+                                    'Som utsedd internationell studentambassadör representerade jag högskolan i Kina och bidrog till att utforma och ta emot studentutbyten i praktiken.'
+                                ]
+                            },
+                            {
+                                id: 'twenty-years-in-finland-2007-to-2027',
+                                tags: ['reflections'],
+                                date: 'Publicerad i okt 2026',
+                                category: 'Reflektioner / milstolpe',
+                                readTime: '5 min läsning',
+                                image: 'https://github.com/frankhu130/hynordics/blob/main/Haiyang_Imatra_sep_2007.jpg',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Haiyang_Imatra_sep_2007.jpg',
+                                title: 'Närmare 20 år i Finland: Tacksamhet, uthållighet och ett nytt kapitel',
+                                body: [
+                                    'År 2027 har det gått tjugo år sedan jag som artonåring anlände till Imatra i Finland med en ryggsäck, nyfikenhet och viljan att lära och utvecklas.',
+                                    'Två decennier av studier, arbete och möten mellan kulturer har format de värderingar som i dag bär HY Nordics Consulting: vi firar meningsfulla milstolpar enbart som avstamp mot nästa nivå.'
+                                ]
+                            },
+                            {
+                                id: 'ai-era-consulting-cloud-innovation-base',
+                                tags: ['ai', 'reflections'],
+                                date: 'Publicerad i okt 2026',
+                                category: 'AI & rådgivning',
+                                readTime: '4 min läsning',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/China_cloud_computing_innovation_base.JPG',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/China_Finland_innovative_committee.avif',
+                                title: 'Från molninfrastruktur till AI-eran: Varför äkta rådgivning lyser ännu starkare',
+                                body: [
+                                    'Efter ett besök på China Cloud Computing Innovation Base tillsammans med finländska AI-startups blev det tydligt hur snabbt AI omformar industrin – men också varför mänsklig rådgivning blir ännu viktigare.',
+                                    'När AI kan sammanfatta information på sekunder är det äkta samtal, kulturell lyhördhet och personligt förtroende som gör den avgörande skillnaden.'
+                                ]
+                            },
+                            {
+                                id: 'sisu-vs-guanxi',
+                                tags: ['reflections', 'cross-border-business'],
+                                date: 'Publicerad i okt 2026',
+                                category: 'Tvärkulturella insikter',
+                                readTime: '4 min läsning',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/shijiazhuang_conference.jpg',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/pe_hebei_friendship_prize.JPG',
+                                title: 'Sisu möter guanxi: Hur finländsk handlingskraft förenas med relationsdrivet affärsskap',
+                                body: [
+                                    'När finländsk sisu – tydlighet, teknisk precision och genomförandekraft – möter kinesisk guanxi – tålmodigt förtroendebyggande mellan människor – uppstår hållbara gränsöverskridande partnerskap.',
+                                    'Erfarenheterna från cleantech-samarbeten i Shijiazhuang visade hur mänsklig värme öppnar dörren och sisu bär arbetet ända fram till mätbara resultat.'
+                                ]
+                            },
+                            {
+                                id: 'welcome-to-the-hy-nordics-consulting-blog',
+                                tags: ['reflections'],
+                                date: 'Publicerad i okt 2026',
+                                category: 'Välkommen & reflektioner',
+                                readTime: '2 min läsning',
+                                image: 'https://github.com/frankhu130/hynordics/blob/main/hy_profile_2.jpg',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/hy_profile_2.jpg',
+                                title: 'Välkommen till HY Nordics Consultings blogg: Tankar om livet, affärer och det som verkligen betyder något',
+                                body: [
+                                    'Välkommen till HY Nordics Consultings blogg – en personlig anteckningsbok där jag delar reflektioner från nästan två decennier i skärningspunkten mellan nordiska och asiatiska kulturer, branscher och institutioner.',
+                                    'Min förhoppning är att dessa berättelser ska väcka ärliga tankar, bjuda in till konstruktiv dialog och ge något värdefullt för din egen resa.'
+                                ]
+                            }
+                        ]
+                    },
+                    founderContact: {
+                        headline: 'Låt oss ta kontakt',
+                        body: 'Oavsett om ni utforskar bilateralt marknadsinträde och lokalisering, nordiskt arkitektursamarbete eller praktisk användning av AI-agenter är ni varmt välkomna att höra av er direkt till mig. Affärer handlar i grunden om äkta mänskliga relationer, och jag ser fram emot att samtala med er.',
+                        cta: 'KONTAKT',
+                        name: 'Haiyang Hu',
+                        role: 'Chefkonsult'
+                    },
+                    impact: {
+                        eyebrow: 'EFFEKT & CASE',
+                        pageTitle: 'Effekt & Case',
+                        heading: 'Minnesvärda berättelser och milstolpar som banar väg för nästa framgång.',
+                        subtitle: 'Utvalda milstolpar inom gränsöverskridande affärer & utbildning, nordisk arkitekturexport och tillämpade AI-initiativ.',
+                        allFilter: 'Alla pelare',
+                        pillarPrefix: 'Pelare:',
+                        cases: [
+                            {
+                                pillars: ['pillar-2', 'pillar-1'],
+                                tag: '1, 2',
+                                illustrationKey: 'architalk-session-1',
+                                location: 'Norden & internationellt',
+                                title: 'ArchiTalks Session 1: Nordisk arkitekturdialog över gränserna',
+                                summary: 'Lanserade det första ArchiTalks-forumet som samlade nordiska arkitekter och partner för att diskutera arkitektur, vardagsliv, designexport och hur design formar framtidens samhällen. Haiyang kuraterade talarna, modererade samtalet och visade hur nordiskt arkitekturtänkande kan kommuniceras och exporteras i internationella stads- och affärssamarbeten.',
+                                outcome: 'Effekt: Skapade en återkommande gränsöverskridande dialogplattform som stärkte nordiskt arkitektoniskt tankeledarskap och öppnade direkta kommersiella och stadsutvecklingsinriktade samarbetsvägar med internationella partner.'
+                            },
+                            {
+                                pillars: ['pillar-1', 'pillar-3'],
+                                tag: '1, 3',
+                                illustrationKey: 'neijiang-water',
+                                location: 'Neijiang, Sichuan, Kina',
+                                title: 'Finländskt smart vattensamarbete i Neijiang, Kina',
+                                summary: 'Samarbetade med Finlands jord- och skogsbruksministerium och det finländska vatteninnovationsekosystemet för att introducera finländska smarta vattenlösningar i Neijiang och främja renare vattenhantering och resurseffektivitet. Haiyang kopplade samman kommunala beslutsfattare och vattenverksingenjörer i sin hemprovins Sichuan med finländska cleantech-specialister.',
+                                outcome: 'Effekt: Påskyndade moderniseringen av kommunal vattenförsörjning i Sichuan och öppnade en förtroendefull, ministeriestödd marknadsväg för finländska smart water- och cleantech-aktörer.'
+                            },
+                            {
+                                pillars: ['pillar-2', 'pillar-1'],
+                                tag: '1, 2',
+                                illustrationKey: 'nanjing-center',
+                                location: 'Nanjing, Jiangsu, Kina',
+                                title: 'Nanjing Sino-Finnish Culture Exchange Centre (Tengbom Eriksson)',
+                                summary: 'Samordnade internationellt arkitekturarbete och gränsöverskridande kommunikation för tävlingsbidraget till Nanjing Sino-Finnish Culture Exchange Centre, där nordiskt arkitekturhantverk förenades med kulturutbyte. Haiyang anpassade finländska designkoncept till lokal kulturkontext, hanterade tvåspråkig teknisk dokumentation och underlättade dialogen mellan Helsingfors och Nanjing.',
+                                outcome: 'Effekt: Vann 3:e pris i den internationella tävlingen (sommaren 2016), stärkte synligheten för finländskt arkitekturhantverk i Kina och ledde till fortsatt institutionell uppföljning i Nanjing.'
+                            },
+                            {
+                                pillars: ['pillar-1', 'pillar-2'],
+                                tag: '1, 2',
+                                illustrationKey: 'hebei-award',
+                                location: 'Hebei-provinsen, Kina',
+                                title: 'Hebei-provinsens vänskapspris (Yanzhao Friendship Award)',
+                                summary: 'Tilldelades utmärkelsen för långvariga insatser inom internationellt arkitektur-, ingenjörs- och vintersportinfrastruktursamarbete i Hebei-provinsen. I nära samarbete med finländska designteam, provinsmyndigheter och lokala partner bidrog Haiyang till att överbrygga tekniska standarder, ledningskommunikation och mångåriga projekt.',
+                                outcome: 'Effekt: Befäste högt förtroende på provinsnivå mellan Hebei och nordiska partner och visade hur långsiktig bikulturell samordning omvandlar komplexa flerårsprojekt till varaktig regional goodwill.'
+                            },
+                            {
+                                pillars: ['pillar-1', 'pillar-2'],
+                                tag: '1, 2',
+                                illustrationKey: 'kunshan-healthcare',
+                                location: 'Kunshan, Jiangsu, Kina',
+                                title: 'Kunshan Eastern Healthcare Center',
+                                summary: 'Stödde gränsöverskridande arkitektur-, planerings- och internationellt samarbete kring Kunshan Eastern Healthcare Center genom att förena människocentrerad design med moderna vårdstandarder. Haiyang underlättade dialogen mellan nordiska vårddesignspecialister och kinesiska projektteam.',
+                                outcome: 'Effekt: Integrerade människocentrerade nordiska principer för vårdarkitektur i planeringen av ett stort regionsjukhus och förbättrade patientflödestänk och teknisk samordning över gränserna.'
+                            },
+                            {
+                                pillars: ['pillar-1', 'pillar-2'],
+                                tag: '1, 2',
+                                illustrationKey: 'nanjing-qinhuai-conference',
+                                location: 'Qinhuai-distriktet, Nanjing, Kina',
+                                title: 'Finsk-kinesiskt samarbetsutbyte i Qinhuai-distriktet, Nanjing',
+                                summary: 'Faciliterade stadsutvecklings-, arkitektur- och affärsdialog i Nanjings Qinhuai-distrikt och knöt samman finländsk expertis med lokal stadsförnyelse, kulturarv och kommersiella prioriteringar.',
+                                outcome: 'Effekt: Omsatte distriktets ambitioner kring stadsförnyelse i direkta, handlingskraftiga partnerskap mellan finländska hållbarhetsexperter och beslutsfattare i Qinhuai.'
+                            },
+                            {
+                                pillars: ['pillar-1', 'pillar-3'],
+                                tag: '1, 3',
+                                illustrationKey: 'china-finland-committee',
+                                location: 'Finland & Kina',
+                                title: 'China-Finland Committee for Innovative Business Cooperation',
+                                summary: 'Stödde bilaterala innovations- och affärssamarbetsinitiativ som kopplade samman finländska företag, institutioner och ekosystemledare med kinesiska partner inom hållbar och smart teknik.',
+                                outcome: 'Effekt: Stärkte bilateral innovationssamordning på institutionell nivå och omvandlade kompletterande finländska styrkor inom cleantech och digitalisering till konkreta samarbetsvägar.'
+                            },
+                            {
+                                pillars: ['pillar-2', 'pillar-1'],
+                                tag: '1, 2',
+                                illustrationKey: 'pe-international-talent-cover',
+                                location: 'Kina & Finland',
+                                title: 'Patrick Eriksson intervjuad & på omslaget till tidskriften International Talent',
+                                summary: 'Patrick Eriksson intervjuades och lyftes fram på omslaget till den kinesiska tidskriften International Talent som erkännande för mångårigt arbete med att exportera finländsk arkitektur och design till Kina, genomfört med Haiyangs stöd och samordning.',
+                                outcome: 'Effekt: Förstärkte Finlands arkitektoniska röst i kinesiska riksmedier och visade hur konsekvent kulturellt berättande lyfter långsiktig nordisk designexport.'
+                            },
+                            {
+                                pillars: ['pillar-2', 'pillar-1'],
+                                tag: '1, 2',
+                                illustrationKey: 'olympic-2022',
+                                location: 'Zhangjiakou, Hebei, Kina',
+                                title: 'Designtävling för OS-byn i Zhangjiakou inför vinter-OS i Peking 2022',
+                                summary: 'Stödde internationell konsortiesamordning och presentation av vintersportarkitektur i tävlingen för OS-byn i Zhangjiakou inför Peking 2022 med finländsk expertis inom kallt klimat och idrottsanläggningar.',
+                                outcome: 'Effekt: Positionerade finländsk expertis inom kallt klimat och vintersportarkitektur på den globala olympiska scenen.'
+                            },
+                            {
+                                pillars: ['pillar-1'],
+                                tag: '1',
+                                illustrationKey: 'chinese-embassy-reception',
+                                location: 'Helsingfors, Finland',
+                                title: 'Diplomatiskt och kommersiellt utbyte vid Kinas ambassad i Finland',
+                                summary: 'Deltog i diplomatiska och kommersiella utbyten i Helsingfors till stöd för konstruktiv dialog, ömsesidig förståelse och bilateralt samarbete mellan Finland och Kina.',
+                                outcome: 'Effekt: Stärkte konstruktiva diplomatiska och kommersiella kanaler i Helsingfors och höll den pragmatiska dialogen öppen inom handel, utbildning och design.'
+                            },
+                            {
+                                pillars: ['pillar-1', 'pillar-3'],
+                                tag: '1, 3',
+                                illustrationKey: 'neijiang-delegation-fwf',
+                                location: 'Helsingfors & Esbo, Finland',
+                                title: 'Neijiangs stadsdelegations besök hos Finnish Water Forum (FWF)',
+                                summary: 'Var värd för och samordnade en officiell delegation från staden Neijiang till Finnish Water Forum och ledande finländska cleantech-organisationer med tekniska workshops om smarta vattensystem, cirkulär ekonomi och industriell digitalisering.',
+                                outcome: 'Effekt: Omvandlade det kommunala delegationsbesöket till konkret tekniskt förtroende och påskyndade cleantech- och smart water-samarbetet mellan Sichuan och Finland.'
+                            }
+                        ]
+                    },
+                    about: {
+                        eyebrow: 'Vår anda',
+                        heading: 'Det nordiska sättet\nmed asiatisk visdom',
+                        lead: 'Framgång på nordiskt vis förenar tydlighet, rak dialog och sisu – den stilla beslutsamheten att föra åtaganden hela vägen i mål. Vid sidan av grundaren Haiyangs initialer bär namnet HY också på det kinesiska begreppet "合一" (Hé Yī), förankrat i den klassiska visdomen "知行合一" (Zhī Xíng Hé Yī) – enheten mellan kunskap och handling, där visioner bekräftas genom disciplinerat genomförande mot ett gemensamt mål.',
+                        aboutMeCta: 'Om mig',
+                        valuesHeading: 'Det som vägleder mitt arbete',
+                        values: [
+                            { title: 'Tydlighet & öppenhet', desc: 'Raka råd förankrade i finländsk transparens, realistiska milstolpar och ömsesidig respekt.' },
+                            { title: 'Nordisk sisu', desc: 'Uthållig genomförandekraft som bär komplexa gränsöverskridande initiativ stadigt från idé till färdigt resultat.' },
+                            { title: 'Människocentrerad bro', desc: 'Att bygga varaktigt förtroende mellan ledare, arkitekter, utbildare och teknikexperter i Europa och Asien.' }
+                        ],
+                        leadershipHeading: 'Grundare & praktikfilosofi',
+                        leadershipBody: 'Född i Chengdu och rotad i Finland sedan 2007 anlände jag först till Imatra som artonårig student med en ryggsäck, stilla nyfikenhet och utan färdig karta. Att kliva in i nordiska lärosalar, laboratorier och skogsfältstationer förändrade hur jag ser på världen – och lärde mig att verkligt lärande sker genom öppen dialog, tålamod inför ovana årstider och daglig disciplin hela vägen till en masterexamen i skogsekologi vid Helsingfors universitet.\n\nLängs vägen öppnade varje steg nästa dörr. Det som började med att bygga universitetskontakter med Kina växte till att föra in nordisk arkitektur i stora projekt och tävlingar i Asien, och senare till arbete vid Finlands arbets- och näringsministerium (TEM) med bilateral dialog, där jag på nära håll såg hur samarbete på hög nivå lyckas när principiell tydlighet möter äkta mänsklig värme.\n\nÅren inom global produktmarknadsföring och lanseringar på KONE tillförde ytterligare en dimension: att översätta komplex ingenjörs- och designkunskap till verktyg som team i frontlinjen och verkliga kunder kan hålla i handen, lita på och använda.\n\nHY Nordics Consulting är platsen där hela den resan möts – förankrad i Finland, flytande över kulturgränser och inriktad på att omvandla ärliga mänskliga samtal till bestående resultat.'
+                    },
+                    contact: {
+                        eyebrow: 'KONTAKT',
+                        heading: 'Låt oss ta kontakt.',
+                        subtitle: 'Dela gärna några rader om er organisation och era mål, eller kontakta mig via e-post eller telefon. Jag ser fram emot ett givande samtal.',
+                        formName: 'Ditt namn',
+                        formEmail: 'E-postadress',
+                        formOrg: 'Organisation / Företag',
+                        formPillar: 'Intresseområde',
+                        generalOption: 'Allmän gränsöverskridande rådgivning',
+                        formMessage: 'Hur kan vi samarbeta?',
+                        formSubmit: 'Skicka meddelande',
+                        directCardTitle: 'Direktkontakt',
+                        validationMissing: 'Fyll i ditt namn, din e-postadress och ditt meddelande innan du skickar.',
+                        validationEmail: 'Ange en giltig e-postadress.',
+                        successPrefix: 'Tack,',
+                        successBody: 'Ditt meddelande är förberett. Du kan också mejla Haiyang Hu direkt på haiyang.hu@hynordics.fi.'
+                    },
+                    footer: {
+                        location: 'Esbo, Finland',
+                        copyright: '© 2026 HY Nordics Consulting · FO-nummer: 3674427-1'
                     }
                 },
 
