@@ -643,6 +643,76 @@
         }
 
         .pillar-split-left {
+            padding: 3.5rem 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        @media (min-width: 860px) {
+            .pillar-split-left {
+                padding: 4rem 4rem;
+            }
+        }
+
+        .pillar-split-right {
+            position: relative;
+            min-height: 320px;
+            background: #E6EFF9;
+            overflow: hidden;
+        }
+
+        @media (min-width: 860px) {
+            .pillar-split-right {
+                min-height: 540px;
+            }
+        }
+
+        .pillar-split-left {
+            padding: 3.5rem 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        @media (min-width: 860px) {
+            .pillar-split-left {
+                padding: 5rem 4.5rem;
+            }
+        }
+
+        .pillar-split-right {
+            position: relative;
+            min-height: 360px;
+            background: #E6EFF9;
+            overflow: hidden;
+        }
+
+        @media (min-width: 860px) {
+            .pillar-split-right {
+                min-height: 680px;
+            }
+        }
+
+        .pillar-split-left {
+            padding: 2.75rem 2.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.75rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (min-width: 860px) {
+            .pillar-split-left {
+                padding: 3.75rem 3.75rem;
+            }
+        }
+
+        .pillar-split-left {
             padding: 2.75rem 2.25rem;
             display: flex;
             flex-direction: column;
@@ -665,7 +735,7 @@
 
         @media (min-width: 860px) {
             .pillar-split-right {
-                min-height: 540px;
+                min-height: 480px;
             }
         }
 
@@ -2084,9 +2154,10 @@
                     <button
                         type="button"
                         class="pillar-split-banner is-home-pillar ${surfaceClass}"
+                        style="height:clamp(680px, 86vh, 920px); min-height:clamp(680px, 86vh, 920px);"
                         onclick="navigateTo('focus', '${esc(pillar.focusAnchor)}')"
                     >
-                        <div class="pillar-split-left">
+                        <div class="pillar-split-left" style="height:100%; padding-top:clamp(3.5rem, 6.5vw, 5.5rem); padding-bottom:clamp(3.5rem, 6.5vw, 5.5rem); gap:2.25rem;">
                             <span class="pillar-bg-numeral" aria-hidden="true">${esc(pillar.code)}</span>
                             <div class="pillar-split-left-content">
                                 <h3 style="margin:0; font-size:clamp(1.65rem, 2.8vw, 2.25rem); line-height:1.2; font-weight:400; color:var(--brand-cobalt-deep);">
@@ -2106,7 +2177,7 @@
                                 <span aria-hidden="true">-></span>
                             </div>
                         </div>
-                        <div class="pillar-split-right">
+                        <div class="pillar-split-right" style="height:100%; min-height:clamp(460px, 66vh, 920px);">
                             <img
                                 src="${esc(src)}"
                                 alt="${esc(pillar.title)}"
