@@ -458,13 +458,15 @@
             position: relative;
             background-color: var(--nordic-surface-tint);
             border-bottom: 1px solid var(--nordic-border);
-            padding: 5.5rem 0 4.75rem;
+            padding: 7rem 0 6rem;
+            min-height: 520px;
             overflow: hidden;
         }
 
         @media (min-width: 768px) {
             .hero-nordic {
-                padding: 7.25rem 0 6rem;
+                padding: 9rem 0 7.75rem;
+                min-height: 620px;
             }
         }
 
@@ -528,10 +530,10 @@
 
         @media (min-width: 900px) {
             .hero-nordic {
-                min-height: clamp(380px, calc(100vh - 285px), 540px);
+                min-height: clamp(540px, calc(100vh - 110px), 740px);
                 display: flex;
                 align-items: center;
-                padding: 4.25rem 0 4rem;
+                padding: 6.25rem 0 5.75rem;
             }
 
             .pillars-section {
@@ -658,18 +660,145 @@
            ===================================================================== */
         .perspectives-band {
             position: relative;
-            background: radial-gradient(circle at 88% 15%, rgba(42, 181, 223, 0.06) 0%, transparent 45%), linear-gradient(180deg, #FFFFFF 0%, #F7FAFD 100%);
+            background: radial-gradient(circle at 90% 25%, rgba(42, 181, 223, 0.07) 0%, transparent 48%), linear-gradient(180deg, #FFFFFF 0%, #F8FBFF 100%);
             border-top: 1px solid var(--nordic-border);
             border-bottom: 1px solid var(--nordic-border);
-            padding: 4.5rem 0;
+            padding: 2.75rem 0;
             overflow: hidden;
+        }
+
+        .perspectives-bg-quote {
+            position: absolute;
+            top: -3.25rem;
+            right: clamp(0.75rem, 4vw, 3.5rem);
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: clamp(9.5rem, 16vw, 14rem);
+            line-height: 0.85;
+            font-weight: 700;
+            color: rgba(12, 59, 120, 0.05);
+            user-select: none;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .perspectives-quote-card {
+            position: relative;
+            z-index: 2;
+            margin-top: 1.15rem;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(203, 219, 238, 0.9);
+            border-left: 3px solid var(--brand-cyan);
+            border-radius: 1rem;
+            padding: 1.35rem 1.65rem;
+            box-shadow: 0 10px 24px -18px rgba(12, 59, 120, 0.14);
+            max-width: 52rem;
+            overflow: hidden;
+        }
+
+        .perspectives-quote-card-mark {
+            position: absolute;
+            right: 1.1rem;
+            bottom: -2.1rem;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 7.5rem;
+            line-height: 1;
+            color: rgba(42, 181, 223, 0.1);
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .perspectives-quote-copy {
+            position: relative;
+            z-index: 1;
+            margin: 0;
+            font-size: clamp(1rem, 1.55vw, 1.18rem);
+            font-weight: 400;
+            line-height: 1.58;
+            color: var(--brand-cobalt-deep);
+        }
+
+        .perspectives-quote-author {
+            position: relative;
+            z-index: 1;
+            margin-top: 0.7rem;
+            font-size: 0.82rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            color: var(--brand-cyan-mid);
         }
 
         .perspectives-grid {
             display: grid;
             grid-template-columns: 1fr;
             gap: 1.25rem;
-            margin-top: 1.75rem;
+            margin-top: 2rem;
+            border-top: none;
+            padding-top: 0;
+        }
+
+        @media (min-width: 640px) {
+            .perspectives-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .perspectives-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 1.5rem;
+            }
+        }
+
+        .perspective-card {
+            position: relative;
+            background: linear-gradient(180deg, #FFFFFF 0%, #F9FBFE 100%);
+            border: 1px solid var(--nordic-border);
+            border-top: 3px solid var(--brand-cyan-mid);
+            border-radius: 1.1rem;
+            padding: 1.55rem 1.45rem 1.5rem;
+            box-shadow: 0 12px 26px -18px rgba(12, 59, 120, 0.14);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 0.5rem;
+            overflow: hidden;
+            transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .perspective-card:hover {
+            border-color: #BDD8F0;
+            border-top-color: var(--brand-cobalt);
+            transform: translateY(-3px);
+            box-shadow: 0 18px 34px -18px rgba(12, 59, 120, 0.18);
+        }
+
+        .perspective-card-photo {
+            display: none;
+        }
+
+        .perspective-card-scrim {
+            display: none;
+        }
+
+        .perspective-card-body {
+            position: relative;
+            z-index: 2;
+        }
+
+        .perspective-card-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 2rem;
+            padding: 0.18rem 0.5rem;
+            border-radius: 999px;
+            background-color: #EDF6FC;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            color: var(--brand-cobalt);
+            margin-bottom: 0.7rem;
         }
 
         @media (min-width: 640px) {
@@ -785,48 +914,6 @@
                 border-left: 1px solid rgba(203, 219, 238, 0.85);
                 padding-left: 1.6rem;
             }
-        }
-        .perspectives-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1.35rem;
-            margin-top: 1.85rem;
-            border-top: none;
-            padding-top: 0;
-        }
-
-        @media (min-width: 640px) {
-            .perspectives-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (min-width: 1024px) {
-            .perspectives-grid {
-                grid-template-columns: repeat(4, 1fr);
-                gap: 1.4rem;
-            }
-        }
-
-        .perspective-card {
-            position: relative;
-            background-color: #FFFFFF;
-            border: 1px solid var(--nordic-border);
-            border-radius: 1.15rem;
-            padding: 1.55rem;
-            box-shadow: 0 10px 24px -18px rgba(12, 59, 120, 0.1);
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
-            gap: 0.5rem;
-            overflow: hidden;
-            transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .perspective-card:hover {
-            border-color: var(--brand-cyan);
-            transform: translateY(-2px);
-            box-shadow: 0 16px 30px -18px rgba(12, 59, 120, 0.15);
         }
 
         .founder-contact-band {
@@ -2072,6 +2159,7 @@
                     perspectives: {
                         eyebrow: 'PERSPECTIVES',
                         heading: 'Human to human interaction, long-term trust, across cultures and succeed together.',
+                        quoteSummary: 'Real cross-border progress starts with human-to-human interaction and long-term trust—guided by Finnish sisu and the unity of knowledge and action across cultures.',
                         blogCta: 'Read Reflections & Blog ->',
                         cards: [
                             {
@@ -2772,6 +2860,7 @@
                     perspectives: {
                         eyebrow: 'NÄKÖKULMAT',
                         heading: 'Ihmiseltä ihmiselle tapahtuva vuoropuhelu, pitkäaikainen luottamus ja yhdessä onnistuminen.',
+                        quoteSummary: 'Aito kansainvälinen edistys rakentuu ihmisten väliselle vuoropuhelulle ja pitkäaikaiselle luottamukselle – suomalaisen sisun sekä ajatuksen ja teon linjauksen ohjaamana.',
                         blogCta: 'Lue pohdintoja & blogi ->',
                         cards: [
                             {
@@ -3472,6 +3561,7 @@
                     perspectives: {
                         eyebrow: '核心理念',
                         heading: '以人为本的真诚交流，\n跨越文化的长期信任\n携手共赢。',
+                        quoteSummary: '真正的跨境合作始于以人为本的真诚交流与跨越文化的长期信任——以芬兰 Sisu 精神与知行合一的行动力，在欧亚之间携手共赢。',
                         blogCta: '阅读随笔与博客 ->',
                         cards: [
                             {
@@ -4427,20 +4517,20 @@
                     <section class="hero-nordic">
                         ${renderHeroBackdropSvg()}
                         <div class="container-wrap" style="position:relative; z-index:2;">
-                            <div style="max-width:44rem;">
-                                <h1 style="margin:0; font-size:clamp(2.35rem, 5vw, 3.85rem); line-height:1.22; font-weight:400; color:var(--brand-cobalt-deep);">
+                            <div style="max-width:48rem;">
+                                <h1 style="margin:0; font-size:clamp(2.65rem, 5.6vw, 4.45rem); line-height:1.18; font-weight:400; color:var(--brand-cobalt-deep);">
                                     <span style="display:block;">${esc(pack.hero.headlineLine1)}</span>
-                                    <span style="display:block; margin-top:0.25rem;">${esc(pack.hero.headlineLine2)}</span>
+                                    <span style="display:block; margin-top:0.3rem;">${esc(pack.hero.headlineLine2)}</span>
                                 </h1>
-                                <p style="margin:1.35rem 0 0; font-size:clamp(1.05rem, 1.8vw, 1.22rem); font-weight:300; line-height:1.68; color:var(--nordic-ink); max-width:39rem;">
+                                <p style="margin:1.55rem 0 0; font-size:clamp(1.1rem, 1.9vw, 1.32rem); font-weight:300; line-height:1.7; color:var(--nordic-ink); max-width:42rem;">
                                     ${esc(pack.hero.subcopy).replace(/\n/g, '<br>')}
                                 </p>
-                                <div style="margin-top:2.1rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.85rem;">
-                                    <button type="button" class="btn-primary-navy" style="padding:0.85rem 1.7rem; font-size:0.95rem;" onclick="scrollToHomePillars()">
+                                <div style="margin-top:2.35rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.95rem;">
+                                    <button type="button" class="btn-primary-navy" style="padding:0.92rem 1.85rem; font-size:1rem;" onclick="scrollToHomePillars()">
                                         <span>${esc(pack.hero.primaryCta)}</span>
                                         <span aria-hidden="true">-></span>
                                     </button>
-                                    <button type="button" class="btn-outline-light" onclick="navigateTo('contact')">
+                                    <button type="button" class="btn-outline-light" style="padding:0.9rem 1.7rem; font-size:0.98rem;" onclick="navigateTo('contact')">
                                         ${esc(pack.hero.secondaryCta)}
                                     </button>
                                 </div>
@@ -4529,37 +4619,31 @@
 
                     <!-- 4. PERSPECTIVES SECTION ON PURE WHITE (#FFFFFF) WITH BLOG CTA -->
                     <section class="perspectives-band">
-                        <div class="container-wrap">
-                            <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:1.5rem;">
+                        <div class="perspectives-bg-quote" aria-hidden="true">“</div>
+                        <div class="container-wrap" style="position:relative; z-index:2;">
+                            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem 1.5rem;">
                                 <div style="max-width:44rem;">
-                                    <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
+                                    <div style="font-size:0.72rem; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
                                         ${esc(pack.perspectives.eyebrow)}
                                     </div>
-                                    <h2 style="margin:0.5rem 0 0; font-size:clamp(1.7rem, 3.1vw, 2.35rem); line-height:1.3; font-weight:400; color:var(--brand-cobalt);">
+                                    <h2 style="margin:0.35rem 0 0; font-size:clamp(1.35rem, 2.35vw, 1.8rem); line-height:1.28; font-weight:400; color:var(--brand-cobalt);">
                                         ${esc(pack.perspectives.heading).replace(/\n/g, '<br>')}
                                     </h2>
                                 </div>
-                                <button type="button" class="btn-outline-light" onclick="navigateTo('blog')">
+                                <button type="button" class="btn-outline-light" style="padding:0.62rem 1.25rem; font-size:0.86rem;" onclick="navigateTo('blog')">
                                     ${esc(pack.perspectives.blogCta)}
                                 </button>
                             </div>
 
-                            <div class="perspectives-grid">
-                                ${pack.perspectives.cards.map((card, idx) => `
-                                    <div class="perspective-card">
-                                        ${renderPerspectivePhotoLayer(idx)}
-                                        <div class="perspective-card-body">
-                                            <div class="perspective-card-num">0${idx + 1}</div>
-                                            <h3 style="margin:0; font-size:1.08rem; font-weight:500; color:var(--brand-cobalt);">
-                                                ${esc(card.title)}
-                                            </h3>
-                                            <p style="margin:0.5rem 0 0; font-size:0.9rem; font-weight:300; line-height:1.65; color:var(--nordic-ink);">
-                                                ${esc(card.body)}
-                                            </p>
-                                        </div>
-                                    </div>
-                                `).join('')}
-                            </div>
+                            <blockquote class="perspectives-quote-card">
+                                <span class="perspectives-quote-card-mark" aria-hidden="true">”</span>
+                                <p class="perspectives-quote-copy">
+                                    “${esc(pack.perspectives.quoteSummary)}”
+                                </p>
+                                <footer class="perspectives-quote-author">
+                                    — ${esc(pack.founderContact.name)}
+                                </footer>
+                            </blockquote>
                         </div>
                     </section>
 
