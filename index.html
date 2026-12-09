@@ -117,9 +117,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Inline SVG Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='5' y='8' width='4.5' height='21' fill='%23123678'/%3E%3Crect x='2' y='40' width='4.5' height='21' fill='%233DB7E4'/%3E%3Crect x='13' y='13.5' width='4.5' height='21' fill='%23123678'/%3E%3Crect x='9.5' y='34.5' width='4.5' height='21' fill='%233DB7E4'/%3E%3Crect x='21' y='17' width='4.5' height='21' fill='%23123678'/%3E%3Crect x='17' y='31' width='4.5' height='21' fill='%233DB7E4'/%3E%3Crect x='29' y='20' width='4.5' height='21' fill='%23123678'/%3E%3Crect x='25' y='28' width='4.5' height='21' fill='%233DB7E4'/%3E%3Crect x='37' y='22' width='4.5' height='21' fill='%23123678'/%3E%3Crect x='33' y='26' width='4.5' height='21' fill='%233DB7E4'/%3E%3Crect x='45' y='23.5' width='4.5' height='21' fill='%23123678'/%3E%3Crect x='41' y='25' width='4.5' height='21' fill='%233DB7E4'/%3E%3Crect x='53' y='24' width='4.5' height='21' fill='%23123678'/%3E%3Crect x='49' y='24' width='4.5' height='21' fill='%233DB7E4'/%3E%3Crect x='57' y='24' width='4.5' height='21' fill='%233DB7E4'/%3E%3C/svg%3E">
-
     <style>
         /* =====================================================================
            DESIGN TOKENS & NORDIC PALETTE
@@ -461,13 +458,13 @@
             position: relative;
             background-color: var(--nordic-surface-tint);
             border-bottom: 1px solid var(--nordic-border);
-            padding: 6.25rem 0 5.5rem;
+            padding: 5.5rem 0 4.75rem;
             overflow: hidden;
         }
 
         @media (min-width: 768px) {
             .hero-nordic {
-                padding: 8.5rem 0 7rem;
+                padding: 7.25rem 0 6rem;
             }
         }
 
@@ -482,8 +479,8 @@
             background-size: cover;
             background-position: 68% 32%;
             background-repeat: no-repeat;
-            opacity: 0.48;
-            filter: saturate(0.92) contrast(1.03);
+            opacity: 0.42;
+            filter: saturate(0.88) contrast(1.02);
             pointer-events: none;
             z-index: 0;
         }
@@ -499,50 +496,50 @@
             .hero-photo-layer {
                 object-position: center 22%;
                 background-position: center 22%;
-                opacity: 0.44;
+                opacity: 0.38;
             }
         }
 
         .hero-frosted-wash {
             position: absolute;
             inset: 0;
-            background: linear-gradient(90deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.62) 48%, rgba(255, 255, 255, 0.16) 100%);
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.72) 52%, rgba(255, 255, 255, 0.24) 100%);
             pointer-events: none;
             z-index: 1;
         }
 
         @media (max-width: 768px) {
             .hero-frosted-wash {
-                background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.68) 60%, rgba(255, 255, 255, 0.28) 100%);
+                background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.76) 62%, rgba(255, 255, 255, 0.36) 100%);
             }
         }
 
         /* =====================================================================
-           3 CORE PILLARS ON PURE WHITE (#FFFFFF) WITH FROSTED PHOTO CARDS
+           3 CORE PILLARS ON PURE WHITE (#FFFFFF) WITH CLEAN MODERN CARDS
            ===================================================================== */
         .pillars-section {
-            padding: 4.5rem 0 5rem;
-            background-color: #FFFFFF;
+            padding: 4.5rem 0 4.75rem;
+            background: linear-gradient(180deg, #FFFFFF 0%, #F9FBFE 100%);
         }
 
         .pillars-section-head {
-            max-width: 46rem;
+            max-width: 48rem;
         }
 
         @media (min-width: 900px) {
             .hero-nordic {
-                min-height: clamp(390px, calc(100vh - 285px), 560px);
+                min-height: clamp(380px, calc(100vh - 285px), 540px);
                 display: flex;
                 align-items: center;
-                padding: 4.5rem 0 4.25rem;
+                padding: 4.25rem 0 4rem;
             }
 
             .pillars-section {
-                padding-top: 2.25rem;
+                padding: 4.25rem 0 4.5rem;
             }
 
             .pillars-section-head {
-                margin-bottom: clamp(4.25rem, 8vh, 6rem);
+                margin-bottom: 2.25rem;
             }
         }
 
@@ -550,7 +547,7 @@
             display: grid;
             grid-template-columns: 1fr;
             gap: 1.5rem;
-            margin-top: 2.25rem;
+            margin-top: 1.75rem;
         }
 
         @media (min-width: 860px) {
@@ -564,7 +561,7 @@
         .pillar-card {
             position: relative;
             border-radius: 1.35rem;
-            padding: 2.1rem;
+            padding: 2.15rem;
             min-height: 280px;
             width: 100%;
             display: flex;
@@ -573,28 +570,41 @@
             overflow: hidden;
             cursor: pointer;
             text-align: left;
-            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-            border: 1px solid var(--nordic-border);
-            background-color: var(--nordic-surface-tint);
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+            border: 1px solid #DCE6F3;
+            background-color: #FFFFFF;
+            box-shadow: 0 12px 28px -18px rgba(12, 59, 120, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
             color: var(--brand-cobalt);
+        }
+
+        .pillar-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 1.5rem;
+            right: 1.5rem;
+            height: 2.5px;
+            border-radius: 0 0 999px 999px;
+            background: linear-gradient(90deg, var(--brand-cobalt) 0%, var(--brand-cyan) 100%);
+            opacity: 0.75;
+            z-index: 3;
+            transition: opacity 0.22s ease;
         }
 
         .pillar-card:hover,
         .pillar-card:focus-visible {
             transform: translateY(-4px);
-            box-shadow: 0 20px 38px -14px rgba(12, 59, 120, 0.16);
+            box-shadow: 0 22px 42px -18px rgba(12, 59, 120, 0.18);
             border-color: var(--brand-cyan);
             outline: none;
         }
 
+        .pillar-card:hover::before {
+            opacity: 1;
+        }
+
         .pillar-motif-layer {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-            opacity: 0.26;
+            display: none;
         }
 
         .pillar-photo-layer {
@@ -606,14 +616,14 @@
             object-position: center;
             pointer-events: none;
             z-index: 0;
-            opacity: 0.30;
-            filter: saturate(0.86);
+            opacity: 0.14;
+            filter: saturate(0.75);
             transition: transform 0.35s ease, opacity 0.25s ease;
         }
 
         .pillar-card:hover .pillar-photo-layer {
             transform: scale(1.03);
-            opacity: 0.38;
+            opacity: 0.2;
         }
 
         .pillar-scrim {
@@ -621,7 +631,7 @@
             inset: 0;
             pointer-events: none;
             z-index: 1;
-            background: linear-gradient(155deg, rgba(255, 255, 255, 0.85) 0%, rgba(248, 251, 255, 0.68) 100%);
+            background: linear-gradient(165deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 248, 253, 0.88) 100%);
         }
 
         .pillar-content {
@@ -635,47 +645,12 @@
             gap: 1.45rem;
         }
 
-        /* =====================================================================
-           MODERN PILLAR OVERVIEW CARDS (#pillars TOP GRID)
-           ===================================================================== */
-        .pillar-overview-box {
-            position: relative;
-            text-align: left;
-            background-color: var(--nordic-surface-tint);
-            border: 1px solid var(--nordic-border);
-            border-top: 3px solid var(--brand-cobalt);
-            border-radius: 1.15rem;
-            padding: 1.85rem 1.75rem 1.55rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 1.45rem;
-            overflow: hidden;
-            cursor: pointer;
-            box-shadow: 0 10px 26px -16px rgba(12, 59, 120, 0.14);
-            transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
-        }
-
-        .pillar-overview-box:hover,
-        .pillar-overview-box:focus-visible {
-            transform: translateY(-4px);
-            border-color: var(--brand-cyan);
-            border-top-color: var(--brand-cyan);
-            box-shadow: 0 22px 38px -16px rgba(12, 59, 120, 0.2);
-            outline: none;
-        }
-
-        .pillar-overview-box:hover .pillar-photo-layer {
-            transform: scale(1.04);
-            opacity: 0.40;
-        }
-
-        .pillar-overview-scrim {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            z-index: 1;
-            background: linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, rgba(244, 248, 253, 0.72) 100%);
+        .pillar-card-index {
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            color: var(--brand-cyan-mid);
+            margin-bottom: 0.5rem;
         }
 
         /* =====================================================================
@@ -683,10 +658,10 @@
            ===================================================================== */
         .perspectives-band {
             position: relative;
-            background-color: #FFFFFF;
+            background: radial-gradient(circle at 88% 15%, rgba(42, 181, 223, 0.06) 0%, transparent 45%), linear-gradient(180deg, #FFFFFF 0%, #F7FAFD 100%);
             border-top: 1px solid var(--nordic-border);
             border-bottom: 1px solid var(--nordic-border);
-            padding: 4.25rem 0;
+            padding: 4.5rem 0;
             overflow: hidden;
         }
 
@@ -711,37 +686,30 @@
 
         .perspective-card {
             position: relative;
-            background-color: var(--nordic-surface-tint);
+            background-color: #FFFFFF;
             border: 1px solid var(--nordic-border);
-            border-radius: 1.2rem;
+            border-radius: 1.15rem;
             padding: 1.65rem;
-            box-shadow: 0 10px 26px -14px rgba(12, 59, 120, 0.08);
+            box-shadow: 0 8px 22px -16px rgba(12, 59, 120, 0.08);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             gap: 0.75rem;
             overflow: hidden;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .perspective-card:hover {
+            border-color: #C7DBEE;
+            transform: translateY(-2px);
         }
 
         .perspective-card-photo {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            opacity: 0.30;
-            filter: saturate(0.86);
-            pointer-events: none;
-            z-index: 0;
+            display: none;
         }
 
         .perspective-card-scrim {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(155deg, rgba(255, 255, 255, 0.86) 0%, rgba(248, 251, 255, 0.70) 100%);
-            pointer-events: none;
-            z-index: 1;
+            display: none;
         }
 
         .perspective-card-body {
@@ -749,11 +717,20 @@
             z-index: 2;
         }
 
+        .perspective-card-num {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            color: var(--brand-cyan-mid);
+            margin-bottom: 0.55rem;
+        }
+
         .track-record-band {
             position: relative;
-            background-color: var(--nordic-ice);
-            border-bottom: 1px solid #D2E1F0;
-            padding: 4.5rem 0;
+            background-color: var(--nordic-surface-tint);
+            border-top: 1px solid var(--nordic-border);
+            border-bottom: 1px solid var(--nordic-border);
+            padding: 4.25rem 0;
             overflow: hidden;
         }
 
@@ -764,8 +741,8 @@
             height: 100%;
             object-fit: cover;
             object-position: center;
-            opacity: 0.42;
-            filter: saturate(0.92) contrast(1.02);
+            opacity: 0.24;
+            filter: saturate(0.82) contrast(1.01);
             pointer-events: none;
             z-index: 0;
         }
@@ -773,7 +750,7 @@
         .track-record-frosted-wash {
             position: absolute;
             inset: 0;
-            background: linear-gradient(120deg, rgba(232, 239, 247, 0.68) 0%, rgba(244, 248, 253, 0.52) 55%, rgba(244, 248, 253, 0.36) 100%);
+            background: linear-gradient(180deg, rgba(248, 250, 252, 0.86) 0%, rgba(244, 248, 253, 0.80) 100%);
             pointer-events: none;
             z-index: 1;
         }
@@ -781,25 +758,79 @@
         .metrics-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 1.25rem;
+            gap: 1.5rem;
             margin-top: 2rem;
+            border-top: 1px solid var(--nordic-border);
+            padding-top: 1.75rem;
         }
 
         @media (min-width: 768px) {
             .metrics-grid {
                 grid-template-columns: repeat(3, 1fr);
+                gap: 2.25rem;
             }
         }
 
         .metric-card-light {
-            background-color: rgba(255, 255, 255, 0.94);
-            border: 1px solid #CBD5E1;
+            background-color: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(203, 219, 238, 0.85);
             border-radius: 1.15rem;
-            padding: 1.65rem;
+            padding: 1.5rem 1.6rem;
+            box-shadow: 0 10px 24px -18px rgba(12, 59, 120, 0.12);
+        }
+
+        @media (min-width: 768px) {
+            .metric-card-light + .metric-card-light {
+                border-left: 1px solid rgba(203, 219, 238, 0.85);
+                padding-left: 1.6rem;
+            }
+        }
+        .perspectives-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.35rem;
+            margin-top: 1.85rem;
+            border-top: none;
+            padding-top: 0;
+        }
+
+        @media (min-width: 640px) {
+            .perspectives-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .perspectives-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 1.4rem;
+            }
+        }
+
+        .perspective-card {
+            position: relative;
+            background-color: #FFFFFF;
+            border: 1px solid var(--nordic-border);
+            border-radius: 1.15rem;
+            padding: 1.55rem;
+            box-shadow: 0 10px 24px -18px rgba(12, 59, 120, 0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 0.5rem;
+            overflow: hidden;
+            transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .perspective-card:hover {
+            border-color: var(--brand-cyan);
+            transform: translateY(-2px);
+            box-shadow: 0 16px 30px -18px rgba(12, 59, 120, 0.15);
         }
 
         .founder-contact-band {
-            background-color: var(--white);
+            background: linear-gradient(180deg, #FFFFFF 0%, #F8FBFF 100%);
             padding: 4.5rem 0;
             border-bottom: 1px solid var(--nordic-border);
         }
@@ -823,7 +854,7 @@
             border: 1px solid var(--nordic-border);
             border-radius: 1.35rem;
             padding: 1.5rem;
-            box-shadow: 0 14px 30px -16px rgba(12, 59, 120, 0.1);
+            box-shadow: 0 12px 28px -18px rgba(12, 59, 120, 0.1);
             max-width: 24rem;
         }
 
@@ -839,68 +870,221 @@
         }
 
         /* =====================================================================
-           IMPACT SIDE-BY-SIDE CASE CARDS & FILTER CONTROLS
+           IMPACT FEATURED HERO CASE + 2-COLUMN GRID CARDS & FILTER CONTROLS
            ===================================================================== */
-        .case-card-row {
+        .impact-featured-card {
             display: grid;
             grid-template-columns: 1fr;
+            background: var(--white);
+            border: 1px solid #C8DCF0;
+            border-radius: 1.35rem;
+            overflow: hidden;
+            box-shadow: 0 16px 36px -18px rgba(12, 59, 120, 0.14);
+        }
+
+        @media (min-width: 860px) {
+            .impact-featured-card {
+                grid-template-columns: 1.25fr 1fr;
+                min-height: 360px;
+            }
+        }
+
+        .impact-featured-media {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-height: 260px;
+        }
+
+        .impact-featured-body {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 0.9rem;
+        }
+
+        @media (min-width: 860px) {
+            .impact-featured-body {
+                padding: 2.5rem 2.75rem;
+            }
+        }
+
+        .impact-cases-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 1.75rem;
+        }
+
+        @media (min-width: 780px) {
+            .impact-cases-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.65rem;
+            }
+        }
+
+        .impact-grid-card {
+            display: flex;
+            flex-direction: column;
             background: var(--white);
             border: 1px solid var(--nordic-border);
             border-radius: 1.25rem;
             overflow: hidden;
-            box-shadow: 0 10px 24px -16px rgba(12, 59, 120, 0.12);
+            box-shadow: 0 12px 26px -16px rgba(12, 59, 120, 0.12);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
         }
 
-        @media (min-width: 780px) {
-            .case-card-row {
-                grid-template-columns: 21rem 1fr;
+        .impact-grid-card:hover {
+            transform: translateY(-2px);
+            border-color: #BDD6EE;
+            box-shadow: 0 18px 34px -18px rgba(12, 59, 120, 0.16);
+        }
+
+        .impact-grid-media {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+        }
+
+        .impact-grid-body {
+            padding: 1.65rem 1.75rem 1.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+            gap: 0.95rem;
+        }
+
+        /* =====================================================================
+           EDITORIAL PILLAR LAYOUT (CLEAN TWO-COLUMN HEADER + 4-STAGE TIMELINE)
+           ===================================================================== */
+        .pillar-editorial-block {
+            scroll-margin-top: 96px;
+            padding: 3.25rem 0 3.5rem;
+            border-bottom: 1px solid var(--nordic-border);
+        }
+
+        .pillar-editorial-block:last-child {
+            border-bottom: none;
+            padding-bottom: 1rem;
+        }
+
+        .pillar-editorial-top {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.25rem;
+            align-items: start;
+        }
+
+        @media (min-width: 880px) {
+            .pillar-editorial-top {
+                grid-template-columns: 1.25fr 1fr;
+                gap: 4rem;
             }
         }
 
-        .pillar-detail-boxes {
-            position: relative;
-            z-index: 2;
-            margin-top: 1.65rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1.25rem;
+        .pillar-ghost-numeral {
+            font-size: clamp(3.6rem, 6vw, 4.75rem);
+            font-weight: 700;
+            line-height: 0.95;
+            letter-spacing: -0.03em;
+            color: #DCE6F2;
+            user-select: none;
         }
 
-        .pillar-scope-grid {
-            margin: 0;
-            padding: 0;
+        .pillar-editorial-scope-list {
             list-style: none;
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 0.75rem 1.5rem;
-            font-size: 0.93rem;
-            font-weight: 300;
-            line-height: 1.6;
+            margin: 0.65rem 0 0;
+            padding: 0;
+            border-bottom: 1px solid var(--nordic-border);
+        }
+
+        .pillar-editorial-scope-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.85rem;
+            padding: 0.9rem 0;
+            border-top: 1px solid var(--nordic-border);
+            font-size: 0.96rem;
+            font-weight: 400;
+            line-height: 1.5;
             color: var(--nordic-ink);
         }
 
-        @media (min-width: 720px) {
-            .pillar-scope-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
+        .pillar-editorial-scope-arrow {
+            color: #7BB7DF;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            flex-shrink: 0;
         }
 
-        .pillar-steps-grid {
+        .pillar-timeline-wrap {
+            margin-top: 3rem;
+        }
+
+        .pillar-timeline-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 0.85rem;
-            align-items: stretch;
+            gap: 1.75rem;
+            margin-top: 1.25rem;
         }
 
         @media (min-width: 640px) {
-            .pillar-steps-grid {
+            .pillar-timeline-grid {
                 grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
             }
         }
 
-        @media (min-width: 1024px) {
-            .pillar-steps-grid {
+        @media (min-width: 960px) {
+            .pillar-timeline-grid {
                 grid-template-columns: repeat(4, 1fr);
+                gap: 1.75rem;
+            }
+        }
+
+        .pillar-timeline-step {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pillar-timeline-track {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.95rem;
+        }
+
+        .pillar-timeline-badge {
+            width: 28px;
+            height: 28px;
+            border-radius: 999px;
+            background-color: #6BB4E2;
+            color: #FFFFFF;
+            font-size: 0.72rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            letter-spacing: 0.02em;
+        }
+
+        .pillar-timeline-line {
+            flex: 1;
+            height: 1px;
+            background-color: #DCE6F2;
+        }
+
+        .pillar-timeline-step:last-child .pillar-timeline-line {
+            background-color: transparent;
+        }
+
+        @media (max-width: 959px) {
+            .pillar-timeline-line {
+                background-color: #E2EAF4;
             }
         }
 
@@ -913,9 +1097,40 @@
             gap: 1.75rem;
         }
 
-        @media (min-width: 780px) {
+        @media (min-width: 720px) {
             .blog-grid {
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .blog-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .yle-blog-card.is-featured {
+                grid-column: span 2;
+                flex-direction: row;
+                align-items: stretch;
+            }
+
+            .yle-blog-card.is-featured .yle-card-media {
+                width: 54%;
+                flex-shrink: 0;
+                aspect-ratio: auto;
+                min-height: 410px;
+            }
+
+            .yle-blog-card.is-featured .yle-card-body {
+                width: 46%;
+                padding: 2.25rem 2.1rem;
+                justify-content: space-between;
+            }
+
+            .yle-blog-card.is-featured .yle-card-title {
+                font-size: 1.68rem;
+                line-height: 1.26;
+                font-weight: 500;
             }
         }
 
@@ -962,12 +1177,12 @@
         }
 
         .yle-card-body {
-            padding: 1.45rem 1.65rem 1.55rem;
+            padding: 1.5rem 1.65rem 1.65rem;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             flex: 1;
-            gap: 1rem;
+            gap: 1.25rem;
             background: var(--white);
         }
 
@@ -987,9 +1202,10 @@
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 0.5rem;
-            font-size: 13px;
+            gap: 0.45rem;
+            font-size: 12.5px;
             font-weight: 400;
+            line-height: 1.45;
             color: #64748B;
         }
 
@@ -1016,27 +1232,81 @@
             display: block;
         }
 
-        .filter-chip-btn {
-            padding: 0.52rem 1rem;
+        .pillar-jump-pills-wrap {
+            margin-top: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            max-width: 52rem;
+        }
+
+        .pillar-jump-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.75rem 1.25rem;
             border-radius: 999px;
-            border: 1px solid #CBD5E1;
-            background: var(--white);
-            color: var(--brand-cobalt);
-            font-size: 0.82rem;
+            border: 1px solid #D3DFEE;
+            background-color: rgba(255, 255, 255, 0.92);
+            color: var(--brand-cobalt-deep);
+            font-size: 0.94rem;
             font-weight: 500;
             cursor: pointer;
-            transition: all 0.16s ease;
+            box-shadow: 0 4px 12px -6px rgba(12, 59, 120, 0.12);
+            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+            text-align: left;
         }
 
-        .filter-chip-btn:hover {
-            border-color: var(--brand-cyan-mid);
-            background: var(--nordic-surface-soft);
+        .pillar-jump-pill:hover,
+        .pillar-jump-pill:focus-visible {
+            transform: translateY(-2px);
+            border-color: var(--brand-cyan);
+            background-color: var(--white);
+            box-shadow: 0 10px 20px -10px rgba(12, 59, 120, 0.18);
+            outline: none;
         }
 
-        .filter-chip-btn.is-active {
-            background: var(--brand-cobalt);
-            color: var(--white);
+        .pillar-jump-pill-num {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #48A8D8;
+            letter-spacing: 0.03em;
+            flex-shrink: 0;
+        }
+
+        .pillar-jump-pill-arrow {
+            font-size: 0.85rem;
+            color: #7D95B3;
+            line-height: 1;
+            flex-shrink: 0;
+            transition: transform 0.18s ease, color 0.18s ease;
+        }
+
+        .pillar-jump-pill:hover .pillar-jump-pill-arrow {
+            transform: translate(2px, 2px);
+            color: var(--brand-cobalt);
+        }
+
+        .pillar-jump-pill.is-active {
+            background-color: var(--brand-cobalt);
             border-color: var(--brand-cobalt);
+            color: var(--white);
+            box-shadow: 0 10px 22px -10px rgba(12, 59, 120, 0.32);
+        }
+
+        .pillar-jump-pill.is-active .pillar-jump-pill-num {
+            color: #7DD3FC;
+        }
+
+        .pillar-jump-pill.is-active .pillar-jump-pill-arrow {
+            color: var(--white);
+        }
+
+        .pillar-jump-pill.is-active:hover,
+        .pillar-jump-pill.is-active:focus-visible {
+            background-color: var(--brand-cobalt-deep);
+            border-color: var(--brand-cobalt-deep);
+            color: var(--white);
         }
 
         /* =====================================================================
@@ -1152,8 +1422,7 @@
                 <button type="button" id="navHomeBtn" class="nav-link-btn" onclick="navigateTo('home')">Home</button>
                 <button type="button" id="navPillarsBtn" class="nav-link-btn" onclick="navigateTo('focus')">Pillars</button>
                 <button type="button" id="navImpactBtn" class="nav-link-btn" onclick="navigateTo('impact')">Impact</button>
-                <button type="button" id="navAboutBtn" class="nav-link-btn" onclick="navigateTo('about')">About</button>
-                <button type="button" id="navContactBtn" class="nav-link-btn" onclick="navigateTo('contact')">Contact</button>
+                <button type="button" id="navAboutBtn" class="nav-link-btn" onclick="navigateTo('about')">About &amp; Contact</button>
                 <span aria-hidden="true" style="display:inline-block; width:1px; height:16px; background-color:var(--nordic-border); margin-left:0.35rem; margin-right:0.2rem;"></span>
                 <button type="button" id="navBlogBtn" class="nav-link-btn" style="margin-right:0.65rem;" onclick="navigateTo('blog')">Blog</button>
             </nav>
@@ -1226,8 +1495,7 @@
                 <button type="button" id="mNavHome" class="dropdown-item-btn" onclick="navigateTo('home'); closeMobileDrawer();">Home</button>
                 <button type="button" id="mNavFocus" class="dropdown-item-btn" onclick="navigateTo('focus'); closeMobileDrawer();">Pillars</button>
                 <button type="button" id="mNavImpact" class="dropdown-item-btn" onclick="navigateTo('impact'); closeMobileDrawer();">Impact</button>
-                <button type="button" id="mNavAbout" class="dropdown-item-btn" onclick="navigateTo('about'); closeMobileDrawer();">About</button>
-                <button type="button" id="mNavContact" class="dropdown-item-btn" onclick="navigateTo('contact'); closeMobileDrawer();">Contact</button>
+                <button type="button" id="mNavAbout" class="dropdown-item-btn" onclick="navigateTo('about'); closeMobileDrawer();">About &amp; Contact</button>
                 <div style="border-top:1px solid var(--nordic-border); margin:0.45rem 0 0.25rem;"></div>
                 <button type="button" id="mNavBlog" class="dropdown-item-btn" onclick="navigateTo('blog'); closeMobileDrawer();">Blog</button>
             </div>
@@ -1600,9 +1868,9 @@
             }
 
             // -----------------------------------------------------------------
-            // CLEAN CASE ILLUSTRATION FRAME (WITHOUT PILLAR BUBBLES)
+            // CLEAN CASE ILLUSTRATION FRAME
             // -----------------------------------------------------------------
-            function renderCaseIllustrationFrame(caseItem) {
+            function renderCaseIllustrationFrame(caseItem, variant) {
                 const casePhotoMap = {
                     'neijiang-water': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Finnish_smart_water_in_neijiang_china.avif',
                     'kunshan-healthcare': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/kunshan_eastern_healthcare_center.jpg',
@@ -1618,8 +1886,9 @@
                 };
                 const photoUrl = casePhotoMap[caseItem.illustrationKey] || '';
                 const objPosition = (caseItem.illustrationKey === 'architalk-session-1' || caseItem.illustrationKey === 'pe-international-talent-cover') ? 'center 18%' : 'center center';
+                const wrapperClass = variant === 'featured' ? 'impact-featured-media' : 'impact-grid-media';
                 return `
-                    <div style="position:relative; background:linear-gradient(145deg, #0C3B78 0%, #1982B8 62%, #2AB5DF 100%); color:#FFFFFF; display:flex; flex-direction:column; justify-content:space-between; min-height:230px; overflow:hidden;">
+                    <div class="${wrapperClass}" style="background:linear-gradient(145deg, #0C3B78 0%, #1982B8 62%, #2AB5DF 100%); color:#FFFFFF; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden;">
                         <div style="position:absolute; inset:0; width:100%; height:100%; z-index:0;">
                             ${photoUrl ? `
                                 <img
@@ -1633,10 +1902,10 @@
                                 </div>
                             ` : renderCaseIllustrationSvg(caseItem.illustrationKey)}
                         </div>
-                        <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(9, 43, 89, 0.72) 0%, rgba(12, 59, 120, 0.18) 46%, rgba(9, 43, 89, 0.28) 100%); z-index:1; pointer-events:none;"></div>
+                        <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(9, 43, 89, 0.72) 0%, rgba(12, 59, 120, 0.16) 46%, rgba(9, 43, 89, 0.25) 100%); z-index:1; pointer-events:none;"></div>
 
-                        <div style="position:relative; z-index:2; padding:1.35rem 1.45rem;">
-                            <div style="font-size:0.95rem; font-weight:500; line-height:1.35; color:#FFFFFF; text-shadow:0 1px 3px rgba(0,0,0,0.45);">
+                        <div style="position:relative; z-index:2; padding:1.25rem 1.4rem;">
+                            <div style="font-size:0.92rem; font-weight:500; line-height:1.35; color:#FFFFFF; text-shadow:0 1px 3px rgba(0,0,0,0.45);">
                                 ${esc(caseItem.location)}
                             </div>
                         </div>
@@ -1652,7 +1921,7 @@
                     langLabel: 'EN',
                     nav: {
                         home: 'Home',
-                        about: 'About',
+                        about: 'About & Contact',
                         pillars: 'Pillars',
                         impact: 'Impact',
                         blog: 'Blog',
@@ -1702,20 +1971,20 @@
                             ],
                             methods: [
                                 {
-                                    title: 'Stage 01 · Readiness & Fit Check',
-                                    desc: 'Align objectives, timelines, and regulatory realities upfront before committing resources.'
+                                    title: 'Stage 01 · Warm-Up Readiness Check & Need Discovery',
+                                    desc: 'Clarify objectives, bilateral fit, timelines, and regulatory realities upfront so both sides start with aligned expectations.'
                                 },
                                 {
-                                    title: 'Stage 02 · Partner Mapping & Workshop',
-                                    desc: 'Identify verified institutional, municipal, or academic counterparts and sharpen market positioning.'
+                                    title: 'Stage 02 · Partner Mapping & Multi-Channel Workshop',
+                                    desc: 'Tap our institutional, municipal, and university networks to identify the right counterparts and align localization and go-to-market positioning.'
                                 },
                                 {
-                                    title: 'Stage 03 · Delegations & Program Design',
-                                    desc: 'Execute targeted visits, executive roundtables, or joint academic frameworks with bicultural facilitation.'
+                                    title: 'Stage 03 · Bilateral Delegations, Roundtables & Program Design',
+                                    desc: 'Organize targeted on-site visits, executive dialogues, or joint academic program structures with full bicultural facilitation.'
                                 },
                                 {
-                                    title: 'Stage 04 · Pilot Launch & Follow-Through',
-                                    desc: 'Support agreement structuring, pilot rollout, and ongoing cross-border coordination for lasting growth.'
+                                    title: 'Stage 04 · Pilot Launch & Sustained Relationship Follow-Through',
+                                    desc: 'Support agreement structuring, pilot execution, and ongoing cross-border coordination so initial dialogue becomes lasting growth.'
                                 }
                             ]
                         },
@@ -1737,20 +2006,20 @@
                             ],
                             methods: [
                                 {
-                                    title: 'Stage 01 · Brief & Studio Curation',
-                                    desc: 'Decode municipal or project goals into a sharp brief and match the right Nordic architects or speakers.'
+                                    title: 'Stage 01 · Brief Decoding & Nordic Studio Curation',
+                                    desc: 'Translate local project, municipal, or forum goals into a clear creative brief and match the right Nordic architects or speakers.'
                                 },
                                 {
-                                    title: 'Stage 02 · Concept & Agenda Framing',
-                                    desc: 'Shape invited competition entries or ArchiTalks sessions around Nordic spatial craft and sustainability.'
+                                    title: 'Stage 02 · Competition Entry, Concept Framing & Agenda Design',
+                                    desc: 'Structure invited competition proposals or shape an ArchiTalks session around Nordic spatial craft, sustainability, and human-centered life.'
                                 },
                                 {
-                                    title: 'Stage 03 · Live Pitch & Forum Hosting',
-                                    desc: 'Deliver on-site presentations, host ArchiTalks, and bridge dialogue across city leaders, institutes, and media.'
+                                    title: 'Stage 03 · Live Presentation, ArchiTalks Hosting & Stakeholder Dialogue',
+                                    desc: 'Deliver on-site presentations, host ArchiTalks forums, and bridge cultural and technical conversations with city officials, design institutes, and media.'
                                 },
                                 {
-                                    title: 'Stage 04 · Local Representation & Continuity',
-                                    desc: 'Sustain trusted on-the-ground representation post-event to convert momentum into design commissions.'
+                                    title: 'Stage 04 · Post-Event Representation & Project Continuity',
+                                    desc: 'Maintain trusted local presence after the competition or forum to turn momentum into concrete design commissions and long-term collaboration.'
                                 }
                             ]
                         },
@@ -1772,20 +2041,20 @@
                             ],
                             methods: [
                                 {
-                                    title: 'Stage 01 · Executive Workflow Audit',
-                                    desc: 'Pinpoint high-value workflow or voice-agent opportunities before committing to technology spend.'
+                                    title: 'Stage 01 · Executive Framing & Workflow Bottleneck Audit',
+                                    desc: 'Identify where practical AI—including voice-first or domain agents—creates real operational value before making technology investments.'
                                 },
                                 {
-                                    title: 'Stage 02 · Staff AI Literacy Workshop',
-                                    desc: 'Build practical prompt skills and clear Nordic/EU data-privacy guardrails across your team.'
+                                    title: 'Stage 02 · Staff AI Awareness & Hands-On Workshop',
+                                    desc: 'Equip teams with jargon-free AI literacy, prompt habits, and clear data-privacy boundaries aligned with Nordic and EU standards.'
                                 },
                                 {
-                                    title: 'Stage 03 · Custom Agent Build & Training',
-                                    desc: 'Architect and train tailored workflow or voice agents on your domain knowledge, languages, and handoff rules.'
+                                    title: 'Stage 03 · Custom AI Agent Architecture & Domain Training',
+                                    desc: 'Design, build, and train tailored workflow or voice-driven agents on your organization’s real knowledge, languages, and human-handoff rules.'
                                 },
                                 {
-                                    title: 'Stage 04 · Controlled Pilot & Rollout',
-                                    desc: 'Validate in live daily operations, fine-tune accuracy, and deploy a dependable tool your team trusts.'
+                                    title: 'Stage 04 · Controlled Pilot, Refinement & Operational Rollout',
+                                    desc: 'Test in real daily workflows, fine-tune accuracy and user experience, and hand over a dependable tool your team uses with confidence.'
                                 }
                             ]
                         }
@@ -2323,11 +2592,11 @@
                             { title: 'Human-Centered Bridge', desc: 'Building enduring trust between leaders, architects, educators, and technologists across Europe and Asia.' }
                         ],
                         leadershipHeading: 'Founder & Practice Philosophy',
-                        leadershipBody: 'Originally from Chengdu, China, and rooted in Finland since 2007, Haiyang Hu is a bicultural commercial strategist, portfolio leader, and cross-border advisor with over 15 years of experience connecting Nordic excellence with high-growth markets across China and Asia.\n\nBuilding on a career that spans education export, international architecture, ministerial advisory, and global corporate leadership, Haiyang founded HY Nordics Consulting to translate cross-cultural insight into tangible business growth—bringing people, industries, and ideas together across borders.\n\nHis academic background pairs engineering discipline with environmental sustainability. Arriving in Finland from Chengdu in 2007, he earned a Bachelor of Engineering (B.Eng.) in Paper Technology from Saimaa University of Applied Sciences in Imatra (2007–2010), and subsequently completed a Master of Science (M.Sc.) in Forest Ecology at the University of Helsinki (2011–2015), specializing in forest bioeconomy, circular systems, and industrial value chains.\n\nAcross more than a decade in Finland, Haiyang has operated at the intersection of education, design, public policy, and global commercial execution:\n\n• International Education Cooperation (2010–2012): At Saimaa University of Applied Sciences, he initiated and coordinated China academic cooperation, establishing bilateral institutional partnerships and student exchange programs with multiple Chinese partner universities.\n\n• International Architecture & Design Export (2012–2017): At Eriksson Architects / Tengbom Eriksson Architects Oy in Helsinki, he coordinated international business development, market entry, and executive negotiations—significantly enlarging the company’s influence in the Chinese market and leading to prestigious awards and prominent public exposure, including the Nanjing Sino-Finnish Culture Exchange Centre (3rd Prize, Summer 2016) and the Finnish consortium entry for the Beijing 2022 Winter Olympic Village international design competition in Zhangjiakou.\n\n• Public Policy & Bilateral Trade (2017–2018): Serving as a Specialist at the Ministry of Economic Affairs and Employment of Finland (TEM), he advised ministry leadership on Finland–China trade, bidirectional investment, smart energy cooperation, and high-level official delegations.\n\n• Global Corporate Product & Portfolio Leadership (2019–2026): At KONE Corporation, he led all-round global marketing and global commercial product launches—including flagship global volume elevator and escalator releases—alongside offering management, regional localization, omnichannel marketing governance, content creation workflows, and multi-channel Digital Asset Management (DAM) strategy across KONE’s global B2B portfolio.\n\nThrough HY Nordics Consulting, Haiyang unites engineering precision, a broad network of Nordic architects, public-private diplomatic fluency, and global commercial execution—helping partners turn shared ambition into lasting, real-world results.'
+                        leadershipBody: 'Born in Chengdu and rooted in Finland since 2007, I first arrived in Imatra as an eighteen-year-old student with a backpack, quiet curiosity, and no roadmap. Stepping into a Nordic classroom, laboratory, and forest field station changed how I saw the world—teaching me that real learning happens through candid dialogue, patience with unfamiliar seasons, and steady daily discipline through a Master\'s degree in Forest Ecology at the University of Helsinki.\n\nAlong the way, one path kept opening into the next. What began with building university connections with China grew into helping bring Nordic architecture into major projects and competitions across Asia, and later into working at Finland\'s Ministry of Economic Affairs and Employment (TEM) on bilateral dialogue, where I saw firsthand how high-level cooperation succeeds when principled clarity meets genuine human warmth.\n\nYears in global product marketing and launches at KONE added another layer: learning how to translate complex engineering and design ideas into tools that frontline teams and real customers can actually hold, trust, and use.\n\nHY Nordics Consulting is where that whole journey comes together—grounded in Finland, fluent across cultures, and focused on turning honest human conversations into lasting results.'
                     },
                     contact: {
                         eyebrow: 'CONTACT',
-                        heading: "Let's start\na thoughtful conversation.",
+                        heading: "Let's connect.",
                         subtitle: "Please share a few details about your organization and goals, or reach out to me via email or phone. I'm looking forward to our thoughtful conversation.",
                         formName: 'Your Name',
                         formEmail: 'Email Address',
@@ -2352,7 +2621,7 @@
                     langLabel: 'FIN',
                     nav: {
                         home: 'Etusivu',
-                        about: 'Tietoa meistä',
+                        about: 'Tietoa & Yhteystiedot',
                         pillars: 'Osa-alueet',
                         impact: 'Vaikuttavuus',
                         blog: 'Blogi',
@@ -2402,20 +2671,20 @@
                             ],
                             methods: [
                                 {
-                                    title: 'Vaihe 01 · Valmius- ja sopivuuskartoitus',
-                                    desc: 'Kirkastetaan tavoitteet, aikataulut ja sääntelyreunaehdot ennen resurssien sitomista.'
+                                    title: 'Vaihe 01 · Aloitusvaiheen valmiuskartoitus & tarpeiden kirkastus',
+                                    desc: 'Selkiytetään tavoitteet, sopivuus, aikataulut ja sääntelyreunaehdot heti alussa, jotta odotukset ovat linjassa.'
                                 },
                                 {
-                                    title: 'Vaihe 02 · Kumppanihaku & työpaja',
-                                    desc: 'Tunnistetaan oikeat instituutio-, kunta- tai yliopistokumppanit ja hiotaan markkinapositio.'
+                                    title: 'Vaihe 02 · Kumppanikartoitus & vuorovaikutteinen työpaja',
+                                    desc: 'Hyödynnetään instituutio-, kunta- ja yliopistoverkostojamme oikeiden kumppaneiden löytämiseksi sekä lokalisoinnin ja markkinaposition hiomiseksi.'
                                 },
                                 {
-                                    title: 'Vaihe 03 · Delegaatiot & ohjelmarakenne',
-                                    desc: 'Toteutetaan kohdennetut vierailut, johdon pyöreät pöydät tai yhteisohjelmat kaksikulttuurisesti.'
+                                    title: 'Vaihe 03 · Kahdenväliset delegaatiot, pyöreät pöydät & ohjelmasuunnittelu',
+                                    desc: 'Toteutetaan kohdennetut vierailut, johdon keskustelut tai yliopistojen yhteisohjelmat kaksikulttuurisella fasilitoinnilla.'
                                 },
                                 {
-                                    title: 'Vaihe 04 · Pilotti & pitkäjänteinen seuranta',
-                                    desc: 'Tuetaan sopimusvalmistelua, pilottien käynnistystä ja jatkuvaa rajat ylittävää koordinointia.'
+                                    title: 'Vaihe 04 · Pilottikäynnistys & pitkäjänteinen jatkoseuranta',
+                                    desc: 'Tuetaan sopimusvalmistelua, pilottien toteutusta ja jatkuvaa yhteydenpitoa, jotta vuoropuhelu kasvaa kestäväksi yhteistyöksi.'
                                 }
                             ]
                         },
@@ -2437,20 +2706,20 @@
                             ],
                             methods: [
                                 {
-                                    title: 'Vaihe 01 · Ohjelman tulkinta & toimistovalinta',
-                                    desc: 'Muunnetaan kaupungin tai hankkeen tavoitteet selkeäksi briefiksi ja valitaan sopivat pohjoismaiset arkkitehdit.'
+                                    title: 'Vaihe 01 · Toimeksiannon tulkinta & pohjoismaisen toimiston valinta',
+                                    desc: 'Muunnetaan paikallisen hankkeen, kaupungin tai foorumin tavoitteet selkeäksi ohjelmaksi ja valitaan sopivimmat pohjoismaiset arkkitehdit.'
                                 },
                                 {
-                                    title: 'Vaihe 02 · Konseptointi & ArchiTalks-runko',
-                                    desc: 'Rakennetaan kutsukilpailuehdotus tai ArchiTalks-tilaisuus pohjoismaisen tilallisen laadun ympärille.'
+                                    title: 'Vaihe 02 · Kilpailuehdotus, konseptointi & ArchiTalks-ohjelmarunko',
+                                    desc: 'Rakennetaan kutsukilpailuehdotus tai ArchiTalks-tilaisuus pohjoismaisen tilallisen laadun, kestävyyden ja ihmislähtöisen arjen ympärille.'
                                 },
                                 {
-                                    title: 'Vaihe 03 · Live-esitys & foorumin isännöinti',
-                                    desc: 'Toteutetaan esitykset ja ArchiTalks-vuoropuhelu kaupunkihallintojen, instituuttien ja median kanssa.'
+                                    title: 'Vaihe 03 · Live-esitys, ArchiTalks-isännöinti & sidosryhmävuoropuhelu',
+                                    desc: 'Toteutetaan paikan päällä pidettävät esitykset ja ArchiTalks-keskustelut yhdistäen kaupunkihallinnot, suunnitteluinstituutit ja median.'
                                 },
                                 {
-                                    title: 'Vaihe 04 · Paikallinen edustus & jatkuvuus',
-                                    desc: 'Ylläpidetään luottamuksellista läsnäoloa tilaisuuden jälkeen uusien suunnittelutoimeksiantojen avaamiseksi.'
+                                    title: 'Vaihe 04 · Jatkoedustus & pitkäaikainen hankeyhteistyö',
+                                    desc: 'Ylläpidetään luottamuksellista paikallista läsnäoloa kilpailun tai foorumin jälkeen uusien toimeksiantojen käynnistämiseksi.'
                                 }
                             ]
                         },
@@ -2472,20 +2741,20 @@
                             ],
                             methods: [
                                 {
-                                    title: 'Vaihe 01 · Johdon työnkulkuarvio',
-                                    desc: 'Paikannetaan vaikuttavimmat työnkulku- tai ääniagenttikohteet ennen teknologiainvestointeja.'
+                                    title: 'Vaihe 01 · Johdon tilannekuva & työnkulun pullonkaulojen kartoitus',
+                                    desc: 'Tunnistetaan, missä käytännön tekoäly – kuten ääni- tai toimiala-agentit – tuottaa aitoa hyötyä ennen teknologiainvestointeja.'
                                 },
                                 {
-                                    title: 'Vaihe 02 · Henkilöstön tekoälytyöpaja',
-                                    desc: 'Rakennetaan käytännön kehoteosaaminen ja pohjoismaisten/EU:n tietosuojanormien mukaiset pelisäännöt.'
+                                    title: 'Vaihe 02 · Henkilöstön tekoälyvalmennus & käytännön työpaja',
+                                    desc: 'Vahvistetaan tiimin tekoälyosaamista selkeästi ja pohjoismaisten sekä EU:n tietosuojanormien mukaisesti.'
                                 },
                                 {
-                                    title: 'Vaihe 03 · Agentin rakentaminen & koulutus',
-                                    desc: 'Suunnitellaan ja koulutetaan työnkulku- tai ääniagentti organisaation omalla tiedolla ja kielillä.'
+                                    title: 'Vaihe 03 · Räätälöidyn tekoälyagentin suunnittelu & koulutus',
+                                    desc: 'Rakennetaan ja koulutetaan työnkulku- tai ääniagentti organisaation omalla tiedolla, kielillä ja selkein ihmiskontaktirajoin.'
                                 },
                                 {
-                                    title: 'Vaihe 04 · Hallittu pilotti & käyttöönotto',
-                                    desc: 'Testataan ratkaisu arjen työssä, hiotaan tarkkuus ja viedään työkalu turvallisesti tuotantoon.'
+                                    title: 'Vaihe 04 · Hallittu pilotti, hienosäätö & käyttöönotto arjessa',
+                                    desc: 'Testataan ratkaisu todellisissa työtehtävissä, hiotaan tarkkuus ja käyttökokemus sekä viedään työkalu osaksi arkea.'
                                 }
                             ]
                         }
@@ -3023,11 +3292,11 @@
                             { title: 'Ihmislähtöinen silta', desc: 'Kestävän luottamuksen rakentamista johtajien, arkkitehtien, kouluttajien ja teknologiaosaajien välille.' }
                         ],
                         leadershipHeading: 'Perustaja & toimintafilosofia',
-                        leadershipBody: 'Kiinan Chengdusta kotoisin oleva ja vuodesta 2007 lähtien Suomessa asunut Haiyang Hu on kaksikulttuurinen liiketoimintastrategi, tuoteportfolion johtaja ja kansainvälisen liiketoiminnan neuvonantaja, jolla on yli 15 vuoden kokemus pohjoismaisen huippuosaamisen yhdistämisestä Kiinan ja Aasian kasvumarkkinoihin.\n\nKoulutusviennin, kansainvälisen arkkitehtuurin, ministeriötason neuvonannon ja globaalin yritysjohtamisen parissa kertyneen kokemuksensa pohjalta Haiyang perusti HY Nordics Consultingin muuttaakseen kulttuurien välisen ymmärryksen konkreettiseksi liiketoiminnan kasvuksi – yhdistäen ihmisiä, toimialoja ja ajatuksia yli rajojen.\n\nHänen akateeminen taustansa yhdistää insinööritieteiden tarkkuuden ja kestävän kehityksen. Saavuttuaan Chengdusta Suomeen vuonna 2007 hän suoritti paperitekniikan insinöörin tutkinnon (B.Eng.) Saimaan ammattikorkeakoulussa Imatralla (2007–2010) ja valmistui myöhemmin metsäekologian maisteriksi (M.Sc.) Helsingin yliopistosta (2011–2015) keskittyen metsäbiotalouteen, kiertotalousjärjestelmiin ja teollisiin arvoketjuihin.\n\nYli vuosikymmenen ajan Suomessa Haiyang on toiminut koulutuksen, muotoilun, julkisen politiikan ja globaalin kaupallisen toteutuksen leikkauspisteessä:\n\n• Kansainvälinen koulutusyhteistyö (2010–2012): Saimaan ammattikorkeakoulussa hän käynnisti ja koordinoi akateemista yhteistyötä Kiinan suuntaan rakentaen kumppanuuksia ja opiskelijavaihto-ohjelmia useiden kiinalaisten kumppaniyliopistojen kanssa.\n\n• Kansainvälinen arkkitehtuuri & muotoiluvienti (2012–2017): Arkkitehtitoimisto Eriksson Oy:ssä / Tengbom Eriksson Architects Oy:ssä Helsingissä hän koordinoi kansainvälistä liiketoiminnan kehittämistä, markkinoille tuloa ja johdon neuvotteluja – laajentaen merkittävästi yrityksen vaikutusvaltaa Kiinan markkinoilla ja johtaen arvostettuihin palkintoihin sekä laajaan julkiseen näkyvyyteen, kuten Nanjingin kiinalais-suomalaiseen kulttuurivaihtokeskukseen (3. palkinto, kesä 2016) ja Pekingin 2022 talviolympialaisten Zhangjiakoun olympiakylän kansainväliseen suunnittelukilpailuun (suomalaisen konsortion ehdotus).\n\n• Julkinen politiikka & kahdenvälinen kauppa (2017–2018): Erityisasiantuntijana työ- ja elinkeinoministeriössä (TEM) hän neuvoi ministeriön johtoa Suomen ja Kiinan välisessä kaupassa, kaksisuuntaisissa investoinneissa, älykkään energian yhteistyössä ja korkean tason delegaatiohankkeissa.\n\n• Globaali tuote- ja portfoliojohtaminen (2019–2026): KONE Oyj:ssä hän johti kokonaisvaltaista globaalia markkinointia ja globaaleja kaupallisia tuotelanseerauksia – mukaan lukien globaalit volyymihissi- ja liukuporrasjulkaisut – sekä tarjooman hallintaa, alueellista lokalisointia, monikanavaisen markkinoinnin hallintamallia, sisällöntuotantoprosesseja ja monikanavaista digitaalisen aineistonhallinnan (DAM) strategiaa KONEen globaalissa B2B-portfoliossa.\n\nHY Nordics Consultingin kautta Haiyang yhdistää insinööritieteiden tarkkuuden, laajan pohjoismaisten arkkitehtien verkoston, julkisen ja yksityisen sektorin diplomatian tuntemuksen sekä globaalin kaupallisen toteutuskyvyn – auttaen kumppaneita muuttamaan yhteiset tavoitteet kestäviksi, todellisiksi tuloksiksi.'
+                        leadershipBody: 'Chengdusta kotoisin oleva ja vuodesta 2007 Suomessa asunut saavuin kahdeksantoistavuotiaana opiskelijana Imatralle reppu selässä, uteliaana ja ilman valmista karttaa. Pohjoismaiset luentosalit, laboratoriot ja metsäasemat muuttivat tapani nähdä maailman—opettaen avointa vuoropuhelua, kärsivällisyyttä vieraiden vuodenaikojen keskellä ja pitkäjänteistä otetta aina metsäekologian maisterin tutkintoon saakka Helsingin yliopistossa.\n\nMatkan varrella yksi polku avasi aina seuraavan. Korkeakouluyhteyksien rakentamisesta Kiinan suuntaan kasvoi työ pohjoismaisen arkkitehtuurin viemiseksi kansainvälisiin hankkeisiin ja kilpailuihin, ja myöhemmin työ- ja elinkeinoministeriössä (TEM) kahdenvälisen yhteistyön parissa näin läheltä, miten kansainvälinen vuoropuhelu onnistuu, kun selkeys ja aito inhimillinen lämpö kohtaavat.\n\nVuodet globaalissa tuotemarkkinoinnissa ja lanseerauksissa KONEella toivat mukaan oman kerroksensa: opin tekemään vaativista teknisistä ja arkkitehtonisista ratkaisuista selkeitä ja luotettavia työkaluja, joita kenttätiimit ja todelliset asiakkaat voivat käyttää arjessa.\n\nHY Nordics Consultingissa tämä koko tarina kietoutuu yhteen—juuret tukevasti Suomessa, luontevasti eri kulttuurien välissä ja keskittyen muuttamaan aidot kohtaamiset kestäviksi tuloksiksi.'
                     },
                     contact: {
                         eyebrow: 'OTA YHTEYTTÄ',
-                        heading: 'Aloitetaan merkityksellinen keskustelu.',
+                        heading: 'Ollaan yhteydessä.',
                         subtitle: 'Kerro lyhyesti organisaatiostasi ja tavoitteistasi tai ota suoraan yhteyttä sähköpostitse tai puhelimitse Espooseen.',
                         formName: 'Nimesi',
                         formEmail: 'Sähköpostiosoite',
@@ -3052,7 +3321,7 @@
                     langLabel: 'CN',
                     nav: {
                         home: '首页',
-                        about: '关于我们',
+                        about: '关于与联系',
                         pillars: '核心业务',
                         impact: '案例展示',
                         blog: '博客',
@@ -3102,20 +3371,20 @@
                             ],
                             methods: [
                                 {
-                                    title: '第一阶段 · 前期预热与契合度评估',
-                                    desc: '在投入资源前明确双方目标、时间节点与合规边界，建立同频预期。'
+                                    title: '第一阶段 · 前期预热评估与真实需求梳理',
+                                    desc: '在启动前明确双方目标、契合度、落地周期与合规边界，确保双方从一开始就建立同频预期。'
                                 },
                                 {
-                                    title: '第二阶段 · 伙伴匹配与定位工作坊',
-                                    desc: '依托政企、市政及高校网络锁定对口合作方，校准本土化与市场切入策略。'
+                                    title: '第二阶段 · 伙伴图谱匹配与多渠道研讨工作坊',
+                                    desc: '依托双方政企、市政及高校网络精准锁定对口合作方，共同梳理本土化定位与市场进入路线图。'
                                 },
                                 {
-                                    title: '第三阶段 · 代表团互访与项目方案设计',
-                                    desc: '统筹实地考察、高层圆桌或联合培养方案设计，提供全程双文化专业传译。'
+                                    title: '第三阶段 · 双向代表团互访、圆桌对接与项目设计',
+                                    desc: '统筹组织实地考察、高层圆桌会谈或高校联合培养方案设计，并提供全程双文化沟通与专业传译。'
                                 },
                                 {
-                                    title: '第四阶段 · 试点落地与常态化护航',
-                                    desc: '协助协议推进、试点执行与持续跨境跟进，将对接转化为长期业务增长。'
+                                    title: '第四阶段 · 试点落地推进与长期关系护航',
+                                    desc: '协助合作协议推进、试点项目执行与常态化跨境跟进，将阶段性对接转化为持久共赢的业务增长。'
                                 }
                             ]
                         },
@@ -3137,20 +3406,20 @@
                             ],
                             methods: [
                                 {
-                                    title: '第一阶段 · 诉求解读与建筑师遴选',
-                                    desc: '将市政或项目诉求转化为清晰任务书，精准匹配北欧建筑师或演讲嘉宾。'
+                                    title: '第一阶段 · 诉求解读与北欧建筑师精准遴选',
+                                    desc: '将地方政府、项目方或企业机构的现实诉求转化为清晰的设计任务书，并匹配最契合的北欧建筑师或演讲嘉宾。'
                                 },
                                 {
-                                    title: '第二阶段 · 竞赛策略与论坛议程打磨',
-                                    desc: '围绕北欧空间品质与可持续理念，梳理受邀竞赛方案或 ArchiTalks 议程。'
+                                    title: '第二阶段 · 国际竞赛策划、概念叙事与论坛议程设计',
+                                    desc: '围绕北欧空间营造、自然采光、可持续理念与人性化生活，打磨受邀竞赛方案或 ArchiTalks 论坛议程。'
                                 },
                                 {
-                                    title: '第三阶段 · 现场汇报与论坛主持对接',
-                                    desc: '亲赴现场主持汇报或 ArchiTalks 论坛，连接城市政府、设计院所与主流媒体。'
+                                    title: '第三阶段 · 现场汇报呈现、ArchiTalks 主持与多方对话',
+                                    desc: '亲赴现场统筹方案汇报或主持 ArchiTalks 论坛，连接亚洲城市政府、设计院所、企业与主流媒体展开深度交流。'
                                 },
                                 {
-                                    title: '第四阶段 · 会后本地代表与合作延续',
-                                    desc: '保持常态化本地代表与沟通跟进，将现场影响力转化为后续设计委托。'
+                                    title: '第四阶段 · 赛后/会后持续代表与项目合作延续',
+                                    desc: '在竞赛或论坛结束后保持常态化本地代表与沟通维护，将现场影响力转化为后续设计委托与长期合作。'
                                 }
                             ]
                         },
@@ -3172,20 +3441,20 @@
                             ],
                             methods: [
                                 {
-                                    title: '第一阶段 · 管理层流程痛点诊断',
-                                    desc: '在投入技术研发前，精准定位业务流或语音智能体的高价值切入点。'
+                                    title: '第一阶段 · 管理层机会研判与业务流程痛点诊断',
+                                    desc: '在投入研发前精准识别业务瓶颈，明确定制化智能体或语音交互应用在哪些环节能产生真实价值。'
                                 },
                                 {
-                                    title: '第二阶段 · 团队 AI 认知实战工作坊',
-                                    desc: '培养员工实用提示词能力，并划清符合北欧与 EU 隐私规范的数据边界。'
+                                    title: '第二阶段 · 团队 AI 认知普及与实战互动工作坊',
+                                    desc: '通过通俗务实的互动培训提升员工 AI 素养与提示词习惯，同时划清符合北欧与 EU 隐私规范的数据边界。'
                                 },
                                 {
-                                    title: '第三阶段 · 定制智能体开发与训练',
-                                    desc: '基于企业专属知识库、多语言及人工接管规则，构建并训练定制智能体。'
+                                    title: '第三阶段 · 定制化 AI 智能体架构设计与行业知识训练',
+                                    desc: '结合企业专属知识库、多语言需求与人工接管规则，设计、开发并训练贴合真实业务或照护场景的 AI 智能体。'
                                 },
                                 {
-                                    title: '第四阶段 · 真实场景试点与常态上线',
-                                    desc: '在日常业务中受控验证、调优准确率与交互体验，交付可靠落地的工具。'
+                                    title: '第四阶段 · 真实场景受控试点、调优与常态化上线',
+                                    desc: '在日常工作流中进行小范围试点验证，持续优化准确率与交互体验，交付团队真正用得顺手的可靠工具。'
                                 }
                             ]
                         }
@@ -3723,11 +3992,11 @@
                             { title: '以人为本的桥梁', desc: '在欧洲与亚洲的企业家、建筑师、教育家与技术专家之间建立持久互信。' }
                         ],
                         leadershipHeading: '创始人与实践哲学',
-                        leadershipBody: '胡海洋来自中国成都，自2007年起扎根芬兰，是一位双文化商业战略家、产品组合负责人及跨境咨询顾问，拥有超过15年连接北欧卓越实力与中国及亚洲高增长市场的实战经验。\n\n基于横跨教育输出、国际建筑设计、政府部委咨询及全球企业管理的深厚积淀，胡海洋创立了合一北欧咨询事务所（HY Nordics Consulting），致力于将跨文化洞察转化为实实在在的业务增长，跨越国界连接人、产业与思想。\n\n他的学术背景将工程严谨性与环境可持续发展深度融合。2007年从成都来到芬兰后，他于2007至2010年在伊马特拉的塞马应用科学大学（Saimaa University of Applied Sciences）获得造纸技术工程学士学位（B.Eng.），随后于2011至2015年在赫尔辛基大学（University of Helsinki）获得森林生态学理学硕士学位（M.Sc.），专注于森林生物经济、循环系统与工业价值链。\n\n在芬兰十余年的核心职业生涯中，胡海洋始终活跃在国际教育、建筑设计、公共政策与全球商业落地的交汇点：\n\n• 国际教育合作（2010–2012）：在塞马应用科学大学统筹对华学术合作，与多所中国合作高校建立起实质性的校际合作关系与学生交换项目。\n\n• 国际建筑与设计输出（2012–2017）：在赫尔辛基艾瑞克森建筑师事务所（Eriksson Architects / Tengbom Eriksson Architects Oy）统筹国际业务拓展、市场准入与高层商务谈判，大幅提升了事务所在中国市场的影响力，并赢得重要国际奖项与广泛媒体关注，代表项目包括南京中芬文化交流中心（2016年夏季国际竞赛三等奖）以及北京2022年冬奥会张家口奥运村国际设计竞赛（芬兰联合体参赛方案）。\n\n• 公共政策与双边经贸（2017–2018）：担任芬兰经济事务与就业部（TEM）专家，就芬中贸易、双向投资、智慧能源合作及高级别官方代表团互访为部委领导层提供政策与战略咨询。\n\n• 全球产品与市场领导（2019–2026）：在通力集团（KONE Corporation）主导全方位全球市场营销与全球商业产品发布（包括全球主力电梯与自动扶梯系列发布），并负责产品组合管理、区域本土化落地、全渠道营销治理、内容创作流程以及通力全球 B2B 产品组合的多渠道数字资产管理（DAM）战略。\n\n通过合一北欧咨询事务所，胡海洋将工程级的精准严谨、广泛的北欧建筑师网络、政商公共事务的沟通驾驭力以及全球商业落地执行力融为一体，助力合作伙伴将共同愿景转化为持久而扎实的现实成果。'
+                        leadershipBody: '我来自成都，自2007年起扎根芬兰。当年十八岁背着行囊初到伊马特拉时，我对这片土地既好奇又没有既定剧本。走进北欧的课堂、实验室与森林野外站，让我学会在坦诚交流、漫长冬夜与陌生文化中保持耐心与定力，一步步走到赫尔辛基大学森林生态学硕士的毕业。\n\n一路走来，一段经历往往自然推开下一扇门。从最初推动中芬高校交流起步，我后来参与把北欧建筑带入亚洲的重要项目与国际竞赛，也曾在芬兰经济事务与就业部（TEM）参与双边合作推进，亲身体会到当原则底线与真诚的人情温度相遇时，跨国沟通能走得多远。\n\n在通力（KONE）从事全球产品发布与市场推广的岁月，又让我多了一重历练：学会把复杂的工程与设计语言，转化为一线团队和真实客户看得见、摸得着、用得顺手的价值。\n\n合一北欧咨询事务所（HY Nordics Consulting）正是这段完整人生故事的延续——立足芬兰，贯通东西，把真诚的对话变成经得起时间考验的成果。'
                     },
                     contact: {
                         eyebrow: '联系方式',
-                        heading: '开启一场真诚\n而富有深度的对话。',
+                        heading: '欢迎联系。',
                         subtitle: '欢迎您介绍您的机构与合作目标，或通过邮件及电话与我取得联系。真诚期待与您的沟通。',
                         formName: '您的姓名',
                         formEmail: '电子邮箱',
@@ -3756,6 +4025,7 @@
                 currentLang: 'en',
                 currentView: 'home',
                 focusAnchor: null,
+                aboutAnchor: null,
                 impactFilter: 'all',
                 blogFilter: 'all',
                 activePostId: null
@@ -3774,11 +4044,11 @@
                 if (view === 'impact' || view === 'cases') {
                     return 'cases';
                 }
-                if (view === 'about') {
-                    return 'about';
-                }
                 if (view === 'contact') {
-                    return 'contact';
+                    return 'about/contact';
+                }
+                if (view === 'about') {
+                    return anchor ? `about/${anchor}` : 'about';
                 }
                 return 'home';
             }
@@ -3799,7 +4069,10 @@
                     return { view: 'post', anchor: null, postId: clean.slice('blog/'.length) || null };
                 }
                 if (clean === 'about') return { view: 'about', anchor: null, postId: null };
-                if (clean === 'contact') return { view: 'contact', anchor: null, postId: null };
+                if (clean === 'about/contact' || clean === 'contact') return { view: 'about', anchor: 'contactSection', postId: null };
+                if (clean.startsWith('about/')) {
+                    return { view: 'about', anchor: clean.slice('about/'.length) || null, postId: null };
+                }
                 return { view: 'home', anchor: null, postId: null };
             }
 
@@ -3818,8 +4091,26 @@
                     const anchor = param || null;
                     state.currentView = 'focus';
                     state.focusAnchor = anchor;
+                    state.aboutAnchor = null;
                     state.activePostId = null;
                     window.location.hash = viewToHash('focus', anchor, null);
+                    renderChrome();
+                    renderView();
+                    if (anchor) {
+                        scrollToFocusAnchor(anchor);
+                    } else {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                    return;
+                }
+
+                if (view === 'about' || view === 'contact') {
+                    const anchor = view === 'contact' ? 'contactSection' : (param || null);
+                    state.currentView = 'about';
+                    state.focusAnchor = null;
+                    state.aboutAnchor = anchor;
+                    state.activePostId = null;
+                    window.location.hash = viewToHash('about', anchor === 'contactSection' ? 'contact' : anchor, null);
                     renderChrome();
                     renderView();
                     if (anchor) {
@@ -3833,6 +4124,7 @@
                 if (view === 'post' && param) {
                     state.currentView = 'post';
                     state.focusAnchor = null;
+                    state.aboutAnchor = null;
                     state.activePostId = param;
                     window.location.hash = viewToHash('post', null, param);
                     renderChrome();
@@ -3845,6 +4137,7 @@
                     const postId = param || null;
                     state.currentView = postId ? 'post' : 'blog';
                     state.focusAnchor = null;
+                    state.aboutAnchor = null;
                     state.activePostId = postId;
                     window.location.hash = viewToHash('blog', null, postId);
                     renderChrome();
@@ -3862,6 +4155,7 @@
 
                 state.currentView = normalizedView;
                 state.focusAnchor = null;
+                state.aboutAnchor = null;
                 state.activePostId = null;
                 window.location.hash = viewToHash(normalizedView, null, null);
                 renderChrome();
@@ -4047,7 +4341,6 @@
                 const navImpact = document.getElementById('navImpactBtn');
                 const navAbout = document.getElementById('navAboutBtn');
                 const navBlog = document.getElementById('navBlogBtn');
-                const navContact = document.getElementById('navContactBtn');
                 const langCode = document.getElementById('langCodeDisplay');
 
                 if (navHome) {
@@ -4064,15 +4357,11 @@
                 }
                 if (navAbout) {
                     navAbout.textContent = pack.nav.about;
-                    navAbout.classList.toggle('is-active', state.currentView === 'about');
+                    navAbout.classList.toggle('is-active', state.currentView === 'about' || state.currentView === 'contact');
                 }
                 if (navBlog) {
                     navBlog.textContent = pack.nav.blog;
                     navBlog.classList.toggle('is-active', state.currentView === 'blog' || state.currentView === 'post');
-                }
-                if (navContact) {
-                    navContact.textContent = pack.nav.cta;
-                    navContact.classList.toggle('is-active', state.currentView === 'contact');
                 }
                 if (langCode) {
                     langCode.textContent = pack.langLabel;
@@ -4084,7 +4373,6 @@
                 const mNavImpact = document.getElementById('mNavImpact');
                 const mNavAbout = document.getElementById('mNavAbout');
                 const mNavBlog = document.getElementById('mNavBlog');
-                const mNavContact = document.getElementById('mNavContact');
 
                 if (mLangLabel) mLangLabel.textContent = pack.nav.languageTitle;
                 if (mNavHome) mNavHome.textContent = pack.nav.home;
@@ -4092,7 +4380,6 @@
                 if (mNavImpact) mNavImpact.textContent = pack.nav.impact;
                 if (mNavAbout) mNavAbout.textContent = pack.nav.about;
                 if (mNavBlog) mNavBlog.textContent = pack.nav.blog;
-                if (mNavContact) mNavContact.textContent = pack.nav.cta;
 
                 document.querySelectorAll('[data-m-lang]').forEach(btn => {
                     btn.classList.toggle('is-selected', btn.getAttribute('data-m-lang') === state.currentLang);
@@ -4183,7 +4470,8 @@
                                         ${renderPillarMotifLayer(p.num)}
                                         <div class="pillar-content">
                                             <div>
-                                                <h3 style="margin:0; font-size:1.45rem; line-height:1.3; font-weight:500; color:var(--brand-cobalt);">
+                                                <div class="pillar-card-index">${esc(p.code)}</div>
+                                                <h3 style="margin:0; font-size:1.4rem; line-height:1.3; font-weight:500; color:var(--brand-cobalt);">
                                                     ${esc(p.title)}
                                                 </h3>
                                                 <p style="margin:0.8rem 0 0; font-size:0.95rem; line-height:1.65; font-weight:300; color:var(--nordic-ink);">
@@ -4201,7 +4489,7 @@
                         </div>
                     </section>
 
-                    <!-- 3. IMPACT & CASES WITH NORDIC EVERGREEN FOREST & LAKESIDE PHOTOGRAPH -->
+                    <!-- 3. IMPACT & CASES WITH CLEAN SUBTLE BACKDROP -->
                     <section class="track-record-band">
                         <img
                             class="track-record-photo-layer"
@@ -4261,6 +4549,7 @@
                                     <div class="perspective-card">
                                         ${renderPerspectivePhotoLayer(idx)}
                                         <div class="perspective-card-body">
+                                            <div class="perspective-card-num">0${idx + 1}</div>
                                             <h3 style="margin:0; font-size:1.08rem; font-weight:500; color:var(--brand-cobalt);">
                                                 ${esc(card.title)}
                                             </h3>
@@ -4293,14 +4582,12 @@
                                     </div>
                                 </div>
 
-                                <div class="founder-card" style="max-width:20rem; padding:1.25rem; margin-left:auto; margin-right:auto;">
-                                    <div style="max-width:15.5rem; margin:0 auto;">
-                                        ${renderHaiyangPortrait()}
-                                    </div>
-                                    <div style="margin-top:0.9rem; background:var(--white); border:1px solid var(--nordic-border); border-radius:1rem; padding:1.1rem 1.25rem; display:flex; flex-direction:column; gap:0.25rem;">
+                                <div style="max-width:17.5rem; margin-left:auto; margin-right:auto; width:100%;">
+                                    ${renderHaiyangPortrait()}
+                                    <div style="margin-top:0.85rem; padding-top:0.65rem; border-top:1px solid var(--nordic-border); display:flex; flex-direction:column; gap:0.2rem;">
                                         <div style="font-size:1rem; font-weight:500; color:var(--brand-cobalt);">${esc(pack.founderContact.name)}</div>
                                         <div style="font-size:0.82rem; font-weight:400; color:#64748B;">${esc(pack.founderContact.role)}</div>
-                                        <div style="margin-top:0.35rem; display:flex; flex-direction:column; gap:0.2rem;">
+                                        <div style="margin-top:0.3rem; display:flex; flex-direction:column; gap:0.18rem;">
                                             <a href="mailto:haiyang.hu@hynordics.fi" style="font-size:0.8rem; font-weight:400; color:#64748B; text-decoration:none; word-break:break-all;">haiyang.hu@hynordics.fi</a>
                                             <a href="tel:+358440963820" style="font-size:0.8rem; font-weight:400; color:#64748B; text-decoration:none;">+358 440 963 820</a>
                                         </div>
@@ -4317,7 +4604,7 @@
             // -----------------------------------------------------------------
             function renderPillarsView(pack) {
                 return `
-                    <section class="track-record-band" style="padding:3.5rem 0;">
+                    <section class="track-record-band" style="padding:5.25rem 0 5rem; min-height:380px; display:flex; align-items:center;">
                         <img
                             class="track-record-photo-layer"
                             src="https://raw.githubusercontent.com/frankhu130/hynordics/main/finnish_flag.jpg"
@@ -4326,122 +4613,108 @@
                             style="opacity:0.46; object-fit:cover; object-position:center;"
                             onerror="this.onerror=null; this.src='./finnish_flag.jpg';"
                         />
-                        <div class="track-record-frosted-wash" aria-hidden="true" style="background:linear-gradient(90deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.45) 55%, rgba(255, 255, 255, 0.08) 100%);"></div>
+                        <div class="track-record-frosted-wash" aria-hidden="true" style="background:linear-gradient(90deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.56) 58%, rgba(255, 255, 255, 0.14) 100%);"></div>
 
                         <div class="container-wrap" style="position:relative; z-index:2;">
                             <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
                                 ${esc(pack.pillarsSection.pageEyebrow)}
                             </div>
-                            <h1 style="margin:0.5rem 0 0; font-size:clamp(2rem, 4.2vw, 3rem); font-weight:400; color:var(--brand-cobalt); max-width:46rem;">
+                            <h1 style="margin:0.55rem 0 0; font-size:clamp(2.15rem, 4.4vw, 3.2rem); font-weight:400; color:var(--brand-cobalt); max-width:46rem;">
                                 ${esc(pack.pillarsSection.pageTitle)}
                             </h1>
-                            <p style="margin:1rem 0 0; font-size:1.05rem; font-weight:300; line-height:1.7; color:var(--nordic-ink); max-width:48rem;">
+                            <p style="margin:1.1rem 0 0; font-size:1.06rem; font-weight:300; line-height:1.72; color:var(--nordic-ink); max-width:48rem;">
                                 ${esc(pack.pillarsSection.pageSubtitle)}
                             </p>
-                        </div>
-                    </section>
 
-                    <!-- Modern Frosted Pillar Overview Boxes -->
-                    <section style="padding:3rem 0 0.75rem; background:var(--white);">
-                        <div class="container-wrap">
-                            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.35rem; align-items:stretch;">
+                            <div class="pillar-jump-pills-wrap" aria-label="${esc(pack.pillarsSection.pageTitle)}">
                                 ${pack.pillars.map(p => `
                                     <button
                                         type="button"
-                                        class="pillar-overview-box"
+                                        class="pillar-jump-pill"
                                         onclick="jumpToFocusPillar('${esc(p.focusAnchor)}')"
                                     >
-                                        ${renderPillarMotifLayer(p.num, 'pillar-overview-scrim')}
-                                        <div style="position:relative; z-index:2; display:flex; flex-direction:column; justify-content:space-between; height:100%; gap:1.35rem;">
-                                            <div>
-                                                <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
-                                                    <span style="display:inline-flex; align-items:center; gap:0.4rem; font-size:0.72rem; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
-                                                        <span style="display:inline-block; width:14px; height:2px; background:var(--brand-cyan); border-radius:999px;"></span>
-                                                        ${esc(pack.pillarsSection.pillarLabel)} ${esc(p.code)}
-                                                    </span>
-                                                </div>
-                                                <h2 style="margin:0.7rem 0 0; font-size:1.32rem; line-height:1.32; font-weight:500; color:var(--brand-cobalt);">
-                                                    ${esc(p.title)}
-                                                </h2>
-                                                <p style="margin:0.75rem 0 0; font-size:0.93rem; line-height:1.65; font-weight:300; color:var(--nordic-ink);">
-                                                    ${esc(p.cardSummary)}
-                                                </p>
-                                            </div>
-                                            <div style="padding-top:0.85rem; border-top:1px solid rgba(203, 213, 225, 0.75); display:flex; align-items:center; justify-content:space-between; font-size:0.86rem; font-weight:500; color:var(--brand-cobalt);">
-                                                <span>${esc(pack.pillarsSection.explore)}</span>
-                                                <span aria-hidden="true" style="color:var(--brand-cyan-mid); font-weight:600;">-></span>
-                                            </div>
-                                        </div>
+                                        <span class="pillar-jump-pill-num">${esc(p.code)}</span>
+                                        <span>${esc(p.title)}</span>
+                                        <span class="pillar-jump-pill-arrow" aria-hidden="true">↘</span>
                                     </button>
                                 `).join('')}
                             </div>
                         </div>
                     </section>
 
-                    <section style="padding:2.75rem 0 3.75rem; background:var(--white);">
-                        <div class="container-wrap" style="display:flex; flex-direction:column; gap:3.5rem;">
-                            ${pack.pillars.map((pillar, idx) => `
+                    <!-- Clean Editorial Pillar Sections (Two-Column Header + 4-Stage Horizontal Timeline) -->
+                    <section style="padding:1.25rem 0 3.75rem; background:var(--white);">
+                        <div class="container-wrap">
+                            ${pack.pillars.map(pillar => `
                                 <article
                                     id="${esc(pillar.focusAnchor)}"
-                                    style="scroll-margin-top:96px; border:1px solid var(--nordic-border); border-radius:1.4rem; overflow:hidden; background:${idx % 2 === 0 ? 'var(--white)' : 'var(--nordic-surface-tint)'}; box-shadow:0 12px 28px -18px rgba(12, 59, 120, 0.12);"
+                                    class="pillar-editorial-block"
                                 >
-                                    <div style="position:relative; padding:2.25rem; overflow:hidden;">
-                                        ${renderPillarMotifLayer(pillar.num)}
-                                        <div style="position:relative; z-index:2; max-width:54rem;">
-                                            <div style="font-size:0.74rem; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
-                                                ${esc(pack.pillarsSection.pillarLabel)} ${esc(pillar.code)}
-                                            </div>
-                                            <h2 style="margin:0.45rem 0 0; font-size:clamp(1.6rem, 3vw, 2.2rem); font-weight:400; color:var(--brand-cobalt);">
+                                    <div class="pillar-editorial-top">
+                                        <div>
+                                            <div class="pillar-ghost-numeral" aria-hidden="true">${esc(pillar.code)}</div>
+                                            <h2 style="margin:0.85rem 0 0; font-size:clamp(1.75rem, 3.3vw, 2.55rem); line-height:1.18; font-weight:600; color:var(--brand-cobalt-deep);">
                                                 ${esc(pillar.title)}
                                             </h2>
-                                            <p style="margin:0.85rem 0 0; font-size:1.02rem; font-weight:300; line-height:1.7; color:var(--nordic-ink);">
+                                            <p style="margin:1.15rem 0 0; font-size:1rem; font-weight:300; line-height:1.72; color:#334155; max-width:34rem;">
                                                 ${esc(pillar.heroLead)}
                                             </p>
                                         </div>
 
-                                        <div class="pillar-detail-boxes">
-                                            <div style="background:var(--white); border:1px solid var(--nordic-border); border-radius:1.1rem; padding:1.5rem;">
-                                                <div style="font-size:0.76rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--brand-cobalt); margin-bottom:0.85rem;">
-                                                    ${esc(pack.pillarsSection.scopeHeading)}
-                                                </div>
-                                                <ul class="pillar-scope-grid">
-                                                    ${pillar.scope.map(item => `
-                                                        <li style="display:flex; align-items:flex-start; gap:0.55rem;">
-                                                            <span aria-hidden="true" style="display:inline-block; width:6px; height:6px; border-radius:999px; background:var(--brand-cyan); margin-top:0.55rem; flex-shrink:0;"></span>
-                                                            <span>${esc(item)}</span>
-                                                        </li>
-                                                    `).join('')}
-                                                </ul>
+                                        <div style="padding-top:0.35rem;">
+                                            <div style="font-size:0.74rem; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#1982B8;">
+                                                ${esc(pack.pillarsSection.scopeHeading)}
                                             </div>
-
-                                            ${Array.isArray(pillar.methods) && pillar.methods.length ? `
-                                                <div style="background:var(--white); border:1px solid var(--nordic-border); border-radius:1.1rem; padding:1.5rem; display:flex; flex-direction:column; justify-content:space-between;">
-                                                    <div>
-                                                        <div style="font-size:0.76rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--brand-cyan-mid); margin-bottom:0.9rem;">
-                                                            ${esc(pack.pillarsSection.methodsHeading)}
-                                                        </div>
-                                                        <div class="pillar-steps-grid">
-                                                            ${pillar.methods.map(m => `
-                                                                <div style="padding:0.95rem 1.05rem; border-radius:0.9rem; background:var(--nordic-surface-soft); border:1px solid var(--nordic-border); border-top:2.5px solid var(--brand-cyan); display:flex; flex-direction:column; justify-content:flex-start;">
-                                                                    <div style="font-size:0.88rem; font-weight:600; color:var(--brand-cobalt); line-height:1.38;">${esc(m.title).replace(/\n/g, '<br>')}</div>
-                                                                    <div style="margin-top:0.4rem; font-size:0.84rem; font-weight:300; color:var(--nordic-ink); line-height:1.55;">${esc(m.desc)}</div>
-                                                                </div>
-                                                            `).join('')}
-                                                        </div>
-                                                    </div>
-                                                    <div style="margin-top:1.1rem; padding-top:0.85rem; border-top:1px solid var(--nordic-border); display:flex; justify-content:flex-end;">
-                                                        <button
-                                                            type="button"
-                                                            onclick="navigateTo('contact')"
-                                                            style="background:transparent; border:none; padding:0.2rem 0; font-size:0.85rem; font-weight:500; color:var(--brand-cobalt); cursor:pointer; display:inline-flex; align-items:center; gap:0.35rem;"
-                                                        >
-                                                            <span>${esc(pack.pillarsSection.walkTogetherCta)}</span>
-                                                        </button>
-                                                    </div>
-                                                </div>
-                                            ` : ''}
+                                            <ul class="pillar-editorial-scope-list">
+                                                ${pillar.scope.map(item => `
+                                                    <li class="pillar-editorial-scope-item">
+                                                        <span class="pillar-editorial-scope-arrow" aria-hidden="true">↗</span>
+                                                        <span>${esc(item)}</span>
+                                                    </li>
+                                                `).join('')}
+                                            </ul>
                                         </div>
                                     </div>
+
+                                    ${Array.isArray(pillar.methods) && pillar.methods.length ? `
+                                        <div class="pillar-timeline-wrap">
+                                            <div style="font-size:0.74rem; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#1982B8;">
+                                                ${esc(pack.pillarsSection.methodsHeading)}
+                                            </div>
+
+                                            <div class="pillar-timeline-grid">
+                                                ${pillar.methods.map((m, stepIdx) => {
+                                                    const stepNum = String(stepIdx + 1).padStart(2, '0');
+                                                    return `
+                                                        <div class="pillar-timeline-step">
+                                                            <div class="pillar-timeline-track">
+                                                                <span class="pillar-timeline-badge">${esc(stepNum)}</span>
+                                                                <span class="pillar-timeline-line" aria-hidden="true"></span>
+                                                            </div>
+                                                            <div style="font-size:0.93rem; font-weight:600; color:var(--brand-cobalt-deep); line-height:1.4;">
+                                                                ${esc(m.title).replace(/\n/g, '<br>')}
+                                                            </div>
+                                                            <p style="margin:0.45rem 0 0; font-size:0.86rem; font-weight:300; color:#475569; line-height:1.62;">
+                                                                ${esc(m.desc)}
+                                                            </p>
+                                                        </div>
+                                                    `;
+                                                }).join('')}
+                                            </div>
+
+                                            <div style="margin-top:2rem; display:flex; justify-content:flex-end;">
+                                                <button
+                                                    type="button"
+                                                    onclick="navigateTo('contact')"
+                                                    style="background:transparent; border:none; padding:0.25rem 0; font-size:0.92rem; font-weight:600; color:var(--brand-cobalt-deep); cursor:pointer; display:inline-flex; align-items:center; gap:0.35rem; transition:color 0.16s ease;"
+                                                    onmouseover="this.style.color='#1982B8'"
+                                                    onmouseout="this.style.color='var(--brand-cobalt-deep)'"
+                                                >
+                                                    <span>${esc(pack.pillarsSection.walkTogetherCta)}</span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    ` : ''}
                                 </article>
                             `).join('')}
                         </div>
@@ -4479,9 +4752,11 @@
             // -----------------------------------------------------------------
             function renderImpactView(pack) {
                 const filtered = pack.impact.cases.filter(c => matchesImpactFilter(c, state.impactFilter));
+                const featuredCase = filtered.length > 0 ? filtered[0] : null;
+                const remainingCases = filtered.length > 1 ? filtered.slice(1) : [];
 
                 return `
-                    <section class="track-record-band">
+                    <section class="track-record-band" style="padding:5.25rem 0 5rem; min-height:380px; display:flex; align-items:center;">
                         <img
                             class="track-record-photo-layer"
                             src="https://raw.githubusercontent.com/frankhu130/hynordics/main/snow_forest.jpg"
@@ -4490,54 +4765,82 @@
                             style="opacity:0.46; object-fit:cover; object-position:center;"
                             onerror="this.onerror=null; this.src='./snow_forest.jpg';"
                         />
-                        <div class="track-record-frosted-wash" aria-hidden="true" style="background:linear-gradient(90deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.45) 55%, rgba(255, 255, 255, 0.08) 100%);"></div>
+                        <div class="track-record-frosted-wash" aria-hidden="true" style="background:linear-gradient(90deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.56) 58%, rgba(255, 255, 255, 0.14) 100%);"></div>
 
                         <div class="container-wrap" style="position:relative; z-index:2;">
                             <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
                                 ${esc(pack.impact.eyebrow)}
                             </div>
-                            <h1 style="margin:0.5rem 0 0; font-size:clamp(2rem, 4.2vw, 3rem); font-weight:400; color:var(--brand-cobalt); max-width:46rem;">
+                            <h1 style="margin:0.55rem 0 0; font-size:clamp(2.15rem, 4.4vw, 3.2rem); font-weight:400; color:var(--brand-cobalt); max-width:46rem;">
                                 ${esc(pack.impact.pageTitle)}
                             </h1>
-                            <p style="margin:1rem 0 0; font-size:1.05rem; font-weight:300; line-height:1.7; color:var(--nordic-ink); max-width:46rem;">
+                            <p style="margin:1.1rem 0 0; font-size:1.06rem; font-weight:300; line-height:1.72; color:var(--nordic-ink); max-width:48rem;">
                                 ${esc(pack.impact.subtitle)}
                             </p>
 
-                            <div style="margin-top:1.75rem; display:flex; flex-wrap:wrap; gap:0.6rem;">
+                            <div class="pillar-jump-pills-wrap" aria-label="${esc(pack.impact.pageTitle)}">
                                 <button
                                     type="button"
-                                    class="filter-chip-btn ${state.impactFilter === 'all' ? 'is-active' : ''}"
+                                    class="pillar-jump-pill ${state.impactFilter === 'all' ? 'is-active' : ''}"
                                     onclick="setImpactFilter('all')"
                                 >
-                                    ${esc(pack.impact.allFilter)}
+                                    <span>${esc(pack.impact.allFilter)}</span>
                                 </button>
                                 ${pack.pillars.map(p => `
                                     <button
                                         type="button"
-                                        class="filter-chip-btn ${state.impactFilter === p.id ? 'is-active' : ''}"
+                                        class="pillar-jump-pill ${state.impactFilter === p.id ? 'is-active' : ''}"
                                         onclick="setImpactFilter('${esc(p.id)}')"
                                     >
-                                        ${esc(p.title)}
+                                        <span class="pillar-jump-pill-num">${esc(p.code)}</span>
+                                        <span>${esc(p.title)}</span>
                                     </button>
                                 `).join('')}
                             </div>
                         </div>
                     </section>
 
-                    <section style="padding:3.5rem 0; background:var(--white);">
-                        <div class="container-wrap" style="display:flex; flex-direction:column; gap:1.35rem;">
-                            ${filtered.map(c => {
-                                return `
-                                    <article class="case-card-row">
-                                        ${renderCaseIllustrationFrame(c)}
-                                        <div style="padding:1.75rem; display:flex; flex-direction:column; justify-content:center; gap:0.65rem;">
-                                            <h2 style="margin:0; font-size:1.25rem; font-weight:500; color:var(--brand-cobalt);">${esc(c.title)}</h2>
-                                            <p style="margin:0; font-size:0.95rem; font-weight:300; line-height:1.65; color:var(--nordic-ink);">${esc(c.summary)}</p>
-                                            <div style="padding-top:0.55rem; border-top:1px solid var(--nordic-border); font-size:0.88rem; font-weight:400; color:var(--brand-cyan-mid);">${esc(c.outcome)}</div>
+                    <section style="padding:3.5rem 0 4.25rem; background:var(--white);">
+                        <div class="container-wrap">
+                            ${featuredCase ? `
+                                <article class="impact-featured-card">
+                                    ${renderCaseIllustrationFrame(featuredCase, 'featured')}
+                                    <div class="impact-featured-body">
+                                        <h2 style="margin:0; font-size:clamp(1.5rem, 2.7vw, 2.05rem); line-height:1.25; font-weight:500; color:var(--brand-cobalt-deep);">
+                                            ${esc(featuredCase.title)}
+                                        </h2>
+                                        <p style="margin:0; font-size:0.98rem; font-weight:300; line-height:1.7; color:var(--nordic-ink);">
+                                            ${esc(featuredCase.summary)}
+                                        </p>
+                                        <div style="padding-top:0.75rem; border-top:1px solid var(--nordic-border); font-size:0.9rem; font-weight:400; color:var(--brand-cyan-mid);">
+                                            ${esc(featuredCase.outcome)}
                                         </div>
-                                    </article>
-                                `;
-                            }).join('')}
+                                    </div>
+                                </article>
+                            ` : ''}
+
+                            ${remainingCases.length > 0 ? `
+                                <div class="impact-cases-grid">
+                                    ${remainingCases.map(c => `
+                                        <article class="impact-grid-card">
+                                            ${renderCaseIllustrationFrame(c, 'grid')}
+                                            <div class="impact-grid-body">
+                                                <div style="display:flex; flex-direction:column; gap:0.65rem;">
+                                                    <h2 style="margin:0; font-size:1.22rem; line-height:1.35; font-weight:500; color:var(--brand-cobalt);">
+                                                        ${esc(c.title)}
+                                                    </h2>
+                                                    <p style="margin:0; font-size:0.93rem; font-weight:300; line-height:1.66; color:var(--nordic-ink);">
+                                                        ${esc(c.summary)}
+                                                    </p>
+                                                </div>
+                                                <div style="padding-top:0.65rem; border-top:1px solid var(--nordic-border); font-size:0.86rem; font-weight:400; color:var(--brand-cyan-mid);">
+                                                    ${esc(c.outcome)}
+                                                </div>
+                                            </div>
+                                        </article>
+                                    `).join('')}
+                                </div>
+                            ` : ''}
                         </div>
                     </section>
                 `;
@@ -4549,12 +4852,10 @@
             function renderBlogView(pack) {
                 const allPosts = Array.isArray(pack.blog && pack.blog.posts) ? pack.blog.posts : [];
                 const filterDefs = Array.isArray(pack.blog && pack.blog.filters) ? pack.blog.filters : [];
-                const firstRowFilters = filterDefs.slice(0, 2);
-                const secondRowFilters = filterDefs.slice(2, 6);
                 const filteredPosts = allPosts.filter(p => matchesBlogFilter(p, state.blogFilter));
 
                 return `
-                    <section class="track-record-band">
+                    <section class="track-record-band" style="padding:5.25rem 0 5rem; min-height:380px; display:flex; align-items:center;">
                         <img
                             class="track-record-photo-layer"
                             src="https://raw.githubusercontent.com/frankhu130/hynordics/main/kantarell.jpg"
@@ -4563,49 +4864,36 @@
                             style="opacity:0.46; object-fit:cover; object-position:center;"
                             onerror="this.onerror=null; this.src='./kantarell.jpg';"
                         />
-                        <div class="track-record-frosted-wash" aria-hidden="true" style="background:linear-gradient(90deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.45) 55%, rgba(255, 255, 255, 0.08) 100%);"></div>
+                        <div class="track-record-frosted-wash" aria-hidden="true" style="background:linear-gradient(90deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.56) 58%, rgba(255, 255, 255, 0.14) 100%);"></div>
 
                         <div class="container-wrap" style="position:relative; z-index:2;">
                             <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
                                 ${esc(pack.blog.eyebrow)}
                             </div>
-                            <h1 style="margin:0.5rem 0 0; font-size:clamp(2rem, 4.2vw, 3rem); font-weight:400; color:var(--brand-cobalt); max-width:46rem;">
+                            <h1 style="margin:0.55rem 0 0; font-size:clamp(2.15rem, 4.4vw, 3.2rem); font-weight:400; color:var(--brand-cobalt); max-width:46rem;">
                                 ${esc(pack.blog.pageTitle)}
                             </h1>
-                            <p style="margin:1rem 0 0; font-size:1.05rem; font-weight:300; line-height:1.7; color:var(--nordic-ink); max-width:48rem;">
+                            <p style="margin:1.1rem 0 0; font-size:1.06rem; font-weight:300; line-height:1.72; color:var(--nordic-ink); max-width:48rem;">
                                 ${esc(pack.blog.subtitle)}
                             </p>
 
-                            <div style="margin-top:1.75rem; display:flex; flex-direction:column; gap:0.55rem;">
-                                <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+                            <div class="pillar-jump-pills-wrap" aria-label="${esc(pack.blog.pageTitle)}">
+                                <button
+                                    type="button"
+                                    class="pillar-jump-pill ${state.blogFilter === 'all' ? 'is-active' : ''}"
+                                    onclick="setBlogFilter('all')"
+                                >
+                                    <span>${esc(pack.blog.filterAll)}</span>
+                                </button>
+                                ${filterDefs.map(f => `
                                     <button
                                         type="button"
-                                        class="filter-chip-btn ${state.blogFilter === 'all' ? 'is-active' : ''}"
-                                        onclick="setBlogFilter('all')"
+                                        class="pillar-jump-pill ${state.blogFilter === f.key ? 'is-active' : ''}"
+                                        onclick="setBlogFilter('${esc(f.key)}')"
                                     >
-                                        ${esc(pack.blog.filterAll)}
+                                        <span>${esc(f.label)}</span>
                                     </button>
-                                    ${firstRowFilters.map(f => `
-                                        <button
-                                            type="button"
-                                            class="filter-chip-btn ${state.blogFilter === f.key ? 'is-active' : ''}"
-                                            onclick="setBlogFilter('${esc(f.key)}')"
-                                        >
-                                            ${esc(f.label)}
-                                        </button>
-                                    `).join('')}
-                                </div>
-                                <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
-                                    ${secondRowFilters.map(f => `
-                                        <button
-                                            type="button"
-                                            class="filter-chip-btn ${state.blogFilter === f.key ? 'is-active' : ''}"
-                                            onclick="setBlogFilter('${esc(f.key)}')"
-                                        >
-                                            ${esc(f.label)}
-                                        </button>
-                                    `).join('')}
-                                </div>
+                                `).join('')}
                             </div>
                         </div>
                     </section>
@@ -4618,7 +4906,8 @@
                                 </div>
                             ` : `
                                 <div class="blog-grid">
-                                    ${filteredPosts.map(post => {
+                                    ${filteredPosts.map((post, postIdx) => {
+                                        const isFeatured = postIdx === 0 && filteredPosts.length > 1;
                                         const isWelcomePost = post.id === 'welcome-to-the-hy-nordics-consulting-blog';
                                         const isStubbPost = post.id === 'leadership-global-vision-president-alexander-stubb';
                                         const isTwentyYearsPost = post.id === 'twenty-years-in-finland-2007-to-2027';
@@ -4639,7 +4928,7 @@
                                         return `
                                             <button
                                                 type="button"
-                                                class="yle-blog-card"
+                                                class="yle-blog-card ${isFeatured ? 'is-featured' : ''}"
                                                 onclick="openBlogPost('${esc(post.id)}')"
                                             >
                                                 <div class="yle-card-media">
@@ -4655,7 +4944,7 @@
                                                 <div class="yle-card-body">
                                                     <h2 class="yle-card-title">${esc(post.title)}</h2>
                                                     <div class="yle-card-meta">
-                                                        ${tagLabels.length ? `<span style="font-size:0.72rem; font-weight:400; color:#64748B;">${esc(tagLabels.join(' · '))}</span><span aria-hidden="true">·</span>` : ''}
+                                                        ${tagLabels.length ? `<span>${esc(tagLabels.join(' · '))}</span><span aria-hidden="true">·</span>` : ''}
                                                         <span>${esc(post.readTime)}</span>
                                                         ${post.date ? `<span aria-hidden="true">·</span><span>${esc(post.date)}</span>` : ''}
                                                     </div>
@@ -4794,11 +5083,14 @@
             }
 
             // -----------------------------------------------------------------
-            // ABOUT VIEW (#about)
+            // MERGED ABOUT & CONTACT VIEW (#about)
             // -----------------------------------------------------------------
             function renderAboutView(pack) {
+                const storyParas = pack.about.leadershipBody.split('\n\n').map(b => b.trim()).filter(Boolean);
+
                 return `
-                    <section class="track-record-band">
+                    <!-- 1. NORDIC HERO BANNER -->
+                    <section class="track-record-band" style="padding:5.25rem 0 5rem; min-height:380px; display:flex; align-items:center;">
                         <img
                             class="track-record-photo-layer"
                             src="https://raw.githubusercontent.com/frankhu130/hynordics/main/lapland_tree_snow.jpg"
@@ -4807,151 +5099,160 @@
                             style="opacity:0.46; object-fit:cover; object-position:center;"
                             onerror="this.onerror=null; this.src='./lapland_tree_snow.jpg';"
                         />
-                        <div class="track-record-frosted-wash" aria-hidden="true" style="background:linear-gradient(90deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.45) 55%, rgba(255, 255, 255, 0.08) 100%);"></div>
+                        <div class="track-record-frosted-wash" aria-hidden="true" style="background:linear-gradient(90deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.56) 58%, rgba(255, 255, 255, 0.14) 100%);"></div>
 
                         <div class="container-wrap" style="position:relative; z-index:2;">
                             <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
                                 ${esc(pack.about.eyebrow)}
                             </div>
-                            <h1 style="margin:0.5rem 0 0; font-size:clamp(2rem, 4.2vw, 3rem); font-weight:400; color:var(--brand-cobalt); max-width:46rem;">
+                            <h1 style="margin:0.55rem 0 0; font-size:clamp(2.15rem, 4.4vw, 3.2rem); font-weight:400; color:var(--brand-cobalt); max-width:46rem;">
                                 ${esc(pack.about.heading).replace(/\n/g, '<br>')}
                             </h1>
-                            <p style="margin:1.1rem 0 0; font-size:1.05rem; font-weight:300; line-height:1.72; color:var(--nordic-ink); max-width:48rem;">
+                            <p style="margin:1.1rem 0 0; font-size:1.06rem; font-weight:300; line-height:1.75; color:var(--nordic-ink); max-width:48rem;">
                                 ${esc(pack.about.lead)}
                             </p>
+                            <div style="margin-top:1.9rem;">
+                                <button type="button" class="btn-primary-navy" style="padding:0.8rem 1.55rem;" onclick="scrollToFocusAnchor('contactSection')">
+                                    <span>${esc(pack.contact.eyebrow)}</span>
+                                    <span aria-hidden="true">↘</span>
+                                </button>
+                            </div>
                         </div>
                     </section>
 
-                    <section style="padding:3.75rem 0; background:var(--white);">
+                    <!-- 2. MINIMAL EDITORIAL VALUES STRIP -->
+                    <section style="padding:3.75rem 0 3.25rem; background:var(--white); border-bottom:1px solid var(--nordic-border);">
                         <div class="container-wrap">
-                            <h2 style="margin:0 0 1.35rem; font-size:1.55rem; font-weight:400; color:var(--brand-cobalt);">
+                            <div style="font-size:0.74rem; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
                                 ${esc(pack.about.valuesHeading)}
-                            </h2>
-                            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.25rem;">
-                                ${pack.about.values.map(v => `
-                                    <div style="border:1px solid var(--nordic-border); border-radius:1.15rem; padding:1.65rem; background:var(--nordic-surface-soft);">
-                                        <h3 style="margin:0; font-size:1.1rem; font-weight:500; color:var(--brand-cobalt);">${esc(v.title)}</h3>
-                                        <p style="margin:0.55rem 0 0; font-size:0.93rem; font-weight:300; line-height:1.68; color:var(--nordic-ink);">${esc(v.desc)}</p>
+                            </div>
+                            <div style="margin-top:1.65rem; display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:2.25rem;">
+                                ${pack.about.values.map((v, idx) => `
+                                    <div style="padding-top:1.25rem; border-top:2px solid ${idx === 0 ? 'var(--brand-cobalt)' : 'var(--nordic-border)'};">
+                                        <div style="font-size:0.75rem; font-weight:600; letter-spacing:0.1em; color:var(--brand-cyan-mid);">
+                                            0${idx + 1}
+                                        </div>
+                                        <h3 style="margin:0.45rem 0 0; font-size:1.15rem; font-weight:500; color:var(--brand-cobalt-deep);">
+                                            ${esc(v.title)}
+                                        </h3>
+                                        <p style="margin:0.55rem 0 0; font-size:0.94rem; font-weight:300; line-height:1.68; color:var(--nordic-ink);">
+                                            ${esc(v.desc)}
+                                        </p>
                                     </div>
                                 `).join('')}
                             </div>
+                        </div>
+                    </section>
 
-                            <div class="founder-grid" style="margin-top:3.5rem; padding-top:3rem; border-top:1px solid var(--nordic-border);">
+                    <!-- 3. FOUNDER & PRACTICE PHILOSOPHY (CLEAN TWO-COLUMN EDITORIAL LAYOUT) -->
+                    <section style="padding:4rem 0 4.5rem; background:var(--white);">
+                        <div class="container-wrap">
+                            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:3.25rem; align-items:start;">
                                 <div>
-                                    <h2 style="margin:0; font-size:1.65rem; font-weight:400; color:var(--brand-cobalt);">
+                                    <div style="font-size:0.74rem; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
+                                        ${esc(pack.founderContact.role)}
+                                    </div>
+                                    <h2 style="margin:0.5rem 0 0; font-size:clamp(1.7rem, 3vw, 2.25rem); font-weight:400; color:var(--brand-cobalt-deep);">
                                         ${esc(pack.about.leadershipHeading)}
                                     </h2>
-                                    ${pack.about.leadershipBody.split('\n\n').map((para, idx) => `
-                                        <p style="margin:${idx === 0 ? '1rem' : '0.85rem'} 0 0; font-size:1rem; font-weight:300; line-height:1.75; color:var(--nordic-ink);">
-                                            ${esc(para)}
-                                        </p>
-                                    `).join('')}
-                                    <div style="margin-top:1.75rem;">
-                                        <button type="button" class="btn-primary-navy" onclick="navigateTo('contact')">
-                                            <span>${esc(pack.founderContact.cta)}</span>
-                                            <span aria-hidden="true">-></span>
-                                        </button>
+
+                                    <div style="margin-top:1.35rem; display:flex; flex-direction:column; gap:1.15rem;">
+                                        ${storyParas.map(para => `
+                                            <p style="margin:0; font-size:1rem; font-weight:300; line-height:1.82; color:var(--nordic-ink);">
+                                                ${esc(para)}
+                                            </p>
+                                        `).join('')}
                                     </div>
                                 </div>
 
-                                <div class="founder-card">
-                                    ${renderHaiyangPortrait()}
-                                    <div style="margin-top:1.1rem;">
-                                        <div style="font-size:1.15rem; font-weight:500; color:var(--brand-cobalt);">${esc(pack.founderContact.name)}</div>
-                                        <div style="font-size:0.86rem; font-weight:400; color:var(--brand-cyan-mid);">${esc(pack.founderContact.role)}</div>
-                                        <div style="margin-top:0.55rem; font-size:0.82rem; color:var(--nordic-muted); display:flex; flex-direction:column; gap:0.2rem;">
-                                            <a href="mailto:haiyang.hu@hynordics.fi" style="color:var(--brand-cobalt); text-decoration:none;">haiyang.hu@hynordics.fi</a>
-                                            <a href="tel:+358440963820" style="color:var(--brand-cobalt); text-decoration:none;">+358 440 963 820</a>
+                                <aside style="position:sticky; top:96px; max-width:21rem;">
+                                    <div style="background:var(--nordic-surface-soft); border:1px solid var(--nordic-border); border-radius:1.25rem; padding:1.35rem;">
+                                        ${renderHaiyangPortrait()}
+                                        <div style="margin-top:1.1rem; padding-top:0.95rem; border-top:1px solid var(--nordic-border);">
+                                            <div style="font-size:1.12rem; font-weight:500; color:var(--brand-cobalt-deep);">${esc(pack.founderContact.name)}</div>
+                                            <div style="font-size:0.84rem; font-weight:400; color:var(--brand-cyan-mid); margin-top:0.15rem;">${esc(pack.founderContact.role)}</div>
+                                            <div style="margin-top:0.75rem; display:flex; flex-direction:column; gap:0.3rem; font-size:0.86rem; color:#64748B;">
+                                                <a href="mailto:haiyang.hu@hynordics.fi" style="color:#475569; text-decoration:none; word-break:break-all;">haiyang.hu@hynordics.fi</a>
+                                                <a href="tel:+358440963820" style="color:#475569; text-decoration:none;">+358 440 963 820</a>
+                                                <span>${esc(pack.footer.location)}</span>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
+                                </aside>
                             </div>
                         </div>
                     </section>
-                `;
-            }
 
-            // -----------------------------------------------------------------
-            // CONTACT VIEW (#contact)
-            // -----------------------------------------------------------------
-            function renderContactView(pack) {
-                return `
-                    <section class="track-record-band">
-                        <img
-                            class="track-record-photo-layer"
-                            src="https://raw.githubusercontent.com/frankhu130/hynordics/main/saimaa_lake.jpg"
-                            alt=""
-                            aria-hidden="true"
-                            style="opacity:0.46; object-fit:cover; object-position:center;"
-                            onerror="this.onerror=null; this.src='./saimaa_lake.jpg';"
-                        />
-                        <div class="track-record-frosted-wash" aria-hidden="true" style="background:linear-gradient(90deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.45) 55%, rgba(255, 255, 255, 0.08) 100%);"></div>
+                    <!-- 4. STREAMLINED CONTACT SECTION -->
+                    <section id="contactSection" style="padding:4.25rem 0 4.75rem; background:var(--nordic-surface-soft); border-top:1px solid var(--nordic-border); scroll-margin-top:82px;">
+                        <div class="container-wrap">
+                            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:3rem; align-items:start;">
+                                <!-- Left Column: Direct Details -->
+                                <div style="max-width:26rem;">
+                                    <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
+                                        ${esc(pack.contact.eyebrow)}
+                                    </div>
+                                    <h2 style="margin:0.5rem 0 0; font-size:clamp(1.85rem, 3.6vw, 2.55rem); font-weight:400; color:var(--brand-cobalt-deep);">
+                                        ${esc(pack.contact.heading).replace(/\n/g, '<br>')}
+                                    </h2>
+                                    <p style="margin:0.95rem 0 0; font-size:0.98rem; font-weight:300; line-height:1.72; color:var(--nordic-ink);">
+                                        ${esc(pack.contact.subtitle)}
+                                    </p>
 
-                        <div class="container-wrap" style="position:relative; z-index:2;">
-                            <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
-                                ${esc(pack.contact.eyebrow)}
-                            </div>
-                            <h1 style="margin:0.5rem 0 0; font-size:clamp(2rem, 4.2vw, 3rem); font-weight:400; color:var(--brand-cobalt); max-width:44rem;">
-                                ${esc(pack.contact.heading).replace(/\n/g, '<br>')}
-                            </h1>
-                            <p style="margin:1rem 0 0; font-size:1.05rem; font-weight:300; line-height:1.7; color:var(--nordic-ink); max-width:44rem;">
-                                ${esc(pack.contact.subtitle)}
-                            </p>
-                        </div>
-                    </section>
-
-                    <section style="padding:3.75rem 0; background:var(--white);">
-                        <div class="container-wrap" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:2.5rem; align-items:start;">
-                            <form onsubmit="handleContactSubmit(event)" style="border:1px solid var(--nordic-border); border-radius:1.35rem; padding:2rem; background:var(--white); box-shadow:0 12px 28px -18px rgba(12, 59, 120, 0.12); display:flex; flex-direction:column; gap:1.1rem;">
-                                <div id="contactFormStatus" class="hidden"></div>
-
-                                <div>
-                                    <label for="contactNameInput" style="display:block; font-size:0.84rem; font-weight:500; color:var(--brand-cobalt); margin-bottom:0.35rem;">${esc(pack.contact.formName)} *</label>
-                                    <input id="contactNameInput" type="text" required style="width:100%; padding:0.72rem 0.9rem; border-radius:0.75rem; border:1px solid #CBD5E1; font-size:0.95rem;">
-                                </div>
-
-                                <div>
-                                    <label for="contactEmailInput" style="display:block; font-size:0.84rem; font-weight:500; color:var(--brand-cobalt); margin-bottom:0.35rem;">${esc(pack.contact.formEmail)} *</label>
-                                    <input id="contactEmailInput" type="email" required style="width:100%; padding:0.72rem 0.9rem; border-radius:0.75rem; border:1px solid #CBD5E1; font-size:0.95rem;">
-                                </div>
-
-                                <div>
-                                    <label for="contactOrgInput" style="display:block; font-size:0.84rem; font-weight:500; color:var(--brand-cobalt); margin-bottom:0.35rem;">${esc(pack.contact.formOrg)}</label>
-                                    <input id="contactOrgInput" type="text" style="width:100%; padding:0.72rem 0.9rem; border-radius:0.75rem; border:1px solid #CBD5E1; font-size:0.95rem;">
-                                </div>
-
-                                <div>
-                                    <label for="contactPillarSelect" style="display:block; font-size:0.84rem; font-weight:500; color:var(--brand-cobalt); margin-bottom:0.35rem;">${esc(pack.contact.formPillar)}</label>
-                                    <select id="contactPillarSelect" style="width:100%; padding:0.72rem 0.9rem; border-radius:0.75rem; border:1px solid #CBD5E1; font-size:0.95rem; background:var(--white);">
-                                        <option value="general">${esc(pack.contact.generalOption)}</option>
-                                        ${pack.pillars.map(p => `<option value="${esc(p.id)}">${esc(p.title)}</option>`).join('')}
-                                    </select>
-                                </div>
-
-                                <div>
-                                    <label for="contactMessageInput" style="display:block; font-size:0.84rem; font-weight:500; color:var(--brand-cobalt); margin-bottom:0.35rem;">${esc(pack.contact.formMessage)} *</label>
-                                    <textarea id="contactMessageInput" rows="4" required style="width:100%; padding:0.72rem 0.9rem; border-radius:0.75rem; border:1px solid #CBD5E1; font-size:0.95rem;"></textarea>
-                                </div>
-
-                                <button type="submit" class="btn-primary-navy" style="padding:0.85rem 1.5rem; margin-top:0.25rem;">
-                                    ${esc(pack.contact.formSubmit)}
-                                </button>
-                            </form>
-
-                            <div class="founder-card" style="max-width:17.5rem; padding:1.15rem;">
-                                <div style="max-width:12.5rem; margin:0 auto;">
-                                    ${renderHaiyangPortrait()}
-                                </div>
-                                <div style="margin-top:0.85rem; display:flex; flex-direction:column; gap:0.25rem;">
-                                    <div style="font-size:0.95rem; font-weight:500; color:var(--brand-cobalt);">${esc(pack.founderContact.name)}</div>
-                                    <div style="font-size:0.78rem; font-weight:400; color:#64748B;">${esc(pack.founderContact.role)}</div>
-                                    <div style="margin-top:0.35rem; font-size:0.78rem; font-weight:400; color:#64748B; display:flex; flex-direction:column; gap:0.2rem;">
-                                        <a href="mailto:haiyang.hu@hynordics.fi" style="color:#64748B; text-decoration:none; word-break:break-all;">haiyang.hu@hynordics.fi</a>
-                                        <a href="tel:+358440963820" style="color:#64748B; text-decoration:none;">+358 440 963 820</a>
-                                        <a href="https://www.hynordics.fi" target="_blank" rel="noopener noreferrer" style="color:#64748B; text-decoration:none;">www.hynordics.fi</a>
+                                    <div style="margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--nordic-border); display:flex; flex-direction:column; gap:0.75rem; font-size:0.94rem;">
+                                        <div style="font-size:0.72rem; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#64748B;">
+                                            ${esc(pack.contact.directCardTitle)}
+                                        </div>
+                                        <a href="mailto:haiyang.hu@hynordics.fi" style="color:var(--brand-cobalt); font-weight:500; text-decoration:none; word-break:break-all;">haiyang.hu@hynordics.fi</a>
+                                        <a href="tel:+358440963820" style="color:var(--brand-cobalt); font-weight:500; text-decoration:none;">+358 440 963 820</a>
+                                        <a href="https://www.hynordics.fi" target="_blank" rel="noopener noreferrer" style="color:#475569; text-decoration:none;">www.hynordics.fi</a>
                                         <span style="color:#64748B;">${esc(pack.footer.location)}</span>
                                     </div>
                                 </div>
+
+                                <!-- Right Column: Clean Borderless-Feel Form Card -->
+                                <form onsubmit="handleContactSubmit(event)" style="border:1px solid var(--nordic-border); border-radius:1.25rem; padding:2.15rem; background:var(--white); display:flex; flex-direction:column; gap:1.15rem;">
+                                    <div id="contactFormStatus" class="hidden"></div>
+
+                                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:1rem;">
+                                        <div>
+                                            <label for="contactNameInput" style="display:block; font-size:0.82rem; font-weight:500; color:var(--brand-cobalt); margin-bottom:0.35rem;">${esc(pack.contact.formName)} *</label>
+                                            <input id="contactNameInput" type="text" required style="width:100%; padding:0.72rem 0.9rem; border-radius:0.7rem; border:1px solid #CBD5E1; font-size:0.94rem; background:var(--nordic-surface-soft);">
+                                        </div>
+
+                                        <div>
+                                            <label for="contactEmailInput" style="display:block; font-size:0.82rem; font-weight:500; color:var(--brand-cobalt); margin-bottom:0.35rem;">${esc(pack.contact.formEmail)} *</label>
+                                            <input id="contactEmailInput" type="email" required style="width:100%; padding:0.72rem 0.9rem; border-radius:0.7rem; border:1px solid #CBD5E1; font-size:0.94rem; background:var(--nordic-surface-soft);">
+                                        </div>
+                                    </div>
+
+                                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:1rem;">
+                                        <div>
+                                            <label for="contactOrgInput" style="display:block; font-size:0.82rem; font-weight:500; color:var(--brand-cobalt); margin-bottom:0.35rem;">${esc(pack.contact.formOrg)}</label>
+                                            <input id="contactOrgInput" type="text" style="width:100%; padding:0.72rem 0.9rem; border-radius:0.7rem; border:1px solid #CBD5E1; font-size:0.94rem; background:var(--nordic-surface-soft);">
+                                        </div>
+
+                                        <div>
+                                            <label for="contactPillarSelect" style="display:block; font-size:0.82rem; font-weight:500; color:var(--brand-cobalt); margin-bottom:0.35rem;">${esc(pack.contact.formPillar)}</label>
+                                            <select id="contactPillarSelect" style="width:100%; padding:0.72rem 0.9rem; border-radius:0.7rem; border:1px solid #CBD5E1; font-size:0.94rem; background:var(--nordic-surface-soft);">
+                                                <option value="general">${esc(pack.contact.generalOption)}</option>
+                                                ${pack.pillars.map(p => `<option value="${esc(p.id)}">${esc(p.title)}</option>`).join('')}
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label for="contactMessageInput" style="display:block; font-size:0.82rem; font-weight:500; color:var(--brand-cobalt); margin-bottom:0.35rem;">${esc(pack.contact.formMessage)} *</label>
+                                        <textarea id="contactMessageInput" rows="4" required style="width:100%; padding:0.72rem 0.9rem; border-radius:0.7rem; border:1px solid #CBD5E1; font-size:0.94rem; background:var(--nordic-surface-soft);"></textarea>
+                                    </div>
+
+                                    <div>
+                                        <button type="submit" class="btn-primary-navy" style="padding:0.85rem 1.85rem; margin-top:0.2rem;">
+                                            <span>${esc(pack.contact.formSubmit)}</span>
+                                            <span aria-hidden="true">-></span>
+                                        </button>
+                                    </div>
+                                </form>
                             </div>
                         </div>
                     </section>
@@ -4975,10 +5276,8 @@
                     html = renderBlogView(pack);
                 } else if (state.currentView === 'post') {
                     html = renderBlogPostView(pack);
-                } else if (state.currentView === 'about') {
+                } else if (state.currentView === 'about' || state.currentView === 'contact') {
                     html = renderAboutView(pack);
-                } else if (state.currentView === 'contact') {
-                    html = renderContactView(pack);
                 } else {
                     html = renderHomeView(pack);
                 }
@@ -4997,10 +5296,11 @@
                 const parsed = parseHashRoute(window.location.hash);
                 state.currentView = parsed.view;
                 state.focusAnchor = parsed.anchor;
+                state.aboutAnchor = parsed.anchor;
                 state.activePostId = parsed.postId;
                 renderChrome();
                 renderView();
-                if (parsed.view === 'focus' && parsed.anchor) {
+                if ((parsed.view === 'focus' || parsed.view === 'about') && parsed.anchor) {
                     scrollToFocusAnchor(parsed.anchor);
                 }
             });
@@ -5008,11 +5308,12 @@
             const initialRoute = parseHashRoute(window.location.hash);
             state.currentView = initialRoute.view;
             state.focusAnchor = initialRoute.anchor;
+            state.aboutAnchor = initialRoute.anchor;
             state.activePostId = initialRoute.postId;
 
             renderChrome();
             renderView();
-            if (initialRoute.view === 'focus' && initialRoute.anchor) {
+            if ((initialRoute.view === 'focus' || initialRoute.view === 'about') && initialRoute.anchor) {
                 scrollToFocusAnchor(initialRoute.anchor);
             }
         })();
