@@ -115,7 +115,7 @@
     <!-- Google Fonts: Inter & Noto Sans SC -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
         /* =====================================================================
@@ -134,8 +134,43 @@
             --nordic-surface-soft: #F8FAFC;
             --nordic-surface-tint: #F4F8FD;
             --nordic-ice: #E8EFF7;
+            --font-editorial: 'Fraunces', Georgia, 'Times New Roman', 'Noto Sans SC', serif;
+            --font-logo: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             --hero-banner-url: url('https://raw.githubusercontent.com/frankhu130/hynordics/main/Helsinki_Cathedral.jpg');
             --hero-banner-fallback-url: url('./Helsinki_Cathedral.jpg');
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--white);
+            color: var(--nordic-ink);
+            font-family: var(--font-editorial);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-weight: 300;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-display {
+            font-family: var(--font-editorial);
+            letter-spacing: -0.02em;
+            color: var(--brand-cobalt-deep);
+            font-weight: 400;
+        }
+
+        button, input, select, textarea {
+            font-family: var(--font-editorial);
         }
 
         *, *::before, *::after {
@@ -363,13 +398,13 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.5rem;
-            padding: 0.68rem 1.35rem;
+            gap: 0.4rem;
+            padding: 0.5rem 1.05rem;
             border-radius: 0;
             background-color: var(--brand-cobalt);
             color: var(--white);
             border: 1px solid var(--brand-cobalt);
-            font-size: 0.88rem;
+            font-size: 0.82rem;
             font-weight: 500;
             cursor: pointer;
             text-decoration: none;
@@ -385,13 +420,13 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.5rem;
-            padding: 0.8rem 1.55rem;
+            gap: 0.4rem;
+            padding: 0.5rem 1.05rem;
             border-radius: 0;
             background-color: rgba(255, 255, 255, 0.96);
             color: var(--brand-cobalt);
             border: 1px solid #CBD5E1;
-            font-size: 0.92rem;
+            font-size: 0.82rem;
             font-weight: 500;
             cursor: pointer;
             transition: all 0.18s ease;
@@ -505,14 +540,14 @@
         .hero-frosted-wash {
             position: absolute;
             inset: 0;
-            background: linear-gradient(90deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.72) 52%, rgba(255, 255, 255, 0.24) 100%);
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.48) 54%, rgba(255, 255, 255, 0.10) 100%);
             pointer-events: none;
             z-index: 1;
         }
 
         @media (max-width: 768px) {
             .hero-frosted-wash {
-                background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.76) 62%, rgba(255, 255, 255, 0.36) 100%);
+                background: linear-gradient(180deg, rgba(255, 255, 255, 0.80) 0%, rgba(255, 255, 255, 0.54) 62%, rgba(255, 255, 255, 0.18) 100%);
             }
         }
 
@@ -694,6 +729,108 @@
 
         .pillar-split-banner:hover .pillar-split-right img {
             transform: scale(1.03);
+        }
+
+        .pillar-numeral-panel {
+            position: relative;
+            min-height: clamp(220px, 46vh, 430px);
+            background:
+                linear-gradient(90deg, rgba(12, 59, 120, 0.045) 1px, transparent 1px),
+                linear-gradient(180deg, rgba(12, 59, 120, 0.045) 1px, transparent 1px),
+                linear-gradient(135deg, #F8FBFF 0%, #EDF5FD 100%);
+            background-size: 36px 36px, 36px 36px, 100% 100%;
+            border-left: 1px solid var(--nordic-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.75rem;
+            overflow: hidden;
+        }
+
+        .pillar-numeral-bars {
+            position: absolute;
+            top: 0;
+            right: 2.25rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.45rem;
+            pointer-events: none;
+        }
+
+        .pillar-numeral-bars span:nth-child(1) {
+            width: 3px;
+            height: 76px;
+            background: var(--brand-cobalt);
+            opacity: 0.28;
+        }
+
+        .pillar-numeral-bars span:nth-child(2) {
+            width: 3px;
+            height: 52px;
+            background: var(--brand-cyan);
+            opacity: 0.55;
+        }
+
+        .pillar-numeral-bars span:nth-child(3) {
+            width: 3px;
+            height: 30px;
+            background: var(--brand-cobalt);
+            opacity: 0.18;
+        }
+
+        .pillar-numeral-stage {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        .pillar-numeral-outline {
+            position: absolute;
+            transform: translate(12px, -10px);
+            font-size: clamp(10.5rem, 22vw, 20.5rem);
+            font-weight: 700;
+            line-height: 0.85;
+            letter-spacing: -0.055em;
+            color: transparent;
+            -webkit-text-stroke: 1.5px rgba(42, 181, 223, 0.42);
+        }
+
+        .pillar-numeral-fill {
+            position: relative;
+            font-size: clamp(10.5rem, 22vw, 20.5rem);
+            font-weight: 700;
+            line-height: 0.85;
+            letter-spacing: -0.055em;
+            background: linear-gradient(155deg, rgba(12, 59, 120, 0.2) 0%, rgba(25, 130, 184, 0.14) 55%, rgba(42, 181, 223, 0.24) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .pillar-numeral-caption {
+            position: absolute;
+            bottom: 1.35rem;
+            left: 1.75rem;
+            right: 1.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(12, 59, 120, 0.45);
+            pointer-events: none;
+        }
+
+        .pillar-numeral-caption::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(42, 181, 223, 0.45) 0%, transparent 100%);
         }
 
         .pillar-card {
@@ -1217,10 +1354,12 @@
         }
 
         .pillar-editorial-top {
+            position: relative;
             display: grid;
             grid-template-columns: 1fr;
             gap: 2.25rem;
             align-items: start;
+            overflow: hidden;
         }
 
         @media (min-width: 880px) {
@@ -1231,12 +1370,17 @@
         }
 
         .pillar-ghost-numeral {
-            font-size: clamp(3.6rem, 6vw, 4.75rem);
+            position: absolute;
+            right: -0.75rem;
+            bottom: -3.25rem;
+            font-size: clamp(16rem, 32vw, 29rem);
             font-weight: 700;
-            line-height: 0.95;
-            letter-spacing: -0.03em;
-            color: #DCE6F2;
+            line-height: 0.78;
+            letter-spacing: -0.055em;
+            color: rgba(12, 59, 120, 0.055);
             user-select: none;
+            pointer-events: none;
+            z-index: 0;
         }
 
         .pillar-editorial-scope-list {
@@ -1478,41 +1622,41 @@
         }
 
         .pillar-jump-pills-wrap {
-            margin-top: 2rem;
+            margin-top: 1.5rem;
             display: flex;
             flex-wrap: wrap;
-            gap: 0.75rem;
+            gap: 0.5rem;
             max-width: 52rem;
         }
 
         .pillar-jump-pill {
             display: inline-flex;
             align-items: center;
-            gap: 0.65rem;
-            padding: 0.75rem 1.25rem;
+            gap: 0.45rem;
+            padding: 0.45rem 0.85rem;
             border-radius: 0;
             border: 1px solid #D3DFEE;
             background-color: rgba(255, 255, 255, 0.92);
             color: var(--brand-cobalt-deep);
-            font-size: 0.94rem;
+            font-size: 0.8rem;
             font-weight: 500;
             cursor: pointer;
-            box-shadow: 0 4px 12px -6px rgba(12, 59, 120, 0.12);
+            box-shadow: 0 3px 10px -6px rgba(12, 59, 120, 0.12);
             transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
             text-align: left;
         }
 
         .pillar-jump-pill:hover,
         .pillar-jump-pill:focus-visible {
-            transform: translateY(-2px);
+            transform: translateY(-1px);
             border-color: var(--brand-cyan);
             background-color: var(--white);
-            box-shadow: 0 10px 20px -10px rgba(12, 59, 120, 0.18);
+            box-shadow: 0 8px 16px -10px rgba(12, 59, 120, 0.18);
             outline: none;
         }
 
         .pillar-jump-pill-num {
-            font-size: 0.82rem;
+            font-size: 0.74rem;
             font-weight: 700;
             color: #48A8D8;
             letter-spacing: 0.03em;
@@ -1520,7 +1664,7 @@
         }
 
         .pillar-jump-pill-arrow {
-            font-size: 0.85rem;
+            font-size: 0.76rem;
             color: #7D95B3;
             line-height: 1;
             flex-shrink: 0;
@@ -1920,14 +2064,14 @@
             // -----------------------------------------------------------------
             function renderPillarSplitBanner(pillar, pack) {
                 const bannerPhotos = {
-                    1: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1400&q=80',
-                    2: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=80',
-                    3: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80'
+                    1: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Conference_hall.jpg',
+                    2: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/building_design.jpg',
+                    3: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/AI_texture.jpg'
                 };
                 const fallbackPhotos = {
-                    1: 'https://i1.vrs.gd/nordic/uploads/oa/projects/nytt-regjeringskvartal/6000602_Nytt_Regjeringskvartal_N409_craft.jpg?width=1200&height=630&format=jpg&quality=80&crop=2193%2C1152%2C0%2C1232',
-                    2: 'https://nomaji.fi/wp-content/uploads/2023/03/Snip20221129_14-1.png',
-                    3: 'https://images.stockcake.com/public/5/e/e/5ee7061f-f3cd-4155-8530-2311732514f4/frozen-glass-grid-stockcake.jpg'
+                    1: 'https://github.com/frankhu130/hynordics/blob/main/Conference_hall.jpg?raw=true',
+                    2: 'https://github.com/frankhu130/hynordics/blob/main/building_design.jpg?raw=true',
+                    3: 'https://github.com/frankhu130/hynordics/blob/main/AI_texture.jpg?raw=true'
                 };
                 const src = bannerPhotos[pillar.num] || bannerPhotos[1];
                 const fb = fallbackPhotos[pillar.num] || fallbackPhotos[1];
@@ -2787,7 +2931,7 @@
                                 location: 'Nordics & International',
                                 title: 'ArchiTalks Session 1: Nordic Architectural Dialogue Beyond Borders',
                                 summary: 'Launched the first ArchiTalks forum bringing together Nordic architects and partners to discuss architecture, everyday life, design export, and how design shapes future communities. Haiyang curated the speaker lineup, moderated the dialogue, and framed how Nordic architectural thinking can be communicated clearly and exported into international urban and commercial collaborations.',
-                                outcome: 'Outcome: Established a recurring platform connecting Nordic architectural voices with international partners and enterprises.'
+                                outcome: 'Impact: Created an ongoing cross-border dialogue platform that elevated Nordic architectural thought leadership and opened direct commercial and urban-design pathways with international partners.'
                             },
                             {
                                 pillars: ['pillar-1', 'pillar-3'],
@@ -2796,7 +2940,7 @@
                                 location: 'Neijiang, Sichuan, China',
                                 title: 'Finnish Smart Water Cooperation in Neijiang, China',
                                 summary: 'Collaborated with the Ministry of Agriculture and Forestry of Finland and the Finnish water innovation ecosystem to introduce Finnish smart water solutions to Neijiang, advancing cleaner water management and resource efficiency. Haiyang connected municipal decision-makers and water utility engineers in his home province of Sichuan with Finnish cleantech specialists, translating operational priorities into concrete pilot discussions.',
-                                outcome: 'Outcome: Strengthened bilateral smart-water dialogue and practical technical collaboration between Finland and Sichuan.'
+                                outcome: 'Impact: Accelerated municipal water modernization in Sichuan while opening a trusted, ministry-backed market entry channel for Finnish smart-water and cleantech providers.'
                             },
                             {
                                 pillars: ['pillar-2', 'pillar-1'],
@@ -2805,7 +2949,7 @@
                                 location: 'Nanjing, Jiangsu, China',
                                 title: 'Nanjing Sino-Finnish Culture Exchange Centre (Tengbom Eriksson)',
                                 summary: 'Coordinated international architectural project work and cross-border communication for the Nanjing Sino-Finnish Culture Exchange Centre competition entry, bridging Nordic architectural craft with cultural exchange. Haiyang aligned Finnish architectural design concepts with local cultural context, managed bilingual technical documentation, and facilitated communication between Helsinki and Nanjing stakeholders.',
-                                outcome: 'Outcome: Awarded 3rd Prize in the international competition in Summer 2016.'
+                                outcome: 'Impact: Earned 3rd Prize in the international competition (Summer 2016), raising the profile of Finnish architectural craft in China and sparking sustained institutional follow-up in Nanjing.'
                             },
                             {
                                 pillars: ['pillar-1', 'pillar-2'],
@@ -2814,7 +2958,7 @@
                                 location: 'Hebei Province, China',
                                 title: 'Hebei Provincial Government Friendship Award (Yanzhao Friendship Award)',
                                 summary: 'Recognized for sustained contributions to international architectural, engineering, and winter-sports infrastructure cooperation in Hebei Province, honoring long-term dedication to cross-border trust and professional excellence. Working closely alongside Finnish design teams, provincial authorities, and local partners, Haiyang helped bridge technical standards, executive communications, and bilateral project delivery across multi-year initiatives.',
-                                outcome: 'Outcome: Prestigious provincial recognition for advancing bilateral collaboration between the Nordics and Hebei.'
+                                outcome: 'Impact: Cemented high-level provincial trust between Hebei and Nordic partners, proving how sustained bicultural stewardship turns complex multi-year engineering projects into lasting regional goodwill.'
                             },
                             {
                                 pillars: ['pillar-1', 'pillar-2'],
@@ -2823,7 +2967,7 @@
                                 location: 'Kunshan, Jiangsu, China',
                                 title: 'Kunshan Eastern Healthcare Center',
                                 summary: 'Supported cross-border architectural, planning, and international collaboration around the Kunshan Eastern Healthcare Center, bringing together human-centered design and modern healthcare facility standards. Haiyang facilitated communication between Nordic healthcare design specialists and Chinese project teams to align patient-focused spatial flow with local clinical requirements.',
-                                outcome: 'Outcome: Advanced international healthcare architecture exchange and cross-border project coordination.'
+                                outcome: 'Impact: Embedded human-centered Nordic healthcare design principles into major regional hospital planning, improving patient-flow thinking and cross-border technical alignment.'
                             },
                             {
                                 pillars: ['pillar-1', 'pillar-2'],
@@ -2832,7 +2976,7 @@
                                 location: 'Qinhuai District, Nanjing, China',
                                 title: 'Nanjing Qinhuai District Sino-Finnish Cooperation Exchange',
                                 summary: 'Facilitated urban, architectural, and business dialogue in Nanjing\'s Qinhuai District, connecting Finnish expertise with local urban renewal, cultural heritage, and commercial priorities. Haiyang organized on-site exchanges and matched Nordic design and sustainability capabilities with district-level revitalization plans.',
-                                outcome: 'Outcome: Built direct institutional and project connections between Finnish practitioners and Qinhuai stakeholders.'
+                                outcome: 'Impact: Translated district-level urban renewal ambitions into direct, actionable partnerships between Finnish sustainability practitioners and Qinhuai decision-makers.'
                             },
                             {
                                 pillars: ['pillar-1', 'pillar-3'],
@@ -2841,7 +2985,7 @@
                                 location: 'Finland & China',
                                 title: 'China-Finland Committee for Innovative Business Cooperation',
                                 summary: 'Supported bilateral innovation and business cooperation initiatives connecting Finnish companies, institutions, and ecosystem leaders with Chinese partners across sustainable and smart technologies. Haiyang helped prepare executive briefings, coordinate delegation dialogues, and identify complementary strengths across Finnish cleantech, digitalization, and Chinese industrial applications.',
-                                outcome: 'Outcome: Expanded high-level bilateral engagement and practical cross-border innovation pathways.'
+                                outcome: 'Impact: Strengthened bilateral innovation alignment at the institutional level, turning complementary Finnish cleantech and digital strengths into concrete cross-border collaboration pathways.'
                             },
                             {
                                 pillars: ['pillar-2', 'pillar-1'],
@@ -2850,7 +2994,7 @@
                                 location: 'China & Finland',
                                 title: 'Patrick Eriksson Interviewed & Featured on Cover of International Talent Magazine',
                                 summary: 'Patrick Eriksson was interviewed and featured on the cover of the Chinese magazine International Talent in recognition of years of dedicated work exporting Finnish architectural and design excellence to China, carried forward with Haiyang\'s support and coordination. Haiyang coordinated the media engagement, contextualized the firm\'s landmark Sino-Finnish projects, and helped articulate the Nordic design philosophy for a broad Chinese readership.',
-                                outcome: 'Outcome: Highlighted long-term Finnish design export and bilateral cultural resonance in Chinese media.'
+                                outcome: 'Impact: Amplified Finland\'s architectural voice across national Chinese media, demonstrating how consistent cultural storytelling elevates long-term Nordic design export.'
                             },
                             {
                                 pillars: ['pillar-2', 'pillar-1'],
@@ -2859,7 +3003,7 @@
                                 location: 'Zhangjiakou, Hebei, China',
                                 title: 'Beijing 2022 Winter Olympic Village Design Competition (Zhangjiakou)',
                                 summary: 'Supported international consortium coordination and winter-sports architectural presentation for the Beijing 2022 Winter Olympic Village competition in Zhangjiakou using Finnish cold-climate and sports-venue expertise. Haiyang worked closely with Finnish architects and consortium partners to structure the competition narrative, coordinate cross-border deliverables, and communicate Nordic winter durability.',
-                                outcome: 'Outcome: Showcased Finnish winter-sports architectural know-how for one of the world\'s premier winter Olympic stages.'
+                                outcome: 'Impact: Positioned Finnish cold-climate and winter-sports architectural expertise on the global Olympic stage, demonstrating how Nordic know-how delivers high-stakes international value.'
                             },
                             {
                                 pillars: ['pillar-1'],
@@ -2868,7 +3012,7 @@
                                 location: 'Helsinki, Finland',
                                 title: 'Embassy of China in Finland Diplomatic & Business Exchange',
                                 summary: 'Participated in diplomatic and business exchange engagements in Helsinki supporting constructive dialogue, mutual understanding, and bilateral cooperation between Finland and China. Drawing on deep roots in both countries, Haiyang contributed perspectives on trade, education, and design cooperation that foster practical, trust-based links between Finnish and Chinese communities.',
-                                outcome: 'Outcome: Strengthened institutional rapport and ongoing cross-border business dialogue in Finland.'
+                                outcome: 'Impact: Reinforced constructive diplomatic and commercial channels in Helsinki, keeping pragmatic dialogue open across trade, education, and design.'
                             },
                             {
                                 pillars: ['pillar-1', 'pillar-3'],
@@ -2877,7 +3021,7 @@
                                 location: 'Helsinki & Espoo, Finland',
                                 title: 'Neijiang Municipal Delegation Visit to Finnish Water Forum (FWF)',
                                 summary: 'Hosted and facilitated an official delegation from Neijiang City to the Finnish Water Forum and leading Finnish clean-tech organizations, advancing technical workshops on smart water systems, circular economy, and industrial digitalization. Haiyang designed the visit agenda, accompanied municipal leaders across Helsinki and Espoo, and bridged technical discussions with Finnish water experts.',
-                                outcome: 'Outcome: Deepened municipal and technical partnership pathways between Sichuan Province and Finland\'s water innovation ecosystem.'
+                                outcome: 'Impact: Converted outbound Chinese municipal leadership visits into firsthand technical confidence, accelerating concrete cleantech and smart-water cooperation between Sichuan and Finland.'
                             }
                         ]
                     },
@@ -2885,6 +3029,7 @@
                         eyebrow: 'Our spirit',
                         heading: 'The Nordic Way\nwith Asian Wisdom',
                         lead: 'Success, the Nordic way unites clarity, candid dialogue, and sisu, the quiet determination to see commitments through. Alongside founder Haiyang\'s initials, the name HY also embodies the Chinese concept of "合一" (Hé Yī), rooted in the classical wisdom "知行合一" (Zhī Xíng Hé Yī), the unity of knowledge and action, where vision is validated not merely by words, but by disciplined execution toward a shared goal.',
+                        aboutMeCta: 'About Me',
                         valuesHeading: 'What Guides My Work',
                         values: [
                             { title: 'Clarity & Candor', desc: 'Straightforward advice rooted in Finnish transparency, realistic milestones, and mutual respect.' },
@@ -3470,7 +3615,7 @@
                                 location: 'Pohjoismaat & kansainvälinen',
                                 title: 'ArchiTalks Session 1: Pohjoismainen arkkitehtuurikeskustelu yli rajojen',
                                 summary: 'Käynnistimme ensimmäisen ArchiTalks-keskustelutilaisuuden, jossa pohjoismaiset arkkitehdit ja kumppanit keskustelivat arkkitehtuurista, arjesta, muotoiluviennistä ja tulevaisuuden yhteisöistä. Haiyang kokosi puhujakattauksen, moderoi keskustelua ja hahmotteli, miten pohjoismaista arkkitehtuuriajattelua viedään kansainvälisiin kaupunki- ja yrityshankkeisiin.',
-                                outcome: 'Tulos: Loi jatkuvan foorumin, joka yhdistää pohjoismaisen arkkitehtuuriosaamisen kansainvälisiin kumppaneihin ja yrityksiin.'
+                                outcome: 'Vaikutus: Loi jatkuvan rajat ylittävän vuoropuhelualustan, joka vahvisti pohjoismaista arkkitehtuuriajattelua ja avasi suoria kaupunki- ja yritysyhteistyön polkuja.'
                             },
                             {
                                 pillars: ['pillar-1', 'pillar-3'],
@@ -3479,7 +3624,7 @@
                                 location: 'Neijiang, Sichuan, Kiina',
                                 title: 'Suomalainen älyvesiyhteistyö Neijiangissa, Kiinassa',
                                 summary: 'Teimme yhteistyötä maa- ja metsätalousministeriön sekä suomalaisen vesialan innovaatioekosysteemin kanssa suomalaisten älyvesiratkaisujen tuomiseksi Neijiangiin ja puhtaamman vesihuollon edistämiseksi. Haiyang yhdisti kotimaakuntansa Sichuanin kunnalliset päättäjät ja vesilaitosinsinöörit suomalaisiin cleantech-asiantuntijoihin muuntaen operatiiviset tarpeet konkreettisiksi pilottikeskusteluiksi.',
-                                outcome: 'Tulos: Vahvisti kahdenvälistä älyvesivuoropuhelua ja käytännön teknistä yhteistyötä Suomen ja Sichuanin välillä.'
+                                outcome: 'Vaikutus: Vauhditti kunnallisen vesihuollon modernisointia Sichuanissa ja avasi ministeriötason tukeman markkinaväylän suomalaisille älyvesi- ja cleantech-toimijoille.'
                             },
                             {
                                 pillars: ['pillar-2', 'pillar-1'],
@@ -3488,7 +3633,7 @@
                                 location: 'Nanjing, Jiangsu, Kiina',
                                 title: 'Nanjingin kiinalais-suomalainen kulttuurivaihtokeskus (Tengbom Eriksson)',
                                 summary: 'Koordinoimme kansainvälistä arkkitehtuuriprojektia ja rajat ylittävää viestintää Nanjingin kiinalais-suomalaisen kulttuurivaihtokeskuksen kilpailuehdotuksessa. Haiyang sovitti yhteen suomalaisen arkkitehtuurin suunnitteluideat ja paikallisen kulttuurikontekstin, vastasi kaksikielisestä dokumentaatiosta sekä tuki Helsingin ja Nanjingin sidosryhmien vuoropuhelua.',
-                                outcome: 'Tulos: 3. palkinto kansainvälisessä suunnittelukilpailussa kesällä 2016.'
+                                outcome: 'Vaikutus: 3. palkinto kansainvälisessä kilpailussa (kesä 2016) nosti suomalaisen arkkitehtuuriosaamisen näkyvyyttä Kiinassa ja poiki pitkäjänteistä jatkoyhteistyötä Nanjingissa.'
                             },
                             {
                                 pillars: ['pillar-1', 'pillar-2'],
@@ -3497,7 +3642,7 @@
                                 location: 'Hebein maakunta, Kiina',
                                 title: 'Hebein maakuntahallinnon ystävyyspalkinto (Yanzhao Friendship Award)',
                                 summary: 'Tunnustus pitkäjänteisestä työstä kansainvälisen arkkitehtuuri-, insinööri- ja talviurheiluinfrastruktuuriyhteistyön edistämiseksi Hebein maakunnassa. Työskennellessään tiiviisti suomalaisten suunnittelutiimien, maakunnan viranomaisten ja paikallisten kumppaneiden rinnalla Haiyang yhdisti tekniset standardit, johdon viestinnän ja monivuotisten hankkeiden toteutuksen.',
-                                outcome: 'Tulos: Arvostettu maakunnallinen tunnustus Pohjoismaiden ja Hebein välisen yhteistyön rakentamisesta.'
+                                outcome: 'Vaikutus: Vakiinnutti korkean tason luottamuksen Hebein ja pohjoismaisten toimijoiden välille osoittaen, miten kaksikulttuurinen ohjaus muuttaa monivuotiset insinöörihankkeet kestäväksi kumppanuudeksi.'
                             },
                             {
                                 pillars: ['pillar-1', 'pillar-2'],
@@ -3506,7 +3651,7 @@
                                 location: 'Kunshan, Jiangsu, Kiina',
                                 title: 'Kunshan Eastern Healthcare Center',
                                 summary: 'Toimme yhteen kansainvälistä arkkitehtuuri- ja suunnitteluosaamista sekä rajat ylittävää hankekoordinointia Kunshan Eastern Healthcare Centerin kehittämisessä. Haiyang tuki pohjoismaisten terveydenhuollon suunnitteluasiantuntijoiden ja kiinalaisten projektitiimien yhteistyötä ihmislähtöisen tilasuunnittelun ja paikallisten kliinisten vaatimusten yhteensovittamiseksi.',
-                                outcome: 'Tulos: Edisti kansainvälistä terveysarkkitehtuurin vuoropuhelua ja kahdenvälistä projektikoordinointia.'
+                                outcome: 'Vaikutus: Juurrutti ihmislähtöisen pohjoismaisen terveysarkkitehtuurin periaatteita suuren aluesairaalan suunnitteluun ja vahvisti kansainvälistä teknistä yhteensovittamista.'
                             },
                             {
                                 pillars: ['pillar-1', 'pillar-2'],
@@ -3515,7 +3660,7 @@
                                 location: 'Qinhuain kaupunginosa, Nanjing, Kiina',
                                 title: 'Nanjingin Qinhuain kaupunginosan suomalais-kiinalainen yhteistyöfoorumi',
                                 summary: 'Edistimme kaupunkikehityksen, arkkitehtuurin ja liiketoiminnan vuoropuhelua Nanjingin Qinhuain kaupunginosassa yhdistäen suomalaista asiantuntemusta paikallisiin hankkeisiin. Haiyang järjesti paikan päällä tapahtuneita keskusteluja ja yhdisti pohjoismaisen suunnittelu- ja kestävän kehityksen osaamisen alueen uudistamistavoitteisiin.',
-                                outcome: 'Tulos: Rakensi suoria kontakteja suomalaisten asiantuntijoiden ja Qinhuain toimijoiden välille.'
+                                outcome: 'Vaikutus: Muutti kaupunginosan uudistamistavoitteet suoriksi, konkreettisiksi kumppanuuksiksi suomalaisten kestävän kehityksen osaajien ja Qinhuain päättäjien välillä.'
                             },
                             {
                                 pillars: ['pillar-1', 'pillar-3'],
@@ -3524,7 +3669,7 @@
                                 location: 'Suomi & Kiina',
                                 title: 'Suomen ja Kiinan innovatiivisen liiketoimintayhteistyön komitea',
                                 summary: 'Edistimme kahdenvälistä innovaatio- ja yritysyhteistyötä yhdistäen suomalaisia yrityksiä, instituutioita ja ekosysteemitoimijoita kiinalaisiin kumppaneihin. Haiyang valmisteli johdon taustamateriaaleja, koordinoi delegaatiokeskusteluja ja kartoitti yhteisiä vahvuuksia suomalaisen cleantechin, digitalisaation ja kiinalaisten teollisten sovellusten välillä.',
-                                outcome: 'Tulos: Vahvisti korkean tason kahdenvälistä vuoropuhelua ja käytännön innovaatioyhteistyön polkuja.'
+                                outcome: 'Vaikutus: Vahvisti institutionaalista innovaatioyhteistyötä yhdistäen suomalaisen cleantech- ja digiosaamisen konkreettisiin kansainvälisiin yhteistyöpolkuihin.'
                             },
                             {
                                 pillars: ['pillar-2', 'pillar-1'],
@@ -3533,7 +3678,7 @@
                                 location: 'Kiina & Suomi',
                                 title: 'Patrick Eriksson haastateltavana ja kiinalaisen International Talent -lehden kannessa',
                                 summary: 'Patrick Eriksson haastateltiin ja nostettiin kiinalaisen International Talent -lehden kanteen tunnustuksena pitkäjänteisestä työstä suomalaisen arkkitehtuurin ja muotoilun viennissä Kiinaan, jota tuettiin ja koordinoitiin Haiyangin myötävaikutuksella. Haiyang koordinoi mediayhteistyötä, taustoitti toimiston keskeisiä suomalais-kiinalaisia hankkeita ja auttoi sanoittamaan pohjoismaisen muotoilufilosofian kiinalaiselle lukijakunnalle.',
-                                outcome: 'Tulos: Näkyvyyttä suomalaisen muotoiluviennin ja kahdenvälisen yhteistyön merkitykselle kiinalaisessa mediassa.'
+                                outcome: 'Vaikutus: Vahvisti suomalaisen arkkitehtuurin ääntä kiinalaisessa valtakunnanmediassa ja osoitti, miten johdonmukainen kulttuurinen tarinankerronta tukee pitkäjänteistä muotoiluvientiä.'
                             },
                             {
                                 pillars: ['pillar-2', 'pillar-1'],
@@ -3542,7 +3687,7 @@
                                 location: 'Zhangjiakou, Hebei, Kiina',
                                 title: 'Pekingin 2022 talviolympialaisten olympiakylän suunnittelukilpailu (Zhangjiakou)',
                                 summary: 'Koordinoimme kansainvälistä konsortioyhteistyötä ja talviurheiluarkkitehtuurin esittelyä Pekingin 2022 talviolympialaisten Zhangjiakoun olympiakylän kilpailussa suomalaisen talviosaamisen pohjalta. Haiyang työskenteli tiiviisti suomalaisten arkkitehtien ja konsortiokumppaneiden kanssa kilpailutarinan jäsentämiseksi ja pohjoismaisen talvikestävyyden viestimiseksi.',
-                                outcome: 'Tulos: Esitteli suomalaista talviurheiluarkkitehtuurin osaamista kansainvälisellä olympianäyttämöllä.'
+                                outcome: 'Vaikutus: Toi suomalaisen talviurheilu- ja kylmän ilmaston arkkitehtuuriosaamisen globaalille olympianäyttämölle osoittaen pohjoismaisen tietotaidon arvon vaativissa huippuhankkeissa.'
                             },
                             {
                                 pillars: ['pillar-1'],
@@ -3551,7 +3696,7 @@
                                 location: 'Helsinki, Suomi',
                                 title: 'Kiinan suurlähetystön diplomaatti- ja yritysvaihto Helsingissä',
                                 summary: 'Osallistuimme diplomaatti- ja yritysvaihtotapahtumiin Helsingissä tukien avointa vuoropuhelua ja kahdenvälistä yhteistyötä Suomen ja Kiinan välillä. Molempien maiden syvään tuntemukseen nojaten Haiyang toi keskusteluihin näkökulmia kaupan, koulutuksen ja muotoilun yhteistyöstä, joka vahvistaa luottamukseen perustuvia siteitä.',
-                                outcome: 'Tulos: Vahvisti institutionaalisia suhteita ja jatkuvaa liiketoimintavuoropuhelua Suomessa.'
+                                outcome: 'Vaikutus: Vahvisti rakentavia diplomaattisia ja kaupallisia yhteyksiä Helsingissä pitäen käytännönläheisen vuoropuhelun avoimena kaupan, koulutuksen ja muotoilun aloilla.'
                             },
                             {
                                 pillars: ['pillar-1', 'pillar-3'],
@@ -3560,7 +3705,7 @@
                                 location: 'Helsinki & Espoo, Suomi',
                                 title: 'Neijiangin kaupungin delegaation vierailu Finnish Water Forumissa (FWF)',
                                 summary: 'Isännöimme ja koordinoimme Neijiangin kaupungin virallisen delegaation vierailun Finnish Water Forumiin ja suomalaisiin cleantech-organisaatioihin, edistäen työpajoja älykkäistä vesijärjestelmistä, kiertotaloudesta ja teollisesta digitalisaatiosta. Haiyang suunnitteli vierailuohjelman, seurasi kaupungin johtoa Helsingissä ja Espoossa sekä tulkkasi tekniset keskustelut suomalaisten vesiasiantuntijoiden kanssa.',
-                                outcome: 'Tulos: Syvensi Sichuanin maakunnan ja Suomen vesiteknologiaekosysteemin kumppanuutta.'
+                                outcome: 'Vaikutus: Muutti kiinalaisen kaupunkijohdon vierailun konkreettiseksi tekniseksi luottamukseksi ja vauhditti Sichuanin sekä Suomen välistä cleantech- ja älyvesiyhteistyötä.'
                             }
                         ]
                     },
@@ -3568,6 +3713,7 @@
                         eyebrow: 'Meidän henkemme',
                         heading: 'Pohjoismainen tapa ja aasialainen viisaus',
                         lead: 'Menestys pohjoismaiseen tapaan yhdistää selkeyden, suoran vuoropuhelun ja sisun, hiljaisen päättäväisyyden viedä lupaukset maaliin. Perustaja Haiyang Hun nimikirjainten ohella nimi HY ilmentää kiinalaista käsitettä "合一" (Hé Yī), joka pohjautuu klassiseen viisauteen "知行合一" (Zhī Xíng Hé Yī), tiedon ja teon ykseyteen, jossa näkemys todennetaan sanojen sijaan määrätietoisella toteutuksella kohti yhteistä päämäärää.',
+                        aboutMeCta: 'Minusta',
                         valuesHeading: 'Mikä ohjaa työtäni',
                         values: [
                             { title: 'Selkeys & avoimuus', desc: 'Suoraviivaista neuvonantoa, joka perustuu suomalaiseen läpinäkyvyyteen ja keskinäiseen kunnioitukseen.' },
@@ -4153,7 +4299,7 @@
                                 location: '北欧与国际舞台',
                                 title: 'ArchiTalks 建筑设计论坛第一期：跨越国界的北欧建筑对话',
                                 summary: '发起并举办首期 ArchiTalks 建筑设计论坛，汇聚北欧建筑师与合作伙伴，围绕建筑设计、日常生活、设计输出以及建筑如何塑造未来社会展开探讨。海洋负责嘉宾策划与主题引导，推动北欧建筑设计理念更清晰地走向国际城市与商业合作舞台。',
-                                outcome: '成果：搭建起连接北欧建筑设计师、国际机构与企业客户的常态化交流平台。'
+                                outcome: '实际影响：打造了可持续的跨境设计对话平台，放大北欧建筑思想影响力，并与国际机构及企业建立起直接的城市设计与商业合作渠道。'
                             },
                             {
                                 pillars: ['pillar-1', 'pillar-3'],
@@ -4162,7 +4308,7 @@
                                 location: '中国四川省内江市',
                                 title: '芬兰智慧水务走进四川内江',
                                 summary: '携手芬兰农林部（Ministry of Agriculture and Forestry of Finland）及芬兰水务创新生态系统，将芬兰智慧水务解决方案引入内江，助力提升水务治理水平与资源利用效率。海洋将家乡四川省内江市的市政决策者与水务工程师和芬兰清洁技术专家精准对接，把一线治理需求转化为务实的试点合作。',
-                                outcome: '成果：深化了芬兰与四川之间在智慧水务领域的技术交流与务实合作。'
+                                outcome: '实际影响：推动四川地方市政水务体系智能化升级，同时为芬兰智慧水务与清洁技术企业开辟了具备政府部门背书的务实入华通道。'
                             },
                             {
                                 pillars: ['pillar-2', 'pillar-1'],
@@ -4171,7 +4317,7 @@
                                 location: '中国江苏省南京市',
                                 title: '南京中芬文化交流中心国际设计竞赛（Tengbom Eriksson）',
                                 summary: '协调南京中芬文化交流中心设计竞赛方案的国际项目沟通与跨文化协作，将北欧建筑营造理念融入文化交流空间设计。海洋将芬兰建筑设计理念与南京本地文化语境深度结合，统筹双语技术文件准备，并促成赫尔辛基与南京双方团队的高效协同。',
-                                outcome: '成果：荣获2016年夏季国际设计竞赛三等奖。'
+                                outcome: '实际影响：斩获2016年夏季国际设计竞赛三等奖，显著提升芬兰建筑营造理念在华知名度，并在南京促成了持续的机构后续交流。'
                             },
                             {
                                 pillars: ['pillar-1', 'pillar-2'],
@@ -4180,7 +4326,7 @@
                                 location: '中国河北省',
                                 title: '河北省政府外国专家荣誉奖（燕赵友谊奖）',
                                 summary: '因长期致力于推动河北省国际建筑工程设计及冰雪运动基础设施合作而获颁省级外国专家荣誉表彰，彰显对跨境互信与专业卓越的长期投入。在多年合作中，海洋紧密协同芬兰设计团队、河北省相关部门与本地合作伙伴，统筹技术标准对接、高层沟通与项目落地执行。',
-                                outcome: '成果：获得省级权威荣誉认可，表彰推动北欧与河北双边合作的重要贡献。'
+                                outcome: '实际影响：夯实了河北省与北欧伙伴之间的高层次互信，印证了长期双文化护航如何将复杂的多年度工程合作转化为持久的地区友好与共赢。'
                             },
                             {
                                 pillars: ['pillar-1', 'pillar-2'],
@@ -4189,7 +4335,7 @@
                                 location: '中国江苏省昆山市',
                                 title: '昆山东部医疗中心跨境建筑与合作支持',
                                 summary: '围绕昆山东部医疗中心开展跨境建筑规划与国际合作协调，融合以人为本的空间理念与现代医疗设施标准。海洋在北欧医疗建筑设计专家与中国项目团队之间搭建沟通桥梁，推动以患者体验为核心的空间流线设计与本地临床运营需求有机融合。',
-                                outcome: '成果：推动了中欧医疗建筑设计经验交流与跨国项目协同推进。'
+                                outcome: '实际影响：将北欧“以人为本”的医疗建筑设计理念融入大型区域医疗中心规划，有效提升了空间动线思维与跨国技术协同水平。'
                             },
                             {
                                 pillars: ['pillar-1', 'pillar-2'],
@@ -4198,7 +4344,7 @@
                                 location: '中国江苏省南京市秦淮区',
                                 title: '南京秦淮区中芬城市与产业合作交流',
                                 summary: '在南京秦淮区推进城市更新、建筑设计与商业合作交流，将芬兰专业经验与地方发展及文化传承需求相衔接。海洋统筹实地交流与专题对接，将北欧可持续设计与城市营造能力精准匹配至秦淮区的片区更新规划之中。',
-                                outcome: '成果：促成了芬兰专业机构与秦淮区相关部门及企业的直接对接。'
+                                outcome: '实际影响：将城区片区更新规划转化为可落地的对接机制，促成芬兰可持续城市设计力量与秦淮区决策层建立直接合作。'
                             },
                             {
                                 pillars: ['pillar-1', 'pillar-3'],
@@ -4207,7 +4353,7 @@
                                 location: '芬兰与中国',
                                 title: '中芬创新企业合作委员会相关活动',
                                 summary: '参与并支持连接芬兰企业、研究与创新机构及中国合作伙伴的双边交流活动，拓展绿色与智能领域合作渠道。海洋协助筹备高层交流议题、协调代表团对话，并梳理芬兰清洁技术、数字化专长与中国产业应用场景之间的互补契合点。',
-                                outcome: '成果：拓展了中芬双边创新对话与务实合作网络。'
+                                outcome: '实际影响：强化了机构层面的中芬双边创新协同，将芬兰在清洁技术与数字化方面的优势转化为具体的跨境产业合作路径。'
                             },
                             {
                                 pillars: ['pillar-2', 'pillar-1'],
@@ -4216,7 +4362,7 @@
                                 location: '中国与芬兰',
                                 title: 'Patrick Eriksson 受访并登上中国杂志《国际人才交流》封面',
                                 summary: 'Patrick Eriksson 接受中国杂志《国际人才交流》专访并登上封面，表彰其多年来在推动芬兰设计与建筑走向中国市场方面取得的突出成果，相关工作亦得到了海洋的支持与统筹协调。海洋统筹协调了此次媒体专访，系统梳理中芬代表性合作项目，向广大中国读者深入诠释北欧设计理念。',
-                                outcome: '成果：在中文媒体平台进一步展现芬兰设计输出与中芬跨文化合作的长期影响力。'
+                                outcome: '实际影响：通过国家级中文期刊有效放大了芬兰建筑设计的国际声音，展现了持续的文化叙事如何助力北欧设计实现长期出海。'
                             },
                             {
                                 pillars: ['pillar-2', 'pillar-1'],
@@ -4225,7 +4371,7 @@
                                 location: '中国河北省张家口市',
                                 title: '北京2022年冬奥会张家口奥运村国际设计竞赛',
                                 summary: '结合芬兰寒地气候与冰雪场馆经验，协助推进北京2022年冬奥会张家口奥运村国际设计竞赛的联合体协调与方案呈现。海洋与芬兰建筑师及联合体伙伴紧密配合，梳理竞赛核心叙事、统筹跨境成果交付，并充分展现北欧寒地建筑的耐久性与人性化设计。',
-                                outcome: '成果：在国际冬奥舞台上展现了芬兰冰雪运动与寒地建筑专长。'
+                                outcome: '实际影响：将芬兰寒地气候与冰雪运动建筑专长推向世界级冬奥舞台，印证了北欧专业积淀在高规格国际竞赛中的核心价值。'
                             },
                             {
                                 pillars: ['pillar-1'],
@@ -4234,7 +4380,7 @@
                                 location: '芬兰赫尔辛基',
                                 title: '中国驻芬兰大使馆商务与人文交流活动',
                                 summary: '在赫尔辛基参与大使馆相关交流活动，支持中芬之间建设性的沟通、相互理解与务实合作。依托对中芬两国社会与商业环境的深入了解，海洋围绕经贸往来、高等教育与建筑设计合作分享一线观察，助力增进两国机构与社群之间的互信联结。',
-                                outcome: '成果：巩固了在芬兰的机构交流与双边商务对话基础。'
+                                outcome: '实际影响：巩固了在赫尔辛基的外交与商业沟通桥梁，保持中芬在经贸、高等教育与建筑设计领域的务实对话持续畅通。'
                             },
                             {
                                 pillars: ['pillar-1', 'pillar-3'],
@@ -4243,7 +4389,7 @@
                                 location: '芬兰赫尔辛基 & 埃斯波',
                                 title: '内江市代表团访问芬兰水务论坛（FWF）',
                                 summary: '接待并统筹四川省内江市官方代表团访问芬兰水务论坛及芬兰领先清洁技术机构，围绕智慧水务系统、循环经济与工业数字化举办专题研讨。海洋全程策划参访日程，陪同代表团走访赫尔辛基与埃斯波多家水务与环保机构，并主持技术对接交流。',
-                                outcome: '成果：进一步深化四川省与芬兰水务创新生态系统之间的市政与技术合作。'
+                                outcome: '实际影响：将地方市政代表团出访转化为一线技术互信，加速推动四川省与芬兰水务创新生态之间的清洁技术与智慧水务务实合作。'
                             }
                         ]
                     },
@@ -4251,6 +4397,7 @@
                         eyebrow: '我们的精神',
                         heading: '北欧之道，东方智慧',
                         lead: '北欧式的成功之道，凝聚着清晰透明、坦诚对话与不懈坚持的“Sisu”精神。除呼应创始人胡海洋（Haiyang）的名字首字母外，公司名称“HY”更承载着中文“合一”的深意，源自中国古典哲学智慧“知行合一”：所思与所行必须高度统一，不止于言辞，更在于为了目标脚踏实地、笃行致远。',
+                        aboutMeCta: '关于我',
                         valuesHeading: '指引我工作的理念',
                         values: [
                             { title: '清晰与坦诚', desc: '植根于芬兰透明务实文化的直接建议、合理里程碑与相互尊重。' },
@@ -4344,13 +4491,23 @@
 
             function scrollToFocusAnchor(anchorId) {
                 if (!anchorId) return;
-                requestAnimationFrame(function () {
+                const doScroll = function () {
                     const target = document.getElementById(anchorId);
-                    if (target) {
-                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }
+                    if (!target) return;
+                    const headerEl = document.getElementById('siteHeader');
+                    const headerOffset = headerEl ? headerEl.offsetHeight : 74;
+                    const targetTop = target.getBoundingClientRect().top + window.pageYOffset - headerOffset;
+                    window.scrollTo({
+                        top: Math.max(0, targetTop),
+                        behavior: 'smooth'
+                    });
+                };
+                requestAnimationFrame(function () {
+                    requestAnimationFrame(doScroll);
                 });
             }
+
+            window.scrollToFocusAnchor = scrollToFocusAnchor;
 
             window.navigateTo = function (view, param) {
                 if (view === 'focus' || view === 'pillars') {
@@ -4444,10 +4601,7 @@
             };
 
             window.scrollToHomePillars = function () {
-                const target = document.getElementById('homePillarsSection');
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
+                scrollToFocusAnchor('homePillarsSection');
             };
 
             window.setLanguage = function (lang) {
@@ -4701,12 +4855,12 @@
                                 <p style="margin:1.55rem 0 0; font-size:clamp(1.1rem, 1.9vw, 1.32rem); font-weight:300; line-height:1.7; color:var(--nordic-ink); max-width:42rem;">
                                     ${esc(pack.hero.subcopy).replace(/\n/g, '<br>')}
                                 </p>
-                                <div style="margin-top:2.35rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.95rem;">
-                                    <button type="button" class="btn-primary-navy" style="padding:0.92rem 1.85rem; font-size:1rem;" onclick="scrollToHomePillars()">
+                                <div style="margin-top:1.85rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.7rem;">
+                                    <button type="button" class="btn-primary-navy" onclick="scrollToHomePillars()">
                                         <span>${esc(pack.hero.primaryCta)}</span>
                                         <span aria-hidden="true">-></span>
                                     </button>
-                                    <button type="button" class="btn-outline-light" style="padding:0.9rem 1.7rem; font-size:0.98rem;" onclick="navigateTo('contact')">
+                                    <button type="button" class="btn-outline-light" onclick="navigateTo('contact')">
                                         ${esc(pack.hero.secondaryCta)}
                                     </button>
                                 </div>
@@ -4757,12 +4911,12 @@
                                     </blockquote>
                                 </div>
 
-                                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.8rem;">
-                                    <button type="button" class="btn-primary-navy" style="padding:0.82rem 1.55rem;" onclick="navigateTo('impact')">
+                                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.6rem;">
+                                    <button type="button" class="btn-primary-navy" onclick="navigateTo('impact')">
                                         <span>${esc(pack.trackRecord.cta)}</span>
                                         <span aria-hidden="true">-></span>
                                     </button>
-                                    <button type="button" class="btn-outline-light" style="padding:0.8rem 1.4rem; font-size:0.9rem;" onclick="navigateTo('blog')">
+                                    <button type="button" class="btn-outline-light" onclick="navigateTo('blog')">
                                         ${esc(pack.perspectives.blogCta)}
                                     </button>
                                 </div>
@@ -4792,8 +4946,8 @@
                                     <p style="margin:1rem 0 0; font-size:1.02rem; font-weight:300; line-height:1.72; color:var(--nordic-ink); max-width:36rem;">
                                         ${esc(pack.founderContact.body)}
                                     </p>
-                                    <div style="margin-top:1.75rem;">
-                                        <button type="button" class="btn-primary-navy" style="padding:0.85rem 1.75rem;" onclick="navigateTo('contact')">
+                                    <div style="margin-top:1.35rem;">
+                                        <button type="button" class="btn-primary-navy" onclick="navigateTo('contact')">
                                             <span>${esc(pack.founderContact.cta)}</span>
                                             <span aria-hidden="true">-></span>
                                         </button>
@@ -4830,10 +4984,10 @@
                             src="https://raw.githubusercontent.com/frankhu130/hynordics/main/finnish_flag.jpg"
                             alt=""
                             aria-hidden="true"
-                            style="opacity:0.46; object-fit:cover; object-position:center;"
+                            style="opacity:0.5; object-fit:cover; object-position:center;"
                             onerror="this.onerror=null; this.src='./finnish_flag.jpg';"
                         />
-                        <div class="track-record-frosted-wash" aria-hidden="true" style="background:linear-gradient(90deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.56) 58%, rgba(255, 255, 255, 0.14) 100%);"></div>
+                        <div class="track-record-frosted-wash" aria-hidden="true" style="background:linear-gradient(90deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.38) 58%, rgba(255, 255, 255, 0.06) 100%);"></div>
 
                         <div class="container-wrap" style="position:relative; z-index:2;">
                             <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
@@ -4863,85 +5017,60 @@
                     </section>
 
                     <!-- Sharp-Edged Split Pillar Banners + 4-Stage Workflow -->
-                    <section style="padding:0 0 3.75rem; background:var(--white);">
-                        ${pack.pillars.map(pillar => {
-                            const bannerPhotos = {
-                                1: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1400&q=80',
-                                2: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=80',
-                                3: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80'
-                            };
-                            const fallbackPhotos = {
-                                1: 'https://i1.vrs.gd/nordic/uploads/oa/projects/nytt-regjeringskvartal/6000602_Nytt_Regjeringskvartal_N409_craft.jpg?width=1200&height=630&format=jpg&quality=80&crop=2193%2C1152%2C0%2C1232',
-                                2: 'https://nomaji.fi/wp-content/uploads/2023/03/Snip20221129_14-1.png',
-                                3: 'https://images.stockcake.com/public/5/e/e/5ee7061f-f3cd-4155-8530-2311732514f4/frozen-glass-grid-stockcake.jpg'
-                            };
-                            const src = bannerPhotos[pillar.num] || bannerPhotos[1];
-                            const fb = fallbackPhotos[pillar.num] || fallbackPhotos[1];
-                            const surfaceClass = 'is-surface-white';
-                            const bannerBgStyle = 'background-color:#FFFFFF;';
-
-                            return `
-                                <article
-                                    id="${esc(pillar.focusAnchor)}"
-                                    style="scroll-margin-top:74px; min-height:calc(100vh - 74px); display:flex; flex-direction:column; justify-content:space-between; border-bottom:1px solid var(--nordic-border);"
-                                >
-                                    <div class="pillar-split-banner ${surfaceClass}" style="${bannerBgStyle} cursor:default; min-height:clamp(320px, 46vh, 430px);">
-                                        <div class="pillar-split-left" style="${bannerBgStyle} cursor:default; padding-top:2.1rem; padding-bottom:2.1rem;">
-                                            <span class="pillar-bg-numeral" aria-hidden="true">${esc(pillar.code)}</span>
-                                            <div class="pillar-split-left-content">
-                                                <h2 style="margin:0; font-size:clamp(1.6rem, 2.7vw, 2.2rem); line-height:1.18; font-weight:500; color:var(--brand-cobalt-deep);">
+                    <section style="padding:1rem 0 4.5rem; background:var(--white);">
+                        <div class="container-wrap">
+                            ${pack.pillars.map(pillar => {
+                                return `
+                                    <article
+                                        id="${esc(pillar.focusAnchor)}"
+                                        class="pillar-editorial-block"
+                                        style="scroll-margin-top:74px; min-height:calc(100vh - 74px); display:flex; flex-direction:column; justify-content:center;"
+                                    >
+                                        <div class="pillar-editorial-top">
+                                            <div class="pillar-ghost-numeral" aria-hidden="true">${esc(pillar.code)}</div>
+                                            <div style="position:relative; z-index:1;">
+                                                <h2 style="margin:0; font-size:clamp(2rem, 3.6vw, 2.85rem); line-height:1.15; font-weight:500; color:var(--brand-cobalt-deep);">
                                                     ${esc(pillar.title)}
                                                 </h2>
-                                                <p style="margin:0.85rem 0 0; font-size:0.96rem; font-weight:300; line-height:1.65; color:var(--nordic-ink); max-width:36rem;">
+                                                <p style="margin:1.15rem 0 0; font-size:1.02rem; font-weight:300; line-height:1.75; color:var(--nordic-ink); max-width:38rem;">
                                                     ${esc(pillar.heroLead)}
                                                 </p>
+                                            </div>
 
-                                                <div style="margin-top:1.15rem;">
-                                                    <div style="font-size:0.72rem; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; color:#1982B8;">
-                                                        ${esc(pack.pillarsSection.scopeHeading)}
-                                                    </div>
-                                                    <ul class="pillar-editorial-scope-list" style="max-width:34rem; margin-top:0.45rem;">
-                                                        ${pillar.scope.map(item => `
-                                                            <li class="pillar-editorial-scope-item" style="padding:0.5rem 0; font-size:0.88rem;">
-                                                                <span class="pillar-editorial-scope-arrow" aria-hidden="true">↗</span>
-                                                                <span>${esc(item)}</span>
-                                                            </li>
-                                                        `).join('')}
-                                                    </ul>
+                                            <div style="position:relative; z-index:1; border-top:1px solid var(--nordic-border); padding-top:1.15rem;">
+                                                <div style="font-size:0.74rem; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
+                                                    ${esc(pack.pillarsSection.scopeHeading)}
                                                 </div>
+                                                <ul class="pillar-editorial-scope-list" style="margin-top:0.85rem;">
+                                                    ${pillar.scope.map(item => `
+                                                        <li class="pillar-editorial-scope-item" style="padding:0.95rem 0; font-size:0.98rem;">
+                                                            <span class="pillar-editorial-scope-arrow" aria-hidden="true">↗</span>
+                                                            <span>${esc(item)}</span>
+                                                        </li>
+                                                    `).join('')}
+                                                </ul>
                                             </div>
                                         </div>
 
-                                        <div class="pillar-split-right" style="min-height:clamp(240px, 46vh, 430px);">
-                                            <img
-                                                src="${esc(src)}"
-                                                alt="${esc(pillar.title)}"
-                                                loading="lazy"
-                                                onerror="if (!this.dataset.fb) { this.dataset.fb='1'; this.src='${esc(fb)}'; } else { this.style.display='none'; }"
-                                            />
-                                        </div>
-                                    </div>
-
-                                    ${Array.isArray(pillar.methods) && pillar.methods.length ? `
-                                        <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:2.5rem 0 2.75rem; background:var(--white); border-top:1px solid var(--nordic-border);">
-                                            <div class="container-wrap">
-                                                <div style="font-size:0.84rem; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#1982B8;">
+                                        ${Array.isArray(pillar.methods) && pillar.methods.length ? `
+                                            <div class="pillar-timeline-wrap" style="margin-top:2.75rem; padding-top:2rem; border-top:1px solid var(--nordic-border);">
+                                                <div style="font-size:0.76rem; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
                                                     ${esc(pack.pillarsSection.methodsHeading)}
                                                 </div>
 
-                                                <div class="pillar-timeline-grid" style="margin-top:1.35rem;">
+                                                <div class="pillar-timeline-grid" style="margin-top:1.45rem;">
                                                     ${pillar.methods.map((m, stepIdx) => {
                                                         const stepNum = String(stepIdx + 1).padStart(2, '0');
                                                         return `
                                                             <div class="pillar-timeline-step">
-                                                                <div class="pillar-timeline-track" style="margin-bottom:0.9rem;">
+                                                                <div class="pillar-timeline-track" style="margin-bottom:0.95rem;">
                                                                     <span class="pillar-timeline-badge">${esc(stepNum)}</span>
                                                                     <span class="pillar-timeline-line" aria-hidden="true"></span>
                                                                 </div>
                                                                 <div style="font-size:1.05rem; font-weight:600; color:var(--brand-cobalt-deep); line-height:1.38;">
                                                                     ${esc(m.title).replace(/\n/g, '<br>')}
                                                                 </div>
-                                                                <p style="margin:0.5rem 0 0; font-size:0.94rem; font-weight:300; color:#475569; line-height:1.62;">
+                                                                <p style="margin:0.55rem 0 0; font-size:0.94rem; font-weight:300; color:#475569; line-height:1.65;">
                                                                     ${esc(m.desc)}
                                                                 </p>
                                                             </div>
@@ -4949,47 +5078,21 @@
                                                     }).join('')}
                                                 </div>
 
-                                                <div style="margin-top:1.85rem; display:flex; justify-content:flex-end;">
+                                                <div style="margin-top:2rem; display:flex; justify-content:flex-end;">
+                                                <div style="margin-top:1.75rem; display:flex; justify-content:flex-end;">
                                                     <button
                                                         type="button"
+                                                        class="btn-primary-navy"
                                                         onclick="navigateTo('contact')"
-                                                        style="background:transparent; border:none; padding:0.25rem 0; font-size:1.02rem; font-weight:600; color:var(--brand-cobalt-deep); cursor:pointer; display:inline-flex; align-items:center; gap:0.4rem; transition:color 0.16s ease;"
-                                                        onmouseover="this.style.color='#1982B8'"
-                                                        onmouseout="this.style.color='var(--brand-cobalt-deep)'"
                                                     >
                                                         <span>${esc(pack.pillarsSection.walkTogetherCta)}</span>
                                                     </button>
                                                 </div>
                                             </div>
-                                        </div>
-                                    ` : ''}
-                                </article>
-                            `;
-                        }).join('')}
-                    </section>
-
-                    <section style="background:var(--nordic-surface-soft); border-top:1px solid var(--nordic-border); padding:3.5rem 0;">
-                        <div class="container-wrap" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.5rem;">
-                            <div style="max-width:44rem;">
-                                <div style="font-size:0.74rem; font-weight:500; letter-spacing:0.15em; text-transform:uppercase; color:var(--brand-cyan-mid);">
-                                    ${esc(pack.pillarsSection.closingEyebrow)}
-                                </div>
-                                <h2 style="margin:0.45rem 0 0; font-size:clamp(1.45rem, 2.8vw, 2rem); font-weight:400; color:var(--brand-cobalt);">
-                                    ${esc(pack.pillarsSection.closingHeading)}
-                                </h2>
-                                <p style="margin:0.65rem 0 0; font-size:0.96rem; font-weight:300; line-height:1.68; color:var(--nordic-ink);">
-                                    ${esc(pack.pillarsSection.closingBody)}
-                                </p>
-                            </div>
-                            <div style="display:flex; flex-wrap:wrap; gap:0.85rem;">
-                                <button type="button" class="btn-primary-navy" onclick="navigateTo('impact')">
-                                    <span>${esc(pack.pillarsSection.exploreImpactCta)}</span>
-                                    <span aria-hidden="true">-></span>
-                                </button>
-                                <button type="button" class="btn-outline-light" onclick="navigateTo('contact')">
-                                    ${esc(pack.pillarsSection.startConversation)}
-                                </button>
-                            </div>
+                                        ` : ''}
+                                    </article>
+                                `;
+                            }).join('')}
                         </div>
                     </section>
                 `;
@@ -5010,10 +5113,10 @@
                             src="https://raw.githubusercontent.com/frankhu130/hynordics/main/snow_forest.jpg"
                             alt=""
                             aria-hidden="true"
-                            style="opacity:0.46; object-fit:cover; object-position:center;"
+                            style="opacity:0.5; object-fit:cover; object-position:center;"
                             onerror="this.onerror=null; this.src='./snow_forest.jpg';"
                         />
-                        <div class="track-record-frosted-wash" aria-hidden="true" style="background:linear-gradient(90deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.56) 58%, rgba(255, 255, 255, 0.14) 100%);"></div>
+                        <div class="track-record-frosted-wash" aria-hidden="true" style="background:linear-gradient(90deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.38) 58%, rgba(255, 255, 255, 0.06) 100%);"></div>
 
                         <div class="container-wrap" style="position:relative; z-index:2;">
                             <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
@@ -5109,10 +5212,10 @@
                             src="https://raw.githubusercontent.com/frankhu130/hynordics/main/kantarell.jpg"
                             alt=""
                             aria-hidden="true"
-                            style="opacity:0.46; object-fit:cover; object-position:center;"
+                            style="opacity:0.5; object-fit:cover; object-position:center;"
                             onerror="this.onerror=null; this.src='./kantarell.jpg';"
                         />
-                        <div class="track-record-frosted-wash" aria-hidden="true" style="background:linear-gradient(90deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.56) 58%, rgba(255, 255, 255, 0.14) 100%);"></div>
+                        <div class="track-record-frosted-wash" aria-hidden="true" style="background:linear-gradient(90deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.38) 58%, rgba(255, 255, 255, 0.06) 100%);"></div>
 
                         <div class="container-wrap" style="position:relative; z-index:2;">
                             <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
@@ -5344,10 +5447,10 @@
                             src="https://raw.githubusercontent.com/frankhu130/hynordics/main/lapland_tree_snow.jpg"
                             alt=""
                             aria-hidden="true"
-                            style="opacity:0.46; object-fit:cover; object-position:center;"
+                            style="opacity:0.5; object-fit:cover; object-position:center;"
                             onerror="this.onerror=null; this.src='./lapland_tree_snow.jpg';"
                         />
-                        <div class="track-record-frosted-wash" aria-hidden="true" style="background:linear-gradient(90deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.56) 58%, rgba(255, 255, 255, 0.14) 100%);"></div>
+                        <div class="track-record-frosted-wash" aria-hidden="true" style="background:linear-gradient(90deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.38) 58%, rgba(255, 255, 255, 0.06) 100%);"></div>
 
                         <div class="container-wrap" style="position:relative; z-index:2;">
                             <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
@@ -5359,8 +5462,12 @@
                             <p style="margin:1.1rem 0 0; font-size:1.06rem; font-weight:300; line-height:1.75; color:var(--nordic-ink); max-width:48rem;">
                                 ${esc(pack.about.lead)}
                             </p>
-                            <div style="margin-top:1.9rem;">
-                                <button type="button" class="btn-primary-navy" style="padding:0.8rem 1.55rem;" onclick="scrollToFocusAnchor('contactSection')">
+                            <div style="margin-top:1.55rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.65rem;">
+                                <button type="button" class="btn-primary-navy" onclick="scrollToFocusAnchor('founderPhilosophySection')">
+                                    <span>${esc(pack.about.aboutMeCta)}</span>
+                                    <span aria-hidden="true">↘</span>
+                                </button>
+                                <button type="button" class="btn-outline-light" onclick="scrollToFocusAnchor('contactSection')">
                                     <span>${esc(pack.contact.eyebrow)}</span>
                                     <span aria-hidden="true">↘</span>
                                 </button>
@@ -5368,32 +5475,8 @@
                         </div>
                     </section>
 
-                    <!-- 2. MINIMAL EDITORIAL VALUES STRIP -->
-                    <section style="padding:3.75rem 0 3.25rem; background:var(--white); border-bottom:1px solid var(--nordic-border);">
-                        <div class="container-wrap">
-                            <div style="font-size:0.74rem; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
-                                ${esc(pack.about.valuesHeading)}
-                            </div>
-                            <div style="margin-top:1.65rem; display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:2.25rem;">
-                                ${pack.about.values.map((v, idx) => `
-                                    <div style="padding-top:1.25rem; border-top:2px solid var(--brand-cobalt);">
-                                        <div style="font-size:0.75rem; font-weight:600; letter-spacing:0.1em; color:var(--brand-cyan-mid);">
-                                            0${idx + 1}
-                                        </div>
-                                        <h3 style="margin:0.45rem 0 0; font-size:1.15rem; font-weight:500; color:var(--brand-cobalt-deep);">
-                                            ${esc(v.title)}
-                                        </h3>
-                                        <p style="margin:0.55rem 0 0; font-size:0.94rem; font-weight:300; line-height:1.68; color:var(--nordic-ink);">
-                                            ${esc(v.desc)}
-                                        </p>
-                                    </div>
-                                `).join('')}
-                            </div>
-                        </div>
-                    </section>
-
-                    <!-- 3. FOUNDER & PRACTICE PHILOSOPHY (CLEAN TWO-COLUMN EDITORIAL LAYOUT) -->
-                    <section style="padding:4rem 0 4.5rem; background:var(--white);">
+                    <!-- 2. FOUNDER & PRACTICE PHILOSOPHY (CLEAN TWO-COLUMN EDITORIAL LAYOUT) -->
+                    <section id="founderPhilosophySection" style="padding:4rem 0 4.5rem; background:var(--white); scroll-margin-top:74px;">
                         <div class="container-wrap">
                             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:3.25rem; align-items:start;">
                                 <div>
@@ -5427,7 +5510,7 @@
                     </section>
 
                     <!-- 4. STREAMLINED CONTACT SECTION -->
-                    <section id="contactSection" style="padding:4.25rem 0 4.75rem; background:var(--nordic-surface-soft); border-top:1px solid var(--nordic-border); scroll-margin-top:82px;">
+                    <section id="contactSection" style="padding:4.25rem 0 4.75rem; background:var(--nordic-surface-soft); border-top:1px solid var(--nordic-border); scroll-margin-top:74px;">
                         <div class="container-wrap">
                             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:3rem; align-items:start;">
                                 <!-- Left Column: Direct Details -->
@@ -5490,7 +5573,7 @@
                                     </div>
 
                                     <div>
-                                        <button type="submit" class="btn-primary-navy" style="padding:0.85rem 1.85rem; margin-top:0.2rem;">
+                                        <button type="submit" class="btn-primary-navy" style="padding:0.55rem 1.25rem; margin-top:0.2rem;">
                                             <span>${esc(pack.contact.formSubmit)}</span>
                                             <span aria-hidden="true">-></span>
                                         </button>
