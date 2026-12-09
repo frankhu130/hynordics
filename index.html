@@ -4615,13 +4615,21 @@
             };
 
             window.setImpactFilter = function (filterKey) {
-                state.impactFilter = filterKey;
+                state.impactFilter = filterKey || 'all';
+                state.currentView = 'impact';
+                state.activePostId = null;
+                renderChrome();
                 renderView();
+                scrollToFocusAnchor('impactCasesSection');
             };
 
             window.setBlogFilter = function (filterKey) {
-                state.blogFilter = filterKey;
+                state.blogFilter = filterKey || 'all';
+                state.currentView = 'blog';
+                state.activePostId = null;
+                renderChrome();
                 renderView();
+                scrollToFocusAnchor('blogPostsSection');
             };
 
             function matchesImpactFilter(caseItem, filterKey) {
@@ -4992,13 +5000,13 @@
                         <div class="track-record-frosted-wash" aria-hidden="true" style="background:linear-gradient(90deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.38) 58%, rgba(255, 255, 255, 0.06) 100%);"></div>
 
                         <div class="container-wrap" style="position:relative; z-index:2;">
-                            <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
+                            <div style="font-size:0.79rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
                                 ${esc(pack.pillarsSection.pageEyebrow)}
                             </div>
-                            <h1 style="margin:0.55rem 0 0; font-size:clamp(2.15rem, 4.4vw, 3.2rem); font-weight:400; color:var(--brand-cobalt); max-width:46rem;">
+                            <h1 style="margin:0.55rem 0 0; font-size:clamp(2.25rem, 4.4vw, 3.35rem); font-weight:400; color:var(--brand-cobalt); max-width:46rem;">
                                 ${esc(pack.pillarsSection.pageTitle)}
                             </h1>
-                            <p style="margin:1.1rem 0 0; font-size:1.06rem; font-weight:300; line-height:1.72; color:var(--nordic-ink); max-width:48rem;">
+                            <p style="margin:1.1rem 0 0; font-size:1.1rem; font-weight:300; line-height:1.74; color:var(--nordic-ink); max-width:48rem;">
                                 ${esc(pack.pillarsSection.pageSubtitle)}
                             </p>
 
@@ -5011,7 +5019,6 @@
                                     >
                                         <span class="pillar-jump-pill-num">${esc(p.code)}</span>
                                         <span>${esc(p.title)}</span>
-                                        <span class="pillar-jump-pill-arrow" aria-hidden="true">↘</span>
                                     </button>
                                 `).join('')}
                             </div>
@@ -5121,39 +5128,44 @@
                         <div class="track-record-frosted-wash" aria-hidden="true" style="background:linear-gradient(90deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.38) 58%, rgba(255, 255, 255, 0.06) 100%);"></div>
 
                         <div class="container-wrap" style="position:relative; z-index:2;">
-                            <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
+                            <div style="font-size:0.79rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
                                 ${esc(pack.impact.eyebrow)}
                             </div>
-                            <h1 style="margin:0.55rem 0 0; font-size:clamp(2.15rem, 4.4vw, 3.2rem); font-weight:400; color:var(--brand-cobalt); max-width:46rem;">
+                            <h1 style="margin:0.55rem 0 0; font-size:clamp(2.25rem, 4.4vw, 3.35rem); font-weight:400; color:var(--brand-cobalt); max-width:46rem;">
                                 ${esc(pack.impact.pageTitle)}
                             </h1>
-                            <p style="margin:1.1rem 0 0; font-size:1.06rem; font-weight:300; line-height:1.72; color:var(--nordic-ink); max-width:48rem;">
+                            <p style="margin:1.1rem 0 0; font-size:1.1rem; font-weight:300; line-height:1.74; color:var(--nordic-ink); max-width:48rem;">
                                 ${esc(pack.impact.subtitle)}
                             </p>
 
                             <div class="pillar-jump-pills-wrap" aria-label="${esc(pack.impact.pageTitle)}">
-                                <button
-                                    type="button"
-                                    class="pillar-jump-pill ${state.impactFilter === 'all' ? 'is-active' : ''}"
-                                    onclick="setImpactFilter('all')"
-                                >
-                                    <span>${esc(pack.impact.allFilter)}</span>
-                                </button>
-                                ${pack.pillars.map(p => `
+                                <div style="width:100%; display:flex; align-items:center;">
                                     <button
                                         type="button"
-                                        class="pillar-jump-pill ${state.impactFilter === p.id ? 'is-active' : ''}"
-                                        onclick="setImpactFilter('${esc(p.id)}')"
+                                        class="pillar-jump-pill ${state.impactFilter === 'all' ? 'is-active' : ''}"
+                                        style="padding:0.55rem 1.05rem; font-size:0.9rem; font-weight:600;"
+                                        onclick="setImpactFilter('all')"
                                     >
-                                        <span class="pillar-jump-pill-num">${esc(p.code)}</span>
-                                        <span>${esc(p.title)}</span>
+                                        <span>${esc(pack.impact.allFilter)}</span>
                                     </button>
-                                `).join('')}
+                                </div>
+                                <div style="width:100%; display:flex; flex-wrap:wrap; gap:0.5rem;">
+                                    ${pack.pillars.map(p => `
+                                        <button
+                                            type="button"
+                                            class="pillar-jump-pill ${state.impactFilter === p.id ? 'is-active' : ''}"
+                                            onclick="setImpactFilter('${esc(p.id)}')"
+                                        >
+                                            <span class="pillar-jump-pill-num">${esc(p.code)}</span>
+                                            <span>${esc(p.title)}</span>
+                                        </button>
+                                    `).join('')}
+                                </div>
                             </div>
                         </div>
                     </section>
 
-                    <section style="padding:3.5rem 0 4.25rem; background:var(--white);">
+                    <section id="impactCasesSection" style="padding:3.5rem 0 4.25rem; background:var(--white); scroll-margin-top:74px;">
                         <div class="container-wrap">
                             ${featuredCase ? `
                                 <article class="impact-featured-card">
@@ -5205,7 +5217,8 @@
             function renderBlogView(pack) {
                 const allPosts = Array.isArray(pack.blog && pack.blog.posts) ? pack.blog.posts : [];
                 const filterDefs = Array.isArray(pack.blog && pack.blog.filters) ? pack.blog.filters : [];
-                const filteredPosts = allPosts.filter(p => matchesBlogFilter(p, state.blogFilter));
+                const activeFilter = state.blogFilter || 'all';
+                const filteredPosts = allPosts.filter(p => matchesBlogFilter(p, activeFilter));
 
                 return `
                     <section class="track-record-band" style="padding:7.5rem 0 7rem; min-height:calc(100vh - 74px); display:block;">
@@ -5220,92 +5233,97 @@
                         <div class="track-record-frosted-wash" aria-hidden="true" style="background:linear-gradient(90deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.38) 58%, rgba(255, 255, 255, 0.06) 100%);"></div>
 
                         <div class="container-wrap" style="position:relative; z-index:2;">
-                            <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
+                            <div style="font-size:0.79rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
                                 ${esc(pack.blog.eyebrow)}
                             </div>
-                            <h1 style="margin:0.55rem 0 0; font-size:clamp(2.15rem, 4.4vw, 3.2rem); font-weight:400; color:var(--brand-cobalt); max-width:46rem;">
+                            <h1 style="margin:0.55rem 0 0; font-size:clamp(2.25rem, 4.4vw, 3.35rem); font-weight:400; color:var(--brand-cobalt); max-width:46rem;">
                                 ${esc(pack.blog.pageTitle)}
                             </h1>
-                            <p style="margin:1.1rem 0 0; font-size:1.06rem; font-weight:300; line-height:1.72; color:var(--nordic-ink); max-width:48rem;">
+                            <p style="margin:1.1rem 0 0; font-size:1.1rem; font-weight:300; line-height:1.74; color:var(--nordic-ink); max-width:48rem;">
                                 ${esc(pack.blog.subtitle)}
                             </p>
 
                             <div class="pillar-jump-pills-wrap" aria-label="${esc(pack.blog.pageTitle)}">
-                                <button
-                                    type="button"
-                                    class="pillar-jump-pill ${state.blogFilter === 'all' ? 'is-active' : ''}"
-                                    onclick="setBlogFilter('all')"
-                                >
-                                    <span>${esc(pack.blog.filterAll)}</span>
-                                </button>
-                                ${filterDefs.map(f => `
+                                <div style="width:100%; display:flex; align-items:center;">
                                     <button
                                         type="button"
-                                        class="pillar-jump-pill ${state.blogFilter === f.key ? 'is-active' : ''}"
-                                        onclick="setBlogFilter('${esc(f.key)}')"
+                                        class="pillar-jump-pill ${activeFilter === 'all' ? 'is-active' : ''}"
+                                        style="padding:0.55rem 1.05rem; font-size:0.9rem; font-weight:600;"
+                                        onclick="setBlogFilter('all')"
                                     >
-                                        <span>${esc(f.label)}</span>
+                                        <span>${esc(pack.blog.filterAll)}</span>
                                     </button>
-                                `).join('')}
+                                </div>
+                                <div style="width:100%; display:flex; flex-wrap:wrap; gap:0.5rem;">
+                                    ${filterDefs.map(f => `
+                                        <button
+                                            type="button"
+                                            class="pillar-jump-pill ${activeFilter === f.key ? 'is-active' : ''}"
+                                            onclick="setBlogFilter('${esc(f.key)}')"
+                                        >
+                                            <span>${esc(f.label)}</span>
+                                        </button>
+                                    `).join('')}
+                                </div>
                             </div>
                         </div>
                     </section>
 
-                    <section style="padding:3.5rem 0 4.5rem; background:var(--white);">
+                    <section id="blogPostsSection" style="padding:3.5rem 0 4.5rem; background:var(--white); scroll-margin-top:74px;">
                         <div class="container-wrap">
-                            ${filteredPosts.length === 0 ? `
-                                <div style="padding:3rem 1.5rem; text-align:center; border:1px solid var(--nordic-border); border-radius:1.25rem; background:var(--nordic-surface-soft); color:var(--nordic-muted); font-size:1rem;">
-                                    ${esc(allPosts.length === 0 ? pack.blog.emptyState : pack.blog.filterEmptyState)}
-                                </div>
-                            ` : `
+                            ${filteredPosts.length > 0 ? `
                                 <div class="blog-grid">
-                                    ${filteredPosts.map((post, postIdx) => {
-                                        const isFeatured = postIdx === 0 && filteredPosts.length > 1;
-                                        const isWelcomePost = post.id === 'welcome-to-the-hy-nordics-consulting-blog';
-                                        const isStubbPost = post.id === 'leadership-global-vision-president-alexander-stubb';
-                                        const isTwentyYearsPost = post.id === 'twenty-years-in-finland-2007-to-2027';
-                                        const isElderlyCarePost = post.id === 'ai-agent-elderly-home-care-finland';
-                                        const isIntentionPost = post.id === 'neijiang-smart-water-intention-executed-right';
-                                        const isCctv5Post = post.id === 'winter-light-and-unhurried-trust-espoo-helsinki';
-                                        const isArchiTalkPost = post.id === 'architalk-nordic-design-dialogue-beyond-borders';
-                                        const isBilateralPost = post.id === 'passion-for-bilateral-relations-like-instinct';
-                                        const imgPos = (isWelcomePost || isStubbPost)
-                                            ? 'center 15%'
-                                            : (isTwentyYearsPost || isCctv5Post || isArchiTalkPost || isBilateralPost)
-                                                ? 'center 25%'
-                                                : (isElderlyCarePost ? 'center 30%' : (isIntentionPost ? 'center 20%' : 'center'));
-                                        const imgStyle = isIntentionPost
-                                            ? 'object-fit:contain; object-position:center; background:#F1F5F9;'
-                                            : `object-position:${imgPos};`;
+                                    ${filteredPosts.map((post, idx) => {
+                                        const isFeatured = activeFilter === 'all' && idx === 0;
                                         const tagLabels = getPostTagLabels(post, pack);
                                         return `
-                                            <button
-                                                type="button"
+                                            <article
                                                 class="yle-blog-card ${isFeatured ? 'is-featured' : ''}"
+                                                tabindex="0"
+                                                role="button"
                                                 onclick="openBlogPost('${esc(post.id)}')"
+                                                onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openBlogPost('${esc(post.id)}'); }"
                                             >
                                                 <div class="yle-card-media">
                                                     <img
                                                         src="${esc(post.image)}"
                                                         alt="${esc(post.title)}"
                                                         loading="lazy"
-                                                        style="${imgStyle}"
                                                         onerror="handleImgFallback(this, '${esc(post.fallbackImage || '')}');"
                                                     />
-                                                    <div style="display:none; width:100%; height:100%; background:linear-gradient(135deg, #0C3B78 0%, #2AB5DF 100%);"></div>
-                                                </div>
-                                                <div class="yle-card-body">
-                                                    <h2 class="yle-card-title">${esc(post.title)}</h2>
-                                                    <div class="yle-card-meta">
-                                                        ${tagLabels.length ? `<span>${esc(tagLabels.join(' · '))}</span><span aria-hidden="true">·</span>` : ''}
-                                                        <span>${esc(post.readTime)}</span>
-                                                        ${post.date ? `<span aria-hidden="true">·</span><span>${esc(post.date)}</span>` : ''}
+                                                    <div style="display:none; width:100%; height:100%;">
+                                                        ${renderCaseIllustrationSvg('nordic-nature')}
                                                     </div>
                                                 </div>
-                                            </button>
+                                                <div class="yle-card-body">
+                                                    <div>
+                                                        <h2 class="yle-card-title">${esc(post.title)}</h2>
+                                                    </div>
+                                                    <div style="display:flex; flex-direction:column; gap:0.75rem;">
+                                                        <div class="yle-card-meta">
+                                                            <span>${esc(post.date)}</span>
+                                                            <span aria-hidden="true">·</span>
+                                                            <span>${esc(post.readTime)}</span>
+                                                        </div>
+                                                        ${tagLabels.length ? `
+                                                            <div style="display:flex; flex-wrap:wrap; gap:0.35rem;">
+                                                                ${tagLabels.map(lbl => `
+                                                                    <span style="font-size:0.72rem; font-weight:500; color:var(--brand-cyan-mid); background:var(--nordic-surface-tint); border:1px solid var(--nordic-border); padding:0.15rem 0.5rem;">
+                                                                        ${esc(lbl)}
+                                                                    </span>
+                                                                `).join('')}
+                                                            </div>
+                                                        ` : ''}
+                                                    </div>
+                                                </div>
+                                            </article>
                                         `;
                                     }).join('')}
                                 </div>
+                            ` : `
+                                <p style="margin:0; font-size:1rem; color:var(--nordic-muted);">
+                                    ${esc(allPosts.length === 0 ? pack.blog.emptyState : pack.blog.filterEmptyState)}
+                                </p>
                             `}
                         </div>
                     </section>
@@ -5313,7 +5331,7 @@
             }
 
             // -----------------------------------------------------------------
-            // SINGLE BLOG POST VIEW (#blog/{id})
+            // SINGLE BLOG POST VIEW (#blog/<id>)
             // -----------------------------------------------------------------
             function renderBlogPostView(pack) {
                 const posts = Array.isArray(pack.blog && pack.blog.posts) ? pack.blog.posts : [];
@@ -5323,113 +5341,82 @@
                     return renderBlogView(pack);
                 }
 
-                const isWelcomePost = post.id === 'welcome-to-the-hy-nordics-consulting-blog';
-                const isStubbPost = post.id === 'leadership-global-vision-president-alexander-stubb';
-                const isTwentyYearsPost = post.id === 'twenty-years-in-finland-2007-to-2027';
-                const isElderlyCarePost = post.id === 'ai-agent-elderly-home-care-finland';
-                const isIntentionPost = post.id === 'neijiang-smart-water-intention-executed-right';
-                const isCctv5Post = post.id === 'winter-light-and-unhurried-trust-espoo-helsinki';
-                const isArchiTalkPost = post.id === 'architalk-nordic-design-dialogue-beyond-borders';
-                const isBilateralPost = post.id === 'passion-for-bilateral-relations-like-instinct';
-                const heroPos = (isWelcomePost || isStubbPost)
-                    ? 'center 15%'
-                    : (isTwentyYearsPost || isCctv5Post || isArchiTalkPost || isBilateralPost)
-                        ? 'center 25%'
-                        : (isElderlyCarePost ? 'center 30%' : (isIntentionPost ? 'center 20%' : 'center'));
-                const heroBoxStyle = isIntentionPost ? 'aspect-ratio:auto; max-height:760px; background:#F8FAFC;' : '';
-                const heroImgStyle = isIntentionPost
-                    ? 'width:100%; height:auto; max-height:760px; object-fit:contain; object-position:center; margin:0 auto;'
-                    : `object-position:${heroPos};`;
-                const tagLabels = getPostTagLabels(post, pack);
+                const paragraphs = Array.isArray(post.body) ? post.body : [];
+                const gallery = Array.isArray(post.galleryImages) ? post.galleryImages : [];
 
                 return `
-                    <section style="background:var(--white); padding:2.75rem 0 4.5rem;">
+                    <section style="padding:3.5rem 0 4.75rem; background:var(--white);">
                         <div class="container-wrap">
-                            <div class="blog-post-article">
+                            <article class="blog-post-article">
                                 <button
                                     type="button"
                                     class="btn-outline-light"
-                                    style="padding:0.55rem 1.15rem; font-size:0.84rem;"
+                                    style="margin-bottom:1.5rem;"
                                     onclick="closeBlogPost()"
                                 >
-                                    <span aria-hidden="true"><-</span>
+                                    <span aria-hidden="true">←</span>
                                     <span>${esc(pack.blog.backToAll)}</span>
                                 </button>
 
-                                <div style="margin-top:1.75rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.55rem; font-size:0.82rem; color:#64748B;">
-                                    ${tagLabels.length ? `<span style="font-size:0.74rem; font-weight:400; color:#64748B;">${esc(tagLabels.join(' · '))}</span><span aria-hidden="true">·</span>` : ''}
-                                    <span>${esc(post.readTime)}</span>
-                                    ${post.date ? `<span aria-hidden="true">·</span><span>${esc(post.date)}</span>` : ''}
+                                <div style="font-size:0.78rem; font-weight:500; letter-spacing:0.14em; text-transform:uppercase; color:var(--brand-cyan-mid);">
+                                    ${esc(post.category)} · ${esc(post.date)} · ${esc(post.readTime)}
                                 </div>
 
-                                <h1 style="margin:0.65rem 0 0; font-size:clamp(1.75rem, 3.6vw, 2.55rem); line-height:1.25; font-weight:500; color:var(--brand-cobalt-deep);">
+                                <h1 style="margin:0.65rem 0 0; font-size:clamp(1.85rem, 3.8vw, 2.75rem); line-height:1.22; font-weight:500; color:var(--brand-cobalt-deep);">
                                     ${esc(post.title)}
                                 </h1>
 
-                                <div style="margin-top:0.85rem; font-size:0.88rem; color:#64748B;">
-                                    ${esc(pack.blog.bylinePrefix)} <strong style="font-weight:500; color:var(--brand-cobalt);">${esc(pack.founderContact.name)}</strong>
+                                <div style="margin-top:0.85rem; font-size:0.9rem; color:var(--nordic-muted);">
+                                    ${esc(pack.blog.bylinePrefix)} ${esc(pack.founderContact.name)}
                                 </div>
 
-                                <div class="blog-post-hero-img" style="${heroBoxStyle}">
+                                <div class="blog-post-hero-img">
                                     <img
                                         src="${esc(post.image)}"
                                         alt="${esc(post.title)}"
-                                        style="${heroImgStyle}"
                                         onerror="handleImgFallback(this, '${esc(post.fallbackImage || '')}');"
                                     />
-                                    <div style="display:none; width:100%; height:100%; background:linear-gradient(135deg, #0C3B78 0%, #2AB5DF 100%);"></div>
+                                    <div style="display:none; width:100%; height:100%;">
+                                        ${renderCaseIllustrationSvg('nordic-nature')}
+                                    </div>
                                 </div>
                                 ${post.credit ? `
-                                    <div style="margin:-1.65rem 0 2rem; font-size:0.78rem; color:#64748B; text-align:right;">
+                                    <p style="margin:-1.65rem 0 2rem; font-size:0.78rem; color:var(--nordic-muted);">
                                         ${esc(post.credit)}
-                                    </div>
+                                    </p>
                                 ` : ''}
 
-                                <div style="display:flex; flex-direction:column; gap:1.35rem; font-size:1.05rem; font-weight:300; line-height:1.82; color:var(--nordic-ink);">
-                                    ${post.body.map(para => `<p style="margin:0;">${esc(para)}</p>`).join('')}
+                                <div style="display:flex; flex-direction:column; gap:1.15rem;">
+                                    ${paragraphs.map(p => `
+                                        <p style="margin:0; font-size:1.02rem; font-weight:300; line-height:1.82; color:var(--nordic-ink);">
+                                            ${esc(p)}
+                                        </p>
+                                    `).join('')}
                                 </div>
 
-                                ${Array.isArray(post.galleryImages) && post.galleryImages.length ? `
-                                    <div style="margin-top:2.25rem; display:grid; grid-template-columns:${post.galleryImages.length > 1 ? 'repeat(auto-fit, minmax(280px, 1fr))' : '1fr'}; gap:1.25rem;">
-                                        ${post.galleryImages.map(item => {
-                                            const imgSrc = typeof item === 'string' ? item : item.src;
-                                            const imgFb = typeof item === 'string' ? '' : (item.fallback || '');
-                                            const imgCap = typeof item === 'string' ? '' : (item.caption || '');
-                                            return `
-                                                <figure style="margin:0; border:1px solid var(--nordic-border); border-radius:1rem; overflow:hidden; background:var(--nordic-surface-soft);">
+                                ${gallery.length > 0 ? `
+                                    <div style="margin-top:2.5rem; padding-top:2rem; border-top:1px solid var(--nordic-border); display:flex; flex-direction:column; gap:1.75rem;">
+                                        ${gallery.map(item => `
+                                            <figure style="margin:0;">
+                                                <div style="width:100%; aspect-ratio:16/10; overflow:hidden; border:1px solid var(--nordic-border); background:var(--nordic-ice);">
                                                     <img
-                                                        src="${esc(imgSrc)}"
-                                                        alt="${esc(imgCap || post.title)}"
-                                                        style="width:100%; aspect-ratio:16/10; object-fit:cover; display:block;"
-                                                        onerror="handleImgFallback(this, '${esc(imgFb)}');"
+                                                        src="${esc(item.src)}"
+                                                        alt="${esc(item.caption || post.title)}"
+                                                        loading="lazy"
+                                                        style="width:100%; height:100%; object-fit:cover; display:block;"
+                                                        onerror="handleImgFallback(this, '${esc(item.fallback || '')}');"
                                                     />
-                                                    <div style="display:none; width:100%; aspect-ratio:16/10; background:linear-gradient(135deg, #0C3B78 0%, #2AB5DF 100%);"></div>
-                                                    ${imgCap ? `<figcaption style="padding:0.75rem 1rem; font-size:0.84rem; color:#64748B; line-height:1.5;">${esc(imgCap)}</figcaption>` : ''}
-                                                </figure>
-                                            `;
-                                        }).join('')}
+                                                </div>
+                                                ${item.caption ? `
+                                                    <figcaption style="margin-top:0.55rem; font-size:0.84rem; color:var(--nordic-muted);">
+                                                        ${esc(item.caption)}
+                                                    </figcaption>
+                                                ` : ''}
+                                            </figure>
+                                        `).join('')}
                                     </div>
                                 ` : ''}
-
-                                <div style="margin-top:3rem; padding-top:1.75rem; border-top:1px solid var(--nordic-border); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
-                                    <button
-                                        type="button"
-                                        class="btn-outline-light"
-                                        onclick="closeBlogPost()"
-                                    >
-                                        <span aria-hidden="true"><-</span>
-                                        <span>${esc(pack.blog.backToAll)}</span>
-                                    </button>
-                                    <button
-                                        type="button"
-                                        class="btn-primary-navy"
-                                        onclick="navigateTo('contact')"
-                                    >
-                                        <span>${esc(pack.nav.cta)}</span>
-                                        <span aria-hidden="true">-></span>
-                                    </button>
-                                </div>
-                            </div>
+                            </article>
                         </div>
                     </section>
                 `;
@@ -5455,23 +5442,21 @@
                         <div class="track-record-frosted-wash" aria-hidden="true" style="background:linear-gradient(90deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.38) 58%, rgba(255, 255, 255, 0.06) 100%);"></div>
 
                         <div class="container-wrap" style="position:relative; z-index:2;">
-                            <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
+                            <div style="font-size:0.79rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
                                 ${esc(pack.about.eyebrow)}
                             </div>
-                            <h1 style="margin:0.55rem 0 0; font-size:clamp(2.15rem, 4.4vw, 3.2rem); font-weight:400; color:var(--brand-cobalt); max-width:46rem;">
+                            <h1 style="margin:0.55rem 0 0; font-size:clamp(2.25rem, 4.4vw, 3.35rem); font-weight:400; color:var(--brand-cobalt); max-width:46rem;">
                                 ${esc(pack.about.heading).replace(/\n/g, '<br>')}
                             </h1>
-                            <p style="margin:1.1rem 0 0; font-size:1.06rem; font-weight:300; line-height:1.75; color:var(--nordic-ink); max-width:48rem;">
+                            <p style="margin:1.1rem 0 0; font-size:1.1rem; font-weight:300; line-height:1.74; color:var(--nordic-ink); max-width:48rem;">
                                 ${esc(pack.about.lead)}
                             </p>
                             <div style="margin-top:1.55rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.65rem;">
                                 <button type="button" class="btn-primary-navy" onclick="scrollToFocusAnchor('founderPhilosophySection')">
                                     <span>${esc(pack.about.aboutMeCta)}</span>
-                                    <span aria-hidden="true">↘</span>
                                 </button>
                                 <button type="button" class="btn-outline-light" onclick="scrollToFocusAnchor('contactSection')">
                                     <span>${esc(pack.contact.eyebrow)}</span>
-                                    <span aria-hidden="true">↘</span>
                                 </button>
                             </div>
                         </div>
