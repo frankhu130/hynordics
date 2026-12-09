@@ -247,7 +247,7 @@
             align-items: center;
             justify-content: center;
             padding: 0.55rem;
-            border-radius: 0.75rem;
+            border-radius: 0;
             border: 1px solid var(--nordic-border);
             background: var(--white);
             color: var(--brand-cobalt);
@@ -343,7 +343,7 @@
             align-items: center;
             gap: 0.45rem;
             padding: 0.52rem 0.85rem;
-            border-radius: 999px;
+            border-radius: 0;
             border: 1px solid #CBD5E1;
             background: var(--white);
             color: var(--brand-cobalt);
@@ -365,7 +365,7 @@
             justify-content: center;
             gap: 0.5rem;
             padding: 0.68rem 1.35rem;
-            border-radius: 999px;
+            border-radius: 0;
             background-color: var(--brand-cobalt);
             color: var(--white);
             border: 1px solid var(--brand-cobalt);
@@ -387,7 +387,7 @@
             justify-content: center;
             gap: 0.5rem;
             padding: 0.8rem 1.55rem;
-            border-radius: 999px;
+            border-radius: 0;
             background-color: rgba(255, 255, 255, 0.96);
             color: var(--brand-cobalt);
             border: 1px solid #CBD5E1;
@@ -421,7 +421,7 @@
 
         .mobile-lang-choice {
             padding: 0.55rem;
-            border-radius: 0.65rem;
+            border-radius: 0;
             border: 1px solid var(--nordic-border);
             background: var(--white);
             color: var(--brand-cobalt);
@@ -560,10 +560,146 @@
             }
         }
 
+        .pillar-split-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            margin-top: 1.75rem;
+        }
+
+        .pillar-split-banner {
+            display: grid;
+            grid-template-columns: 1fr;
+            border-radius: 0;
+            overflow: hidden;
+            border: none;
+            box-shadow: none;
+            cursor: pointer;
+            text-align: left;
+            padding: 0;
+            width: 100%;
+            min-height: 460px;
+            transition: filter 0.25s ease, background-color 0.25s ease;
+        }
+
+        .pillar-split-banner.is-surface-blue {
+            background-color: #EAF3FC;
+            color: var(--brand-cobalt-deep);
+        }
+
+        .pillar-split-banner.is-surface-white {
+            background-color: #FFFFFF;
+            color: var(--brand-cobalt-deep);
+        }
+
+        .pillar-split-banner:hover,
+        .pillar-split-banner:focus-visible {
+            filter: brightness(0.985);
+            outline: none;
+        }
+
+        @media (min-width: 860px) {
+            .pillar-split-banner {
+                grid-template-columns: 1.05fr 0.95fr;
+                min-height: 540px;
+            }
+        }
+
+        .pillar-split-left {
+            padding: 2.75rem 2.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 860px) {
+            .pillar-split-left {
+                padding: 4rem 4.25rem;
+            }
+        }
+
+        .pillar-split-right {
+            position: relative;
+            min-height: 300px;
+            background: #E6EFF9;
+            overflow: hidden;
+        }
+
+        @media (min-width: 860px) {
+            .pillar-split-right {
+                min-height: 540px;
+            }
+        }
+
+        .pillar-split-left {
+            padding: 2.15rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.25rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (min-width: 860px) {
+            .pillar-split-left {
+                padding: 2.75rem 3.25rem;
+            }
+        }
+
+        .pillar-bg-numeral {
+            position: absolute;
+            right: -0.75rem;
+            bottom: -4.25rem;
+            font-size: clamp(16rem, 34vw, 31rem);
+            font-weight: 700;
+            line-height: 0.78;
+            letter-spacing: -0.055em;
+            color: rgba(12, 59, 120, 0.075);
+            user-select: none;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .pillar-split-left-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .pillar-split-right {
+            position: relative;
+            min-height: 240px;
+            background: #DCE6F2;
+            overflow: hidden;
+        }
+
+        @media (min-width: 860px) {
+            .pillar-split-right {
+                min-height: 360px;
+            }
+        }
+
+        .pillar-split-right img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease, opacity 0.25s ease;
+        }
+
+        .pillar-split-banner.is-home-pillar .pillar-split-right img {
+            opacity: 0.5;
+        }
+
+        .pillar-split-banner:hover .pillar-split-right img {
+            transform: scale(1.03);
+        }
+
         .pillar-card {
             position: relative;
-            border-radius: 1.35rem;
-            padding: 2.15rem;
+            border-radius: 1.5rem;
+            padding: 2.2rem;
             min-height: 280px;
             width: 100%;
             display: flex;
@@ -572,10 +708,11 @@
             overflow: hidden;
             cursor: pointer;
             text-align: left;
-            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
-            border: 1px solid #DCE6F3;
-            background-color: #FFFFFF;
-            box-shadow: 0 12px 28px -18px rgba(12, 59, 120, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.25s ease;
+            border: 1px solid rgba(208, 224, 243, 0.9);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 250, 255, 0.92) 100%);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 14px 32px -18px rgba(12, 59, 120, 0.14), 0 2px 6px -2px rgba(12, 59, 120, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.95);
             color: var(--brand-cobalt);
         }
 
@@ -583,26 +720,28 @@
             content: '';
             position: absolute;
             top: 0;
-            left: 1.5rem;
-            right: 1.5rem;
-            height: 2.5px;
+            left: 1.75rem;
+            right: 1.75rem;
+            height: 3px;
             border-radius: 0 0 999px 999px;
             background: linear-gradient(90deg, var(--brand-cobalt) 0%, var(--brand-cyan) 100%);
-            opacity: 0.75;
+            opacity: 0.72;
             z-index: 3;
-            transition: opacity 0.22s ease;
+            transition: opacity 0.24s ease, left 0.24s ease, right 0.24s ease;
         }
 
         .pillar-card:hover,
         .pillar-card:focus-visible {
-            transform: translateY(-4px);
-            box-shadow: 0 22px 42px -18px rgba(12, 59, 120, 0.18);
-            border-color: var(--brand-cyan);
+            transform: translateY(-5px);
+            box-shadow: 0 24px 46px -18px rgba(12, 59, 120, 0.2), 0 6px 14px -6px rgba(42, 181, 223, 0.14);
+            border-color: rgba(42, 181, 223, 0.75);
             outline: none;
         }
 
         .pillar-card:hover::before {
             opacity: 1;
+            left: 1.25rem;
+            right: 1.25rem;
         }
 
         .pillar-motif-layer {
@@ -648,11 +787,17 @@
         }
 
         .pillar-card-index {
-            font-size: 0.78rem;
+            display: inline-flex;
+            align-items: center;
+            padding: 0.22rem 0.65rem;
+            border-radius: 999px;
+            background: rgba(42, 181, 223, 0.1);
+            border: 1px solid rgba(42, 181, 223, 0.24);
+            font-size: 0.72rem;
             font-weight: 600;
             letter-spacing: 0.14em;
             color: var(--brand-cyan-mid);
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.75rem;
         }
 
         /* =====================================================================
@@ -685,15 +830,21 @@
             position: relative;
             z-index: 2;
             margin-top: 1.15rem;
-            background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(203, 219, 238, 0.9);
-            border-left: 3px solid var(--brand-cyan);
-            border-radius: 1rem;
-            padding: 1.35rem 1.65rem;
-            box-shadow: 0 10px 24px -18px rgba(12, 59, 120, 0.14);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(244, 249, 255, 0.84) 100%);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(203, 221, 241, 0.9);
+            border-left: 3.5px solid var(--brand-cyan);
+            border-radius: 0;
+            padding: 1.45rem 1.75rem;
+            box-shadow: 0 14px 30px -18px rgba(12, 59, 120, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
             max-width: 52rem;
             overflow: hidden;
+            transition: border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .perspectives-quote-card:hover {
+            border-color: rgba(42, 181, 223, 0.6);
+            box-shadow: 0 18px 36px -18px rgba(12, 59, 120, 0.18);
         }
 
         .perspectives-quote-card-mark {
@@ -901,18 +1052,25 @@
         }
 
         .metric-card-light {
-            background-color: rgba(255, 255, 255, 0.72);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(203, 219, 238, 0.85);
-            border-radius: 1.15rem;
-            padding: 1.5rem 1.6rem;
-            box-shadow: 0 10px 24px -18px rgba(12, 59, 120, 0.12);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(250, 252, 255, 0.76) 100%);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(205, 221, 240, 0.9);
+            border-radius: 0;
+            padding: 1.6rem 1.7rem;
+            box-shadow: 0 12px 26px -18px rgba(12, 59, 120, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.24s ease;
+        }
+
+        .metric-card-light:hover {
+            transform: translateY(-3px);
+            border-color: rgba(42, 181, 223, 0.65);
+            box-shadow: 0 20px 36px -18px rgba(12, 59, 120, 0.18);
         }
 
         @media (min-width: 768px) {
             .metric-card-light + .metric-card-light {
-                border-left: 1px solid rgba(203, 219, 238, 0.85);
-                padding-left: 1.6rem;
+                border-left: 1px solid rgba(205, 221, 240, 0.9);
+                padding-left: 1.7rem;
             }
         }
 
@@ -939,7 +1097,7 @@
         .founder-card {
             background: var(--nordic-surface-soft);
             border: 1px solid var(--nordic-border);
-            border-radius: 1.35rem;
+            border-radius: 0;
             padding: 1.5rem;
             box-shadow: 0 12px 28px -18px rgba(12, 59, 120, 0.1);
             max-width: 24rem;
@@ -948,7 +1106,7 @@
         .portrait-frame {
             width: 100%;
             aspect-ratio: 4 / 4.2;
-            border-radius: 1rem;
+            border-radius: 0;
             overflow: hidden;
             background: linear-gradient(155deg, #0C3B78 0%, #1982B8 68%, #2AB5DF 100%);
             border: 1px solid #CBD5E1;
@@ -964,7 +1122,7 @@
             grid-template-columns: 1fr;
             background: var(--white);
             border: 1px solid #C8DCF0;
-            border-radius: 1.35rem;
+            border-radius: 0;
             overflow: hidden;
             box-shadow: 0 16px 36px -18px rgba(12, 59, 120, 0.14);
         }
@@ -1016,7 +1174,7 @@
             flex-direction: column;
             background: var(--white);
             border: 1px solid var(--nordic-border);
-            border-radius: 1.25rem;
+            border-radius: 0;
             overflow: hidden;
             box-shadow: 0 12px 26px -16px rgba(12, 59, 120, 0.12);
             transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
@@ -1114,21 +1272,21 @@
         .pillar-timeline-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 1.75rem;
-            margin-top: 1.25rem;
+            gap: 2.25rem;
+            margin-top: 1.85rem;
         }
 
         @media (min-width: 640px) {
             .pillar-timeline-grid {
                 grid-template-columns: repeat(2, 1fr);
-                gap: 2rem;
+                gap: 2.5rem;
             }
         }
 
         @media (min-width: 960px) {
             .pillar-timeline-grid {
                 grid-template-columns: repeat(4, 1fr);
-                gap: 1.75rem;
+                gap: 2.35rem;
             }
         }
 
@@ -1140,17 +1298,17 @@
         .pillar-timeline-track {
             display: flex;
             align-items: center;
-            gap: 0.75rem;
-            margin-bottom: 0.95rem;
+            gap: 0.9rem;
+            margin-bottom: 1.2rem;
         }
 
         .pillar-timeline-badge {
-            width: 28px;
-            height: 28px;
+            width: 38px;
+            height: 38px;
             border-radius: 999px;
             background-color: #6BB4E2;
             color: #FFFFFF;
-            font-size: 0.72rem;
+            font-size: 0.88rem;
             font-weight: 700;
             display: inline-flex;
             align-items: center;
@@ -1161,7 +1319,7 @@
 
         .pillar-timeline-line {
             flex: 1;
-            height: 1px;
+            height: 1.5px;
             background-color: #DCE6F2;
         }
 
@@ -1224,7 +1382,7 @@
         .yle-blog-card {
             background: var(--white);
             border: 1px solid var(--nordic-border);
-            border-radius: 1rem;
+            border-radius: 0;
             overflow: hidden;
             display: flex;
             flex-direction: column;
@@ -1304,7 +1462,7 @@
         .blog-post-hero-img {
             width: 100%;
             aspect-ratio: 16 / 9;
-            border-radius: 1.15rem;
+            border-radius: 0;
             overflow: hidden;
             background: var(--nordic-ice);
             border: 1px solid var(--nordic-border);
@@ -1332,7 +1490,7 @@
             align-items: center;
             gap: 0.65rem;
             padding: 0.75rem 1.25rem;
-            border-radius: 999px;
+            border-radius: 0;
             border: 1px solid #D3DFEE;
             background-color: rgba(255, 255, 255, 0.92);
             color: var(--brand-cobalt-deep);
@@ -1760,6 +1918,60 @@
             // -----------------------------------------------------------------
             // PILLAR CARD FROSTED PHOTOGRAPH + MOTIF LAYER
             // -----------------------------------------------------------------
+            function renderPillarSplitBanner(pillar, pack) {
+                const bannerPhotos = {
+                    1: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1400&q=80',
+                    2: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=80',
+                    3: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80'
+                };
+                const fallbackPhotos = {
+                    1: 'https://i1.vrs.gd/nordic/uploads/oa/projects/nytt-regjeringskvartal/6000602_Nytt_Regjeringskvartal_N409_craft.jpg?width=1200&height=630&format=jpg&quality=80&crop=2193%2C1152%2C0%2C1232',
+                    2: 'https://nomaji.fi/wp-content/uploads/2023/03/Snip20221129_14-1.png',
+                    3: 'https://images.stockcake.com/public/5/e/e/5ee7061f-f3cd-4155-8530-2311732514f4/frozen-glass-grid-stockcake.jpg'
+                };
+                const src = bannerPhotos[pillar.num] || bannerPhotos[1];
+                const fb = fallbackPhotos[pillar.num] || fallbackPhotos[1];
+                const scopePreview = Array.isArray(pillar.scope) ? pillar.scope.slice(0, 2) : [];
+                const surfaceClass = pillar.num % 2 === 1 ? 'is-surface-blue' : 'is-surface-white';
+
+                return `
+                    <button
+                        type="button"
+                        class="pillar-split-banner is-home-pillar ${surfaceClass}"
+                        onclick="navigateTo('focus', '${esc(pillar.focusAnchor)}')"
+                    >
+                        <div class="pillar-split-left">
+                            <span class="pillar-bg-numeral" aria-hidden="true">${esc(pillar.code)}</span>
+                            <div class="pillar-split-left-content">
+                                <h3 style="margin:0; font-size:clamp(1.65rem, 2.8vw, 2.25rem); line-height:1.2; font-weight:400; color:var(--brand-cobalt-deep);">
+                                    ${esc(pillar.title)}
+                                </h3>
+                                <p style="margin:1.25rem 0 0; font-size:1.02rem; line-height:1.72; font-weight:300; color:var(--nordic-ink);">
+                                    ${esc(pillar.cardSummary)}
+                                </p>
+                                ${scopePreview.length ? `
+                                    <p style="margin:0.95rem 0 0; font-size:0.92rem; line-height:1.62; font-weight:400; color:#475569;">
+                                        ${esc(scopePreview.join(' · '))}
+                                    </p>
+                                ` : ''}
+                            </div>
+                            <div class="pillar-split-left-content" style="display:flex; align-items:center; gap:0.45rem; font-size:0.92rem; font-weight:500; color:var(--brand-cobalt);">
+                                <span>${esc(pack.pillarsSection.explore)}</span>
+                                <span aria-hidden="true">-></span>
+                            </div>
+                        </div>
+                        <div class="pillar-split-right">
+                            <img
+                                src="${esc(src)}"
+                                alt="${esc(pillar.title)}"
+                                loading="lazy"
+                                onerror="if (!this.dataset.fb) { this.dataset.fb='1'; this.src='${esc(fb)}'; } else { this.style.display='none'; }"
+                            />
+                        </div>
+                    </button>
+                `;
+            }
+
             function renderPillarMotifLayer(pillarNum, scrimClassName) {
                 const photoUrls = {
                     1: 'https://i1.vrs.gd/nordic/uploads/oa/projects/nytt-regjeringskvartal/6000602_Nytt_Regjeringskvartal_N409_craft.jpg?width=1200&height=630&format=jpg&quality=80&crop=2193%2C1152%2C0%2C1232',
@@ -2159,7 +2371,7 @@
                     perspectives: {
                         eyebrow: 'PERSPECTIVES',
                         heading: 'Human to human interaction, long-term trust, across cultures and succeed together.',
-                        quoteSummary: 'Real cross-border progress starts with human-to-human interaction and long-term trust—guided by Finnish sisu and the unity of knowledge and action across cultures.',
+                        quoteSummary: 'Real cross-border progress is built on human-to-human trust—driven by unyielding Finnish sisu and the unity of knowledge and action until every commitment delivers.',
                         blogCta: 'Read Reflections & Blog ->',
                         cards: [
                             {
@@ -2860,7 +3072,7 @@
                     perspectives: {
                         eyebrow: 'NÄKÖKULMAT',
                         heading: 'Ihmiseltä ihmiselle tapahtuva vuoropuhelu, pitkäaikainen luottamus ja yhdessä onnistuminen.',
-                        quoteSummary: 'Aito kansainvälinen edistys rakentuu ihmisten väliselle vuoropuhelulle ja pitkäaikaiselle luottamukselle – suomalaisen sisun sekä ajatuksen ja teon linjauksen ohjaamana.',
+                        quoteSummary: 'Todellinen kansainvälinen edistys rakentuu ihmisten väliselle luottamukselle – periksiantamattoman suomalaisen sisun sekä ajatuksen ja teon ykseyden viemänä maaliin saakka.',
                         blogCta: 'Lue pohdintoja & blogi ->',
                         cards: [
                             {
@@ -3178,24 +3390,6 @@
                                     '• Mahdollisten kumppanien kartoitus: Kartoitimme ja tapasimme kiinalaisia kumppaniyliopistoja—mukaan lukien Shandong Light Industry (山东轻工), South China University of Technology (华南理工) ja Shaanxi University of Science and Technology (陕西科技)—sekä kävimme keskusteluja Stora Enso Chinan edustajien kanssa. Vaikuttavuus: Rakensi kohdennettuja korkeakoulu- ja toimialakontakteja.',
                                     '• Akateemisen vaihtoympäristön koordinointi ja ohjelman suunnittelu: Koordinoimme vaihto-ohjelman rakenteita ja suunnittelimme varsinaisen opiskelijavaihto-ohjelman yhdessä molempien osapuolten kanssa. Vaikuttavuus: Muutti alustavat keskustelut toimivaksi ja jäsennellyksi opiskelijavaihtomalliksi.',
                                     '• Saimaan ammattikorkeakoulun edustaminen ja vaihto-opiskelijoiden vastaanottaminen: Edustin Saimaan ammattikorkeakoulua Kiinassa ansiokkaana ulkomaalaisena opiskelijana esimerkin ja suomalaisen koulutuksen edistämisen merkeissä sekä osallistuin vaihto-opiskelijoiden vastaanottamiseen. Vaikuttavuus: Vahvisti suomalaisen korkeakoulutuksen tunnettuutta ja tuki konkreettista opiskelijavaihtoa.'
-                                ]
-                            },
-                            {
-                                id: 'twenty-years-in-finland-2007-to-2027',
-                                tags: ['reflections'],
-                                date: 'Julkaistu lokakuussa 2026',
-                                category: 'Pohdintoja / Virstanpylväs',
-                                readTime: '5 min lukuaika',
-                                image: 'https://github.com/frankhu130/hynordics/blob/main/Haiyang_Imatra_sep_2007.jpg',
-                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Haiyang_Imatra_sep_2007.jpg',
-                                title: 'Kohti 20 vuotta Suomessa: Kiitollisuutta, sitkeyttä ja uusi luku',
-                                body: [
-                                    'Vuonna 2027 tulee täyteen kaksikymmentä vuotta siitä, kun astuin ensimmäisen kerran Suomen maaperälle. When saavuin Imatralle vuonna 2007 kahdeksantoistavuotiaana opiskelijana, tulin vieraaseen maahan vailla mitään ja tuntematta ketään, mukanani vain halu tutkia maailmaa, oppia ja mennä eteenpäin.',
-                                    'Yllä olevalla valokuvalla on erityinen paikka muistoissani: se on kirjaimellisesti aivan ensimmäinen kuva, jonka otin saavuttuani Imatralle syyskuussa 2007. Tuohon hetkeen palaaminen muistuttaa, kuinka mutkattomasti ja rohkeasti kaikki alkoi. Matkan varrella on ollut lukemattomia upeita ihmisiä, joille haluan osoittaa syvimmän kiitokseni: opettajia, opiskelutovereita, kollegoita, mentoreita, kumppaneita ja ystäviä.',
-                                    'Kaksikymmentä vuotta on pitkä ajanjakso. Kaikki se, mitä näiden kahden vuosikymmenen aikana on saatu aikaan, kaikki opitut asiat ja saavutetut virstanpylväät täyttävät minut syvällä kiitollisuudella ja kunnioituksella. Jokaiselle hienolle ihmiselle, jonka olen saanut tavata, jonka kanssa olen saanut työskennellä ja erityisesti jolta olen saanut oppia, haluan sanoa vilpittömän kiitoksen, erityisesti niille, jotka aidosti inspiroivat minua, voimaannuttivat minua ja luottivat minuun.',
-                                    'Luonnollisesti kahteen vuosikymmeneen kulttuurien välissä on mahtunut myös haasteita, odottamattomia esteitä ja ratkaistavia ongelmia. Elämän varrella kohtaa väistämättä myös ihmisiä, joilla on epäilyksiä tai erilaisia näkemyksiä. Silloin kunnioittava erimielisyyden hyväksyminen (agree to disagree) on pelin henki, ja samalla nuo kohtaamiset ovat entisestään vahvistaneet omia arvojani, vakaumustani ja näkemystäni siitä, mitä tulevaisuus tuo tullessaan. Jokainen vastoinkäyminen vahvisti päättäväisyyttäni kohdata haasteet suoraan tinkimättömällä rehellisyydellä ja rohkeudella tarttua epäkohtiin, sillä ”oikein tekeminen” on osa DNA:tani, voittaa ne kärsivällisyydellä ja sisulla sekä jatkaa aina eteenpäin.',
-                                    'Kaksikymmentä vuotta muutti kahdeksantoistavuotiaan nuoren opiskelijan kolmekymmentäkahdeksanvuotiaaksi liiketoiminnan ja teknologian intoilijaksi, joka lyhentää aktiivisesti maiden välistä etäisyyttä pitäen samalla lujasti kiinni HY Nordics Consultingin hengestä, toimintaperiaatteista ja visiosta.',
-                                    'Nyt uusi luku on alkanut. Tämä hetki on merkki kahdestakymmenestä vuodesta toisessa kotimaassani ja samalla uusi lähtöpiste eteenpäin. Kuten sanomme: juhlimme merkityksellisiä hetkiä ja virstanpylväitä vain siksi, että voimme edetä seuraavalle tasolle.'
                                 ]
                             },
                             {
@@ -3561,7 +3755,7 @@
                     perspectives: {
                         eyebrow: '核心理念',
                         heading: '以人为本的真诚交流，\n跨越文化的长期信任\n携手共赢。',
-                        quoteSummary: '真正的跨境合作始于以人为本的真诚交流与跨越文化的长期信任——以芬兰 Sisu 精神与知行合一的行动力，在欧亚之间携手共赢。',
+                        quoteSummary: '真正的跨境突破源于人与人之间的坚定互信——以百折不挠的芬兰 Sisu 精神与知行合一的行动力，把每一份承诺一以贯之、务实落地。',
                         blogCta: '阅读随笔与博客 ->',
                         cards: [
                             {
@@ -3879,24 +4073,6 @@
                                     '• 梳理潜在合作伙伴：对接山东轻工、华南理工、陕西科技等中国合作高校，并与斯道拉恩索中国代表展开沟通。实际成效：建立了跨区域、跨院校与行业的针对性联系。',
                                     '• 协调学术交流平台与设计交换项目：与中芬双方协同协调学术交流机制并设计具体的学生交换方案。实际成效：推动合作从意向沟通走向结构化、可落地的学生交换项目。',
                                     '• 代表学校赴华交流与接待交换生：作为优秀外国留学生代表学校赴华推广芬兰教育，并参与接待来访交换生。实际成效：以鲜活案例增强了芬兰高等教育的吸引力，并支持了双向学生交流的落地。'
-                                ]
-                            },
-                            {
-                                id: 'twenty-years-in-finland-2007-to-2027',
-                                tags: ['reflections'],
-                                date: '发布于 2026年10月',
-                                category: '随笔 / 里程碑',
-                                readTime: '阅读约 5 分钟',
-                                image: 'https://github.com/frankhu130/hynordics/blob/main/Haiyang_Imatra_sep_2007.jpg',
-                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Haiyang_Imatra_sep_2007.jpg',
-                                title: '赴芬二十载：感恩、坚韧与崭新篇章',
-                                body: [
-                                    '展望 2027 年，我来到芬兰即将整整二十周年。回想 2007 年，我以一名十八岁留学生的身份初到伊马特拉（Imatra），踏上一片完全陌生的土地，当时一无所有、举目无亲，唯一拥有的，是一颗渴望探索世界、不断向前的热忱之心。',
-                                    '文章配图对我而言意义非凡：这是我 2007 年 9 月抵达伊马特拉时拍下的名副其实的第一张照片。如今回望那一刻，依然能感受到当初那份质朴而无畏的起点。二十年来，一路上还有太多美好而温暖的人值得我深深感谢，那些欢迎我、指引我、与我并肩同行的师长、同学、同事、伙伴与挚友。',
-                                    '二十年是一段足够厚重的岁月。回首这二十年所走过的路、做成的事、学到的本领以及抵达的每一个里程碑，我的内心充满深深的感恩与荣幸。对于这些年来我有幸结识、共事、尤其是向之学习成长的每一位优秀伙伴，我想献上一声最真挚的感谢，尤其是那些真正启发我、赋能我并信任我的人。',
-                                    '当然，二十年跨文化求学与创业历程中，也伴随着数不清的挑战、阻碍与需要直面破解的难题。人生路上也难免会遇到带着怀疑或持有不同观点的人；面对分歧，彼此尊重、求同存异（agree to disagree）本就是处世之道，而这些经历也反而进一步坚定了我的价值观、信念以及我对未来方向的判断。每一次坎坷都更加坚定了我的决心：以毫不妥协的正直与直面问题的勇气迎难而上，因为“做正确的事”早已深深烙印在我的基因之中，凭借耐心与坚毅跨越阻碍，并在之后不断向前迈进。',
-                                    '二十年的光阴，把我从一个十八岁的青涩少年，锤炼成一位三十八岁的商业与科技探索者，积极致力于缩短国家与文化之间的距离，同时始终笃信并践行合一北欧咨询事务所（HY Nordics Consulting）的核心精神、运营原则与长期愿景。',
-                                    '如今，全新的篇章已经开启。此刻既是为了纪念我在第二故乡芬兰走过的二十周年，更是我再次站上新起点的出发时刻。正如我们一直坚信的那样：我们庆祝每一个值得铭记的瞬间与里程碑，只为以此为阶，迈向更高的下一个台阶。'
                                 ]
                             },
                             {
@@ -4550,104 +4726,62 @@
                                 </h2>
                             </div>
 
-                            <div class="pillars-three-grid">
-                                ${pack.pillars.map(p => `
-                                    <button
-                                        type="button"
-                                        class="pillar-card"
-                                        onclick="navigateTo('focus', '${esc(p.focusAnchor)}')"
-                                    >
-                                        ${renderPillarMotifLayer(p.num)}
-                                        <div class="pillar-content">
-                                            <div>
-                                                <div class="pillar-card-index">${esc(p.code)}</div>
-                                                <h3 style="margin:0; font-size:1.4rem; line-height:1.3; font-weight:500; color:var(--brand-cobalt);">
-                                                    ${esc(p.title)}
-                                                </h3>
-                                                <p style="margin:0.8rem 0 0; font-size:0.95rem; line-height:1.65; font-weight:300; color:var(--nordic-ink);">
-                                                    ${esc(p.cardSummary)}
-                                                </p>
-                                            </div>
-                                            <div style="display:flex; align-items:center; gap:0.45rem; font-size:0.88rem; font-weight:500; color:var(--brand-cobalt);">
-                                                <span>${esc(pack.pillarsSection.explore)}</span>
-                                                <span aria-hidden="true">-></span>
-                                            </div>
-                                        </div>
-                                    </button>
-                                `).join('')}
+                            <div class="pillar-split-stack">
+                                ${pack.pillars.map(p => renderPillarSplitBanner(p, pack)).join('')}
                             </div>
                         </div>
                     </section>
 
-                    <!-- 3. IMPACT & CASES WITH CLEAN SUBTLE BACKDROP -->
-                    <section class="track-record-band">
-                        <img
-                            class="track-record-photo-layer"
-                            src="https://raw.githubusercontent.com/frankhu130/hynordics/main/valo_pe.JPG"
-                            alt=""
-                            aria-hidden="true"
-                            onerror="if (!this.dataset.fb) { this.dataset.fb='1'; this.src='https://github.com/frankhu130/hynordics/blob/main/valo_pe.JPG?raw=true'; } else { this.style.display='none'; }"
-                        />
-                        <div class="track-record-frosted-wash" aria-hidden="true"></div>
-
-                        <div class="container-wrap" style="position:relative; z-index:2;">
-                            <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:1.5rem;">
-                                <div style="max-width:44rem;">
-                                    <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
+                    <!-- 3. IMPACT & CASES WITH FCG-INSPIRED SPLIT EDITORIAL BAND -->
+                    <section class="track-record-band" style="padding:0; background:var(--white); border-top:1px solid var(--nordic-border); border-bottom:1px solid var(--nordic-border);">
+                        <div class="pillar-split-banner is-surface-white" style="min-height:460px; cursor:default;">
+                            <div class="pillar-split-left" style="cursor:default; background:var(--white);">
+                                <div>
+                                    <div style="font-size:0.76rem; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; color:var(--brand-cyan-mid);">
                                         ${esc(pack.trackRecord.eyebrow)}
                                     </div>
-                                    <h2 style="margin:0.55rem 0 0; font-size:clamp(1.75rem, 3.2vw, 2.45rem); line-height:1.25; font-weight:400; color:var(--brand-cobalt);">
+                                    <h2 style="margin:0.65rem 0 0; font-size:clamp(1.65rem, 2.8vw, 2.25rem); line-height:1.22; font-weight:400; color:var(--brand-cobalt-deep);">
                                         ${esc(pack.trackRecord.headline).replace(/\n/g, '<br>')}
                                     </h2>
-                                </div>
-                                <button type="button" class="btn-primary-navy" style="padding:0.8rem 1.5rem;" onclick="navigateTo('impact')">
-                                    <span>${esc(pack.trackRecord.cta)}</span>
-                                    <span aria-hidden="true">-></span>
-                                </button>
-                            </div>
-
-                            <div class="metrics-grid">
-                                ${pack.trackRecord.metrics.map(m => `
-                                    <div class="metric-card-light">
-                                        <div style="font-size:2rem; font-weight:500; color:var(--brand-cobalt);">${esc(m.value)}</div>
-                                        <div style="margin-top:0.35rem; font-size:0.92rem; font-weight:300; line-height:1.55; color:var(--nordic-ink);">${esc(m.label)}</div>
-                                    </div>
-                                `).join('')}
-                            </div>
-                        </div>
-                    </section>
-
-                    <!-- 4. PERSPECTIVES SECTION ON PURE WHITE (#FFFFFF) WITH BLOG CTA -->
-                    <section class="perspectives-band">
-                        <div class="perspectives-bg-quote" aria-hidden="true">“</div>
-                        <div class="container-wrap" style="position:relative; z-index:2;">
-                            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem 1.5rem;">
-                                <div style="max-width:44rem;">
-                                    <div style="font-size:0.72rem; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
-                                        ${esc(pack.perspectives.eyebrow)}
-                                    </div>
-                                    <h2 style="margin:0.35rem 0 0; font-size:clamp(1.35rem, 2.35vw, 1.8rem); line-height:1.28; font-weight:400; color:var(--brand-cobalt);">
+                                    <p style="margin:1rem 0 0; font-size:0.98rem; font-weight:400; line-height:1.55; color:var(--brand-cobalt-deep);">
                                         ${esc(pack.perspectives.heading).replace(/\n/g, '<br>')}
-                                    </h2>
+                                    </p>
+                                    <blockquote class="perspectives-quote-card" style="margin-top:1.25rem; background:rgba(255, 255, 255, 0.82);">
+                                        <span class="perspectives-quote-card-mark" aria-hidden="true">”</span>
+                                        <p class="perspectives-quote-copy">
+                                            “${esc(pack.perspectives.quoteSummary)}”
+                                        </p>
+                                        <footer class="perspectives-quote-author">
+                                            — ${esc(pack.founderContact.name)}
+                                        </footer>
+                                    </blockquote>
                                 </div>
-                                <button type="button" class="btn-outline-light" style="padding:0.62rem 1.25rem; font-size:0.86rem;" onclick="navigateTo('blog')">
-                                    ${esc(pack.perspectives.blogCta)}
-                                </button>
+
+                                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.8rem;">
+                                    <button type="button" class="btn-primary-navy" style="padding:0.82rem 1.55rem;" onclick="navigateTo('impact')">
+                                        <span>${esc(pack.trackRecord.cta)}</span>
+                                        <span aria-hidden="true">-></span>
+                                    </button>
+                                    <button type="button" class="btn-outline-light" style="padding:0.8rem 1.4rem; font-size:0.9rem;" onclick="navigateTo('blog')">
+                                        ${esc(pack.perspectives.blogCta)}
+                                    </button>
+                                </div>
                             </div>
 
-                            <blockquote class="perspectives-quote-card">
-                                <span class="perspectives-quote-card-mark" aria-hidden="true">”</span>
-                                <p class="perspectives-quote-copy">
-                                    “${esc(pack.perspectives.quoteSummary)}”
-                                </p>
-                                <footer class="perspectives-quote-author">
-                                    — ${esc(pack.founderContact.name)}
-                                </footer>
-                            </blockquote>
+                            <div class="pillar-split-right" style="display:flex; flex-direction:column; justify-content:space-between; background:#DCE8F5;">
+                                <div style="position:relative; z-index:2; padding:2.5rem 2.25rem; display:grid; grid-template-columns:1fr; gap:1rem; height:100%; align-content:center;">
+                                    ${pack.trackRecord.metrics.map(m => `
+                                        <div class="metric-card-light" style="background:rgba(255, 255, 255, 0.9); border-left:3.5px solid var(--brand-cobalt);">
+                                            <div style="font-size:1.85rem; font-weight:500; color:var(--brand-cobalt); line-height:1.15;">${esc(m.value)}</div>
+                                            <div style="margin-top:0.35rem; font-size:0.92rem; font-weight:300; line-height:1.52; color:var(--nordic-ink);">${esc(m.label)}</div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
                         </div>
                     </section>
 
-                    <!-- 5. LET'S CONNECT & FOUNDER PROFILE ON WHITE -->
+                    <!-- 4. LET'S CONNECT & FOUNDER PROFILE ON WHITE -->
                     <section class="founder-contact-band">
                         <div class="container-wrap">
                             <div class="founder-grid">
@@ -4667,13 +4801,15 @@
                                 </div>
 
                                 <div style="max-width:17.5rem; margin-left:auto; margin-right:auto; width:100%;">
-                                    ${renderHaiyangPortrait()}
-                                    <div style="margin-top:0.85rem; padding-top:0.65rem; border-top:1px solid var(--nordic-border); display:flex; flex-direction:column; gap:0.2rem;">
-                                        <div style="font-size:1rem; font-weight:500; color:var(--brand-cobalt);">${esc(pack.founderContact.name)}</div>
-                                        <div style="font-size:0.82rem; font-weight:400; color:#64748B;">${esc(pack.founderContact.role)}</div>
-                                        <div style="margin-top:0.3rem; display:flex; flex-direction:column; gap:0.18rem;">
-                                            <a href="mailto:haiyang.hu@hynordics.fi" style="font-size:0.8rem; font-weight:400; color:#64748B; text-decoration:none; word-break:break-all;">haiyang.hu@hynordics.fi</a>
-                                            <a href="tel:+358440963820" style="font-size:0.8rem; font-weight:400; color:#64748B; text-decoration:none;">+358 440 963 820</a>
+                                    <div style="background:linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 250, 255, 0.92) 100%); border:1px solid rgba(208, 224, 243, 0.95); border-radius:0; padding:0.9rem; box-shadow:0 16px 34px -18px rgba(12, 59, 120, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95);">
+                                        ${renderHaiyangPortrait()}
+                                        <div style="margin-top:0.85rem; padding:0.65rem 0.25rem 0.15rem; border-top:1px solid var(--nordic-border); display:flex; flex-direction:column; gap:0.22rem;">
+                                            <div style="font-size:1rem; font-weight:500; color:var(--brand-cobalt);">${esc(pack.founderContact.name)}</div>
+                                            <div style="font-size:0.82rem; font-weight:400; color:#64748B;">${esc(pack.founderContact.role)}</div>
+                                            <div style="margin-top:0.3rem; display:flex; flex-direction:column; gap:0.18rem;">
+                                                <a href="mailto:haiyang.hu@hynordics.fi" style="font-size:0.8rem; font-weight:400; color:#64748B; text-decoration:none; word-break:break-all;">haiyang.hu@hynordics.fi</a>
+                                                <a href="tel:+358440963820" style="font-size:0.8rem; font-weight:400; color:#64748B; text-decoration:none;">+358 440 963 820</a>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -4688,7 +4824,7 @@
             // -----------------------------------------------------------------
             function renderPillarsView(pack) {
                 return `
-                    <section class="track-record-band" style="padding:5.25rem 0 5rem; min-height:380px; display:flex; align-items:center;">
+                    <section class="track-record-band" style="padding:7.5rem 0 7rem; min-height:calc(100vh - 74px); display:flex; align-items:center;">
                         <img
                             class="track-record-photo-layer"
                             src="https://raw.githubusercontent.com/frankhu130/hynordics/main/finnish_flag.jpg"
@@ -4726,82 +4862,110 @@
                         </div>
                     </section>
 
-                    <!-- Clean Editorial Pillar Sections (Two-Column Header + 4-Stage Horizontal Timeline) -->
-                    <section style="padding:1.25rem 0 3.75rem; background:var(--white);">
-                        <div class="container-wrap">
-                            ${pack.pillars.map(pillar => `
+                    <!-- Sharp-Edged Split Pillar Banners + 4-Stage Workflow -->
+                    <section style="padding:0 0 3.75rem; background:var(--white);">
+                        ${pack.pillars.map(pillar => {
+                            const bannerPhotos = {
+                                1: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1400&q=80',
+                                2: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=80',
+                                3: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80'
+                            };
+                            const fallbackPhotos = {
+                                1: 'https://i1.vrs.gd/nordic/uploads/oa/projects/nytt-regjeringskvartal/6000602_Nytt_Regjeringskvartal_N409_craft.jpg?width=1200&height=630&format=jpg&quality=80&crop=2193%2C1152%2C0%2C1232',
+                                2: 'https://nomaji.fi/wp-content/uploads/2023/03/Snip20221129_14-1.png',
+                                3: 'https://images.stockcake.com/public/5/e/e/5ee7061f-f3cd-4155-8530-2311732514f4/frozen-glass-grid-stockcake.jpg'
+                            };
+                            const src = bannerPhotos[pillar.num] || bannerPhotos[1];
+                            const fb = fallbackPhotos[pillar.num] || fallbackPhotos[1];
+                            const surfaceClass = 'is-surface-white';
+                            const bannerBgStyle = 'background-color:#FFFFFF;';
+
+                            return `
                                 <article
                                     id="${esc(pillar.focusAnchor)}"
-                                    class="pillar-editorial-block"
+                                    style="scroll-margin-top:74px; min-height:calc(100vh - 74px); display:flex; flex-direction:column; justify-content:space-between; border-bottom:1px solid var(--nordic-border);"
                                 >
-                                    <div class="pillar-editorial-top">
-                                        <div>
-                                            <div class="pillar-ghost-numeral" aria-hidden="true">${esc(pillar.code)}</div>
-                                            <h2 style="margin:0.85rem 0 0; font-size:clamp(1.75rem, 3.3vw, 2.55rem); line-height:1.18; font-weight:600; color:var(--brand-cobalt-deep);">
-                                                ${esc(pillar.title)}
-                                            </h2>
-                                            <p style="margin:1.15rem 0 0; font-size:1rem; font-weight:300; line-height:1.72; color:#334155; max-width:34rem;">
-                                                ${esc(pillar.heroLead)}
-                                            </p>
+                                    <div class="pillar-split-banner ${surfaceClass}" style="${bannerBgStyle} cursor:default; min-height:clamp(320px, 46vh, 430px);">
+                                        <div class="pillar-split-left" style="${bannerBgStyle} cursor:default; padding-top:2.1rem; padding-bottom:2.1rem;">
+                                            <span class="pillar-bg-numeral" aria-hidden="true">${esc(pillar.code)}</span>
+                                            <div class="pillar-split-left-content">
+                                                <h2 style="margin:0; font-size:clamp(1.6rem, 2.7vw, 2.2rem); line-height:1.18; font-weight:500; color:var(--brand-cobalt-deep);">
+                                                    ${esc(pillar.title)}
+                                                </h2>
+                                                <p style="margin:0.85rem 0 0; font-size:0.96rem; font-weight:300; line-height:1.65; color:var(--nordic-ink); max-width:36rem;">
+                                                    ${esc(pillar.heroLead)}
+                                                </p>
+
+                                                <div style="margin-top:1.15rem;">
+                                                    <div style="font-size:0.72rem; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; color:#1982B8;">
+                                                        ${esc(pack.pillarsSection.scopeHeading)}
+                                                    </div>
+                                                    <ul class="pillar-editorial-scope-list" style="max-width:34rem; margin-top:0.45rem;">
+                                                        ${pillar.scope.map(item => `
+                                                            <li class="pillar-editorial-scope-item" style="padding:0.5rem 0; font-size:0.88rem;">
+                                                                <span class="pillar-editorial-scope-arrow" aria-hidden="true">↗</span>
+                                                                <span>${esc(item)}</span>
+                                                            </li>
+                                                        `).join('')}
+                                                    </ul>
+                                                </div>
+                                            </div>
                                         </div>
 
-                                        <div style="padding-top:0.35rem;">
-                                            <div style="font-size:0.74rem; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#1982B8;">
-                                                ${esc(pack.pillarsSection.scopeHeading)}
-                                            </div>
-                                            <ul class="pillar-editorial-scope-list">
-                                                ${pillar.scope.map(item => `
-                                                    <li class="pillar-editorial-scope-item">
-                                                        <span class="pillar-editorial-scope-arrow" aria-hidden="true">↗</span>
-                                                        <span>${esc(item)}</span>
-                                                    </li>
-                                                `).join('')}
-                                            </ul>
+                                        <div class="pillar-split-right" style="min-height:clamp(240px, 46vh, 430px);">
+                                            <img
+                                                src="${esc(src)}"
+                                                alt="${esc(pillar.title)}"
+                                                loading="lazy"
+                                                onerror="if (!this.dataset.fb) { this.dataset.fb='1'; this.src='${esc(fb)}'; } else { this.style.display='none'; }"
+                                            />
                                         </div>
                                     </div>
 
                                     ${Array.isArray(pillar.methods) && pillar.methods.length ? `
-                                        <div class="pillar-timeline-wrap">
-                                            <div style="font-size:0.74rem; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#1982B8;">
-                                                ${esc(pack.pillarsSection.methodsHeading)}
-                                            </div>
+                                        <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:2.5rem 0 2.75rem; background:var(--white); border-top:1px solid var(--nordic-border);">
+                                            <div class="container-wrap">
+                                                <div style="font-size:0.84rem; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#1982B8;">
+                                                    ${esc(pack.pillarsSection.methodsHeading)}
+                                                </div>
 
-                                            <div class="pillar-timeline-grid">
-                                                ${pillar.methods.map((m, stepIdx) => {
-                                                    const stepNum = String(stepIdx + 1).padStart(2, '0');
-                                                    return `
-                                                        <div class="pillar-timeline-step">
-                                                            <div class="pillar-timeline-track">
-                                                                <span class="pillar-timeline-badge">${esc(stepNum)}</span>
-                                                                <span class="pillar-timeline-line" aria-hidden="true"></span>
+                                                <div class="pillar-timeline-grid" style="margin-top:1.35rem;">
+                                                    ${pillar.methods.map((m, stepIdx) => {
+                                                        const stepNum = String(stepIdx + 1).padStart(2, '0');
+                                                        return `
+                                                            <div class="pillar-timeline-step">
+                                                                <div class="pillar-timeline-track" style="margin-bottom:0.9rem;">
+                                                                    <span class="pillar-timeline-badge">${esc(stepNum)}</span>
+                                                                    <span class="pillar-timeline-line" aria-hidden="true"></span>
+                                                                </div>
+                                                                <div style="font-size:1.05rem; font-weight:600; color:var(--brand-cobalt-deep); line-height:1.38;">
+                                                                    ${esc(m.title).replace(/\n/g, '<br>')}
+                                                                </div>
+                                                                <p style="margin:0.5rem 0 0; font-size:0.94rem; font-weight:300; color:#475569; line-height:1.62;">
+                                                                    ${esc(m.desc)}
+                                                                </p>
                                                             </div>
-                                                            <div style="font-size:0.93rem; font-weight:600; color:var(--brand-cobalt-deep); line-height:1.4;">
-                                                                ${esc(m.title).replace(/\n/g, '<br>')}
-                                                            </div>
-                                                            <p style="margin:0.45rem 0 0; font-size:0.86rem; font-weight:300; color:#475569; line-height:1.62;">
-                                                                ${esc(m.desc)}
-                                                            </p>
-                                                        </div>
-                                                    `;
-                                                }).join('')}
-                                            </div>
+                                                        `;
+                                                    }).join('')}
+                                                </div>
 
-                                            <div style="margin-top:2rem; display:flex; justify-content:flex-end;">
-                                                <button
-                                                    type="button"
-                                                    onclick="navigateTo('contact')"
-                                                    style="background:transparent; border:none; padding:0.25rem 0; font-size:0.92rem; font-weight:600; color:var(--brand-cobalt-deep); cursor:pointer; display:inline-flex; align-items:center; gap:0.35rem; transition:color 0.16s ease;"
-                                                    onmouseover="this.style.color='#1982B8'"
-                                                    onmouseout="this.style.color='var(--brand-cobalt-deep)'"
-                                                >
-                                                    <span>${esc(pack.pillarsSection.walkTogetherCta)}</span>
-                                                </button>
+                                                <div style="margin-top:1.85rem; display:flex; justify-content:flex-end;">
+                                                    <button
+                                                        type="button"
+                                                        onclick="navigateTo('contact')"
+                                                        style="background:transparent; border:none; padding:0.25rem 0; font-size:1.02rem; font-weight:600; color:var(--brand-cobalt-deep); cursor:pointer; display:inline-flex; align-items:center; gap:0.4rem; transition:color 0.16s ease;"
+                                                        onmouseover="this.style.color='#1982B8'"
+                                                        onmouseout="this.style.color='var(--brand-cobalt-deep)'"
+                                                    >
+                                                        <span>${esc(pack.pillarsSection.walkTogetherCta)}</span>
+                                                    </button>
+                                                </div>
                                             </div>
                                         </div>
                                     ` : ''}
                                 </article>
-                            `).join('')}
-                        </div>
+                            `;
+                        }).join('')}
                     </section>
 
                     <section style="background:var(--nordic-surface-soft); border-top:1px solid var(--nordic-border); padding:3.5rem 0;">
@@ -4840,7 +5004,7 @@
                 const remainingCases = filtered.length > 1 ? filtered.slice(1) : [];
 
                 return `
-                    <section class="track-record-band" style="padding:5.25rem 0 5rem; min-height:380px; display:flex; align-items:center;">
+                    <section class="track-record-band" style="padding:7.5rem 0 7rem; min-height:calc(100vh - 74px); display:flex; align-items:center;">
                         <img
                             class="track-record-photo-layer"
                             src="https://raw.githubusercontent.com/frankhu130/hynordics/main/snow_forest.jpg"
@@ -4939,7 +5103,7 @@
                 const filteredPosts = allPosts.filter(p => matchesBlogFilter(p, state.blogFilter));
 
                 return `
-                    <section class="track-record-band" style="padding:5.25rem 0 5rem; min-height:380px; display:flex; align-items:center;">
+                    <section class="track-record-band" style="padding:7.5rem 0 7rem; min-height:calc(100vh - 74px); display:flex; align-items:center;">
                         <img
                             class="track-record-photo-layer"
                             src="https://raw.githubusercontent.com/frankhu130/hynordics/main/kantarell.jpg"
@@ -5174,7 +5338,7 @@
 
                 return `
                     <!-- 1. NORDIC HERO BANNER -->
-                    <section class="track-record-band" style="padding:5.25rem 0 5rem; min-height:380px; display:flex; align-items:center;">
+                    <section class="track-record-band" style="padding:7.5rem 0 7rem; min-height:calc(100vh - 74px); display:flex; align-items:center;">
                         <img
                             class="track-record-photo-layer"
                             src="https://raw.githubusercontent.com/frankhu130/hynordics/main/lapland_tree_snow.jpg"
@@ -5212,7 +5376,7 @@
                             </div>
                             <div style="margin-top:1.65rem; display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:2.25rem;">
                                 ${pack.about.values.map((v, idx) => `
-                                    <div style="padding-top:1.25rem; border-top:2px solid ${idx === 0 ? 'var(--brand-cobalt)' : 'var(--nordic-border)'};">
+                                    <div style="padding-top:1.25rem; border-top:2px solid var(--brand-cobalt);">
                                         <div style="font-size:0.75rem; font-weight:600; letter-spacing:0.1em; color:var(--brand-cyan-mid);">
                                             0${idx + 1}
                                         </div>
@@ -5250,16 +5414,11 @@
                                 </div>
 
                                 <aside style="position:sticky; top:96px; max-width:21rem;">
-                                    <div style="background:var(--nordic-surface-soft); border:1px solid var(--nordic-border); border-radius:1.25rem; padding:1.35rem;">
+                                    <div style="background:var(--nordic-surface-soft); border:1px solid var(--nordic-border); border-radius:0; padding:1.35rem;">
                                         ${renderHaiyangPortrait()}
                                         <div style="margin-top:1.1rem; padding-top:0.95rem; border-top:1px solid var(--nordic-border);">
                                             <div style="font-size:1.12rem; font-weight:500; color:var(--brand-cobalt-deep);">${esc(pack.founderContact.name)}</div>
                                             <div style="font-size:0.84rem; font-weight:400; color:var(--brand-cyan-mid); margin-top:0.15rem;">${esc(pack.founderContact.role)}</div>
-                                            <div style="margin-top:0.75rem; display:flex; flex-direction:column; gap:0.3rem; font-size:0.86rem; color:#64748B;">
-                                                <a href="mailto:haiyang.hu@hynordics.fi" style="color:#475569; text-decoration:none; word-break:break-all;">haiyang.hu@hynordics.fi</a>
-                                                <a href="tel:+358440963820" style="color:#475569; text-decoration:none;">+358 440 963 820</a>
-                                                <span>${esc(pack.footer.location)}</span>
-                                            </div>
                                         </div>
                                     </div>
                                 </aside>
@@ -5283,42 +5442,42 @@
                                         ${esc(pack.contact.subtitle)}
                                     </p>
 
-                                    <div style="margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--nordic-border); display:flex; flex-direction:column; gap:0.75rem; font-size:0.94rem;">
-                                        <div style="font-size:0.72rem; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#64748B;">
+                                    <div style="margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--nordic-border); display:flex; flex-direction:column; gap:0.55rem; font-size:0.92rem; font-weight:400; color:#64748B;">
+                                        <div style="color:#64748B;">
                                             ${esc(pack.contact.directCardTitle)}
                                         </div>
-                                        <a href="mailto:haiyang.hu@hynordics.fi" style="color:var(--brand-cobalt); font-weight:500; text-decoration:none; word-break:break-all;">haiyang.hu@hynordics.fi</a>
-                                        <a href="tel:+358440963820" style="color:var(--brand-cobalt); font-weight:500; text-decoration:none;">+358 440 963 820</a>
-                                        <a href="https://www.hynordics.fi" target="_blank" rel="noopener noreferrer" style="color:#475569; text-decoration:none;">www.hynordics.fi</a>
+                                        <a href="mailto:haiyang.hu@hynordics.fi" style="color:#64748B; text-decoration:none; word-break:break-all;">haiyang.hu@hynordics.fi</a>
+                                        <a href="tel:+358440963820" style="color:#64748B; text-decoration:none;">+358 440 963 820</a>
+                                        <a href="https://www.hynordics.fi" target="_blank" rel="noopener noreferrer" style="color:#64748B; text-decoration:none;">www.hynordics.fi</a>
                                         <span style="color:#64748B;">${esc(pack.footer.location)}</span>
                                     </div>
                                 </div>
 
                                 <!-- Right Column: Clean Borderless-Feel Form Card -->
-                                <form onsubmit="handleContactSubmit(event)" style="border:1px solid var(--nordic-border); border-radius:1.25rem; padding:2.15rem; background:var(--white); display:flex; flex-direction:column; gap:1.15rem;">
+                                <form onsubmit="handleContactSubmit(event)" style="border:1px solid var(--nordic-border); border-radius:0; padding:2.15rem; background:var(--white); display:flex; flex-direction:column; gap:1.15rem;">
                                     <div id="contactFormStatus" class="hidden"></div>
 
                                     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:1rem;">
                                         <div>
                                             <label for="contactNameInput" style="display:block; font-size:0.82rem; font-weight:500; color:var(--brand-cobalt); margin-bottom:0.35rem;">${esc(pack.contact.formName)} *</label>
-                                            <input id="contactNameInput" type="text" required style="width:100%; padding:0.72rem 0.9rem; border-radius:0.7rem; border:1px solid #CBD5E1; font-size:0.94rem; background:var(--nordic-surface-soft);">
+                                            <input id="contactNameInput" type="text" required style="width:100%; padding:0.72rem 0.9rem; border-radius:0; border:1px solid #CBD5E1; font-size:0.94rem; background:var(--nordic-surface-soft);">
                                         </div>
 
                                         <div>
                                             <label for="contactEmailInput" style="display:block; font-size:0.82rem; font-weight:500; color:var(--brand-cobalt); margin-bottom:0.35rem;">${esc(pack.contact.formEmail)} *</label>
-                                            <input id="contactEmailInput" type="email" required style="width:100%; padding:0.72rem 0.9rem; border-radius:0.7rem; border:1px solid #CBD5E1; font-size:0.94rem; background:var(--nordic-surface-soft);">
+                                            <input id="contactEmailInput" type="email" required style="width:100%; padding:0.72rem 0.9rem; border-radius:0; border:1px solid #CBD5E1; font-size:0.94rem; background:var(--nordic-surface-soft);">
                                         </div>
                                     </div>
 
                                     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:1rem;">
                                         <div>
                                             <label for="contactOrgInput" style="display:block; font-size:0.82rem; font-weight:500; color:var(--brand-cobalt); margin-bottom:0.35rem;">${esc(pack.contact.formOrg)}</label>
-                                            <input id="contactOrgInput" type="text" style="width:100%; padding:0.72rem 0.9rem; border-radius:0.7rem; border:1px solid #CBD5E1; font-size:0.94rem; background:var(--nordic-surface-soft);">
+                                            <input id="contactOrgInput" type="text" style="width:100%; padding:0.72rem 0.9rem; border-radius:0; border:1px solid #CBD5E1; font-size:0.94rem; background:var(--nordic-surface-soft);">
                                         </div>
 
                                         <div>
                                             <label for="contactPillarSelect" style="display:block; font-size:0.82rem; font-weight:500; color:var(--brand-cobalt); margin-bottom:0.35rem;">${esc(pack.contact.formPillar)}</label>
-                                            <select id="contactPillarSelect" style="width:100%; padding:0.72rem 0.9rem; border-radius:0.7rem; border:1px solid #CBD5E1; font-size:0.94rem; background:var(--nordic-surface-soft);">
+                                            <select id="contactPillarSelect" style="width:100%; padding:0.72rem 0.9rem; border-radius:0; border:1px solid #CBD5E1; font-size:0.94rem; background:var(--nordic-surface-soft);">
                                                 <option value="general">${esc(pack.contact.generalOption)}</option>
                                                 ${pack.pillars.map(p => `<option value="${esc(p.id)}">${esc(p.title)}</option>`).join('')}
                                             </select>
@@ -5327,7 +5486,7 @@
 
                                     <div>
                                         <label for="contactMessageInput" style="display:block; font-size:0.82rem; font-weight:500; color:var(--brand-cobalt); margin-bottom:0.35rem;">${esc(pack.contact.formMessage)} *</label>
-                                        <textarea id="contactMessageInput" rows="4" required style="width:100%; padding:0.72rem 0.9rem; border-radius:0.7rem; border:1px solid #CBD5E1; font-size:0.94rem; background:var(--nordic-surface-soft);"></textarea>
+                                        <textarea id="contactMessageInput" rows="4" required style="width:100%; padding:0.72rem 0.9rem; border-radius:0; border:1px solid #CBD5E1; font-size:0.94rem; background:var(--nordic-surface-soft);"></textarea>
                                     </div>
 
                                     <div>
