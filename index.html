@@ -2106,8 +2106,8 @@
                                 date: 'Posted in Dec 2026',
                                 category: 'AI & Elderly Care · Execution Blueprint',
                                 readTime: '5 min read',
-                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/ai_voice_care.jpg',
-                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/ai_voice_care.jpg?raw=true',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/voice_ai_care.jpg',
+                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/voice_ai_care.jpg?raw=true',
                                 title: 'So, How Do We Make It Happen? Turning Voice-Driven AI into Practical Elderly Home Care',
                                 body: [
                                     'In my previous article, I explored how a dedicated voice-driven AI companion can offer calm assistance, reassurance, and communication support in elderly home care before a nurse physically arrives. That idea deserves more than an interesting conversation. The technology is ready, the demographic need across Finland is clear, and the natural next question is simple: how do I actually see it, design it, and make it happen?',
@@ -2811,8 +2811,8 @@
                                 date: 'Julkaistu joulukuussa 2026',
                                 category: 'Tekoäly & Kotihoito · Toteutusmalli',
                                 readTime: '5 min lukuaika',
-                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/ai_voice_care.jpg',
-                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/ai_voice_care.jpg?raw=true',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/voice_ai_care.jpg',
+                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/voice_ai_care.jpg?raw=true',
                                 title: 'Miten viemme sen käytäntöön? Ääniohjattu tekoäly ikääntyneiden kotihoitoon',
                                 body: [
                                     'Edellisessä kirjoituksessani pohdin, miten ääniohjattu tekoälykumppani voi tuoda rauhallista tukea, tilannetietoa ja turvaa ikääntyneiden kotihoitoon ennen kuin hoitaja ehtii fyysisesti paikalle. Ajatus ansaitsee enemmän kuin pelkän kiinnostavan keskustelun. Teknologia on valmiina, väestörakenteen tarve Suomessa on ilmeinen, ja seuraava kysymys on käytännöllinen: miten minä näen tämän rakentuvan, suunniteltavan ja toteutuvan arjessa?',
@@ -3516,8 +3516,8 @@
                                 date: '发布于 2026年12月',
                                 category: 'AI与居家养老 · 落地路径',
                                 readTime: '阅读约 5 分钟',
-                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/ai_voice_care.jpg',
-                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/ai_voice_care.jpg?raw=true',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/voice_ai_care.jpg',
+                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/voice_ai_care.jpg?raw=true',
                                 title: '那么，如何把想法变成现实？将语音驱动 AI 落地到务实的居家养老服务中',
                                 body: [
                                     '在上一篇文章中，我探讨了专用的语音驱动 AI 陪伴助手如何在上门护理人员抵达之前，为居家养老中的老人提供温和安抚、清晰指引与沟通支持。这个方向不应只停留在一次有意义的讨论中：底层技术已经成熟，芬兰老龄化带来的现实需求也十分明确。因此，最自然的问题是——我究竟如何看待它的路径、如何设计它，并一步步把它做成现实？',
@@ -4734,14 +4734,16 @@
                 return `
                     <section class="track-record-band" style="padding:7.5rem 0 7rem; min-height:calc(100vh - 74px); display:block;">
                         <video
+                            id="blogBannerVideo"
                             class="track-record-photo-layer"
                             autoplay
-                            loop
                             muted
                             playsinline
                             preload="auto"
                             aria-hidden="true"
                             style="opacity:0.52; object-fit:cover; object-position:center;"
+                            ontimeupdate="if (this.currentTime >= 7) { this.currentTime = 0; this.play(); }"
+                            onended="this.currentTime = 0; this.play();"
                         >
                             <source src="https://raw.githubusercontent.com/frankhu130/hynordics/main/snowing_turku_1080.mp4" type="video/mp4">
                             <source src="./snowing_turku_1080.mp4" type="video/mp4">
