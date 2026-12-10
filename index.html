@@ -456,19 +456,61 @@
             }
         }
 
+        @keyframes subtleBounceDown {
+            0%, 100% {
+                transform: translate(-50%, 0);
+            }
+            50% {
+                transform: translate(-50%, 5px);
+            }
+        }
+
+        .hero-scroll-arrow {
+            position: absolute;
+            left: 50%;
+            bottom: 1.55rem;
+            transform: translate(-50%, 0);
+            z-index: 4;
+            width: 38px;
+            height: 38px;
+            border-radius: 999px;
+            border: 1px solid rgba(12, 59, 120, 0.22);
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            color: var(--brand-cobalt);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 0;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+            animation: subtleBounceDown 2.6s ease-in-out infinite;
+        }
+
+        .hero-scroll-arrow:hover,
+        .hero-scroll-arrow:focus-visible {
+            background: var(--white);
+            border-color: var(--brand-cyan-mid);
+            color: var(--brand-cyan-mid);
+            outline: none;
+        }
+
         .hero-nordic {
             position: relative;
             background-color: var(--nordic-surface-tint);
             border-bottom: 1px solid var(--nordic-border);
-            padding: 4.5rem 0 6.5rem;
-            min-height: 520px;
+            padding: 7.5rem 0 7rem;
+            min-height: calc(100vh - 74px);
+            display: flex;
+            align-items: center;
             overflow: hidden;
         }
 
         @media (min-width: 768px) {
             .hero-nordic {
-                padding: 5.5rem 0 8rem;
-                min-height: 620px;
+                padding: 7.5rem 0 7rem;
+                min-height: calc(100vh - 74px);
             }
         }
 
@@ -532,10 +574,10 @@
 
         @media (min-width: 900px) {
             .hero-nordic {
-                min-height: clamp(540px, calc(100vh - 110px), 740px);
+                min-height: calc(100vh - 74px);
                 display: flex;
                 align-items: center;
-                padding: 5.5rem 0 7.25rem;
+                padding: 7.5rem 0 7rem;
             }
 
             .pillars-section {
@@ -1512,7 +1554,7 @@
             }
 
             // -----------------------------------------------------------------
-            // HERO NORDIC ARCHITECTURAL BACKDROP
+            // HERO NORDIC ARCHITECTURAL BACKDROP & SCROLL INDICATOR
             // -----------------------------------------------------------------
             function renderHeroBackdropSvg() {
                 return `
@@ -1524,6 +1566,21 @@
                         onerror="this.onerror=null;this.src='./Helsinki_Cathedral.jpg';"
                     />
                     <div class="hero-frosted-wash" aria-hidden="true"></div>
+                `;
+            }
+
+            function renderHeroScrollArrow(targetAnchorId) {
+                return `
+                    <button
+                        type="button"
+                        class="hero-scroll-arrow"
+                        aria-label="Scroll down"
+                        onclick="scrollToFocusAnchor('${esc(targetAnchorId)}')"
+                    >
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M6 13l6 6 6-6" />
+                        </svg>
+                    </button>
                 `;
             }
 
@@ -1717,7 +1774,13 @@
                     'neijiang-delegation-fwf': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Neijiang_city_visit_FWF.JPG'
                 };
                 const photoUrl = casePhotoMap[caseItem.illustrationKey] || '';
-                const objPosition = (caseItem.illustrationKey === 'architalk-session-1' || caseItem.illustrationKey === 'pe-international-talent-cover') ? 'center 18%' : 'center center';
+                const objPositionMap = {
+                    'architalk-session-1': 'center 18%',
+                    'pe-international-talent-cover': 'center 18%',
+                    'hebei-award': 'center 15%',
+                    'neijiang-delegation-fwf': 'center 15%'
+                };
+                const objPosition = objPositionMap[caseItem.illustrationKey] || 'center center';
                 const wrapperClass = variant === 'featured' ? 'impact-featured-media' : 'impact-grid-media';
                 return `
                     <div class="${wrapperClass}" style="background:linear-gradient(145deg, #0C3B78 0%, #1982B8 62%, #2AB5DF 100%); color:#FFFFFF; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden;">
@@ -2703,7 +2766,7 @@
                                     'Hänen valtiomiestaidossaan minuun on tehnyt suurimman vaikutuksen se, kuinka luontevasti hän rakentaa yhteyksiä yli rajojen. Useita kieliä sujuvasti hallitsevana ja kansainvälisiin suhteisiin syvällisesti perehtyneenä johtajana hän osoittaa, ettei nykyaikainen johtajuus vaadi äänekkyyttä. Sen sijaan se perustuu tarkkaavaiseen kuunteluun, selkeään viestintään ja avoimeen maailmankuvaan silloinkin, kun kansainvälinen toimintaympäristö muuttuu monimutkaiseksi.',
                                     'Nykymaailmassa näen myös selvästi, miksi Suomen kaltaisen maan tarvitsee Stubbin kaltaisen johtajan paitsi johtamaan, myös markkinoimaan Suomea: näyttämään maailmalle Suomen olemassaolon, vaikutusvallan ja merkityksen fyysisesti pienenä maana, joka on täynnä vahvuuksia, oivalluksia ja osaamista, joista muu maailma voi hyötyä ja ottaa opiksi.',
                                     'Hänen pitämisensä henkilökohtaisena esikuvana on vaikuttanut suoraan omaan jatkuvaan itseni kehittämiseen. His example reinforces the daily habits that sustain meaningful long-term work: physical and mental discipline, relentless intellectual curiosity, crisp communication across languages, and composure under pressure. Uskottavuus rakentuu pitkäjänteisestä valmistautumisesta ja aidosta arvostuksesta jokaista keskustelukumppania kohtaan.',
-                                    'Yhtä lailla tämä inspiration heijastuu suoraan tapaani johtaa ja kehittää HY Nordics Consultingin toimintaa. Haluan omassa työssäni toimia aitona globaalin liiketoiminnan mahdollistajana ja luotettavana sillanrakentajana eri kulttuurien, markkinoiden ja ajattelutapojen välillä Suomessa, Euroopassa ja Aasiassa. Yhdistämällä kielitaidon, käytännönläheisen tekemisen ja selkeän strategisen näkemyksen, erityisesti muuttuvan geopolitiikan sekä Euroopan ja Aasian tulevien suhteiden äärellä, autamme kumppaneitamme muuttamaan kulttuurien välisen ymmärryksen kestäväksi yhteiseksi kasvuksi.'
+                                    'Yhtä lailla tämä inspiration heijastuu suoraan tapaani johtaa ja kehittää HY Nordics Consultingin toimintaa. Haluan omassa työssäni toimia aitona globaalin liiketoiminnan mahdollistajana ja luotettavana sillanrakentajana eri kulttuurien, markkinoiden ja ajattelutapojen välillä Suomessa, Euroopassa ja Aasiassa. Yhdistämällä kielitaidon, käytännönläheisen tekemisen ja selkeän strategisen näkemyksen, erityisesti muuttuvan geopolitiikan sekä Euroopan ja Aasian tulevien suhteiden äärellä, we help partners turn cross-cultural understanding into lasting, mutual growth.'
                                 ]
                             },
                             {
@@ -4248,6 +4311,7 @@
                                 </div>
                             </div>
                         </div>
+                        ${renderHeroScrollArrow('homePillarsSection')}
                     </section>
 
                     <!-- 2. THREE CORE PILLARS ON PURE WHITE (#FFFFFF) -->
@@ -4403,10 +4467,11 @@
                                 `).join('')}
                             </div>
                         </div>
+                        ${renderHeroScrollArrow('pillarsContentSection')}
                     </section>
 
                     <!-- Sharp-Edged Split Pillar Banners + 4-Stage Workflow -->
-                    <section style="padding:1rem 0 4.5rem; background:var(--white);">
+                    <section id="pillarsContentSection" style="padding:1rem 0 4.5rem; background:var(--white);">
                         <div class="container-wrap">
                             ${pack.pillars.map(pillar => {
                                 return `
@@ -4542,6 +4607,7 @@
                                 </div>
                             </div>
                         </div>
+                        ${renderHeroScrollArrow('impactCasesSection')}
                     </section>
 
                     <section id="impactCasesSection" style="padding:3.5rem 0 4.25rem; background:var(--white); scroll-margin-top:74px;">
@@ -4607,14 +4673,19 @@
 
                 return `
                     <section class="track-record-band" style="padding:7.5rem 0 7rem; min-height:calc(100vh - 74px); display:block;">
-                        <img
+                        <video
                             class="track-record-photo-layer"
-                            src="https://raw.githubusercontent.com/frankhu130/hynordics/main/kantarell.jpg"
-                            alt=""
+                            autoplay
+                            loop
+                            muted
+                            playsinline
+                            preload="auto"
                             aria-hidden="true"
-                            style="opacity:0.5; object-fit:cover; object-position:center;"
-                            onerror="this.onerror=null; this.src='./kantarell.jpg';"
-                        />
+                            style="opacity:0.52; object-fit:cover; object-position:center;"
+                        >
+                            <source src="https://raw.githubusercontent.com/frankhu130/hynordics/main/snowing_turku_1080.mp4" type="video/mp4">
+                            <source src="./snowing_turku_1080.mp4" type="video/mp4">
+                        </video>
                         <div class="track-record-frosted-wash" aria-hidden="true" style="background:linear-gradient(90deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.38) 58%, rgba(255, 255, 255, 0.06) 100%);"></div>
 
                         <div class="container-wrap" style="position:relative; z-index:2;">
@@ -4663,6 +4734,7 @@
                                 </div>
                             </div>
                         </div>
+                        ${renderHeroScrollArrow('blogPostsSection')}
                     </section>
 
                     <section id="blogPostsSection" style="padding:3.5rem 0 4.5rem; background:var(--white); scroll-margin-top:74px;">
@@ -4856,6 +4928,7 @@
                                 </button>
                             </div>
                         </div>
+                        ${renderHeroScrollArrow('founderPhilosophySection')}
                     </section>
 
                     <!-- 2. FOUNDER & PRACTICE PHILOSOPHY (CLEAN TWO-COLUMN EDITORIAL LAYOUT) -->
