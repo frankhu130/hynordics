@@ -204,18 +204,37 @@
            STICKY HEADER & COMPACT BRAND LOCKUP
            ===================================================================== */
         .site-header {
-            position: sticky;
+            position: fixed;
             top: 0;
+            left: 0;
+            right: 0;
             z-index: 60;
             background-color: var(--white);
             border-bottom: 1px solid var(--nordic-border);
+            transition: background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, backdrop-filter 0.28s ease;
+        }
+
+        .site-header.is-transparent-top {
+            background-color: transparent;
+            border-bottom-color: transparent;
+            box-shadow: none;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+
+        .site-header.is-scrolled-floating {
+            background-color: rgba(255, 255, 255, 0.96);
+            border-bottom-color: var(--nordic-border);
+            box-shadow: 0 10px 28px -16px rgba(12, 59, 120, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
         }
 
         .header-inner {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            min-height: 74px;
+            min-height: 62px;
             gap: 1rem;
         }
 
@@ -225,7 +244,7 @@
             gap: 0.6rem;
             background: transparent;
             border: none;
-            padding: 0.2rem 0;
+            padding: 0.55rem 0 0;
             cursor: pointer;
             text-align: left;
             flex-shrink: 0;
@@ -359,6 +378,127 @@
         .lang-pill-btn:hover {
             border-color: var(--brand-cyan-mid);
             background-color: var(--nordic-surface-soft);
+        }
+
+        /* =====================================================================
+           TENGBOM-STYLE HEADER SEARCH TRIGGER & OVERLAY DRAWER
+           ===================================================================== */
+        .header-search-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            padding: 0;
+            border: 1px solid #CBD5E1;
+            background: var(--white);
+            color: var(--brand-cobalt);
+            cursor: pointer;
+            transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+        }
+
+        .header-search-btn:hover {
+            border-color: var(--brand-cyan-mid);
+            background-color: var(--nordic-surface-soft);
+            color: var(--brand-cyan-mid);
+        }
+
+        .site-header.is-transparent-top .header-search-btn {
+            background: rgba(255, 255, 255, 0.72);
+            border-color: rgba(12, 59, 120, 0.22);
+            color: var(--brand-cobalt);
+        }
+
+        .search-overlay-bar {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid var(--nordic-border);
+            border-bottom: 1px solid var(--nordic-border);
+            box-shadow: 0 22px 44px -18px rgba(12, 59, 120, 0.22);
+            padding: 1.35rem 0 1.65rem;
+        }
+
+        .search-input-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-bottom: 1.5px solid var(--brand-cobalt);
+            padding-bottom: 0.55rem;
+        }
+
+        .search-input-field {
+            flex: 1;
+            border: none;
+            background: transparent;
+            font-size: clamp(1.05rem, 2vw, 1.3rem);
+            font-weight: 300;
+            color: var(--brand-cobalt-deep);
+            outline: none;
+            min-width: 0;
+        }
+
+        .search-input-field::placeholder {
+            color: #94A3B8;
+        }
+
+        .search-results-list {
+            margin-top: 1.15rem;
+            max-height: min(56vh, 440px);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .search-result-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            width: 100%;
+            text-align: left;
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--nordic-border);
+            background: var(--white);
+            cursor: pointer;
+            transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+        }
+
+        .search-result-item:hover,
+        .search-result-item:focus-visible {
+            border-color: var(--brand-cyan);
+            background: var(--nordic-surface-tint);
+            outline: none;
+        }
+
+        /* Monochrome black & white logo styling when header is transparent over banner */
+        .site-header .logo-color-version {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .site-header.is-transparent-top .nav-link-btn {
+            color: var(--nordic-ink);
+        }
+
+        .site-header.is-transparent-top .nav-link-btn:hover,
+        .site-header.is-transparent-top .nav-link-btn.is-active {
+            color: var(--brand-cobalt);
+        }
+
+        .site-header.is-transparent-top .nav-link-btn.is-active::after {
+            background-color: var(--brand-cyan);
+        }
+
+        .site-header.is-transparent-top .lang-pill-btn {
+            background: rgba(255, 255, 255, 0.72);
+            border-color: rgba(12, 59, 120, 0.22);
+            color: var(--brand-cobalt);
+        }
+
+        .site-header.is-transparent-top .lang-pill-btn svg {
+            stroke: var(--brand-cyan-mid);
         }
 
         .btn-primary-navy {
@@ -500,8 +640,8 @@
             position: relative;
             background-color: var(--nordic-surface-tint);
             border-bottom: 1px solid var(--nordic-border);
-            padding: 7.5rem 0 7rem;
-            min-height: calc(100vh - 74px);
+            padding: 9.5rem 0 7rem;
+            min-height: 100vh;
             display: flex;
             align-items: center;
             overflow: hidden;
@@ -509,8 +649,8 @@
 
         @media (min-width: 768px) {
             .hero-nordic {
-                padding: 7.5rem 0 7rem;
-                min-height: calc(100vh - 74px);
+                padding: 9.5rem 0 7rem;
+                min-height: 100vh;
             }
         }
 
@@ -574,10 +714,10 @@
 
         @media (min-width: 900px) {
             .hero-nordic {
-                min-height: calc(100vh - 74px);
+                min-height: 100vh;
                 display: flex;
                 align-items: center;
-                padding: 7.5rem 0 7rem;
+                padding: 9.5rem 0 7rem;
             }
 
             .pillars-section {
@@ -1327,6 +1467,20 @@
             </nav>
 
             <div class="desktop-controls">
+                <button
+                    type="button"
+                    id="desktopSearchBtn"
+                    class="header-search-btn"
+                    onclick="toggleSearchOverlay(event)"
+                    aria-label="Search site"
+                    aria-expanded="false"
+                >
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="7" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20 20l-3.8-3.8" />
+                    </svg>
+                </button>
+
                 <div class="dropdown-box" id="langDropdownBox">
                     <button
                         type="button"
@@ -1361,21 +1515,79 @@
                 </div>
             </div>
 
-            <button
-                type="button"
-                id="mobileMenuBtn"
-                class="mobile-menu-trigger"
-                aria-label="Open menu"
-                aria-expanded="false"
-                onclick="toggleMobileDrawer()"
-            >
-                <svg id="mobileIconMenu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-                <svg id="mobileIconClose" class="hidden" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-            </button>
+            <div style="display:flex; align-items:center; gap:0.45rem;">
+                <button
+                    type="button"
+                    id="mobileSearchBtn"
+                    class="mobile-menu-trigger"
+                    aria-label="Search site"
+                    aria-expanded="false"
+                    onclick="toggleSearchOverlay(event)"
+                >
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="7" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20 20l-3.8-3.8" />
+                    </svg>
+                </button>
+
+                <button
+                    type="button"
+                    id="mobileMenuBtn"
+                    class="mobile-menu-trigger"
+                    aria-label="Open menu"
+                    aria-expanded="false"
+                    onclick="toggleMobileDrawer()"
+                >
+                    <svg id="mobileIconMenu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg id="mobileIconClose" class="hidden" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Tengbom-inspired Full-Width Search Drawer -->
+        <div id="siteSearchOverlay" class="search-overlay-bar hidden" role="search">
+            <div class="container-wrap">
+                <div class="search-input-row">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1982B8" stroke-width="2" style="flex-shrink:0;">
+                        <circle cx="11" cy="11" r="7" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20 20l-3.8-3.8" />
+                    </svg>
+                    <input
+                        type="search"
+                        id="siteSearchInput"
+                        class="search-input-field"
+                        placeholder="Search pillars, cases, articles..."
+                        autocomplete="off"
+                        oninput="handleSiteSearchInput(this.value)"
+                    />
+                    <button
+                        type="button"
+                        id="siteSearchClearBtn"
+                        class="hidden"
+                        onclick="clearSiteSearch()"
+                        style="border:none; background:transparent; color:#64748B; font-size:0.8rem; cursor:pointer; padding:0.25rem 0.5rem;"
+                    >
+                        Clear
+                    </button>
+                    <button
+                        type="button"
+                        onclick="closeSearchOverlay()"
+                        aria-label="Close search"
+                        style="border:1px solid var(--nordic-border); background:var(--white); color:var(--brand-cobalt); width:32px; height:32px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0;"
+                    >
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div id="siteSearchQuickTags" style="margin-top:0.8rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;"></div>
+                <div id="siteSearchResults" class="search-results-list"></div>
+            </div>
         </div>
 
         <div id="mobileDrawer" class="mobile-drawer hidden">
@@ -1492,63 +1704,85 @@
             // -----------------------------------------------------------------
             // COMPACT BRAND IDENTITY LOCKUP
             // -----------------------------------------------------------------
+            function buildLogoMarkup(svgW, svgH, isFooter, isZh, variant) {
+                const isMono = variant === 'mono';
+                const primaryFill = isMono ? '#475569' : '#123678';
+                const secondaryFill = isMono ? '#94A3B8' : '#3DB7E4';
+                const zhColor = isMono ? '#475569' : '#1E3A5F';
+                const zhBorder = isMono ? 'rgba(100, 116, 139, 0.35)' : '#CBD5E1';
+
+                return `
+                    <svg width="${svgW}" height="${svgH}" viewBox="0 0 288 64" role="img" aria-hidden="true" style="display:block; overflow:visible;">
+                        <rect x="4" y="4" width="4.2" height="22" fill="${primaryFill}" />
+                        <rect x="0.8" y="38" width="4.2" height="22" fill="${secondaryFill}" />
+
+                        <rect x="13" y="10" width="4.2" height="22" fill="${primaryFill}" />
+                        <rect x="8.8" y="32" width="4.2" height="22" fill="${secondaryFill}" />
+
+                        <rect x="22" y="13.5" width="4.2" height="22" fill="${primaryFill}" />
+                        <rect x="17.8" y="28.5" width="4.2" height="22" fill="${secondaryFill}" />
+
+                        <rect x="31" y="16.5" width="4.2" height="22" fill="${primaryFill}" />
+                        <rect x="26.8" y="25.5" width="4.2" height="22" fill="${secondaryFill}" />
+
+                        <rect x="40" y="18.5" width="4.2" height="22" fill="${primaryFill}" />
+                        <rect x="35.8" y="23.5" width="4.2" height="22" fill="${secondaryFill}" />
+
+                        <rect x="49" y="20.2" width="4.2" height="22" fill="${primaryFill}" />
+                        <rect x="44.8" y="22.2" width="4.2" height="22" fill="${secondaryFill}" />
+
+                        <rect x="53.8" y="21" width="4.2" height="22" fill="${secondaryFill}" />
+                        <rect x="58.6" y="21" width="4.2" height="22" fill="${primaryFill}" />
+
+                        <rect x="63.4" y="21" width="4.2" height="22" fill="${secondaryFill}" />
+                        <rect x="68.2" y="21" width="4.2" height="22" fill="${primaryFill}" />
+
+                        <rect x="73" y="21" width="4.2" height="22" fill="${secondaryFill}" />
+
+                        <text
+                            x="91"
+                            y="28.5"
+                            textLength="184"
+                            lengthAdjust="spacingAndGlyphs"
+                            fill="${primaryFill}"
+                            font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                            font-size="27"
+                            font-weight="700"
+                        >HY NORDICS</text>
+                        <text
+                            x="91"
+                            y="56.5"
+                            textLength="184"
+                            lengthAdjust="spacingAndGlyphs"
+                            fill="${secondaryFill}"
+                            font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                            font-size="26"
+                            font-weight="400"
+                        >CONSULTING</text>
+                    </svg>
+                    ${isZh ? `<span style="font-size:${isFooter ? '0.82rem' : '0.75rem'}; font-weight:500; color:${zhColor}; letter-spacing:0.04em; padding-left:0.55rem; border-left:1px solid ${zhBorder}; white-space:nowrap;">合一北欧咨询事务所</span>` : ''}
+                `;
+            }
+
             function renderBrandMark(placement) {
                 const isFooter = placement === 'footer';
                 const isZh = state.currentLang === 'zh';
-                const svgW = isFooter ? 174 : 154;
-                const svgH = isFooter ? 38 : 34;
+                const svgW = isFooter ? 176 : 154;
+                const svgH = isFooter ? 39 : 34;
+
+                if (isFooter) {
+                    return `
+                        <button type="button" class="brand-lockup-btn" onclick="navigateTo('home')" aria-label="HY Nordics Consulting Home">
+                            ${buildLogoMarkup(svgW, svgH, true, isZh, 'color')}
+                        </button>
+                    `;
+                }
 
                 return `
                     <button type="button" class="brand-lockup-btn" onclick="navigateTo('home')" aria-label="HY Nordics Consulting Home">
-                        <svg width="${svgW}" height="${svgH}" viewBox="0 0 288 64" role="img" aria-hidden="true" style="display:block; overflow:visible;">
-                            <rect x="4" y="4" width="4.2" height="22" fill="#123678" />
-                            <rect x="0.8" y="38" width="4.2" height="22" fill="#3DB7E4" />
-
-                            <rect x="13" y="10" width="4.2" height="22" fill="#123678" />
-                            <rect x="8.8" y="32" width="4.2" height="22" fill="#3DB7E4" />
-
-                            <rect x="22" y="13.5" width="4.2" height="22" fill="#123678" />
-                            <rect x="17.8" y="28.5" width="4.2" height="22" fill="#3DB7E4" />
-
-                            <rect x="31" y="16.5" width="4.2" height="22" fill="#123678" />
-                            <rect x="26.8" y="25.5" width="4.2" height="22" fill="#3DB7E4" />
-
-                            <rect x="40" y="18.5" width="4.2" height="22" fill="#123678" />
-                            <rect x="35.8" y="23.5" width="4.2" height="22" fill="#3DB7E4" />
-
-                            <rect x="49" y="20.2" width="4.2" height="22" fill="#123678" />
-                            <rect x="44.8" y="22.2" width="4.2" height="22" fill="#3DB7E4" />
-
-                            <rect x="53.8" y="21" width="4.2" height="22" fill="#3DB7E4" />
-                            <rect x="58.6" y="21" width="4.2" height="22" fill="#123678" />
-
-                            <rect x="63.4" y="21" width="4.2" height="22" fill="#3DB7E4" />
-                            <rect x="68.2" y="21" width="4.2" height="22" fill="#123678" />
-
-                            <rect x="73" y="21" width="4.2" height="22" fill="#3DB7E4" />
-
-                            <text
-                                x="91"
-                                y="28.5"
-                                textLength="184"
-                                lengthAdjust="spacingAndGlyphs"
-                                fill="#123678"
-                                font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-                                font-size="27"
-                                font-weight="700"
-                            >HY NORDICS</text>
-                            <text
-                                x="91"
-                                y="56.5"
-                                textLength="184"
-                                lengthAdjust="spacingAndGlyphs"
-                                fill="#3DB7E4"
-                                font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-                                font-size="26"
-                                font-weight="400"
-                            >CONSULTING</text>
-                        </svg>
-                        ${isZh ? `<span style="font-size:${isFooter ? '0.82rem' : '0.75rem'}; font-weight:500; color:#1E3A5F; letter-spacing:0.04em; padding-left:0.55rem; border-left:1px solid #CBD5E1; white-space:nowrap;">合一北欧咨询事务所</span>` : ''}
+                        <span class="logo-color-version">
+                            ${buildLogoMarkup(svgW, svgH, false, isZh, 'color')}
+                        </span>
                     </button>
                 `;
             }
@@ -2436,6 +2670,11 @@
                         subtitle: 'Where bilateral dialogue meets real-world execution: selected milestones across cross-border business and education, Nordic architectural design export, and practical AI initiatives that turn shared ambition into lasting results.',
                         allFilter: 'All Pillars',
                         pillarPrefix: 'Pillar:',
+                        closingEyebrow: 'NEXT CHAPTER TOGETHER',
+                        closingHeading: 'Let’s build your next cross-border milestone.',
+                        closingBody: 'Whether you are exploring institutional partnerships, Nordic architecture and design export, applied AI agents, or grounded market entry and localization, let’s connect and turn shared ambition into lasting results.',
+                        closingPrimaryCta: 'Contact',
+                        closingSecondaryCta: 'Explore Pillars',
                         cases: [
                             {
                                 pillars: ['pillar-2', 'pillar-1', 'pillar-4'],
@@ -3199,6 +3438,11 @@
                         subtitle: 'Kun vuoropuhelu muuttuu konkreettiseksi toteutukseksi: valikoituja virstanpylväitä kansainvälisen liiketoiminnan ja koulutuksen, pohjoismaisen arkkitehtuuriviennin sekä käytännön tekoälyhankkeiden saralta, joissa yhteiset tavoitteet muuttuvat kestäviksi tuloksiksi.',
                         allFilter: 'Kaikki osa-alueet',
                         pillarPrefix: 'Pilari:',
+                        closingEyebrow: 'SEURAAVA ASKEL YHDESSÄ',
+                        closingHeading: 'Rakennetaan seuraava kansainvälinen menestystarina yhdessä.',
+                        closingBody: 'Suunnitteletpa instituutiokumppanuuksia, pohjoismaista arkkitehtuurivientiä, käytännön tekoälyagentteja tai markkinoilletuloa ja lokalisointia, otetaan yhteys ja viedään tavoitteet käytäntöön.',
+                        closingPrimaryCta: 'Ota yhteyttä',
+                        closingSecondaryCta: 'Tutustu osa-alueisiin',
                         cases: [
                             {
                                 pillars: ['pillar-2', 'pillar-1', 'pillar-4'],
@@ -3962,6 +4206,11 @@
                         subtitle: '让双边对话转化为扎实落地的执行成果：涵盖跨境商务与教育合作、北欧建筑设计输出及实用人工智能应用的代表性里程碑，见证共同愿景一步步化为持久而具体的成就。',
                         allFilter: '全部业务领域',
                         pillarPrefix: '核心支柱：',
+                        closingEyebrow: '携手迈向下一个里程碑',
+                        closingHeading: '让我们共同开启下一段跨境合作新篇章。',
+                        closingBody: '无论您正在推进机构与高校合作、北欧建筑设计输出、实用型 AI 智能体落地，还是市场准入与本土化拓展，欢迎随时联系，将共同愿景转化为持久成果。',
+                        closingPrimaryCta: '联系方式',
+                        closingSecondaryCta: '探索核心业务',
                         cases: [
                             {
                                 pillars: ['pillar-2', 'pillar-1', 'pillar-4'],
@@ -4114,7 +4363,233 @@
                 aboutAnchor: null,
                 impactFilter: 'all',
                 blogFilter: 'all',
-                activePostId: null
+                activePostId: null,
+                searchOpen: false,
+                searchQuery: ''
+            };
+
+            const SEARCH_UI = {
+                en: {
+                    buttonLabel: 'Search',
+                    placeholder: 'Search pillars, impact cases, blog articles, ArchiTalks, AI...',
+                    clear: 'Clear',
+                    quickLabel: 'Suggested:',
+                    quickTerms: ['ArchiTalks', 'Smart Water', 'AI Agents', 'Education', 'Market Entry', 'Sisu'],
+                    typePillar: 'Pillar',
+                    typeCase: 'Impact Case',
+                    typeBlog: 'Blog Article',
+                    typeAbout: 'About & Contact',
+                    noResults: 'No matching results found for',
+                    hint: 'Type a keyword to search across all pillars, impact cases, and blog reflections.'
+                },
+                fi: {
+                    buttonLabel: 'Haku',
+                    placeholder: 'Hae osa-alueista, referensseistä, blogikirjoituksista, tekoälystä...',
+                    clear: 'Tyhjennä',
+                    quickLabel: 'Suositut:',
+                    quickTerms: ['ArchiTalks', 'Älyvesi', 'Tekoäly', 'Koulutus', 'Markkinoilletulo', 'Sisu'],
+                    typePillar: 'Osa-alue',
+                    typeCase: 'Referenssi',
+                    typeBlog: 'Blogikirjoitus',
+                    typeAbout: 'Tietoa & Yhteys',
+                    noResults: 'Ei hakutuloksia haulle',
+                    hint: 'Kirjoita hakusana etsiäksesi osa-alueista, referensseistä ja blogista.'
+                },
+                zh: {
+                    buttonLabel: '搜索',
+                    placeholder: '搜索核心业务、实践案例、博客文章、ArchiTalks、AI...',
+                    clear: '清空',
+                    quickLabel: '热门搜索：',
+                    quickTerms: ['ArchiTalks', '智慧水务', 'AI', '教育', '市场准入', '南京'],
+                    typePillar: '核心业务',
+                    typeCase: '实践案例',
+                    typeBlog: '博客文章',
+                    typeAbout: '关于与联系',
+                    noResults: '未找到相关结果：',
+                    hint: '输入关键词，快速检索全部核心业务、实践案例与博客文章。'
+                }
+            };
+
+            function buildSearchIndex(pack, ui) {
+                const items = [];
+
+                (pack.pillars || []).forEach(p => {
+                    const cleanTitle = p.plainTitle || p.title.replace(/\n/g, ' ');
+                    const scopeText = Array.isArray(p.scope) ? p.scope.join(' · ') : '';
+                    const methodsText = Array.isArray(p.methods) ? p.methods.map(m => `${m.title} ${m.desc}`).join(' ') : '';
+                    items.push({
+                        type: ui.typePillar,
+                        title: `${p.code} · ${cleanTitle}`,
+                        snippet: p.cardSummary,
+                        searchText: `${cleanTitle} ${p.cardSummary} ${p.description || ''} ${scopeText} ${methodsText}`.toLowerCase(),
+                        action: { view: 'focus', param: p.focusAnchor }
+                    });
+                });
+
+                (pack.impact && pack.impact.cases ? pack.impact.cases : []).forEach(c => {
+                    items.push({
+                        type: ui.typeCase,
+                        title: c.title,
+                        snippet: `${c.location} — ${c.summary}`,
+                        searchText: `${c.title} ${c.location} ${c.summary} ${c.outcome || ''}`.toLowerCase(),
+                        action: { view: 'impact', param: 'all' }
+                    });
+                });
+
+                (pack.blog && pack.blog.posts ? pack.blog.posts : []).forEach(post => {
+                    const bodyText = Array.isArray(post.body) ? post.body.join(' ') : '';
+                    items.push({
+                        type: ui.typeBlog,
+                        title: post.title,
+                        snippet: `${post.category} · ${post.date}`,
+                        searchText: `${post.title} ${post.category} ${bodyText}`.toLowerCase(),
+                        action: { view: 'post', param: post.id }
+                    });
+                });
+
+                if (pack.about) {
+                    items.push({
+                        type: ui.typeAbout,
+                        title: `${pack.about.heading.replace(/\n/g, ' ')} — ${pack.about.leadershipHeading}`,
+                        snippet: pack.about.lead,
+                        searchText: `${pack.about.heading} ${pack.about.lead} ${pack.about.leadershipHeading} ${pack.about.leadershipBody} Espoo Finland Haiyang Hu 胡海洋`.toLowerCase(),
+                        action: { view: 'about', param: null }
+                    });
+                }
+
+                return items;
+            }
+
+            function renderSearchResults() {
+                const pack = DATA[state.currentLang] || DATA.en;
+                const ui = SEARCH_UI[state.currentLang] || SEARCH_UI.en;
+                const inputEl = document.getElementById('siteSearchInput');
+                const clearBtn = document.getElementById('siteSearchClearBtn');
+                const quickBox = document.getElementById('siteSearchQuickTags');
+                const resultsBox = document.getElementById('siteSearchResults');
+                if (!resultsBox) return;
+
+                if (inputEl) {
+                    inputEl.placeholder = ui.placeholder;
+                    if (inputEl.value !== state.searchQuery) {
+                        inputEl.value = state.searchQuery;
+                    }
+                }
+                if (clearBtn) {
+                    clearBtn.textContent = ui.clear;
+                    clearBtn.classList.toggle('hidden', !state.searchQuery.trim());
+                }
+
+                if (quickBox) {
+                    quickBox.innerHTML = `
+                        <span style="font-size:0.75rem; font-weight:500; color:#64748B; margin-right:0.2rem;">${esc(ui.quickLabel)}</span>
+                        ${ui.quickTerms.map(term => `
+                            <button
+                                type="button"
+                                onclick="applyQuickSearch('${esc(term)}')"
+                                style="padding:0.25rem 0.65rem; border:1px solid var(--nordic-border); background:var(--nordic-surface-soft); color:var(--brand-cobalt); font-size:0.76rem; cursor:pointer;"
+                            >
+                                ${esc(term)}
+                            </button>
+                        `).join('')}
+                    `;
+                }
+
+                const q = state.searchQuery.trim().toLowerCase();
+                if (!q) {
+                    resultsBox.innerHTML = `
+                        <p style="margin:0.25rem 0 0; font-size:0.86rem; color:#64748B;">
+                            ${esc(ui.hint)}
+                        </p>
+                    `;
+                    return;
+                }
+
+                const terms = q.split(/\s+/).filter(Boolean);
+                const matches = buildSearchIndex(pack, ui).filter(item =>
+                    terms.every(t => item.searchText.includes(t))
+                );
+
+                if (matches.length === 0) {
+                    resultsBox.innerHTML = `
+                        <p style="margin:0.35rem 0 0; font-size:0.9rem; color:#64748B;">
+                            ${esc(ui.noResults)} “<strong>${esc(state.searchQuery.trim())}</strong>”.
+                        </p>
+                    `;
+                    return;
+                }
+
+                resultsBox.innerHTML = matches.slice(0, 12).map(m => `
+                    <button
+                        type="button"
+                        class="search-result-item"
+                        onclick="selectSearchResult('${esc(m.action.view)}', ${m.action.param ? `'${esc(m.action.param)}'` : 'null'})"
+                    >
+                        <span style="font-size:0.7rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--brand-cyan-mid);">
+                            ${esc(m.type)}
+                        </span>
+                        <span style="font-size:0.98rem; font-weight:500; color:var(--brand-cobalt-deep);">
+                            ${esc(m.title)}
+                        </span>
+                        <span style="font-size:0.84rem; font-weight:300; color:#475569; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">
+                            ${esc(m.snippet)}
+                        </span>
+                    </button>
+                `).join('');
+            }
+
+            window.toggleSearchOverlay = function (ev) {
+                if (ev) ev.stopPropagation();
+                if (state.searchOpen) {
+                    closeSearchOverlay();
+                } else {
+                    closeAllDropdowns();
+                    closeMobileDrawer();
+                    state.searchOpen = true;
+                    const overlay = document.getElementById('siteSearchOverlay');
+                    if (overlay) overlay.classList.remove('hidden');
+                    updateHeaderScrollState();
+                    renderSearchResults();
+                    const inputEl = document.getElementById('siteSearchInput');
+                    if (inputEl) {
+                        requestAnimationFrame(() => inputEl.focus());
+                    }
+                }
+            };
+
+            window.closeSearchOverlay = function () {
+                state.searchOpen = false;
+                const overlay = document.getElementById('siteSearchOverlay');
+                if (overlay) overlay.classList.add('hidden');
+                const dBtn = document.getElementById('desktopSearchBtn');
+                const mBtn = document.getElementById('mobileSearchBtn');
+                if (dBtn) dBtn.setAttribute('aria-expanded', 'false');
+                if (mBtn) mBtn.setAttribute('aria-expanded', 'false');
+                updateHeaderScrollState();
+            };
+
+            window.handleSiteSearchInput = function (val) {
+                state.searchQuery = val || '';
+                renderSearchResults();
+            };
+
+            window.applyQuickSearch = function (term) {
+                state.searchQuery = term;
+                renderSearchResults();
+                const inputEl = document.getElementById('siteSearchInput');
+                if (inputEl) inputEl.focus();
+            };
+
+            window.clearSiteSearch = function () {
+                state.searchQuery = '';
+                renderSearchResults();
+                const inputEl = document.getElementById('siteSearchInput');
+                if (inputEl) inputEl.focus();
+            };
+
+            window.selectSearchResult = function (view, param) {
+                closeSearchOverlay();
+                navigateTo(view, param);
             };
 
             function viewToHash(view, anchor, postId) {
@@ -4168,7 +4643,7 @@
                     const target = document.getElementById(anchorId);
                     if (!target) return;
                     const headerEl = document.getElementById('siteHeader');
-                    const headerOffset = headerEl ? headerEl.offsetHeight : 74;
+                    const headerOffset = headerEl ? headerEl.offsetHeight : 62;
                     const targetTop = target.getBoundingClientRect().top + window.pageYOffset - headerOffset;
                     window.scrollTo({
                         top: Math.max(0, targetTop),
@@ -4283,6 +4758,9 @@
                 closeAllDropdowns();
                 renderChrome();
                 renderView();
+                if (state.searchOpen) {
+                    renderSearchResults();
+                }
             };
 
             window.setImpactFilter = function (filterKey) {
@@ -4369,29 +4847,53 @@
                 if (iconMenu) iconMenu.classList.remove('hidden');
                 if (iconClose) iconClose.classList.add('hidden');
                 if (btn) btn.setAttribute('aria-expanded', 'false');
+                updateHeaderScrollState();
             };
 
-            // -----------------------------------------------------------------
-            // CONTACT FORM HANDLER
-            // -----------------------------------------------------------------
+            function updateHeaderScrollState() {
+                const header = document.getElementById('siteHeader');
+                if (!header) return;
+                const drawer = document.getElementById('mobileDrawer');
+                const isDrawerOpen = drawer && !drawer.classList.contains('hidden');
+                const hasBannerHero = state.currentView !== 'post';
+                const scrolledPastThreshold = window.scrollY > 40;
+
+                if (!hasBannerHero || isDrawerOpen || state.searchOpen) {
+                    header.classList.remove('is-transparent-top', 'is-scrolled-floating');
+                    return;
+                }
+
+                if (scrolledPastThreshold) {
+                    header.classList.remove('is-transparent-top');
+                    header.classList.add('is-scrolled-floating');
+                } else {
+                    header.classList.add('is-transparent-top');
+                    header.classList.remove('is-scrolled-floating');
+                }
+            }
+
+            window.addEventListener('scroll', updateHeaderScrollState, { passive: true });
+
             window.handleContactSubmit = function (ev) {
-                ev.preventDefault();
+                if (ev) ev.preventDefault();
                 const pack = DATA[state.currentLang] || DATA.en;
+                const statusBox = document.getElementById('contactFormStatus');
                 const nameInput = document.getElementById('contactNameInput');
                 const emailInput = document.getElementById('contactEmailInput');
                 const orgInput = document.getElementById('contactOrgInput');
                 const pillarSelect = document.getElementById('contactPillarSelect');
-                const messageInput = document.getElementById('contactMessageInput');
-                const statusBox = document.getElementById('contactFormStatus');
-                if (!nameInput || !emailInput || !messageInput || !statusBox) return;
+                const msgInput = document.getElementById('contactMessageInput');
+                if (!statusBox || !nameInput || !emailInput || !msgInput) return;
 
                 const nameVal = nameInput.value.trim();
                 const emailVal = emailInput.value.trim();
                 const orgVal = orgInput ? orgInput.value.trim() : '';
-                const pillarLabel = (pillarSelect && pillarSelect.selectedIndex >= 0)
-                    ? pillarSelect.options[pillarSelect.selectedIndex].text
+                const pillarVal = pillarSelect ? pillarSelect.value : 'general';
+                const msgVal = msgInput.value.trim();
+                const selectedPillarObj = pack.pillars.find(p => p.id === pillarVal);
+                const pillarLabel = selectedPillarObj
+                    ? (selectedPillarObj.plainTitle || selectedPillarObj.title.replace(/\n/g, ' '))
                     : pack.contact.generalOption;
-                const msgVal = messageInput.value.trim();
 
                 if (!nameVal || !emailVal || !msgVal) {
                     statusBox.className = '';
@@ -4516,6 +5018,8 @@
                 const footerCopyright = document.getElementById('footerCopyright');
                 if (footerLocation) footerLocation.textContent = pack.footer.location;
                 if (footerCopyright) footerCopyright.textContent = pack.footer.copyright;
+
+                updateHeaderScrollState();
             }
 
             // -----------------------------------------------------------------
@@ -4526,7 +5030,7 @@
                     <!-- 1. HERO BANNER WITH FROSTED NORDIC ARCHITECTURAL BACKDROP -->
                     <section class="hero-nordic">
                         ${renderHeroBackdropSvg()}
-                        <div class="container-wrap" style="position:relative; z-index:2; transform:translateY(-1.75rem);">
+                        <div class="container-wrap" style="position:relative; z-index:2; transform:translateY(0.5rem);">
                             <div style="max-width:48rem;">
                                 <h1 style="margin:0; font-size:clamp(2.65rem, 5.6vw, 4.45rem); line-height:1.18; font-weight:400; color:var(--brand-cobalt-deep);">
                                     <span style="display:block;">${esc(pack.hero.headlineLine1)}</span>
@@ -4662,7 +5166,7 @@
             // -----------------------------------------------------------------
             function renderPillarsView(pack) {
                 return `
-                    <section class="track-record-band" style="padding:7.5rem 0 7rem; min-height:calc(100vh - 74px); display:block;">
+                    <section class="track-record-band" style="padding:9.5rem 0 7rem; min-height:100vh; display:block;">
                         <img
                             class="track-record-photo-layer"
                             src="https://raw.githubusercontent.com/frankhu130/hynordics/main/finnish_flag.jpg"
@@ -4708,7 +5212,7 @@
                                     <article
                                         id="${esc(pillar.focusAnchor)}"
                                         class="pillar-editorial-block"
-                                        style="scroll-margin-top:74px; min-height:calc(100vh - 74px); display:flex; flex-direction:column; justify-content:center;"
+                                        style="scroll-margin-top:62px; min-height:calc(100vh - 62px); display:flex; flex-direction:column; justify-content:center;"
                                     >
                                         <div class="pillar-editorial-top">
                                             <div class="pillar-ghost-numeral" aria-hidden="true">${esc(pillar.code)}</div>
@@ -4790,7 +5294,7 @@
                 const remainingCases = filtered.length > 1 ? filtered.slice(1) : [];
 
                 return `
-                    <section class="track-record-band" style="padding:7.5rem 0 7rem; min-height:calc(100vh - 74px); display:block;">
+                    <section class="track-record-band" style="padding:9.5rem 0 7rem; min-height:100vh; display:block;">
                         <img
                             class="track-record-photo-layer"
                             src="https://raw.githubusercontent.com/frankhu130/hynordics/main/snow_forest.jpg"
@@ -4840,7 +5344,7 @@
                         ${renderHeroScrollArrow('impactCasesSection')}
                     </section>
 
-                    <section id="impactCasesSection" style="padding:3.5rem 0 4.25rem; background:var(--white); scroll-margin-top:74px;">
+                    <section id="impactCasesSection" style="padding:3.5rem 0 4.25rem; background:var(--white); scroll-margin-top:62px;">
                         <div class="container-wrap">
                             ${featuredCase ? `
                                 <article class="impact-featured-card">
@@ -4883,6 +5387,32 @@
                             ` : ''}
                         </div>
                     </section>
+
+                    <section style="background:linear-gradient(180deg, #F8FAFC 0%, #F4F8FD 100%); border-top:1px solid var(--nordic-border); padding:4.25rem 0;">
+                        <div class="container-wrap">
+                            <div style="display:flex; flex-direction:column; gap:1.5rem; max-width:46rem;">
+                                <div style="display:inline-flex; align-items:center; gap:0.85rem; font-size:0.76rem; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:var(--brand-cyan-mid);">
+                                    <span>${esc(pack.impact.closingEyebrow)}</span>
+                                    <span aria-hidden="true" style="display:inline-block; width:4.5rem; height:1px; background:linear-gradient(90deg, rgba(25, 130, 184, 0.65) 0%, rgba(25, 130, 184, 0) 100%);"></span>
+                                </div>
+                                <h2 style="margin:0; font-size:clamp(1.75rem, 3.2vw, 2.45rem); line-height:1.22; font-weight:400; color:var(--brand-cobalt-deep);">
+                                    ${esc(pack.impact.closingHeading)}
+                                </h2>
+                                <p style="margin:0; font-size:1.02rem; font-weight:300; line-height:1.75; color:var(--nordic-ink);">
+                                    ${esc(pack.impact.closingBody)}
+                                </p>
+                                <div style="margin-top:0.35rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.75rem;">
+                                    <button type="button" class="btn-primary-navy" onclick="navigateTo('contact')">
+                                        <span>${esc(pack.impact.closingPrimaryCta)}</span>
+                                        <span aria-hidden="true">-></span>
+                                    </button>
+                                    <button type="button" class="btn-outline-light" onclick="navigateTo('focus')">
+                                        <span>${esc(pack.impact.closingSecondaryCta)}</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
                 `;
             }
 
@@ -4902,7 +5432,7 @@
                 const line3Filters = filterDefs.filter(f => !line2Keys.includes(f.key));
 
                 return `
-                    <section class="track-record-band" style="padding:7.5rem 0 7rem; min-height:calc(100vh - 74px); display:block;">
+                    <section class="track-record-band" style="padding:9.5rem 0 7rem; min-height:100vh; display:block;">
                         <video
                             id="blogBannerVideo"
                             class="track-record-photo-layer"
@@ -4969,7 +5499,7 @@
                         ${renderHeroScrollArrow('blogPostsSection')}
                     </section>
 
-                    <section id="blogPostsSection" style="padding:3.5rem 0 4.5rem; background:var(--white); scroll-margin-top:74px;">
+                    <section id="blogPostsSection" style="padding:3.5rem 0 4.5rem; background:var(--white); scroll-margin-top:62px;">
                         <div class="container-wrap">
                             ${filteredPosts.length > 0 ? `
                                 <div class="blog-grid">
@@ -5045,7 +5575,7 @@
                 const gallery = Array.isArray(post.galleryImages) ? post.galleryImages : [];
 
                 return `
-                    <section style="padding:3.5rem 0 4.75rem; background:var(--white);">
+                    <section style="padding:6.5rem 0 4.75rem; background:var(--white);">
                         <div class="container-wrap">
                             <article class="blog-post-article">
                                 <button
@@ -5130,7 +5660,7 @@
 
                 return `
                     <!-- 1. NORDIC HERO BANNER -->
-                    <section class="track-record-band" style="padding:7.5rem 0 7rem; min-height:calc(100vh - 74px); display:block;">
+                    <section class="track-record-band" style="padding:9.5rem 0 7rem; min-height:100vh; display:block;">
                         <img
                             class="track-record-photo-layer"
                             src="https://raw.githubusercontent.com/frankhu130/hynordics/main/lapland_tree_snow.jpg"
@@ -5164,7 +5694,7 @@
                     </section>
 
                     <!-- 2. FOUNDER & PRACTICE PHILOSOPHY (CLEAN TWO-COLUMN EDITORIAL LAYOUT) -->
-                    <section id="founderPhilosophySection" class="track-record-band" style="position:relative; padding:4.5rem 0; background:#FFFFFF; border-top:1px solid var(--nordic-border); border-bottom:1px solid var(--nordic-border); overflow:hidden; scroll-margin-top:74px;">
+                    <section id="founderPhilosophySection" class="track-record-band" style="position:relative; padding:4.5rem 0; background:#FFFFFF; border-top:1px solid var(--nordic-border); border-bottom:1px solid var(--nordic-border); overflow:hidden; scroll-margin-top:62px;">
                         <div class="container-wrap" style="position:relative; z-index:2;">
                             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:2.75rem; align-items:stretch;">
                                 <!-- Left Column: Eyebrow with trailing rule, Headline & Story -->
@@ -5228,7 +5758,7 @@
                     </section>
 
                     <!-- 4. STREAMLINED CONTACT SECTION -->
-                    <section id="contactSection" style="padding:4.25rem 0 4.75rem; background:var(--nordic-surface-soft); border-top:1px solid var(--nordic-border); scroll-margin-top:74px;">
+                    <section id="contactSection" style="padding:4.25rem 0 4.75rem; background:var(--nordic-surface-soft); border-top:1px solid var(--nordic-border); scroll-margin-top:62px;">
                         <div class="container-wrap">
                             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:3rem; align-items:start;">
                                 <!-- Left Column: Direct Details -->
@@ -5300,6 +5830,37 @@
                             </div>
                         </div>
                     </section>
+                    <section style="position:relative; background:linear-gradient(135deg, #F8FBFF 0%, #EEF5FC 58%, #E4F0FA 100%); border-top:1px solid var(--nordic-border); padding:4.5rem 0; overflow:hidden;">
+                        <div aria-hidden="true" style="position:absolute; right:-4rem; top:-5rem; width:24rem; height:24rem; background:radial-gradient(circle, rgba(42, 181, 223, 0.14) 0%, rgba(12, 59, 120, 0) 70%); pointer-events:none;"></div>
+                        <div class="container-wrap" style="position:relative; z-index:1;">
+                            <div style="background:rgba(255, 255, 255, 0.92); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border:1px solid #D3E2F2; border-left:4px solid var(--brand-cobalt); padding:clamp(2rem, 4vw, 3.25rem); display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:2.25rem; align-items:center; box-shadow:0 20px 44px -26px rgba(12, 59, 120, 0.18);">
+                                <div style="max-width:42rem;">
+                                    <div style="display:inline-flex; align-items:center; gap:0.75rem; font-size:0.74rem; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:var(--brand-cyan-mid);">
+                                        <span>${esc(pack.impact.closingEyebrow)}</span>
+                                        <span aria-hidden="true" style="display:inline-block; width:3.25rem; height:1px; background:linear-gradient(90deg, rgba(25, 130, 184, 0.65) 0%, rgba(25, 130, 184, 0) 100%);"></span>
+                                    </div>
+                                    <h2 style="margin:0.85rem 0 0; font-size:clamp(1.75rem, 3.1vw, 2.35rem); line-height:1.22; font-weight:400; color:var(--brand-cobalt-deep);">
+                                        ${esc(pack.impact.closingHeading)}
+                                    </h2>
+                                    <p style="margin:0.95rem 0 0; font-size:1rem; font-weight:300; line-height:1.75; color:var(--nordic-ink);">
+                                        ${esc(pack.impact.closingBody)}
+                                    </p>
+                                </div>
+
+                                <div style="display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:0.85rem; border-left:1px solid var(--nordic-border); padding-left:clamp(1.25rem, 3vw, 2.25rem);">
+                                    <button type="button" class="btn-primary-navy" style="padding:0.75rem 1.45rem; font-size:0.9rem; width:100%; max-width:16.5rem; justify-content:space-between;" onclick="navigateTo('contact')">
+                                        <span>${esc(pack.impact.closingPrimaryCta)}</span>
+                                        <span aria-hidden="true">-></span>
+                                    </button>
+                                    <button type="button" class="btn-outline-light" style="padding:0.75rem 1.45rem; font-size:0.9rem; width:100%; max-width:16.5rem; justify-content:space-between;" onclick="navigateTo('focus')">
+                                        <span>${esc(pack.impact.closingSecondaryCta)}</span>
+                                        <span aria-hidden="true" style="color:var(--brand-cyan-mid);">-></span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
                 `;
             }
 
@@ -5327,12 +5888,23 @@
                 }
 
                 root.innerHTML = `<div class="view-enter">${html}</div>`;
+                updateHeaderScrollState();
             }
 
             document.addEventListener('click', function (ev) {
                 const langBox = document.getElementById('langDropdownBox');
                 if (langBox && !langBox.contains(ev.target)) {
                     closeAllDropdowns();
+                }
+                const headerEl = document.getElementById('siteHeader');
+                if (state.searchOpen && headerEl && !headerEl.contains(ev.target)) {
+                    closeSearchOverlay();
+                }
+            });
+
+            document.addEventListener('keydown', function (ev) {
+                if (ev.key === 'Escape' && state.searchOpen) {
+                    closeSearchOverlay();
                 }
             });
 
