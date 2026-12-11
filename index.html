@@ -1481,15 +1481,41 @@
             line-height: 1.5;
         }
     
+        .client-need-card {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+        }
+        .client-need-card .client-need-number {
+            position: absolute;
+            right: .85rem;
+            bottom: -.7rem;
+            z-index: 0;
+            color: #EAF1F8;
+            font-size: clamp(5.2rem, 8vw, 6.8rem);
+            line-height: .95;
+            font-weight: 600;
+            letter-spacing: -.08em;
+            pointer-events: none;
+            user-select: none;
+        }
+        .client-need-card .client-need-copy {
+            position: relative;
+            z-index: 1;
+            max-width: 100%;
+        }
         .client-need-card:hover,
         .client-need-card:focus-within {
-            transform: translateY(-4px);
-            border-color: rgba(25,130,184,.34) !important;
-            box-shadow: 0 12px 28px rgba(18,55,99,.10) !important;
+            border-color: rgba(25,130,184,.38) !important;
+            background: #FBFDFF !important;
+        }
+        .client-need-card:hover .client-need-number {
+            color: #E4EDF7;
         }
         @media (max-width: 640px) {
             .client-needs-grid { gap: .75rem !important; }
-            .client-need-card { padding: 1.05rem !important; border-radius: 12px !important; }
+            .client-need-card { padding: 1rem !important; border-radius: 8px !important; }
+            .client-need-card .client-need-number { right: .65rem; bottom: -.55rem; font-size: 5.2rem; }
         }
 </style>
 
@@ -3801,7 +3827,7 @@
                         pillarLabel: '核心业务',
                         scopeHeading: '我们提供的支持',
                         methodsHeading: '务实落地的四个阶段',
-                        clientNeedsHeading: '在这些情况下，我们能为您创造价值',
+                        clientNeedsHeading: '在下述方面，我们为您创造价值',
                         clientNeeds: [
                             { title: '寻找合适的合作伙伴', body: '希望建立值得信赖的北欧与亚洲企业、机构或教育合作关系。' },
                             { title: '推动北欧设计走向国际', body: '需要本地洞察、利益相关方沟通，以及进入国际项目的务实路径。' },
@@ -5463,13 +5489,12 @@
                                 <h2 style="margin:0; font-size:clamp(1.45rem,2.7vw,2rem); line-height:1.25; font-weight:400; color:var(--brand-cobalt-deep);">${esc(pack.pillarsSection.clientNeedsHeading)}</h2>
                                 <div class="client-needs-grid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem; margin-top:1.4rem;">
                                     ${pack.pillarsSection.clientNeeds.map((item, idx) => `
-                                        <article class="client-need-card" style="position:relative; overflow:hidden; min-height:100%; padding:1.25rem 1.25rem 1.35rem; border:1px solid rgba(24,78,140,.13); border-radius:14px; background:linear-gradient(145deg,#FFFFFF 0%,#F7FAFE 100%); box-shadow:0 5px 18px rgba(18,55,99,.045); transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;">
-                                            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem;">
-                                                <span style="display:inline-flex; align-items:center; justify-content:center; width:2.1rem; height:2.1rem; border-radius:10px; background:#EAF2FC; color:var(--brand-cobalt); font-size:.76rem; font-weight:700; letter-spacing:.04em;">0${idx+1}</span>
-                                                <span aria-hidden="true" style="width:2.2rem; height:1px; background:linear-gradient(90deg,rgba(25,130,184,.65),rgba(25,130,184,0));"></span>
+                                        <article class="client-need-card" style="min-height:100%; padding:1.2rem 1.25rem; border:1px solid #E3EAF2; border-radius:8px; background:#FFFFFF; transition:background .18s ease, border-color .18s ease;">
+                                            <span class="client-need-number" aria-hidden="true">${idx+1}</span>
+                                            <div class="client-need-copy">
+                                                <h3 style="margin:0 0 .5rem; font-size:1rem; line-height:1.4; font-weight:600; color:var(--brand-cobalt-deep);">${esc(item.title)}</h3>
+                                                <p style="margin:0; font-size:.9rem; line-height:1.6; font-weight:300; color:var(--nordic-ink);">${esc(item.body)}</p>
                                             </div>
-                                            <h3 style="margin:0 0 .55rem; font-size:1.02rem; line-height:1.35; font-weight:600; color:var(--brand-cobalt);">${esc(item.title)}</h3>
-                                            <p style="margin:0; font-size:.9rem; line-height:1.65; font-weight:300; color:var(--nordic-ink);">${esc(item.body)}</p>
                                         </article>
                                     `).join('')}
                                 </div>
