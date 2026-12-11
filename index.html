@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="image-assets" content="Hosted image assets load from the HY Nordics GitHub repository; an internet connection is required.">
     <title>HY Nordics Consulting | Finland-China Cross-Border Business, Nordic Architecture &amp; AI Advisory</title>
 
     <!-- Primary SEO Meta Tags (Trilingual: EN / FIN / CN) -->
@@ -137,7 +138,6 @@
             --font-editorial: 'Fraunces', Georgia, 'Times New Roman', 'Noto Sans SC', serif;
             --font-logo: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             --hero-banner-url: url('https://raw.githubusercontent.com/frankhu130/hynordics/main/Helsinki_Cathedral.jpg');
-            --hero-banner-fallback-url: url('./Helsinki_Cathedral.jpg');
         }
 
         *, *::before, *::after {
@@ -661,7 +661,7 @@
             height: 100%;
             object-fit: cover;
             object-position: 68% 32%;
-            background-image: var(--hero-banner-url), var(--hero-banner-fallback-url);
+            background-image: var(--hero-banner-url);
             background-size: cover;
             background-position: 68% 32%;
             background-repeat: no-repeat;
@@ -1797,7 +1797,7 @@
                         src="https://raw.githubusercontent.com/frankhu130/hynordics/main/Helsinki_Cathedral.jpg"
                         alt="Helsinki Cathedral"
                         aria-hidden="true"
-                        onerror="this.onerror=null;this.src='./Helsinki_Cathedral.jpg';"
+                        onerror="this.onerror=null;this.style.display='none';"
                     />
                     <div class="hero-frosted-wash" aria-hidden="true"></div>
                 `;
@@ -1829,10 +1829,10 @@
                     4: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/expo.jpg'
                 };
                 const fallbackPhotos = {
-                    1: 'https://github.com/frankhu130/hynordics/blob/main/Conference_hall.jpg?raw=true',
-                    2: 'https://github.com/frankhu130/hynordics/blob/main/building_design.jpg?raw=true',
-                    3: 'https://github.com/frankhu130/hynordics/blob/main/AI_Cube.jpg?raw=true',
-                    4: 'https://github.com/frankhu130/hynordics/blob/main/expo.jpg?raw=true'
+                    1: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Conference_hall.jpg?raw=true',
+                    2: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/building_design.jpg?raw=true',
+                    3: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/AI_Cube.jpg?raw=true',
+                    4: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/expo.jpg?raw=true'
                 };
                 const src = bannerPhotos[pillar.num] || bannerPhotos[1];
                 const fb = fallbackPhotos[pillar.num] || fallbackPhotos[1];
@@ -1997,14 +1997,14 @@
             // -----------------------------------------------------------------
             function renderCaseIllustrationFrame(caseItem, variant) {
                 const casePhotoMap = {
-                    'neijiang-water': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Finnish_smart_water_in_neijiang_china.avif',
+                    'neijiang-water': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Neijiang_city_visit_FWF.JPG',
                     'kunshan-healthcare': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/kunshan_eastern_healthcare_center.jpg',
                     'architalk-session-1': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/ArchiTalk_session_1.jpg',
                     'wuhan-finland-forum': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/wuhan_helsinki.JPG',
-                    'china-finland-committee': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/China_Finland_innovative_committee.avif',
+                    'china-finland-committee': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/China_Finland%20_Committee_for_innovation.jpg',
                     'hebei-award': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/pe_hebei_friendship_prize.JPG',
                     'pe-international-talent-cover': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/pe_cover_international_talent.JPG',
-                    'nanjing-center': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/tengbom_eriksson_nanjing_sino_finnish_center.avif',
+                    'nanjing-center': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/nanjing_qinhuai_district.JPG',
                     'olympic-2022': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/beijing_2022.jpg',
                     'chinese-embassy-reception': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/chinese_embassy_invitation.jpg',
                     'neijiang-delegation-fwf': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Neijiang_city_visit_FWF.JPG'
@@ -2284,17 +2284,17 @@
                                 date: 'Posted in Dec 2026',
                                 category: 'How the Job Was Done · Architecture',
                                 readTime: '5 min read',
-                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/tengbom_eriksson_nanjing_sino_finnish_center.avif',
-                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/nanjing_qinhuai_district.JPG',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/tengbom%20nanjing%20center_JPG.avif',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/tengbom%20nanjing%20center_JPG.avif',
                                 galleryImages: [
                                     {
                                         src: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/nanjing_competition_initiation.jpg',
-                                        fallback: 'https://github.com/frankhu130/hynordics/blob/main/nanjing_competition_initiation.jpg?raw=true',
+                                        fallback: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/nanjing_competition_initiation.jpg?raw=true',
                                         caption: 'On-the-ground bilateral exchanges and local stakeholder dialogue in Nanjing'
                                     },
                                     {
                                         src: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/presentation_pe_nanjing.jpg',
-                                        fallback: 'https://github.com/frankhu130/hynordics/blob/main/presentation_pe_nanjing.jpg?raw=true',
+                                        fallback: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/presentation_pe_nanjing.jpg?raw=true',
                                         caption: 'Joining the official Nanjing press conference on the project, the competition\'s wider influence, and how it linked China and Finland'
                                     }
                                 ],
@@ -2321,7 +2321,7 @@
                                 category: 'How the Job Was Done · Bilateral Relations',
                                 readTime: '6 min read',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/China_Finland%20_Committee_for_innovation.jpg',
-                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/China_Finland%20_Committee_for_innovation.jpg?raw=true',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/China_Finland%20_Committee_for_innovation.jpg?raw=true',
                                 title: 'How the Job Was Done: When the Passion for Bilateral Relations Feels Like Instinct (Inside TEM Diplomacy & Delegations)',
                                 body: [
                                     'Looking back across the chapters of my life in Finland and China, it is striking how many different arenas I have worked in: academic partnerships during my overseas study years, international architectural design export, ministerial advisory at the Ministry of Economic Affairs and Employment of Finland (TEM), global product portfolio marketing at a multinational enterprise, and today connecting Europe and Asia through my own brand, HY Nordics Consulting.',
@@ -2345,7 +2345,7 @@
                                 category: 'Leadership & Perspective',
                                 readTime: '6 min read',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/haiyang_meetings_stubb.jpg',
-                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/haiyang_meetings_stubb.jpg?raw=true',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/haiyang_meetings_stubb.jpg?raw=true',
                                 title: 'Reflections on Leadership, Global Vision, and Three Encounters with President Alexander Stubb',
                                 body: [
                                     'Nearly a decade ago, while flying between Finland and China on business trips, I began following Alexander Stubb\'s leadership columns in Finnair\'s inflight magazine, Blue Wings. High above Eurasia, his reflections on international leadership, personal discipline, and global affairs resonated deeply with the cross-border work I was building on the ground, leaving a lasting impression through his strategic vision, multilingual fluency, and unmistakable personal style.',
@@ -2362,7 +2362,7 @@
                                 date: 'Posted in Dec 2026',
                                 category: 'Finland & Reflections',
                                 readTime: '3 min read',
-                                image: 'https://github.com/frankhu130/hynordics/blob/main/finland_109.jpg',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/finland_109.jpg',
                                 fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/finland_109.jpg',
                                 title: 'Happy 109th Independence Day, Finland: Sisu, Nordic Simplicity, and the Best Yet to Come',
                                 body: [
@@ -2379,7 +2379,7 @@
                                 category: 'AI & Elderly Care · Execution Blueprint',
                                 readTime: '5 min read',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/voice_ai_care.jpg',
-                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/voice_ai_care.jpg?raw=true',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/voice_ai_care.jpg?raw=true',
                                 title: 'So, How Do We Make It Happen? Turning Voice-Driven AI into Practical Elderly Home Care',
                                 body: [
                                     'In my previous article, I explored how a dedicated voice-driven AI companion can offer calm assistance, reassurance, and communication support in elderly home care before a nurse physically arrives. That idea deserves more than an interesting conversation. The technology is ready, the demographic need across Finland is clear, and the natural next question is simple: how do I actually see it, design it, and make it happen?',
@@ -2399,7 +2399,7 @@
                                 category: 'Geopolitics & Cross-Border Strategy',
                                 readTime: '5 min read',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/cz_flight_787.jpg',
-                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/cz_flight_787.jpg?raw=true',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/cz_flight_787.jpg?raw=true',
                                 title: 'Geopolitics Matters, Big Time: Reflections From Beijing to Helsinki After a Fruitful Visit',
                                 body: [
                                     'Sitting onboard a China Southern Airlines flight heading back from Beijing to Helsinki after a fruitful visit, looking out over the changing skies, one reality stands out with unmistakable clarity: geopolitics matters, big time. When you work across borders every day, international tensions are never abstract headlines in a morning briefing; they shape flight paths, travel times, cost structures, partner sentiment, and the everyday rhythm of doing business between Europe and Asia.',
@@ -2420,7 +2420,7 @@
                                 category: 'How the Job Was Done · Market-Entry Study & Product Marketing',
                                 readTime: '5 min read',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/mobile_charging.jpg',
-                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/mobile_charging.jpg?raw=true',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/mobile_charging.jpg?raw=true',
                                 title: 'How the Job Was Done: Conducting a Swedish Market-Entry Study for a Shared Mobile Battery Solution',
                                 body: [
                                     'Across major Asian cities, renting a pocket-sized mobile battery pack from a compact charging station in a café, metro concourse, shopping mall, or restaurant, and returning it at another venue across town, is second nature. When a Chinese mobile battery manufacturer sought to evaluate expanding its shared portable charging solution into Sweden, its hardware and software were already proven at massive domestic scale. Yet before committing capital to a European rollout, the company needed a grounded market-entry study to test whether domestic scale could translate into real Swedish adoption.',
@@ -2440,17 +2440,17 @@
                                 date: 'Posted in Nov 2026',
                                 category: 'How the Job Was Done · Cross-Border Business',
                                 readTime: '6 min read',
-                                image: 'https://github.com/frankhu130/hynordics/blob/main/neijiang_fwf_newspaper_2.jpg',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/neijiang_fwf_newspaper_2.jpg',
                                 fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/neijiang_fwf_newspaper_2.jpg',
                                 galleryImages: [
                                     {
-                                        src: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Finnish_smart_water_in_neijiang_china.avif',
+                                        src: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Neijiang_city_visit_FWF.JPG',
                                         fallback: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Neijiang_city_visit_FWF.JPG',
                                         caption: 'Introducing Finnish smart water solutions on the ground in Neijiang, Sichuan'
                                     },
                                     {
                                         src: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Neijiang_city_visit_FWF.JPG',
-                                        fallback: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Finnish_smart_water_in_neijiang_china.avif',
+                                        fallback: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Neijiang_city_visit_FWF.JPG',
                                         caption: 'Hosting the Neijiang municipal delegation at the Finnish Water Forum in Helsinki and Espoo'
                                     }
                                 ],
@@ -2476,7 +2476,7 @@
                                 category: 'AI & Elderly Care',
                                 readTime: '6 min read',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/elderly_care.jpg',
-                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/elderly_care.jpg?raw=true',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/elderly_care.jpg?raw=true',
                                 credit: 'Photo credit: ts.fi',
                                 title: 'Voice-Driven AI Agents in Elderly Home Care: Warm Assistance Before the Nurse Arrives',
                                 body: [
@@ -2495,7 +2495,7 @@
                                 date: 'Posted in Nov 2026',
                                 category: 'Global Marketing & Execution',
                                 readTime: '5 min read',
-                                image: 'https://github.com/frankhu130/hynordics/blob/main/tm165%20brochure.jpg',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/tm165%20brochure.jpg',
                                 fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/tm165%20brochure.jpg',
                                 title: 'Go Fancy When Needed, Never Walk in the Air: Knowing What Customers Want Always Rules',
                                 body: [
@@ -2514,7 +2514,7 @@
                                 date: 'Posted in Nov 2026',
                                 category: 'Teamwork & Global Launches',
                                 readTime: '4 min read',
-                                image: 'https://github.com/frankhu130/hynordics/blob/main/green_studio.jpg',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/green_studio.jpg',
                                 fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/green_studio.jpg',
                                 title: 'Behind the Green Screen in 2020: What a Dedicated Team Can Achieve When Everything Goes Virtual',
                                 body: [
@@ -2531,7 +2531,7 @@
                                 category: 'Education & Growth',
                                 readTime: '5 min read',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/university_students.jpg',
-                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/university_students.jpg?raw=true',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/university_students.jpg?raw=true',
                                 title: 'From personal education background to provide young students with international study experience',
                                 body: [
                                     'Whenever I look back on the path that brought me to where I stand today, my thoughts return to two defining chapters in my life: arriving in Finland from China in 2007 to pursue my Bachelor\'s degree in Paper Technology, and returning again in 2011 for my Master\'s degree in Forest Ecology at the University of Helsinki. Stepping onto a Nordic campus as a young student far from home was far more than an academic enrollment. It was a personal awakening that reshaped how I see the world, how I work, and how I connect with people across cultures.',
@@ -2549,7 +2549,7 @@
                                 category: 'How the Job Was Done · Architecture & Marketing',
                                 readTime: '5 min read',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/ArchiTalk_session_1.jpg',
-                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/tengbom_eriksson_nanjing_sino_finnish_center.avif',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/nanjing_qinhuai_district.JPG',
                                 title: 'How the Job Was Done: Why ArchiTalks Exists (From KONE Global Marketing to Lasting Design Dialogue)',
                                 body: [
                                     'Across the Nordics, architecture and urban design have long been shaped by daylight, timber and stone craft, human scale, and a deep respect for public life and surrounding nature. When architects and urban thinkers gather to talk about how a neighborhood feels at dusk or how a civic space welcomes everyday people, the conversation naturally moves beyond square meters and render angles into how society actually lives.',
@@ -2587,7 +2587,7 @@
                                 category: 'How the Job Was Done · Academic Cooperation',
                                 readTime: '5 min read',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/saimaa_uas_china.jpg',
-                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/saimaa_uas_china.jpg?raw=true',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/saimaa_uas_china.jpg?raw=true',
                                 title: 'How the Job Was Done: Building Saimaa UAS–China Academic Cooperation & Stora Enso Talent Dialogue (2010–2012)',
                                 body: [
                                     'Looking back to 2010–2012, that chapter was where my cross-border expertise first began to take shape and my background started to accumulate. Even though I had just received my Bachelor\'s degree and was still an early-career professional, I was already deeply passionate and actively on it, connecting Finnish higher education with Chinese universities and forest-industry conversations.',
@@ -2607,7 +2607,7 @@
                                 category: 'AI & Consulting',
                                 readTime: '4 min read',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/China_cloud_computing_innovation_base.JPG',
-                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/China_Finland_innovative_committee.avif',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/China_Finland%20_Committee_for_innovation.jpg',
                                 title: 'From Cloud Infrastructure to the AI Era: Why Authentic Consulting Shines Brighter',
                                 body: [
                                     'Not long ago, I visited the China Cloud Computing Innovation Base together with several promising AI startups from Finland. Walking through the exhibition halls, computing infrastructure hubs, and applied research labs together, what stood out most to me was how amazingly fast AI development and industrial deployment are moving.',
@@ -2644,7 +2644,7 @@
                                 date: 'Posted in Oct 2026',
                                 category: 'Welcome & Reflections',
                                 readTime: '2 min read',
-                                image: 'https://github.com/frankhu130/hynordics/blob/main/hy_profile_2.jpg',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/hy_profile_2.jpg',
                                 fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/hy_profile_2.jpg',
                                 title: 'Welcome to the HY Nordics Consulting Blog: Thoughts on Life, Business, and What Truly Matters',
                                 body: [
@@ -3052,17 +3052,17 @@
                                 date: 'Julkaistu joulukuussa 2026',
                                 category: 'Miten työ tehtiin · Arkkitehtuuri',
                                 readTime: '5 min lukuaika',
-                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/tengbom_eriksson_nanjing_sino_finnish_center.avif',
-                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/nanjing_qinhuai_district.JPG',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/tengbom%20nanjing%20center_JPG.avif',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/tengbom%20nanjing%20center_JPG.avif',
                                 galleryImages: [
                                     {
                                         src: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/nanjing_competition_initiation.jpg',
-                                        fallback: 'https://github.com/frankhu130/hynordics/blob/main/nanjing_competition_initiation.jpg?raw=true',
+                                        fallback: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/nanjing_competition_initiation.jpg?raw=true',
                                         caption: 'Paikan päällä käytyjä keskusteluja ja yhteistyötapaamisia Nanjingissa'
                                     },
                                     {
                                         src: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/presentation_pe_nanjing.jpg',
-                                        fallback: 'https://github.com/frankhu130/hynordics/blob/main/presentation_pe_nanjing.jpg?raw=true',
+                                        fallback: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/presentation_pe_nanjing.jpg?raw=true',
                                         caption: 'Mukana Nanjingin virallisessa lehdistötilaisuudessa, jossa käsiteltiin hanketta, kilpailun vaikutusta sekä Suomen ja Kiinan välistä yhteistyötä'
                                     }
                                 ],
@@ -3089,7 +3089,7 @@
                                 category: 'Miten työ tehtiin · Kahdenväliset suhteet',
                                 readTime: '6 min lukuaika',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/China_Finland%20_Committee_for_innovation.jpg',
-                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/China_Finland%20_Committee_for_innovation.jpg?raw=true',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/China_Finland%20_Committee_for_innovation.jpg?raw=true',
                                 title: 'Miten työ tehtiin: Kun intohimo kahdenvälisiin suhteisiin toimii kuin vaisto (työ- ja elinkeinoministeriön delegaatiot)',
                                 body: [
                                     'Kun katson taaksepäin elämäni eri vaiheita Suomessa ja Kiinassa, huomaan toimineeni hyvin erilaisilla kentillä: akateemisissa kumppanuuksissa opiskeluvuosina, kansainvälisessä arkkitehtuuriviennissä, erityisasiantuntijana työ- ja elinkeinoministeriössä (TEM), globaalissa tuoteportfoliomarkkinoinnissa suuryrityksessä ja nyt Euroopan ja Aasian yhdistämisessä oman brändini HY Nordics Consultingin kautta.',
@@ -3113,7 +3113,7 @@
                                 category: 'Johtajuus & Näkökulma',
                                 readTime: '6 min lukuaika',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/haiyang_meetings_stubb.jpg',
-                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/haiyang_meetings_stubb.jpg?raw=true',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/haiyang_meetings_stubb.jpg?raw=true',
                                 title: 'Ajatuksia johtajuudesta, globaalista visiosta ja kolmesta kohtaamisesta presidentti Alexander Stubbin kanssa',
                                 body: [
                                     'Lähes kymmenen vuotta sitten, matkustaessani työmatkoilla Suomen ja Kiinan välillä, aloin seurata Alexander Stubbin johtajuuskolumneja Finnairin Blue Wings -matkustamolehdessä. Korkealla Euraasian yllä hänen pohdintansa kansainvälisestä johtajuudesta, kurinalaisuudesta ja maailmanpolitiikasta puhuttelivat syvästi omaa rajat ylittävää työtäni, ja hänen strateginen visionsa, kielitaitonsa sekä luonteva esiintymistyylinsä tekivät minuun pysyvän vaikutuksen.',
@@ -3130,7 +3130,7 @@
                                 date: 'Julkaistu joulukuussa 2026',
                                 category: 'Suomi & Pohdintoja',
                                 readTime: '3 min lukuaika',
-                                image: 'https://github.com/frankhu130/hynordics/blob/main/finland_109.jpg',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/finland_109.jpg',
                                 fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/finland_109.jpg',
                                 title: 'Hyvää 109. itsenäisyyspäivää, Suomi: Sisu, pohjoismainen selkeys ja parhaat ajat vielä edessä',
                                 body: [
@@ -3147,7 +3147,7 @@
                                 category: 'Tekoäly & Kotihoito · Toteutusmalli',
                                 readTime: '5 min lukuaika',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/voice_ai_care.jpg',
-                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/voice_ai_care.jpg?raw=true',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/voice_ai_care.jpg?raw=true',
                                 title: 'Miten viemme sen käytäntöön? Ääniohjattu tekoäly ikääntyneiden kotihoitoon',
                                 body: [
                                     'Edellisessä kirjoituksessani pohdin, miten ääniohjattu tekoälykumppani voi tuoda rauhallista tukea, tilannetietoa ja turvaa ikääntyneiden kotihoitoon ennen kuin hoitaja ehtii fyysisesti paikalle. Ajatus ansaitsee enemmän kuin pelkän kiinnostavan keskustelun. Teknologia on valmiina, väestörakenteen tarve Suomessa on ilmeinen, ja seuraava kysymys on käytännöllinen: miten minä näen tämän rakentuvan, suunniteltavan ja toteutuvan arjessa?',
@@ -3167,7 +3167,7 @@
                                 category: 'Geopolitiikka & kansainvälinen strategia',
                                 readTime: '5 min lukuaika',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/cz_flight_787.jpg',
-                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/cz_flight_787.jpg?raw=true',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/cz_flight_787.jpg?raw=true',
                                 title: 'Geopolitiikalla on valtava merkitys: ajatuksia lennolla Pekingistä Helsinkiin onnistuneen vierailun jälkeen',
                                 body: [
                                     'Istuessani China Southern Airlinesin lennolla matkalla Pekingistä takaisin Helsinkiin antoisan vierailun jälkeen yksi asia nousee esiin poikkeuksellisen selkeänä: geopolitiikalla on todella suuri merkitys. Kun tekee työtä yli rajojen päivittäin, kansainväliset jännitteet eivät ole vain etäisiä uutisotsikoita, vaan ne muovaavat lentoreittejä, matka-aikoja, kustannusrakenteita, kumppanien ilmapiiriä ja arjen liiketoimintaa Euroopan ja Aasian välillä.',
@@ -3188,7 +3188,7 @@
                                 category: 'Miten työ tehtiin · Markkinoilletuloselvitys & tuotemarkkinointi',
                                 readTime: '5 min lukuaika',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/mobile_charging.jpg',
-                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/mobile_charging.jpg?raw=true',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/mobile_charging.jpg?raw=true',
                                 title: 'Miten työ tehtiin: Markkinoilletuloselvitys vuokrattavien mobiiliakkujen palveluratkaisulle Ruotsiin',
                                 body: [
                                     'Aasian suurkaupungeissa taskukokoisen varavirtalähteen vuokraaminen kahvilan, metroaseman, kauppakeskuksen tai ravintolan latausasemasta ja sen palauttaminen toiseen pisteeseen eri puolella kaupunkia on täysin arkipäivää. Kun kiinalainen mobiiliakkujen valmistaja halusi arvioida jaettavan latausratkaisunsa viemistä Ruotsin markkinoille, laitteisto ja ohjelmisto oli jo testattu valtavassa mittakaavassa. Ennen investointipäätöksiä yritys tarvitsi kuitenkin realistisen markkinoilletuloselvityksen siitä, miten kotimarkkinan malli toimii Ruotsissa.',
@@ -3208,17 +3208,17 @@
                                 date: 'Julkaistu marraskuussa 2026',
                                 category: 'Miten työ tehtiin · Kansainvälinen liiketoiminta',
                                 readTime: '6 min lukuaika',
-                                image: 'https://github.com/frankhu130/hynordics/blob/main/neijiang_fwf_newspaper_2.jpg',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/neijiang_fwf_newspaper_2.jpg',
                                 fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/neijiang_fwf_newspaper_2.jpg',
                                 galleryImages: [
                                     {
-                                        src: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Finnish_smart_water_in_neijiang_china.avif',
+                                        src: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Neijiang_city_visit_FWF.JPG',
                                         fallback: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Neijiang_city_visit_FWF.JPG',
                                         caption: 'Suomalaisten älyvesiratkaisujen esittelyä ja yhteistyötä paikan päällä Neijiangissa, Sichuanissa'
                                     },
                                     {
                                         src: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Neijiang_city_visit_FWF.JPG',
-                                        fallback: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Finnish_smart_water_in_neijiang_china.avif',
+                                        fallback: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Neijiang_city_visit_FWF.JPG',
                                         caption: 'Neijiangin kaupungin delegaation isännöinti Finnish Water Forumissa Helsingissä ja Espoossa'
                                     }
                                 ],
@@ -3244,7 +3244,7 @@
                                 category: 'Tekoäly & Kotihoito',
                                 readTime: '6 min lukuaika',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/elderly_care.jpg',
-                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/elderly_care.jpg?raw=true',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/elderly_care.jpg?raw=true',
                                 credit: 'Kuvan lähde: ts.fi',
                                 title: 'Ääniohjattu tekoälyagentti ikääntyneiden kotihoidossa: lämmintä tukea ennen hoitajan saapumista',
                                 body: [
@@ -3263,7 +3263,7 @@
                                 date: 'Julkaistu marraskuussa 2026',
                                 category: 'Globaali markkinointi & toteutus',
                                 readTime: '5 min lukuaika',
-                                image: 'https://github.com/frankhu130/hynordics/blob/main/tm165%20brochure.jpg',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/tm165%20brochure.jpg',
                                 fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/tm165%20brochure.jpg',
                                 title: 'Näyttävyyttä tarvittaessa, jalat aina maassa: asiakkaiden tarpeiden tunteminen ratkaisee aina',
                                 body: [
@@ -3282,7 +3282,7 @@
                                 date: 'Julkaistu marraskuussa 2026',
                                 category: 'Tiimityö & globaalit lanseeraukset',
                                 readTime: '4 min lukuaika',
-                                image: 'https://github.com/frankhu130/hynordics/blob/main/green_studio.jpg',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/green_studio.jpg',
                                 fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/green_studio.jpg',
                                 title: 'Green screen -studion kulisseissa vuonna 2020: mitä omistautunut tiimi saa aikaan, kun kaikki siirtyy verkkoon',
                                 body: [
@@ -3299,7 +3299,7 @@
                                 category: 'Koulutus ja kasvu',
                                 readTime: '5 min lukuaika',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/university_students.jpg',
-                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/university_students.jpg?raw=true',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/university_students.jpg?raw=true',
                                 title: 'Omasta opintotaustasta kansainvälisten opintokokemusten tarjoamiseen nuorille opiskelijoille',
                                 body: [
                                     'Aina kun katson taaksepäin polkua, joka on tuonut minut tähän pisteeseen, ajatukseni palaavat kahteen ratkaisevaan vaiheeseen elämässäni: saapumiseeni Kiinasta Suomeen vuonna 2007 suorittamaan paperitekniikan insinööritutkintoa sekä paluuseeni vuonna 2011 opiskelemaan metsäekologian maisteriksi Helsingin yliopistoon. Astuminen pohjoismaiselle kampukselle kaukana kotoa oli paljon enemmän kuin pelkkä opiskelupaikka. Se oli henkilökohtainen herääminen, joka muutti tapani katsoa maailmaa, tehdä työtä ja kohdata ihmisiä yli kulttuurirajojen.',
@@ -3317,7 +3317,7 @@
                                 category: 'Miten työ tehtiin · Arkkitehtuuri & markkinointi',
                                 readTime: '5 min lukuaika',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/ArchiTalk_session_1.jpg',
-                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/tengbom_eriksson_nanjing_sino_finnish_center.avif',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/nanjing_qinhuai_district.JPG',
                                 title: 'Miten työ tehtiin: Miksi ArchiTalks on olemassa (KONEen globaalista markkinoinnista kestävään muotoiluvuoropuheluun)',
                                 body: [
                                     'Pohjoismaissa arkkitehtuuria ja kaupunkisuunnittelua ovat pitkään muovanneet luonnonvalo, puun ja kiven käsityötaito, inhimillinen mittakaava sekä kunnioitus julkista elämää ja luontoa kohtaan. Kun arkkitehdit ja kaupunkikehittäjät keskustelevat siitä, miltä kaupunginosa tuntuu iltahämärässä tai miten julkinen tila kutsuu ihmiset yhteen, puhe siirtyy neliöistä ja visualisoinneista siihen, millaista arki todellisuudessa on.',
@@ -3355,7 +3355,7 @@
                                 category: 'Miten työ tehtiin · Korkeakouluyhteistyö',
                                 readTime: '5 min lukuaika',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/saimaa_uas_china.jpg',
-                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/saimaa_uas_china.jpg?raw=true',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/saimaa_uas_china.jpg?raw=true',
                                 title: 'Miten työ tehtiin: Saimaan ammattikorkeakoulun ja kiinalaisten kumppaniyliopistojen yhteistyön rakentaminen & Stora Enso -keskustelut (2010–2012)',
                                 body: [
                                     'Kun katson taaksepäin vuosiin 2010–2012, juuri silloin oma kansainvälinen asiantuntemukseni alkoi muotoutua ja taustani kertyä. Vaikka olin juuri saanut insinöörin tutkintoni ja olin nuori ammattilainen, olin jo täynnä intohimoa ja aktiivisesti mukana rakentamassa yhteyksiä suomalaisen korkeakoulutuksen, kiinalaisten yliopistojen ja metsäalan toimijoiden välillä.',
@@ -3375,7 +3375,7 @@
                                 category: 'Tekoäly & Konsultointi',
                                 readTime: '4 min lukuaika',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/China_cloud_computing_innovation_base.JPG',
-                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/China_Finland_innovative_committee.avif',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/China_Finland%20_Committee_for_innovation.jpg',
                                 title: 'Pilvi-infrastruktuurista tekoälyaikaan: Miksi aito konsultointi erottuu entistä kirkkaammin',
                                 body: [
                                     'Vierailin hiljattain yhdessä muutamien suomalaisten tekoäly-startupien kanssa China Cloud Computing Innovation Base -innovaatiokeskuksessa. Kävellessämme yhdessä näyttelytiloissa, laskentakeskuksissa ja soveltavan tutkimuksen laboratorioissa minuun teki suurimman vaikutuksen se, miten hämmästyttävän nopeaa tekoälyn kehitys ja teollinen käyttöönotto on.',
@@ -3412,7 +3412,7 @@
                                 date: 'Julkaistu lokakuussa 2026',
                                 category: 'Tervetuloa & Pohdintoja',
                                 readTime: '2 min lukuaika',
-                                image: 'https://github.com/frankhu130/hynordics/blob/main/hy_profile_2.jpg',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/hy_profile_2.jpg',
                                 fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/hy_profile_2.jpg',
                                 title: 'Tervetuloa HY Nordics Consultingin blogiin: ajatuksia elämästä, liiketoiminnasta ja asioista, joilla on merkitystä',
                                 body: [
@@ -3820,17 +3820,17 @@
                                 date: '发布于 2026年12月',
                                 category: '实战拆解 · 建筑设计输出',
                                 readTime: '阅读约 5 分钟',
-                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/tengbom_eriksson_nanjing_sino_finnish_center.avif',
-                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/nanjing_qinhuai_district.JPG',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/tengbom%20nanjing%20center_JPG.avif',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/tengbom%20nanjing%20center_JPG.avif',
                                 galleryImages: [
                                     {
                                         src: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/nanjing_competition_initiation.jpg',
-                                        fallback: 'https://github.com/frankhu130/hynordics/blob/main/nanjing_competition_initiation.jpg?raw=true',
+                                        fallback: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/nanjing_competition_initiation.jpg?raw=true',
                                         caption: '在南京实地拜访相关机构与推进双边城市设计交流'
                                     },
                                     {
                                         src: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/presentation_pe_nanjing.jpg',
-                                        fallback: 'https://github.com/frankhu130/hynordics/blob/main/presentation_pe_nanjing.jpg?raw=true',
+                                        fallback: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/presentation_pe_nanjing.jpg?raw=true',
                                         caption: '受邀出席南京官方新闻发布会，分享项目理念、竞赛影响力以及如何架起中芬交流之桥'
                                     }
                                 ],
@@ -3857,7 +3857,7 @@
                                 category: '实战拆解 · 双边关系与政务外事',
                                 readTime: '阅读约 6 分钟',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/China_Finland%20_Committee_for_innovation.jpg',
-                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/China_Finland%20_Committee_for_innovation.jpg?raw=true',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/China_Finland%20_Committee_for_innovation.jpg?raw=true',
                                 title: '实战拆解：当对双边关系的热爱成为一种直觉（芬兰经济事务与就业部外事接待实录）',
                                 body: [
                                     '回望在芬兰与中国走过的不同人生阶段，我涉足过的领域其实相当多元：海外求学时期推动校际学术合作、在建筑事务所负责国际建筑设计输出、进入芬兰经济事务与就业部（TEM）从事双边经贸咨询、在跨国企业主导全球产品组合市场推广，直到今天创立自己的品牌合一北欧咨询事务所（HY Nordics Consulting），继续连接亚欧两大洲。',
@@ -3881,7 +3881,7 @@
                                 category: '领导力与全球视野',
                                 readTime: '阅读约 6 分钟',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/haiyang_meetings_stubb.jpg',
-                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/haiyang_meetings_stubb.jpg?raw=true',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/haiyang_meetings_stubb.jpg?raw=true',
                                 title: '关于领导力、全球视野以及与芬兰总统亚历山大·斯图布三次会面的思考',
                                 body: [
                                     '近十年前，在往返芬兰与中国出差的航班上，我开始在芬兰航空机上杂志《Blue Wings》中阅读亚历山大·斯图布（Alexander Stubb）撰写的领导力专栏。在亚欧大陆上空的航程中，他对国际领导力、自律精神与全球事务的深度思考，与我正在一线推进的跨境合作产生强烈共鸣；他卓越的战略视野、多语言驾驭能力以及独特的个人风范令我印象深刻、深受启发。',
@@ -3898,7 +3898,7 @@
                                 date: '发布于 2026年12月',
                                 category: '芬兰与随笔',
                                 readTime: '阅读约 3 分钟',
-                                image: 'https://github.com/frankhu130/hynordics/blob/main/finland_109.jpg',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/finland_109.jpg',
                                 fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/finland_109.jpg',
                                 title: '祝贺芬兰独立109周年：坚韧 Sisu 精神、北欧简约之道，共同创造更加光明的未来',
                                 body: [
@@ -3915,7 +3915,7 @@
                                 category: 'AI与居家养老 · 落地路径',
                                 readTime: '阅读约 5 分钟',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/voice_ai_care.jpg',
-                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/voice_ai_care.jpg?raw=true',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/voice_ai_care.jpg?raw=true',
                                 title: '那么，如何把想法变成现实？将语音驱动 AI 落地到务实的居家养老服务中',
                                 body: [
                                     '在上一篇文章中，我探讨了专用的语音驱动 AI 陪伴助手如何在上门护理人员抵达之前，为居家养老中的老人提供温和安抚、清晰指引与沟通支持。这个方向不应只停留在一次有意义的讨论中：底层技术已经成熟，芬兰老龄化带来的现实需求也十分明确。因此，最自然的问题是——我究竟如何看待它的路径、如何设计它，并一步步把它做成现实？',
@@ -3935,7 +3935,7 @@
                                 category: '地缘政治与跨境战略',
                                 readTime: '阅读约 5 分钟',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/cz_flight_787.jpg',
-                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/cz_flight_787.jpg?raw=true',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/cz_flight_787.jpg?raw=true',
                                 title: '地缘政治的影响极其深远：结束充实行程自北京飞往赫尔辛基途中的思考',
                                 body: [
                                     '结束了一次收获颇丰的行程，搭乘中国南方航空的航班从北京飞往赫尔辛基途中，俯瞰窗外不断变换的天空，一个现实变得格外清晰：地缘政治的影响极其深远。当一个人长期从事跨境工作时，国际局势从来不是晨间新闻里遥远的文字，它会直接影响航线走向、旅途时长、成本结构、合作伙伴心态，以及欧亚之间日常商务推进的节奏。',
@@ -3956,7 +3956,7 @@
                                 category: '实战拆解 · 市场准入研究与产品营销',
                                 readTime: '阅读约 5 分钟',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/mobile_charging.jpg',
-                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/mobile_charging.jpg?raw=true',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/mobile_charging.jpg?raw=true',
                                 title: '实战拆解：为中国移动电源制造商开展瑞典共享充电市场准入研究',
                                 body: [
                                     '在亚洲许多大城市，在咖啡馆、地铁站、购物中心或餐厅随手借用一台便携式共享移动电源，并在城市另一端的网点归还，早已是再自然不过的日常习惯。当一家中国移动电源制造商计划评估将共享充电解决方案拓展至瑞典市场时，其硬件可靠性与软件系统早已在国内经过大规模验证。然而，在正式投入欧洲市场资源之前，企业亟需一项扎实的市场准入研究（Market-Entry Study），系统评估国内的成功规模能否转化为瑞典本地的真实需求与商业闭环。',
@@ -3976,17 +3976,17 @@
                                 date: '发布于 2026年11月',
                                 category: '实战拆解 · 跨境商务与合作',
                                 readTime: '阅读约 6 分钟',
-                                image: 'https://github.com/frankhu130/hynordics/blob/main/neijiang_fwf_newspaper_2.jpg',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/neijiang_fwf_newspaper_2.jpg',
                                 fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/neijiang_fwf_newspaper_2.jpg',
                                 galleryImages: [
                                     {
-                                        src: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Finnish_smart_water_in_neijiang_china.avif',
+                                        src: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Neijiang_city_visit_FWF.JPG',
                                         fallback: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Neijiang_city_visit_FWF.JPG',
                                         caption: '在四川内江实地对接与推进芬兰智慧水务解决方案落地'
                                     },
                                     {
                                         src: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Neijiang_city_visit_FWF.JPG',
-                                        fallback: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Finnish_smart_water_in_neijiang_china.avif',
+                                        fallback: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Neijiang_city_visit_FWF.JPG',
                                         caption: '在赫尔辛基与埃斯波接待内江市代表团访问芬兰水务论坛（FWF）'
                                     }
                                 ],
@@ -4012,7 +4012,7 @@
                                 category: 'AI与居家养老',
                                 readTime: '阅读约 6 分钟',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/elderly_care.jpg',
-                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/elderly_care.jpg?raw=true',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/elderly_care.jpg?raw=true',
                                 credit: '图片来源：ts.fi',
                                 title: '居家养老中的语音 AI人工智能：在护理人员抵达前传递温暖守护',
                                 body: [
@@ -4031,7 +4031,7 @@
                                 date: '发布于 2026年11月',
                                 category: '全球产品营销与落地',
                                 readTime: '阅读约 5 分钟',
-                                image: 'https://github.com/frankhu130/hynordics/blob/main/tm165%20brochure.jpg',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/tm165%20brochure.jpg',
                                 fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/tm165%20brochure.jpg',
                                 title: '该出彩时绝不逊色，但永远脚踏实地：真正懂得客户所需永远是第一准则',
                                 body: [
@@ -4050,7 +4050,7 @@
                                 date: '发布于 2026年11月',
                                 category: '团队精神与全球发布',
                                 readTime: '4 min read',
-                                image: 'https://github.com/frankhu130/hynordics/blob/main/green_studio.jpg',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/green_studio.jpg',
                                 fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/green_studio.jpg',
                                 title: '2020年绿幕演播室记忆：当一切转为线上，一支全情投入的团队能创造怎样的奇迹',
                                 body: [
@@ -4067,7 +4067,7 @@
                                 category: '教育与成长',
                                 readTime: '阅读约 5 分钟',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/university_students.jpg',
-                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/university_students.jpg?raw=true',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/university_students.jpg?raw=true',
                                 title: '从个人求学经历出发，为年轻学子搭建国际学习体验之桥',
                                 body: [
                                     '每当我回望自己一路走来的成长轨迹，思绪总会回到人生中两个至关重要的节点：2007年我从中国来到芬兰攻读造纸技术工程学士学位，以及2011年再次回到芬兰，进入赫尔辛基大学攻读森林生态学硕士学位。当年背起行囊独自踏上北欧校园，对我而言远不止是一次求学经历，而是一场深刻的心智觉醒，重塑了我观察世界、对待工作以及跨文化沟通的方式。',
@@ -4085,7 +4085,7 @@
                                 category: '实战拆解 · 建筑设计与市场营销',
                                 readTime: '阅读约 5 分钟',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/ArchiTalk_session_1.jpg',
-                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/tengbom_eriksson_nanjing_sino_finnish_center.avif',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/nanjing_qinhuai_district.JPG',
                                 title: '实战拆解：为何创办 ArchiTalks 建筑设计论坛（从通力全球市场部到持久的设计对话）',
                                 body: [
                                     '在北欧，建筑与城市设计长期受到自然光影、木石工艺、人性化尺度以及对公共生活与自然环境的尊重所塑造。当建筑师与城市规划者探讨黄昏时分街区的氛围，或公共空间如何自然凝聚日常人群时，交流便超越了面积数字与效果图，走向真实的生活方式与社会未来。',
@@ -4123,7 +4123,7 @@
                                 category: '实战拆解 · 高校与人才交流',
                                 readTime: '阅读约 5 分钟',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/saimaa_uas_china.jpg',
-                                fallbackImage: 'https://github.com/frankhu130/hynordics/blob/main/saimaa_uas_china.jpg?raw=true',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/saimaa_uas_china.jpg?raw=true',
                                 title: '实战拆解：推进塞马应用科学大学对华学术交流与斯道拉恩索人才沟通（2010–2012）',
                                 body: [
                                     '回望 2010 至 2012 年，那正是我跨文化视野与实战背景开始起步并逐步积累的阶段。尽管当时刚拿到本科学位、还是一名职场新人，但我已经满怀热忱并积极投入其中，连接芬兰高等教育、中国合作高校以及制浆造纸与林业相关的行业交流。',
@@ -4143,7 +4143,7 @@
                                 category: 'AI与咨询实践',
                                 readTime: '阅读约 4 分钟',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/China_cloud_computing_innovation_base.JPG',
-                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/China_Finland_innovative_committee.avif',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/China_Finland%20_Committee_for_innovation.jpg',
                                 title: '从云计算底座到 AI 时代：为何真诚的顾问咨询反而更加熠熠生辉',
                                 body: [
                                     '前不久，我与几家颇具潜力的芬兰 AI 初创企业一同参访了中国云计算创新基地。和大家一起走进园区展厅、算力基础设施中心与应用实验室交流时，我最深的感受是 AI 技术研发与产业落地的速度实在惊人。',
@@ -4180,7 +4180,7 @@
                                 date: '发布于 2026年10月',
                                 category: '欢迎与随笔',
                                 readTime: '阅读约 2 分钟',
-                                image: 'https://github.com/frankhu130/hynordics/blob/main/hy_profile_2.jpg',
+                                image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/hy_profile_2.jpg',
                                 fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/hy_profile_2.jpg',
                                 title: '欢迎来到合一北欧咨询事务所博客：关于生活、商业与真正重要之事的思考',
                                 body: [
@@ -4752,6 +4752,10 @@
                 scrollToFocusAnchor('homePillarsSection');
             };
 
+            window.scrollToHomeImpactCases = function () {
+                scrollToFocusAnchor('homeImpactCasesSection');
+            };
+
             window.setLanguage = function (lang) {
                 if (!DATA[lang]) return;
                 state.currentLang = lang;
@@ -5047,7 +5051,7 @@
                                         </button>
                                     </div>
                                     <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.7rem;">
-                                        <button type="button" class="btn-outline-light" onclick="navigateTo('impact')">
+                                        <button type="button" class="btn-outline-light" onclick="scrollToHomeImpactCases()">
                                             ${esc(pack.hero.impactCta)}
                                         </button>
                                         <button type="button" class="btn-outline-light" onclick="navigateTo('contact')">
@@ -5079,7 +5083,7 @@
                     </section>
 
                     <!-- 3. IMPACT & CASES WITH FCG-INSPIRED SPLIT EDITORIAL BAND -->
-                    <section class="track-record-band" style="position:relative; padding:4.5rem 0; background:#FFFFFF; border-top:1px solid var(--nordic-border); border-bottom:1px solid var(--nordic-border); overflow:hidden;">
+                    <section id="homeImpactCasesSection" class="track-record-band" style="position:relative; scroll-margin-top:82px; padding:4.5rem 0; background:#FFFFFF; border-top:1px solid var(--nordic-border); border-bottom:1px solid var(--nordic-border); overflow:hidden;">
                         <div class="container-wrap" style="position:relative; z-index:2;">
                             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:2.5rem; align-items:stretch;">
                                 <!-- Left Column: Eyebrow with trailing rule, Headline & CTAs -->
@@ -5096,7 +5100,7 @@
                                     </div>
 
                                     <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.65rem;">
-                                        <button type="button" class="btn-primary-navy" onclick="navigateTo('impact')">
+                                        <button type="button" class="btn-primary-navy" onclick="scrollToHomeImpactCases()">
                                             <span>${esc(pack.trackRecord.cta)}</span>
                                             <span aria-hidden="true">-></span>
                                         </button>
@@ -5282,6 +5286,22 @@
                             }).join('')}
                         </div>
                     </section>
+                    <!-- BRIGHT EDITORIAL CLOSING BANNER -->
+                    <section style="position:relative; min-height:18rem; display:flex; align-items:stretch; background:#FFFFFF; border-top:1px solid #E4ECF4; padding:clamp(3.5rem, 7vw, 6rem) 0 2.25rem; overflow:hidden;">
+                        <div aria-hidden="true" style="position:absolute; right:-8rem; top:-12rem; width:34rem; height:34rem; border:1px solid rgba(31, 105, 173, 0.10); border-radius:50%; pointer-events:none;"></div>
+                        <div aria-hidden="true" style="position:absolute; right:-4rem; top:-8rem; width:25rem; height:25rem; border:1px solid rgba(31, 105, 173, 0.08); border-radius:50%; pointer-events:none;"></div>
+                        <div aria-hidden="true" style="position:absolute; right:2rem; top:-3rem; width:15rem; height:15rem; border:1px solid rgba(31, 105, 173, 0.06); border-radius:50%; pointer-events:none;"></div>
+                        <div class="container-wrap" style="position:relative; z-index:1; width:100%; display:flex; flex-direction:column; justify-content:flex-end;">
+                            <div style="display:flex; justify-content:flex-end; align-items:flex-end; width:100%;">
+                                <h2 style="max-width:29ch; margin:0; text-align:right; font-size:clamp(1.8rem, 3.3vw, 3.05rem); line-height:1.12; letter-spacing:-0.035em; font-weight:450; color:var(--brand-cobalt-deep);">
+                                    Four pillars. One purpose: creating meaningful connections and lasting value across borders.
+                                </h2>
+                            </div>
+                            <div aria-hidden="true" style="display:flex; align-items:center; gap:1rem; margin-top:2.4rem;">
+                                <div style="height:1px; flex:1; background:#E7EEF5;"></div>
+                            </div>
+                        </div>
+                    </section>
                 `;
             }
 
@@ -5388,28 +5408,19 @@
                         </div>
                     </section>
 
-                    <section style="background:linear-gradient(180deg, #F8FAFC 0%, #F4F8FD 100%); border-top:1px solid var(--nordic-border); padding:4.25rem 0;">
-                        <div class="container-wrap">
-                            <div style="display:flex; flex-direction:column; gap:1.5rem; max-width:46rem;">
-                                <div style="display:inline-flex; align-items:center; gap:0.85rem; font-size:0.76rem; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:var(--brand-cyan-mid);">
-                                    <span>${esc(pack.impact.closingEyebrow)}</span>
-                                    <span aria-hidden="true" style="display:inline-block; width:4.5rem; height:1px; background:linear-gradient(90deg, rgba(25, 130, 184, 0.65) 0%, rgba(25, 130, 184, 0) 100%);"></span>
-                                </div>
-                                <h2 style="margin:0; font-size:clamp(1.75rem, 3.2vw, 2.45rem); line-height:1.22; font-weight:400; color:var(--brand-cobalt-deep);">
-                                    ${esc(pack.impact.closingHeading)}
+                    <!-- BRIGHT EDITORIAL CLOSING BANNER — MATCHES PILLARS PAGE -->
+                    <section style="position:relative; min-height:18rem; display:flex; align-items:stretch; background:#FFFFFF; border-top:1px solid #E4ECF4; padding:clamp(3.5rem, 7vw, 6rem) 0 2.25rem; overflow:hidden;">
+                        <div aria-hidden="true" style="position:absolute; right:-8rem; top:-12rem; width:34rem; height:34rem; border:1px solid rgba(31, 105, 173, 0.10); border-radius:50%; pointer-events:none;"></div>
+                        <div aria-hidden="true" style="position:absolute; right:-4rem; top:-8rem; width:25rem; height:25rem; border:1px solid rgba(31, 105, 173, 0.08); border-radius:50%; pointer-events:none;"></div>
+                        <div aria-hidden="true" style="position:absolute; right:2rem; top:-3rem; width:15rem; height:15rem; border:1px solid rgba(31, 105, 173, 0.06); border-radius:50%; pointer-events:none;"></div>
+                        <div class="container-wrap" style="position:relative; z-index:1; width:100%; display:flex; flex-direction:column; justify-content:flex-end;">
+                            <div style="display:flex; justify-content:flex-end; align-items:flex-end; width:100%;">
+                                <h2 style="max-width:29ch; margin:0; text-align:right; font-size:clamp(1.8rem, 3.3vw, 3.05rem); line-height:1.12; letter-spacing:-0.035em; font-weight:450; color:var(--brand-cobalt-deep);">
+                                    Turning shared ambition into tangible progress, lasting partnerships and real-world results.
                                 </h2>
-                                <p style="margin:0; font-size:1.02rem; font-weight:300; line-height:1.75; color:var(--nordic-ink);">
-                                    ${esc(pack.impact.closingBody)}
-                                </p>
-                                <div style="margin-top:0.35rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.75rem;">
-                                    <button type="button" class="btn-primary-navy" onclick="navigateTo('contact')">
-                                        <span>${esc(pack.impact.closingPrimaryCta)}</span>
-                                        <span aria-hidden="true">-></span>
-                                    </button>
-                                    <button type="button" class="btn-outline-light" onclick="navigateTo('focus')">
-                                        <span>${esc(pack.impact.closingSecondaryCta)}</span>
-                                    </button>
-                                </div>
+                            </div>
+                            <div aria-hidden="true" style="display:flex; align-items:center; gap:1rem; margin-top:2.4rem;">
+                                <div style="height:1px; flex:1; background:#E7EEF5;"></div>
                             </div>
                         </div>
                     </section>
@@ -5555,6 +5566,22 @@
                                     ${esc(allPosts.length === 0 ? pack.blog.emptyState : pack.blog.filterEmptyState)}
                                 </p>
                             `}
+                        </div>
+                    </section>
+
+                    <section style="position:relative; min-height:18rem; display:flex; align-items:stretch; background:#FFFFFF; border-top:1px solid #E4ECF4; padding:clamp(3.5rem, 7vw, 6rem) 0 2.25rem; overflow:hidden;">
+                        <div aria-hidden="true" style="position:absolute; right:-8rem; top:-12rem; width:34rem; height:34rem; border:1px solid rgba(31, 105, 173, 0.10); border-radius:50%; pointer-events:none;"></div>
+                        <div aria-hidden="true" style="position:absolute; right:-4rem; top:-8rem; width:25rem; height:25rem; border:1px solid rgba(31, 105, 173, 0.08); border-radius:50%; pointer-events:none;"></div>
+                        <div aria-hidden="true" style="position:absolute; right:2rem; top:-3rem; width:15rem; height:15rem; border:1px solid rgba(31, 105, 173, 0.06); border-radius:50%; pointer-events:none;"></div>
+                        <div class="container-wrap" style="position:relative; z-index:1; width:100%; display:flex; flex-direction:column; justify-content:flex-end;">
+                            <div style="display:flex; justify-content:flex-end; align-items:flex-end; width:100%;">
+                                <h2 style="max-width:29ch; margin:0; text-align:right; font-size:clamp(1.8rem, 3.3vw, 3.05rem); line-height:1.12; letter-spacing:-0.035em; font-weight:450; color:var(--brand-cobalt-deep);">
+                                    Ideas worth sharing, perspectives worth exploring, and conversations that move us forward.
+                                </h2>
+                            </div>
+                            <div aria-hidden="true" style="display:flex; align-items:center; gap:1rem; margin-top:2.4rem;">
+                                <div style="height:1px; flex:1; background:#E7EEF5;"></div>
+                            </div>
                         </div>
                     </section>
                 `;
@@ -5830,33 +5857,19 @@
                             </div>
                         </div>
                     </section>
-                    <section style="position:relative; background:linear-gradient(135deg, #F8FBFF 0%, #EEF5FC 58%, #E4F0FA 100%); border-top:1px solid var(--nordic-border); padding:4.5rem 0; overflow:hidden;">
-                        <div aria-hidden="true" style="position:absolute; right:-4rem; top:-5rem; width:24rem; height:24rem; background:radial-gradient(circle, rgba(42, 181, 223, 0.14) 0%, rgba(12, 59, 120, 0) 70%); pointer-events:none;"></div>
-                        <div class="container-wrap" style="position:relative; z-index:1;">
-                            <div style="background:rgba(255, 255, 255, 0.92); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border:1px solid #D3E2F2; border-left:4px solid var(--brand-cobalt); padding:clamp(2rem, 4vw, 3.25rem); display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:2.25rem; align-items:center; box-shadow:0 20px 44px -26px rgba(12, 59, 120, 0.18);">
-                                <div style="max-width:42rem;">
-                                    <div style="display:inline-flex; align-items:center; gap:0.75rem; font-size:0.74rem; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:var(--brand-cyan-mid);">
-                                        <span>${esc(pack.impact.closingEyebrow)}</span>
-                                        <span aria-hidden="true" style="display:inline-block; width:3.25rem; height:1px; background:linear-gradient(90deg, rgba(25, 130, 184, 0.65) 0%, rgba(25, 130, 184, 0) 100%);"></span>
-                                    </div>
-                                    <h2 style="margin:0.85rem 0 0; font-size:clamp(1.75rem, 3.1vw, 2.35rem); line-height:1.22; font-weight:400; color:var(--brand-cobalt-deep);">
-                                        ${esc(pack.impact.closingHeading)}
-                                    </h2>
-                                    <p style="margin:0.95rem 0 0; font-size:1rem; font-weight:300; line-height:1.75; color:var(--nordic-ink);">
-                                        ${esc(pack.impact.closingBody)}
-                                    </p>
-                                </div>
-
-                                <div style="display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:0.85rem; border-left:1px solid var(--nordic-border); padding-left:clamp(1.25rem, 3vw, 2.25rem);">
-                                    <button type="button" class="btn-primary-navy" style="padding:0.75rem 1.45rem; font-size:0.9rem; width:100%; max-width:16.5rem; justify-content:space-between;" onclick="navigateTo('contact')">
-                                        <span>${esc(pack.impact.closingPrimaryCta)}</span>
-                                        <span aria-hidden="true">-></span>
-                                    </button>
-                                    <button type="button" class="btn-outline-light" style="padding:0.75rem 1.45rem; font-size:0.9rem; width:100%; max-width:16.5rem; justify-content:space-between;" onclick="navigateTo('focus')">
-                                        <span>${esc(pack.impact.closingSecondaryCta)}</span>
-                                        <span aria-hidden="true" style="color:var(--brand-cyan-mid);">-></span>
-                                    </button>
-                                </div>
+                    <section style="position:relative; min-height:18rem; display:flex; align-items:stretch; background:#FFFFFF; border-top:1px solid #E4ECF4; padding:clamp(3.5rem, 7vw, 6rem) 0 2.25rem; overflow:hidden;">
+                        <div aria-hidden="true" style="position:absolute; right:-8rem; top:-12rem; width:34rem; height:34rem; border:1px solid rgba(31, 105, 173, 0.10); border-radius:50%; pointer-events:none;"></div>
+                        <div aria-hidden="true" style="position:absolute; right:-4rem; top:-8rem; width:25rem; height:25rem; border:1px solid rgba(31, 105, 173, 0.08); border-radius:50%; pointer-events:none;"></div>
+                        <div aria-hidden="true" style="position:absolute; right:2rem; top:-3rem; width:15rem; height:15rem; border:1px solid rgba(31, 105, 173, 0.06); border-radius:50%; pointer-events:none;"></div>
+                        <div class="container-wrap" style="position:relative; z-index:1; width:100%; display:flex; flex-direction:column; justify-content:flex-end;">
+                            <div style="display:flex; justify-content:flex-end; align-items:flex-end; width:100%;">
+                                <h2 style="max-width:21ch; margin:0; text-align:right; font-size:clamp(1.8rem, 3.3vw, 3.05rem); line-height:1.12; letter-spacing:-0.035em; font-weight:450; color:var(--brand-cobalt-deep);">
+                                    ${esc(pack.impact.closingHeading).replace('milestone.', 'milestone, together.')}
+                                </h2>
+                            </div>
+                            <div aria-hidden="true" style="display:flex; align-items:center; gap:1rem; margin-top:2.4rem;">
+                                <div style="height:1px; flex:1; background:#E7EEF5;"></div>
+                                
                             </div>
                         </div>
                     </section>
