@@ -1485,6 +1485,7 @@
             position: relative;
             isolation: isolate;
             overflow: hidden;
+            min-height: 220px !important;
         }
         .client-need-card .client-need-number {
             position: absolute;
@@ -1514,7 +1515,7 @@
         }
         @media (max-width: 640px) {
             .client-needs-grid { gap: .75rem !important; }
-            .client-need-card { padding: 1rem !important; border-radius: 8px !important; }
+            .client-need-card { min-height: 190px !important; padding: 1.15rem !important; border-radius: 8px !important; }
             .client-need-card .client-need-number { right: .65rem; bottom: -.55rem; font-size: 5.2rem; }
         }
 </style>
@@ -2962,7 +2963,7 @@
                         credentialsHeading: 'Experience across business, public service and academia',
                         credentials: [
                             { title: 'KONE', body: 'Global product marketing and cross-functional launch coordination' },
-                            { title: 'Finnish TEM', body: 'Finland–China trade and investment cooperation' },
+                            { title: 'Finnish Ministry', body: 'Finland–China trade and investment cooperation' },
                             { title: 'Nordic architecture', body: 'International business development and design export' },
                             { title: 'University of Helsinki', body: 'MSc in Forest Ecology' }
                         ],
@@ -5489,7 +5490,7 @@
                                 <h2 style="margin:0; font-size:clamp(1.45rem,2.7vw,2rem); line-height:1.25; font-weight:400; color:var(--brand-cobalt-deep);">${esc(pack.pillarsSection.clientNeedsHeading)}</h2>
                                 <div class="client-needs-grid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem; margin-top:1.4rem;">
                                     ${pack.pillarsSection.clientNeeds.map((item, idx) => `
-                                        <article class="client-need-card" style="min-height:100%; padding:1.2rem 1.25rem; border:1px solid #E3EAF2; border-radius:8px; background:#FFFFFF; transition:background .18s ease, border-color .18s ease;">
+                                        <article class="client-need-card" style="min-height:220px; padding:1.45rem 1.5rem; border:1px solid #E3EAF2; border-radius:8px; background:#FFFFFF; transition:background .18s ease, border-color .18s ease;">
                                             <span class="client-need-number" aria-hidden="true">${idx+1}</span>
                                             <div class="client-need-copy">
                                                 <h3 style="margin:0 0 .5rem; font-size:1rem; line-height:1.4; font-weight:600; color:var(--brand-cobalt-deep);">${esc(item.title)}</h3>
@@ -6071,7 +6072,7 @@
                                         <div style="font-size:.74rem; font-weight:600; letter-spacing:.15em; text-transform:uppercase; color:var(--brand-cyan-mid);">${esc(pack.about.credentialsHeading)}</div>
                                         <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:.85rem; margin-top:1rem;">
                                             ${pack.about.credentials.map(item => `
-                                                <div style="padding:.85rem .95rem; background:#F8FBFF; border-left:2px solid rgba(25,130,184,.5);">
+                                                <div style="padding:.85rem .95rem; background:#FFFFFF; border-left:2px solid rgba(25,130,184,.5);">
                                                     <div style="font-size:.94rem; font-weight:600; color:var(--brand-cobalt-deep);">${esc(item.title)}</div>
                                                     <div style="margin-top:.25rem; font-size:.83rem; line-height:1.5; font-weight:300; color:#475569;">${esc(item.body)}</div>
                                                 </div>
