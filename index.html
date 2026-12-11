@@ -1492,7 +1492,7 @@
             right: .85rem;
             bottom: -.7rem;
             z-index: 0;
-            color: #EAF1F8;
+            color: #D7E3F0;
             font-size: clamp(5.2rem, 8vw, 6.8rem);
             line-height: .95;
             font-weight: 600;
@@ -1511,7 +1511,7 @@
             background: #FBFDFF !important;
         }
         .client-need-card:hover .client-need-number {
-            color: #E4EDF7;
+            color: #CFDDEC;
         }
         @media (max-width: 640px) {
             .client-needs-grid { gap: .75rem !important; }
@@ -5408,21 +5408,17 @@
                                 <p style="margin:1.55rem 0 0; font-size:clamp(1.1rem, 1.9vw, 1.32rem); font-weight:300; line-height:1.7; color:var(--nordic-ink); max-width:42rem;">
                                     ${esc(pack.hero.subcopy).replace(/\n/g, '<br>')}
                                 </p>
-                                <div style="margin-top:1.85rem; display:flex; flex-direction:column; align-items:flex-start; gap:0.65rem;">
-                                    <div>
-                                        <button type="button" class="btn-primary-navy" onclick="scrollToHomePillars()">
-                                            <span>${esc(pack.hero.primaryCta)}</span>
-                                            <span aria-hidden="true">-></span>
-                                        </button>
-                                    </div>
-                                    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.7rem;">
-                                        <button type="button" class="btn-outline-light" onclick="scrollToHomeImpactCases()">
-                                            ${esc(pack.hero.impactCta)}
-                                        </button>
-                                        <button type="button" class="btn-outline-light" onclick="navigateTo('contact')">
-                                            ${esc(pack.hero.secondaryCta)}
-                                        </button>
-                                    </div>
+                                <div style="margin-top:1.85rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.7rem;">
+                                    <button type="button" class="btn-primary-navy" onclick="scrollToHomePillars()">
+                                        <span>${esc(pack.hero.primaryCta)}</span>
+                                        <span aria-hidden="true">-></span>
+                                    </button>
+                                    <button type="button" class="btn-outline-light" onclick="scrollToHomeImpactCases()">
+                                        ${esc(pack.hero.impactCta)}
+                                    </button>
+                                    <button type="button" class="btn-outline-light" onclick="navigateTo('contact')">
+                                        ${esc(pack.hero.secondaryCta)}
+                                    </button>
                                 </div>
                             </div>
                         </div>
