@@ -2978,8 +2978,7 @@
                         eyebrow: 'IMPACT & CASES',
                         pageTitle: 'Impact',
                         heading: 'Worth-remembering stories and milestones, paving the way to the next success.',
-                        subtitle: 'Where bilateral dialogue meets real-world execution: selected milestones across cross-border business and education, Nordic architectural design export, and practical AI initiatives that turn shared ambition into lasting results.',
-                        experienceNote: 'Selected examples from my professional journey, including work carried out in previous roles and collaborations. Each case describes my specific contribution and the resulting milestone.',
+                        subtitle: 'Where bilateral dialogue becomes practical progress: selected milestones in cross-border business and education, Nordic architectural design export, and AI initiatives. Drawn from my professional journey, including previous roles and collaborations, these examples highlight my contribution to each milestone.',
                         allFilter: 'All Pillars',
                         pillarPrefix: 'Pillar:',
                         contributionLabel: 'ROLE & CONTRIBUTION',
@@ -3814,8 +3813,7 @@
                         eyebrow: 'VAIKUTTAVUUS & REFERENSSIT',
                         pageTitle: 'Vaikuttavuus',
                         heading: 'Menestystarinoita ja virstanpylväitä, joita juhlitaan vain askelmerkkeinä eteenpäin.',
-                        subtitle: 'Kun vuoropuhelu muuttuu konkreettiseksi toteutukseksi: valikoituja virstanpylväitä kansainvälisen liiketoiminnan ja koulutuksen, pohjoismaisen arkkitehtuuriviennin sekä käytännön tekoälyhankkeiden saralta, joissa yhteiset tavoitteet muuttuvat kestäviksi tuloksiksi.',
-                        experienceNote: 'Valikoituja esimerkkejä ammatilliselta uraltani, mukaan lukien aiemmissa tehtävissä ja yhteistyöhankkeissa tehtyä työtä. Jokaisessa tapauksessa kuvataan oma roolini ja saavutettu virstanpylväs.',
+                        subtitle: 'Kun vuoropuhelu muuttuu käytännön edistykseksi: esimerkkejä kansainvälisestä liiketoiminta- ja koulutusyhteistyöstä, pohjoismaisesta arkkitehtuuriviennistä ja tekoälyhankkeista. Mukana on myös aiemmissa tehtävissä ja yhteistyössä syntyneitä virstanpylväitä sekä oma panokseni niihin.',
                         allFilter: 'Kaikki osa-alueet',
                         pillarPrefix: 'Pilari:',
                         contributionLabel: 'ROOLI JA PANOS',
@@ -4650,8 +4648,7 @@
                         eyebrow: '案例展示',
                         pageTitle: '案例展示',
                         heading: '值得回顾的实践与重要里程碑，\n推动我们迈向下一步。',
-                        subtitle: '让双边对话转化为扎实落地的执行成果：涵盖跨境商务与教育合作、北欧建筑设计输出及实用人工智能应用的代表性里程碑，见证共同愿景一步步化为持久而具体的成就。',
-                        experienceNote: '以下为我职业经历中的部分项目，包括在过往任职及合作过程中参与的工作。每个案例均说明了我的具体职责与所取得的阶段性成果。',
+                        subtitle: '让双边对话转化为切实进展：展示跨境商务与教育合作、北欧建筑设计输出及人工智能应用中的代表性成果。这些案例选自我的职业经历，也包括过往任职与合作项目，并呈现我在其中的具体贡献。',
                         allFilter: '全部业务领域',
                         pillarPrefix: '核心支柱：',
                         contributionLabel: '具体参与与贡献',
@@ -5954,11 +5951,6 @@
                 const activeFilter = state.blogFilter || 'all';
                 const filteredPosts = allPosts.filter(p => matchesBlogFilter(p, activeFilter));
 
-                const line2Keys = ['get-the-job-done', 'ai', 'architecture-architalks'];
-                const line2Filters = line2Keys
-                    .map(key => filterDefs.find(f => f.key === key))
-                    .filter(Boolean);
-                const line3Filters = filterDefs.filter(f => !line2Keys.includes(f.key));
 
                 return `
                     <section class="track-record-band compact-editorial-hero blog-editorial-hero" style="padding:9.5rem 0 7rem; min-height:100vh; display:block;">
@@ -5990,8 +5982,8 @@
                                 ${esc(pack.blog.subtitle)}
                             </p>
 
-                            <div class="pillar-jump-pills-wrap" aria-label="${esc(pack.blog.pageTitle)}">
-                                <div style="width:100%; display:flex; align-items:center;">
+                            <div class="pillar-jump-pills-wrap" aria-label="${esc(pack.blog.pageTitle)}" style="display:flex; flex-direction:column; align-items:flex-start; gap:0.5rem;">
+                                <div style="width:100%; display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">
                                     <button
                                         type="button"
                                         class="pillar-jump-pill ${activeFilter === 'all' ? 'is-active' : ''}"
@@ -6000,23 +5992,23 @@
                                     >
                                         <span>${esc(pack.blog.filterAll)}</span>
                                     </button>
-                                </div>
-                                <div style="width:100%; display:flex; flex-wrap:wrap; gap:0.5rem;">
-                                    ${line2Filters.map(f => `
+                                    ${filterDefs.filter(f => f.key === 'get-the-job-done' || f.key === 'marketing').map(f => `
                                         <button
                                             type="button"
                                             class="pillar-jump-pill ${activeFilter === f.key ? 'is-active' : ''}"
+                                            style="flex:0 0 auto; white-space:nowrap;"
                                             onclick="setBlogFilter('${esc(f.key)}')"
                                         >
                                             <span>${esc(f.label)}</span>
                                         </button>
                                     `).join('')}
                                 </div>
-                                <div style="width:100%; display:flex; flex-wrap:wrap; gap:0.5rem;">
-                                    ${line3Filters.map(f => `
+                                <div style="width:100%; display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">
+                                    ${filterDefs.filter(f => f.key !== 'get-the-job-done' && f.key !== 'marketing').map(f => `
                                         <button
                                             type="button"
-                                            class="pillar-jump-pill ${activeFilter === f.key ? 'is-active' : ''}"
+                                            class="pillar-jump-pill ${activeFilter === f.key ? 'is-active' : ''}'
+                                            style="flex:0 0 auto; white-space:nowrap;"
                                             onclick="setBlogFilter('${esc(f.key)}')"
                                         >
                                             <span>${esc(f.label)}</span>
@@ -6351,7 +6343,7 @@
                                         ${esc(pack.contact.subtitle)}
                                     </p>
 
-                                    <div style="margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--nordic-border); display:flex; flex-direction:column; gap:0.55rem; font-size:0.92rem; font-weight:400; color:#64748B;">
+                                    <div style="margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--nordic-border); display:flex; flex-direction:column; gap:0.28rem; font-size:0.92rem; font-weight:400; color:#64748B;">
                                         <div style="color:#64748B;">
                                             ${esc(pack.contact.directCardTitle)}
                                         </div>
