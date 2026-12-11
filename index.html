@@ -1106,6 +1106,16 @@
             flex-direction: column;
         }
 
+        /* Keep the four Pillar 1 target lines aligned across the timeline row. */
+        .pillar-pillar-one .pillar-timeline-step {
+            height: 100%;
+        }
+
+        .pillar-pillar-one .pillar-stage-target {
+            margin-top: auto !important;
+            padding-top: 0.7rem;
+        }
+
         .pillar-timeline-track {
             display: flex;
             align-items: center;
@@ -1447,6 +1457,74 @@
             line-height: 1.5;
         }
     </style>
+
+<style id="hy-nordics-compact-editorial-page-headers">
+/* Compact Nordic editorial headers: preserve all copy and controls, reduce hero height. */
+.compact-home-hero {
+  min-height:clamp(34rem, 66vh, 43rem) !important;
+  padding:clamp(5.5rem, 9vw, 7.5rem) 0 clamp(4.5rem, 7vw, 6rem) !important;
+  display:flex !important; align-items:center !important;
+  background:linear-gradient(112deg,#F8FBFE 0%,#F2F7FC 62%,#EAF3FA 100%) !important;
+  overflow:hidden;
+}
+.compact-home-hero .container-wrap { width:min(100% - 3rem, 1180px); }
+.compact-home-hero .container-wrap > div { max-width:57rem !important; }
+.compact-home-hero h1 { font-size:clamp(2.6rem,5.1vw,4.2rem) !important; line-height:1.08 !important; }
+.compact-home-hero::after {
+  content:""; position:absolute; width:34rem; height:34rem; right:-8rem; top:50%; transform:translateY(-50%);
+  border:1px solid rgba(31,105,173,.14); border-radius:50%;
+  box-shadow:0 0 0 3rem rgba(31,105,173,.035),0 0 0 6rem rgba(31,105,173,.025);
+  pointer-events:none;
+}
+.compact-editorial-hero {
+  min-height:0 !important;
+  padding:clamp(4.8rem,8vw,6.6rem) 0 clamp(3rem,5vw,4rem) !important;
+  display:block !important;
+  background:linear-gradient(112deg,#F8FBFE 0%,#F3F8FC 62%,#EDF5FB 100%) !important;
+  border-bottom:1px solid #DCE8F3 !important;
+  overflow:hidden !important;
+}
+.compact-editorial-hero .track-record-photo-layer {
+  /* Full-bleed image/video background inside the shorter editorial banner. */
+  position:absolute !important; inset:0 !important; left:0 !important; right:0 !important;
+  top:0 !important; bottom:0 !important; transform:none !important;
+  width:100% !important; height:100% !important; min-height:100% !important;
+  border-radius:0 !important; object-fit:cover !important; object-position:center !important;
+  opacity:.42 !important; box-shadow:none !important; filter:saturate(.82) contrast(1.02) !important;
+}
+.compact-editorial-hero .track-record-frosted-wash {
+  display:block !important; position:absolute !important; inset:0 !important; z-index:1 !important;
+  background:linear-gradient(90deg, rgba(255,255,255,.86) 0%, rgba(255,255,255,.72) 48%, rgba(255,255,255,.30) 100%) !important;
+}
+.compact-editorial-hero .container-wrap {
+  position:relative; z-index:2; width:min(100% - 3rem,1180px) !important;
+  margin:0 auto !important;
+}
+.compact-editorial-hero .container-wrap > * { max-width:60% !important; }
+.compact-editorial-hero .container-wrap > div:first-child { max-width:60% !important; }
+.compact-editorial-hero h1 { font-size:clamp(2.25rem,4vw,3.35rem) !important; line-height:1.12 !important; }
+.compact-editorial-hero p { font-size:1.04rem !important; line-height:1.68 !important; }
+.compact-editorial-hero .pillar-jump-pills-wrap { margin-top:1.35rem !important; }
+.compact-editorial-hero .hero-scroll-arrow { display:none !important; }
+@media (max-width:760px) {
+  .compact-home-hero { min-height:0 !important; padding:6rem 0 4.5rem !important; }
+  .compact-home-hero .container-wrap > div { max-width:100% !important; }
+  .compact-home-hero::after { width:20rem; height:20rem; right:-13rem; top:20%; transform:none; }
+  .compact-editorial-hero { padding:5.7rem 0 3.2rem !important; position:relative !important; }
+  .compact-editorial-hero .track-record-photo-layer {
+    inset:0 !important; left:0 !important; right:0 !important; top:0 !important; bottom:0 !important;
+    width:100% !important; height:100% !important; min-height:100% !important;
+    opacity:.34 !important; border-radius:0 !important; transform:none !important;
+  }
+  .compact-editorial-hero .track-record-frosted-wash {
+    background:linear-gradient(180deg, rgba(255,255,255,.86) 0%, rgba(255,255,255,.74) 58%, rgba(255,255,255,.48) 100%) !important;
+  }
+  .compact-editorial-hero .container-wrap > *,
+  .compact-editorial-hero .container-wrap > div:first-child { max-width:100% !important; }
+  .compact-editorial-hero h1 { max-width:100% !important; padding-right:1rem; }
+}
+</style>
+
 </head>
 <body>
 
@@ -2072,11 +2150,12 @@
                         heading: 'Businesses driven by native instinct and firsthand, in-person experience',
                         pageEyebrow: 'CORE PRACTICE AREAS',
                         pageTitle: 'Pillars',
-                        pageSubtitle: 'HY Nordics Consulting integrates cross-border business and educational advisory, Nordic architectural design thinking, practical AI applications, and grounded marketing, market entry & localization—turning bilateral dialogue into structured, real-world execution.',
+                        pageSubtitle: 'Four connected practice areas, brought to life through trusted relationships, local understanding and practical delivery across the Nordics and Asia.',
                         explore: 'Explore',
                         pillarLabel: 'PILLAR',
-                        scopeHeading: 'Core Scope & Capabilities',
-                        methodsHeading: '4 Stages From Start to Finish',
+                        scopeHeading: 'Where we help',
+                        methodsHeading: 'A practical four-stage approach',
+                        outcomeLabel: 'TARGET',
                         walkTogetherCta: 'Walk the stages together -> Contact',
                         closingEyebrow: 'FROM PILLARS TO EXECUTION',
                         closingHeading: 'See how these four pillars come together in real cross-border milestones.',
@@ -2092,31 +2171,35 @@
                             code: '01',
                             title: 'Cross-Border Business & Education',
                             plainTitle: 'Cross-Border Business & Education',
-                            cardSummary: 'Enabling business, design, and cultural cooperation between the two sides through a solid, wide-ranging network of institutions, governmental bodies, and partners, alongside university partnerships and education export.',
-                            heroLead: 'Enabling business, design, and cultural cooperation between the Nordics and Asia through a solid and wide-ranging network of institutions, governmental bodies, and partners, alongside academic cooperation and executive delegations.',
-                            description: 'Backed by a solid and wide-ranging network of institutions, governmental bodies, and partners on both sides, we enable institutional, business, and cultural cooperation while connecting universities, ministries, and leadership delegations between Finland, the Nordics, and Asia.',
+                            cardSummary: 'Building meaningful Nordic–Asian business, institutional and education partnerships, from first introductions to structured cooperation.',
+                            heroLead: 'We connect Nordic and Asian institutions, businesses and educational partners to turn shared interests into structured cooperation and lasting partnerships.',
+                            description: 'From partner identification and bilateral dialogue to delegations, education cooperation and pilot initiatives, we help turn promising connections into practical next steps.',
                             scope: [
-                                'Institutional & governmental partnership building',
-                                'Bilateral business & ecosystem matchmaking',
-                                'University partnerships & education export',
-                                'Executive delegations & bilateral visits'
+                                'Institutional and public-sector partnership development',
+                                'Qualified business and ecosystem matchmaking',
+                                'University cooperation and education export',
+                                'Executive delegations, visits and bilateral programmes'
                             ],
                             methods: [
                                 {
-                                    title: 'Stage 01 · Warm-Up Readiness Check & Need Discovery',
-                                    desc: 'Clarify objectives, bilateral fit, timelines, and regulatory realities upfront so both sides start with aligned expectations.'
+                                    title: 'Discover · Clarify the opportunity',
+                                    desc: 'Define objectives, counterpart needs, timing and practical conditions so both sides begin with a shared understanding.',
+                                    outcome: 'Clear objectives and an agreed brief'
                                 },
                                 {
-                                    title: 'Stage 02 · Partner Mapping & Multi-Channel Workshop',
-                                    desc: 'Tap our institutional, municipal, and university networks to identify the right counterparts and structure bilateral cooperation.'
+                                    title: 'Define · Map the right partners',
+                                    desc: 'Identify relevant institutions, companies and academic counterparts; assess fit and shape a realistic cooperation plan.',
+                                    outcome: 'Qualified partner shortlist and cooperation plan'
                                 },
                                 {
-                                    title: 'Stage 03 · Bilateral Delegations, Roundtables & Program Design',
-                                    desc: 'Organize targeted on-site visits, executive dialogues, or joint academic program structures with full bicultural facilitation.'
+                                    title: 'Connect · Convene and design',
+                                    desc: 'Bring the right people together through focused meetings, delegations, roundtables or joint programme design.',
+                                    outcome: 'Structured dialogue and agreed next steps'
                                 },
                                 {
-                                    title: 'Stage 04 · Pilot Launch & Sustained Relationship Follow-Through',
-                                    desc: 'Support agreement structuring, pilot execution, and ongoing cross-border coordination so initial dialogue becomes lasting growth.'
+                                    title: 'Develop · Pilot and follow through',
+                                    desc: 'Support agreements, pilot activities and ongoing coordination so initial momentum can grow into sustained cooperation.',
+                                    outcome: 'Pilot pathway and continuity plan'
                                 }
                             ]
                         },
@@ -2127,31 +2210,35 @@
                             code: '02',
                             title: 'Nordic Architecture Export & ArchiTalks Forum',
                             plainTitle: 'Nordic Architecture Export & ArchiTalks Forum',
-                            cardSummary: 'Connecting Nordic architects with Asian city governments, official agencies, and design institutions to deliver international commercial, design, and cultural collaborations alongside competitions and ArchiTalks.',
-                            heroLead: 'Drawing on trusted relationships across Nordic architectural studios and Asian city governments, official authorities, and design institutions to turn design export, competitions, and ArchiTalks into enduring commercial, creative, and cultural partnerships.',
-                            description: 'Working across a broad circle of Nordic architectural studios and long-standing ties with Asian municipal authorities, official agencies, and design institutes, we bridge Europe and Asia through design export, competitions, conferences, and our ArchiTalks forum.',
+                            cardSummary: 'Connecting Nordic architectural expertise with international projects, design competitions and the ArchiTalks platform for exchange and collaboration.',
+                            heroLead: 'We help Nordic architecture and design expertise reach new markets through carefully matched projects, competition work, professional exchange and the ArchiTalks forum.',
+                            description: 'We connect Nordic studios with Asian municipalities, developers and design institutions, supporting the journey from a clear brief and the right expertise to presentations, dialogue and continued project development.',
                             scope: [
-                                'International design export & competitions',
-                                'Municipal & design institute partnerships',
-                                'Inbound architectural visits & exhibitions',
-                                'ArchiTalks Design Forum'
+                                'Nordic architecture and design export',
+                                'International competitions and project opportunities',
+                                'Municipal, developer and design-institution partnerships',
+                                'ArchiTalks forum, study visits and professional exchange'
                             ],
                             methods: [
                                 {
-                                    title: 'Stage 01 · Brief Decoding & Nordic Studio Curation',
-                                    desc: 'Translate local project, municipal, or forum goals into a clear creative brief and match the right Nordic architects or speakers.'
+                                    title: 'Discover · Understand the brief',
+                                    desc: 'Clarify the project ambition, local context, stakeholders and selection criteria before identifying suitable Nordic expertise.',
+                                    outcome: 'Clear project brief and selection criteria'
                                 },
                                 {
-                                    title: 'Stage 02 · Competition Entry, Concept Framing & Agenda Design',
-                                    desc: 'Structure invited competition proposals or shape an ArchiTalks session around Nordic spatial craft, sustainability, and human-centered life.'
+                                    title: 'Define · Curate the concept',
+                                    desc: 'Match the right studios or speakers and shape competition proposals, design concepts or an ArchiTalks programme.',
+                                    outcome: 'Curated team and concept direction'
                                 },
                                 {
-                                    title: 'Stage 03 · Live Presentation, ArchiTalks Hosting & Stakeholder Dialogue',
-                                    desc: 'Deliver on-site presentations, host ArchiTalks forums, and bridge cultural and technical conversations with city officials, design institutes, and media.'
+                                    title: 'Present · Engage stakeholders',
+                                    desc: 'Coordinate presentations, forum sessions and dialogue that make Nordic design thinking relevant to local decision-makers.',
+                                    outcome: 'Visible presentation and engaged stakeholders'
                                 },
                                 {
-                                    title: 'Stage 04 · Post-Event Representation & Project Continuity',
-                                    desc: 'Maintain trusted local presence after the competition or forum to turn momentum into concrete design commissions and long-term collaboration.'
+                                    title: 'Develop · Build continuity',
+                                    desc: 'Maintain local communication after the event or competition and identify realistic opportunities for commissions and further cooperation.',
+                                    outcome: 'Follow-up opportunities and project pipeline'
                                 }
                             ]
                         },
@@ -2162,31 +2249,35 @@
                             code: '03',
                             title: 'AI Agents & Applications',
                             plainTitle: 'AI Agents & Applications',
-                            cardSummary: 'Practical AI enablement, training organizational staff in AI awareness and designing, building, and training tailored AI agents for real business workflows.',
-                            heroLead: 'Turning applied AI into everyday operational value through staff awareness training and custom-built, domain-trained AI agents.',
-                            description: 'Built for SMEs, care providers, and cross-border teams ready to move beyond AI hype, combining staff AI capability with custom or voice-driven agents grounded in real workflows and Nordic privacy standards.',
+                            cardSummary: 'Helping organisations identify useful AI opportunities, build staff confidence and develop tailored AI agents for real workflows.',
+                            heroLead: 'We make AI practical: identifying valuable use cases, building staff capability and developing tailored agents that support real work while keeping people in control.',
+                            description: 'For SMEs, care providers and cross-border teams, we connect AI awareness, workflow analysis and tailored agent development with careful piloting, privacy awareness and human oversight.',
                             scope: [
-                                'Staff AI awareness workshops',
-                                'Custom workflow AI agents',
-                                'Voice-first & multilingual tuning',
-                                'Nordic–Asian AI ecosystem & pilot bridging'
+                                'AI awareness and practical staff workshops',
+                                'Workflow analysis and use-case prioritisation',
+                                'Custom, voice-enabled and multilingual AI agents',
+                                'Pilots, refinement and responsible adoption'
                             ],
                             methods: [
                                 {
-                                    title: 'Stage 01 · Executive Framing & Workflow Bottleneck Audit',
-                                    desc: 'Identify where practical AI, including voice-first or domain agents, creates real operational value before making technology investments.'
+                                    title: 'Discover · Find the right use case',
+                                    desc: 'Review daily workflows, user needs and operational bottlenecks to identify where AI can add measurable value.',
+                                    outcome: 'Prioritised use cases and success criteria'
                                 },
                                 {
-                                    title: 'Stage 02 · Staff AI Awareness & Hands-On Workshop',
-                                    desc: 'Equip teams with jargon-free AI literacy, prompt habits, and clear data-privacy boundaries aligned with Nordic and EU standards.'
+                                    title: 'Prepare · Build team confidence',
+                                    desc: 'Introduce practical AI skills, clarify data boundaries and agree how people remain involved in decisions and handovers.',
+                                    outcome: 'AI-ready team and safe-use principles'
                                 },
                                 {
-                                    title: 'Stage 03 · Custom AI Agent Architecture & Domain Training',
-                                    desc: 'Design, build, and train tailored workflow or voice-driven agents on your organization’s real knowledge, languages, and human-handoff rules.'
+                                    title: 'Build · Design the right solution',
+                                    desc: 'Configure and train a tailored agent around relevant organisational knowledge, languages and workflow requirements.',
+                                    outcome: 'Working prototype tailored to the workflow'
                                 },
                                 {
-                                    title: 'Stage 04 · Controlled Pilot, Refinement & Operational Rollout',
-                                    desc: 'Test in real daily workflows, fine-tune accuracy and user experience, and hand over a dependable tool your team uses with confidence.'
+                                    title: 'Pilot · Test and improve',
+                                    desc: 'Run a controlled pilot, gather user feedback and refine quality, usability and handover before wider adoption.',
+                                    outcome: 'Validated pilot and rollout recommendation'
                                 }
                             ]
                         },
@@ -2197,31 +2288,35 @@
                             code: '04',
                             title: 'Marketing, Market Entry\n& Localization',
                             plainTitle: 'Marketing, Market Entry & Localization',
-                            cardSummary: 'Grounded market entry strategy, product marketing, cultural and commercial localization, and practical sales and physical/digital collateral built for real customers and frontline teams.',
-                            heroLead: 'Turning technical and design capabilities into clear market positioning, structured market entry, authentic localization, and practical sales tools that frontline teams and customers actually use.',
-                            description: 'Drawing on hands-on global product marketing, launch execution, and bidirectional market entry experience, we help organizations adapt offerings for new regions—avoiding empty buzzwords while delivering disciplined marketing and localization.',
+                            cardSummary: 'Turning products and expertise into clear positioning, relevant local messaging and practical tools that support market entry and sales.',
+                            heroLead: 'We help organisations enter and grow in new markets by aligning customer insight, positioning, localization and launch activity with the realities of local buyers and sales teams.',
+                            description: 'Drawing on global product marketing and cross-market experience, we translate complex offerings into relevant value propositions, localized materials and coordinated go-to-market activity.',
                             scope: [
-                                'Bidirectional market entry & go-to-market planning',
-                                'Product positioning, messaging & value proposition',
-                                'Cultural & commercial localization (brochures, specs & pilot objects or prototypes)',
-                                'Multi-channel launch execution & frontline alignment'
+                                'Market-entry and go-to-market planning',
+                                'Customer insight, positioning and value propositions',
+                                'Cultural and commercial localization',
+                                'Launch communications, sales materials and frontline alignment'
                             ],
                             methods: [
                                 {
-                                    title: 'Stage 01 · Customer, Frontline & Target Market Reality Check',
-                                    desc: 'Talk to customers, frontline sales teams, and local stakeholders to uncover what buyers in the target market actually need to see, read, and trust before deciding.'
+                                    title: 'Discover · Listen to the market',
+                                    desc: 'Gather insight from customers, sales teams and local stakeholders to understand buying needs, barriers and decision criteria.',
+                                    outcome: 'Customer insight and market-readiness assessment'
                                 },
                                 {
-                                    title: 'Stage 02 · Positioning, Localization Blueprint & Entry Roadmap',
-                                    desc: 'Adapt messaging, proof points, and commercial positioning so the offering resonates naturally in the local market without losing its core identity.'
+                                    title: 'Define · Position the offering',
+                                    desc: 'Shape the value proposition, proof points, messaging and market-entry priorities while protecting the core brand identity.',
+                                    outcome: 'Positioning and localization roadmap'
                                 },
                                 {
-                                    title: 'Stage 03 · Localized Collateral, Pilot Objects or Prototypes & Launch Execution',
-                                    desc: 'Develop accurate localized brochures, specification guides, pilot objects or prototypes, and multi-channel launch campaigns that equip sales teams to sell with confidence.'
+                                    title: 'Launch · Equip the market',
+                                    desc: 'Develop localized presentations, brochures, product information and launch communications that help teams explain and sell the offer.',
+                                    outcome: 'Market-ready materials and launch plan'
                                 },
                                 {
-                                    title: 'Stage 04 · Field Feedback Loop & Iterative Optimization',
-                                    desc: 'Gather feedback from frontline teams and local customers after launch, refining messaging and localized materials so commercial traction builds steadily.'
+                                    title: 'Improve · Learn from the field',
+                                    desc: 'Collect feedback after launch and refine messaging, materials and activities to strengthen relevance and commercial traction.',
+                                    outcome: 'Optimization priorities and feedback loop'
                                 }
                             ]
                         }
@@ -2840,11 +2935,12 @@
                         heading: 'Liiketoiminta-alueita, joita ohjaavat syvä paikallistuntemus ja omakohtainen kokemus',
                         pageEyebrow: 'YDINOSAAMISALUEET',
                         pageTitle: 'Osa-alueet',
-                        pageSubtitle: 'HY Nordics Consulting yhdistää kansainvälisen liiketoiminnan ja koulutuksen neuvonannon, pohjoismaisen arkkitehtuurisuunnittelun, käytännön tekoälysovellukset sekä markkinoinnin, markkinoilletulon ja lokalisoinnin muuttaen vuoropuhelun konkreettiseksi toteutukseksi.',
+                        pageSubtitle: 'Neljä toisiaan täydentävää osaamisaluetta, joissa luotettavat suhteet, paikallistuntemus ja käytännön toteutus yhdistyvät Pohjoismaiden ja Aasian välillä.',
                         explore: 'Tutustu',
                         pillarLabel: 'OSA-ALUE',
-                        scopeHeading: 'Keskeinen sisältö ja kyvykkyydet',
-                        methodsHeading: '4 vaihetta alusta loppuun',
+                        scopeHeading: 'Missä autamme',
+                        methodsHeading: 'Käytännönläheinen nelivaiheinen eteneminen',
+                        outcomeLabel: 'TAVOITE',
                         walkTogetherCta: 'Kuljetaan vaiheet yhdessä -> Ota yhteyttä',
                         closingEyebrow: 'STRATEGIASTA TOTEUTUKSEEN',
                         closingHeading: 'Katso, miten nämä neljä osa-aluetta yhdistyvät todellisissa kansainvälisissä hankkeissa.',
@@ -2860,31 +2956,35 @@
                             code: '01',
                             title: 'Kansainvälinen liiketoiminta & koulutus',
                             plainTitle: 'Kansainvälinen liiketoiminta & koulutus',
-                            cardSummary: 'Mahdollistamme liiketoiminta-, muotoilu- ja kulttuuriyhteistyön molempien osapuolten välillä vahvan ja laajan instituutio-, viranomais- ja kumppaniverkostomme avulla sekä yliopistokumppanuuksien ja koulutusviennin kautta.',
-                            heroLead: 'Mahdollistamme liiketoiminta-, muotoilu- ja kulttuuriyhteistyön Pohjoismaiden ja Aasian välillä vahvan ja laajan instituutio-, viranomais- ja kumppaniverkostomme avulla sekä akateemisen yhteistyön ja johtotason delegaatioiden kautta.',
-                            description: 'Vahvan ja laajan instituutio-, viranomais- ja kumppaniverkostomme avulla mahdollistamme liiketoiminta-, muotoilu- ja kulttuuriyhteistyön osapuolten välillä sekä yhdistämme yliopistot, ministeriöt ja yrityskumppanit.',
+                            cardSummary: 'Rakennamme merkityksellisiä pohjoismais-aasialaisia yritys-, instituutio- ja koulutuskumppanuuksia ensikontakteista suunnitelmalliseen yhteistyöhön.',
+                            heroLead: 'Yhdistämme pohjoismaiset ja aasialaiset instituutiot, yritykset ja koulutustoimijat sekä muutamme yhteiset intressit suunnitelmalliseksi yhteistyöksi ja pitkäjänteisiksi kumppanuuksiksi.',
+                            description: 'Autamme tunnistamaan kumppanit, käymään kahdenvälistä vuoropuhelua sekä viemään delegaatiot, koulutusyhteistyön ja pilottihankkeet käytännön seuraaviin vaiheisiin.',
                             scope: [
-                                'Instituutio- & viranomaiskumppanuuksien rakentaminen',
-                                'Kahdenvälinen liiketoiminta- & ekosysteemiyhteistyö',
-                                'Yliopistokumppanuudet & koulutusvienti',
-                                'Johtotason delegaatiot & yritysvierailut'
+                                'Instituutio- ja julkisen sektorin kumppanuuksien kehittäminen',
+                                'Yritysten ja ekosysteemien kumppanien täsmällinen yhdistäminen',
+                                'Yliopistoyhteistyö ja koulutusvienti',
+                                'Johtotason delegaatiot, vierailut ja kahdenväliset ohjelmat'
                             ],
                             methods: [
                                 {
-                                    title: 'Vaihe 01 · Aloitusvaiheen valmiuskartoitus & tarpeiden kirkastus',
-                                    desc: 'Selkiytetään tavoitteet, sopivuus, aikataulut ja sääntelyreunaehdot heti alussa, jotta odotukset ovat linjassa.'
+                                    title: 'Kartoita · Kirkasta mahdollisuus',
+                                    desc: 'Määritellään tavoitteet, osapuolten tarpeet, aikataulu ja käytännön reunaehdot yhteisen tilannekuvan luomiseksi.',
+                                    outcome: 'Selkeät tavoitteet ja yhteinen toimeksianto'
                                 },
                                 {
-                                    title: 'Vaihe 02 · Kumppanikartoitus & vuorovaikutteinen työpaja',
-                                    desc: 'Hyödynnetään instituutio-, kunta- ja yliopistoverkostojamme oikeiden kumppaneiden löytämiseksi ja yhteistyön rakentamiseksi.'
+                                    title: 'Määritä · Tunnista oikeat kumppanit',
+                                    desc: 'Etsitään sopivat instituutiot, yritykset ja korkeakoulukumppanit sekä arvioidaan yhteistyön edellytykset.',
+                                    outcome: 'Kumppaniehdokkaat ja yhteistyösuunnitelma'
                                 },
                                 {
-                                    title: 'Vaihe 03 · Kahdenväliset delegaatiot, pyöreät pöydät & ohjelmasuunnittelu',
-                                    desc: 'Toteutetaan kohdennetut vierailut, johdon keskustelut tai yliopistojen yhteisohjelmat kaksikulttuurisella fasilitoinnilla.'
+                                    title: 'Yhdistä · Kokoa osapuolet',
+                                    desc: 'Tuodaan oikeat ihmiset yhteen tapaamisten, delegaatioiden, pyöreän pöydän keskustelujen tai ohjelmasuunnittelun avulla.',
+                                    outcome: 'Jäsennelty vuoropuhelu ja sovitut jatkotoimet'
                                 },
                                 {
-                                    title: 'Vaihe 04 · Pilottikäynnistys & pitkäjänteinen jatkoseuranta',
-                                    desc: 'Tuetaan sopimusvalmistelua, pilottien toteutusta ja jatkuvaa yhteydenpitoa, jotta vuoropuhelu kasvaa kestäväksi yhteistyöksi.'
+                                    title: 'Kehitä · Käynnistä ja seuraa',
+                                    desc: 'Tuetaan sopimuksia, pilotteja ja jatkuvaa yhteydenpitoa, jotta alkuvaiheen yhteistyöstä voi kasvaa pitkäjänteistä kumppanuutta.',
+                                    outcome: 'Pilotin etenemispolku ja jatkuvuussuunnitelma'
                                 }
                             ]
                         },
@@ -2895,31 +2995,35 @@
                             code: '02',
                             title: 'Pohjoismainen arkkitehtuurivienti & ArchiTalks-foorumi',
                             plainTitle: 'Pohjoismainen arkkitehtuurivienti & ArchiTalks-foorumi',
-                            cardSummary: 'Yhdistämme pohjoismaiset arkkitehdit aasialaisiin kaupunkihallintoihin, virallisiin toimijoihin ja muotoiluinstituutioihin toteuttaen kansainvälistä liiketoiminta-, suunnittelu- ja kulttuuriyhteistyötä kilpailujen ja ArchiTalks-foorumin rinnalla.',
-                            heroLead: 'Luottamuksellisiin yhteyksiin pohjoismaisten arkkitehtitoimistojen sekä aasialaisten kaupunkihallintojen, viranomaisten ja muotoiluinstituutioiden välillä nojaten muutamme suunnitteluviennin, kilpailut ja ArchiTalks-foorumin kestäväksi kaupalliseksi, luovaksi ja kulttuuriseksi yhteistyöksi.',
-                            description: 'Laajan pohjoismaisen arkkitehtiverkostomme sekä tiiviiden suhteidemme kautta aasialaisiin kaupunkihallintoihin, virallisiin tahoihin ja muotoiluinstituutioihin yhdistämme Euroopan ja Aasian suunnitteluviennin, kilpailujen ja ArchiTalks-foorumin kautta.',
+                            cardSummary: 'Tuomme pohjoismaisen arkkitehtuuriosaamisen kansainvälisiin hankkeisiin, suunnittelukilpailuihin ja ArchiTalks-foorumin kautta käytävään vuoropuheluun.',
+                            heroLead: 'Autamme pohjoismaista arkkitehtuuri- ja muotoiluosaamista uusille markkinoille sopivien hankkeiden, kilpailutyön, ammatillisen vuoropuhelun ja ArchiTalks-foorumin avulla.',
+                            description: 'Yhdistämme pohjoismaiset toimistot aasialaisiin kaupunkeihin, rakennuttajiin ja suunnitteluinstituutioihin sekä tuemme työtä toimeksiannon määrittelystä esittelyihin, vuoropuheluun ja hankkeiden jatkokehitykseen.',
                             scope: [
-                                'Kansainvälinen suunnitteluvienti & kilpailut',
-                                'Kaupunki- & suunnitteluinstituuttiyhteistyö',
-                                'Arkkitehtuurivierailut & näyttelyt',
-                                'ArchiTalks-muotoilufoorumi'
+                                'Pohjoismaisen arkkitehtuurin ja muotoilun vienti',
+                                'Kansainväliset kilpailut ja hankemahdollisuudet',
+                                'Kaupunki-, rakennuttaja- ja suunnitteluinstituutioyhteistyö',
+                                'ArchiTalks-foorumi, vierailut ja ammatillinen vuoropuhelu'
                             ],
                             methods: [
                                 {
-                                    title: 'Vaihe 01 · Toimeksiannon tulkinta & pohjoismaisen toimiston valinta',
-                                    desc: 'Muunnetaan paikallisen hankkeen, kaupungin tai foorumin tavoitteet selkeäksi ohjelmaksi ja valitaan sopivimmat pohjoismaiset arkkitehdit.'
+                                    title: 'Kartoita · Ymmärrä toimeksianto',
+                                    desc: 'Selvitetään hankkeen tavoitteet, paikallinen toimintaympäristö, sidosryhmät ja valintakriteerit ennen osaajien etsimistä.',
+                                    outcome: 'Selkeä toimeksianto ja valintakriteerit'
                                 },
                                 {
-                                    title: 'Vaihe 02 · Kilpailuehdotus, konseptointi & ArchiTalks-ohjelmarunko',
-                                    desc: 'Rakennetaan kutsukilpailuehdotus tai ArchiTalks-tilaisuus pohjoismaisen tilallisen laadun, kestävyyden ja ihmislähtöisen arjen ympärille.'
+                                    title: 'Määritä · Kokoa oikea konsepti',
+                                    desc: 'Valitaan sopivat toimistot tai puhujat ja muotoillaan kilpailuehdotus, suunnittelukonsepti tai ArchiTalks-ohjelma.',
+                                    outcome: 'Valittu tiimi ja konseptin suunta'
                                 },
                                 {
-                                    title: 'Vaihe 03 · Live-esitys, ArchiTalks-isännöinti & sidosryhmävuoropuhelu',
-                                    desc: 'Toteutetaan paikan päällä pidettävät esitykset ja ArchiTalks-keskustelut yhdistäen kaupunkihallinnot, suunnitteluinstituutit ja median.'
+                                    title: 'Esittele · Osallista sidosryhmät',
+                                    desc: 'Koordinoidaan esitykset, foorumit ja keskustelut, jotka tekevät pohjoismaisesta suunnitteluajattelusta merkityksellistä paikallisille päätöksentekijöille.',
+                                    outcome: 'Vaikuttava esittely ja osallistuvat sidosryhmät'
                                 },
                                 {
-                                    title: 'Vaihe 04 · Jatkoedustus & pitkäaikainen hankeyhteistyö',
-                                    desc: 'Ylläpidetään luottamuksellista paikallista läsnäoloa kilpailun tai foorumin jälkeen uusien toimeksiantojen käynnistämiseksi.'
+                                    title: 'Kehitä · Varmista jatkuvuus',
+                                    desc: 'Ylläpidetään yhteyksiä tapahtuman tai kilpailun jälkeen ja tunnistetaan realistiset toimeksianto- ja yhteistyömahdollisuudet.',
+                                    outcome: 'Jatkotoimet ja hankemahdollisuudet'
                                 }
                             ]
                         },
@@ -2930,31 +3034,35 @@
                             code: '03',
                             title: 'Tekoälyagentit & sovellukset',
                             plainTitle: 'Tekoälyagentit & sovellukset',
-                            cardSummary: 'Käytännönläheinen tekoälyn käyttöönotto: henkilöstön tekoälyosaamisen valmennus sekä räätälöityjen tekoälyagenttien suunnittelu, rakentaminen ja kouluttaminen.',
-                            heroLead: 'Viemme tekoälyn arjen hyödyksi henkilöstön tekoälyvalmennuksen sekä räätälöityjen tekoälyagenttien suunnittelun ja kouluttamisen avulla.',
-                            description: 'Pk-yrityksille, hoivatoimijoille ja kansainvälisille tiimeille: yhdistämme henkilöstön tekoälyvalmennuksen ja pohjoismaisten tietosuojanormien mukaiset räätälöidyt ääni- ja työnkulkuagentit.',
+                            cardSummary: 'Autamme tunnistamaan tekoälyn hyödylliset käyttökohteet, vahvistamaan henkilöstön osaamista ja kehittämään työnkulkuihin sopivia tekoälyagentteja.',
+                            heroLead: 'Teemme tekoälystä käytännöllistä: tunnistamme arvokkaat käyttökohteet, vahvistamme henkilöstön osaamista ja kehitämme räätälöityjä agentteja, jotka tukevat työtä ihmisen pysyessä ohjaksissa.',
+                            description: 'Pk-yrityksille, hoivapalveluille ja kansainvälisille tiimeille yhdistämme tekoälyvalmennuksen, työnkulkujen analyysin ja räätälöidyt agentit hallittuihin pilotointeihin, tietosuojan huomioimiseen ja ihmisen valvontaan.',
                             scope: [
-                                'Henkilöstön tekoälytyöpajat',
-                                'Räätälöidyt työnkulkuagentit',
-                                'Ääniohjattujen & monikielisten agenttien koulutus',
-                                'Pohjoismaiden & Aasian tekoälyekosysteemi- ja pilottiyhteistyö'
+                                'Henkilöstön tekoälyosaaminen ja käytännön työpajat',
+                                'Työnkulkujen analyysi ja käyttökohteiden priorisointi',
+                                'Räätälöidyt, ääni- ja monikieliset tekoälyagentit',
+                                'Pilotointi, kehittäminen ja vastuullinen käyttöönotto'
                             ],
                             methods: [
                                 {
-                                    title: 'Vaihe 01 · Johdon tilannekuva & työnkulun pullonkaulojen kartoitus',
-                                    desc: 'Tunnistetaan, missä käytännön tekoäly – kuten ääni- tai toimiala-agentit – tuottaa aitoa hyötyä ennen teknologiainvestointeja.'
+                                    title: 'Kartoita · Tunnista oikea käyttökohde',
+                                    desc: 'Tarkastellaan päivittäisiä työnkulkuja, käyttäjien tarpeita ja pullonkauloja, jotta löydetään tekoälyn tuottama todellinen hyöty.',
+                                    outcome: 'Priorisoidut käyttökohteet ja onnistumiskriteerit'
                                 },
                                 {
-                                    title: 'Vaihe 02 · Henkilöstön tekoälyvalmennus & käytännön työpaja',
-                                    desc: 'Vahvistetaan tiimin tekoälyosaamista selkeästi ja pohjoismaisten sekä EU:n tietosuojanormien mukaisesti.'
+                                    title: 'Valmistele · Vahvista tiimin osaamista',
+                                    desc: 'Kehitetään käytännön tekoälytaitoja, selkeytetään tietosuojan rajat ja sovitaan ihmisen roolista päätöksissä ja siirtymätilanteissa.',
+                                    outcome: 'Tekoälyvalmis tiimi ja turvallisen käytön periaatteet'
                                 },
                                 {
-                                    title: 'Vaihe 03 · Räätälöidyn tekoälyagentin suunnittelu & koulutus',
-                                    desc: 'Rakennetaan ja koulutetaan työnkulku- tai ääniagentti organisaation omalla tiedolla, kielillä ja selkein ihmiskontaktirajoin.'
+                                    title: 'Rakenna · Suunnittele sopiva ratkaisu',
+                                    desc: 'Määritetään ja koulutetaan räätälöity agentti organisaation tietoon, kieliin ja työnkulkujen vaatimuksiin perustuen.',
+                                    outcome: 'Työnkulkuun sovitettu toimiva prototyyppi'
                                 },
                                 {
-                                    title: 'Vaihe 04 · Hallittu pilotti, hienosäätö & käyttöönotto arjessa',
-                                    desc: 'Testataan ratkaisu todellisissa työtehtävissä, hiotaan tarkkuus ja käyttökokemus sekä viedään työkalu osaksi arkea.'
+                                    title: 'Pilotoi · Testaa ja kehitä',
+                                    desc: 'Toteutetaan rajattu pilotti, kerätään käyttäjäpalautetta ja parannetaan laatua sekä käytettävyyttä ennen laajempaa käyttöönottoa.',
+                                    outcome: 'Vahvistettu pilotti ja käyttöönottoehdotus'
                                 }
                             ]
                         },
@@ -2965,31 +3073,35 @@
                             code: '04',
                             title: 'Markkinointi, markkinoilletulo\n& lokalisointi',
                             plainTitle: 'Markkinointi, markkinoilletulo & lokalisointi',
-                            cardSummary: 'Käytännönläheinen markkinoilletulo- ja GTM-strategia, tuotemarkkinointi, kulttuurinen ja kaupallinen lokalisointi sekä selkeät myynti- ja esitemateriaalit todellisten asiakkaiden ja kenttätiimien tueksi.',
-                            heroLead: 'Muunnamme teknisen ja suunnitteluosaamisen selkeäksi markkina-asemoimiseksi, hallituksi markkinoilletuloksi, aidoksi lokalisoinniksi sekä käytännön myyntityökaluiksi, joita etulinja ja asiakkaat aidosti käyttävät.',
-                            description: 'Yhdistämme globaalin tuotemarkkinoinnin, lanseerausten ja kaksisuuntaisen markkinoilletulon kokemuksen käytännönläheiseen toteutukseen – ilman sanahelinää, paikallisten asiakkaiden ja kenttätiimien todellisiin tarpeisiin nojaten.',
+                            cardSummary: 'Muutamme tuotteet ja osaamisen selkeäksi asemoinniksi, paikallisesti puhuttelevaksi viestinnäksi ja markkinoilletuloa sekä myyntiä tukeviksi työkaluiksi.',
+                            heroLead: 'Autamme organisaatioita uusille markkinoille ja kasvuun yhdistämällä asiakasymmärryksen, asemoinnin, lokalisoinnin ja lanseerauksen paikallisten ostajien ja myyntitiimien todellisiin tarpeisiin.',
+                            description: 'Globaalin tuotemarkkinoinnin ja markkinoiden välisen yhteistyön kokemuksemme avulla muunnamme monimutkaiset tuotteet ja palvelut merkityksellisiksi arvolupauksiksi, lokalisoiduiksi materiaaleiksi ja koordinoiduksi markkinoilletuloksi.',
                             scope: [
-                                'Kaksisuuntainen markkinoilletulo & GTM-suunnittelu',
-                                'Arvolupaus, asemointi & ydinviestintä',
-                                'Kulttuurinen & kaupallinen lokalisointi (esitteet, oppaat & pilottikohteet tai prototyypit)',
-                                'Monikanavainen lanseeraus & etulinjan linjaus'
+                                'Markkinoilletulo- ja go-to-market-suunnittelu',
+                                'Asiakasymmärrys, asemointi ja arvolupaukset',
+                                'Kulttuurinen ja kaupallinen lokalisointi',
+                                'Lanseerausviestintä, myyntimateriaalit ja kenttätiimien yhteistyö'
                             ],
                             methods: [
                                 {
-                                    title: 'Vaihe 01 · Asiakas-, kenttä- ja kohdemarkkinan kartoitus',
-                                    desc: 'Keskustellaan asiakkaiden, myynnin ja paikallisten toimijoiden kanssa, jotta ymmärretään, mitä kohdemarkkinan ostajat tarvitsevat nähdä, lukea ja kokea.'
+                                    title: 'Kartoita · Kuuntele markkinaa',
+                                    desc: 'Kerätään asiakkailta, myynniltä ja paikallisilta sidosryhmiltä tietoa ostotarpeista, esteistä ja päätöksenteon perusteista.',
+                                    outcome: 'Asiakasymmärrys ja markkinavalmiuden arvio'
                                 },
                                 {
-                                    title: 'Vaihe 02 · Asemointi, lokalisointisuunnitelma & markkinoilletulopolku',
-                                    desc: 'Sovitetaan viestintä, näyttökohtaisuudet ja kaupallinen asemointi luontevaksi kohdemarkkinaan ydinidentiteettiä menettämättä.'
+                                    title: 'Määritä · Asemoi tarjooma',
+                                    desc: 'Muotoillaan arvolupaus, näytöt, viestit ja markkinoilletulon painopisteet yd brändi-identiteettiä säilyttäen.',
+                                    outcome: 'Asemointi ja lokalisoinnin tiekartta'
                                 },
                                 {
-                                    title: 'Vaihe 03 · Lokalisoidut materiaalit, pilottikohteet tai prototyypit & lanseeraus',
-                                    desc: 'Laaditaan täsmälliset lokalisoidut esitteet, tekniset oppaat, pilottikohteet tai prototyypit sekä lanseerausaineistot, joiden avulla myynti etenee varmasti.'
+                                    title: 'Lanseeraa · Varusta markkina',
+                                    desc: 'Laaditaan lokalisoidut esitykset, esitteet, tuotetiedot ja lanseerausviestintä, joiden avulla tiimit osaavat esitellä ja myydä tarjooman.',
+                                    outcome: 'Markkinavalmiit materiaalit ja lanseeraussuunnitelma'
                                 },
                                 {
-                                    title: 'Vaihe 04 · Kenttäpalaute & jatkuva kehittäminen',
-                                    desc: 'Kerätään palautetta myynniltä ja paikallisilta asiakkailta lanseerauksen jälkeen sekä hiotaan viestejä ja lokalisoituja materiaaleja kestävän kasvun tueksi.'
+                                    title: 'Kehitä · Opi kentältä',
+                                    desc: 'Kerätään lanseerauksen jälkeistä palautetta ja kehitetään viestejä, materiaaleja ja toimintaa kaupallisen vaikuttavuuden vahvistamiseksi.',
+                                    outcome: 'Kehityskohteet ja jatkuva palautesilmukka'
                                 }
                             ]
                         }
@@ -3608,11 +3720,12 @@
                         heading: '源于本土商业直觉\n与一线亲身实践的业务与领域',
                         pageEyebrow: '核心实践领域',
                         pageTitle: '核心业务',
-                        pageSubtitle: '合一北欧咨询事务所整合跨境商务与教育咨询、北欧建筑设计思维、实用人工智能应用以及市场营销、市场准入与本土化落地，将双边对话转化为扎实落地的执行成果。',
+                        pageSubtitle: '四大相互协同的业务领域，以可信赖的合作关系、本地洞察与务实执行，连接北欧与亚洲。',
                         explore: '深入了解',
                         pillarLabel: '核心业务',
-                        scopeHeading: '核心服务范围与能力',
-                        methodsHeading: '从启动到交付的 4 个关键阶段',
+                        scopeHeading: '我们提供的支持',
+                        methodsHeading: '务实落地的四个阶段',
+                        outcomeLabel: '目标',
                         walkTogetherCta: '携手走稳每个阶段 -> 立即联系',
                         closingEyebrow: '从战略定位到落地执行',
                         closingHeading: '了解四大核心业务如何在真实的跨境项目中落地。',
@@ -3628,31 +3741,35 @@
                             code: '01',
                             title: '跨境商务与教育合作',
                             plainTitle: '跨境商务与教育合作',
-                            cardSummary: '依托双方扎实而广泛的机构、政府部门及合作伙伴网络，促成中芬及亚欧之间的商业、设计与文化合作，推进高校联合办学与高等教育交流。',
-                            heroLead: '依托扎实而广泛的机构、政府部门及合作伙伴网络，\n促成双方在商业、设计与文化领域的深度合作，务实连接北欧与亚洲机构及高校。',
-                            description: '凭借双方扎实而广泛的机构、政府部门及合作伙伴网络，我们促成商业、设计与文化合作，连接芬兰、北欧与亚洲的政府机构、行业平台与高等院校。',
+                            cardSummary: '从初步接洽到建立系统化合作，推动北欧与亚洲企业、机构及教育领域建立有意义的伙伴关系。',
+                            heroLead: '我们连接北欧与亚洲的机构、企业及教育合作伙伴，将共同需求与愿景转化为有规划的合作和长期伙伴关系。',
+                            description: '从合作伙伴识别、双边沟通到代表团互访、教育合作及试点项目，我们协助各方将合作意向转化为切实可行的下一步行动。',
                             scope: [
-                                '机构与政府部门合作伙伴网络搭建',
-                                '双边商业与产业生态精准对接',
-                                '高校联合办学与教育输出',
-                                '高层政商代表团互访'
+                                '政府机构与公共部门合作关系拓展',
+                                '企业及产业生态合作伙伴精准对接',
+                                '高校合作与教育输出',
+                                '高层代表团互访及双边交流项目'
                             ],
                             methods: [
                                 {
-                                    title: '第一阶段 · 前期预热评估与真实需求梳理',
-                                    desc: '在启动前明确双方目标、契合度、落地周期与合规边界，确保双方从一开始就建立同频预期。'
+                                    title: '探索 · 明确合作机会',
+                                    desc: '梳理双方目标、合作需求、时间安排及实际条件，确保各方建立共同认知。',
+                                    outcome: '清晰的合作目标与需求简报'
                                 },
                                 {
-                                    title: '第二阶段 · 伙伴图谱匹配与多渠道研讨工作坊',
-                                    desc: '依托双方政企、市政及高校网络精准锁定对口合作方，共同梳理双边合作架构与推进路径。'
+                                    title: '规划 · 匹配合适伙伴',
+                                    desc: '识别相关机构、企业及高校合作方，评估契合度并制定务实可行的合作方案。',
+                                    outcome: '优选合作伙伴名单与合作方案'
                                 },
                                 {
-                                    title: '第三阶段 · 双向代表团互访、圆桌对接与项目设计',
-                                    desc: '统筹组织实地考察、高层圆桌会谈或高校联合培养方案设计，并提供全程双文化沟通与专业传译。'
+                                    title: '连接 · 组织交流与设计项目',
+                                    desc: '通过专题会议、代表团互访、圆桌交流或联合项目设计，让合适的合作方建立有效联系。',
+                                    outcome: '有结构的对话与明确的后续行动'
                                 },
                                 {
-                                    title: '第四阶段 · 试点落地推进与长期关系护航',
-                                    desc: '协助合作协议推进、试点项目执行与常态化跨境跟进，将阶段性对接转化为持久共赢的业务增长。'
+                                    title: '推进 · 启动试点并持续跟进',
+                                    desc: '支持协议推进、试点执行与持续协调，让初步合作逐步发展为长期伙伴关系。',
+                                    outcome: '试点实施路径与持续合作计划'
                                 }
                             ]
                         },
@@ -3663,31 +3780,35 @@
                             code: '02',
                             title: '北欧建筑设计规划输出\n与 ArchiTalks 建筑设计论坛',
                             plainTitle: '北欧建筑设计规划输出与 ArchiTalks 建筑设计论坛',
-                            cardSummary: '汇聚广泛的北欧建筑师资源，并联动亚洲城市政府、官方主管机构及专业设计院所，推动跨国商业、设计与文化合作，开展国际设计输出、竞赛及 ArchiTalks 论坛。',
-                            heroLead: '凭借广泛的北欧建筑师群体，以及与亚洲城市政府、官方部门和设计院所建立的深厚信任，通过国际设计输出、竞赛与 ArchiTalks 论坛促成商业、创意与文化合作。',
-                            description: '汇聚广泛的北欧建筑师力量，并与亚洲地方政府、官方机构及设计院所保持长期互信，我们以国际设计输出、竞赛、学术会议及 ArchiTalks 论坛赋能欧亚双向合作。',
+                            cardSummary: '连接北欧建筑设计专业力量与国际项目、设计竞赛及 ArchiTalks 交流平台，推动专业合作与知识分享。',
+                            heroLead: '通过精准项目匹配、竞赛合作、专业交流及 ArchiTalks 论坛，助力北欧建筑与设计专业能力进入国际市场。',
+                            description: '我们连接北欧建筑事务所与亚洲城市、开发机构及设计院所，支持项目从需求梳理、专业团队匹配到方案展示、交流对话及后续合作。',
                             scope: [
-                                '国际建筑设计输出与竞赛',
-                                '市政与设计院所跨国合作',
-                                '北欧建筑考察团与主题展览',
-                                'ArchiTalks 建筑设计论坛'
+                                '北欧建筑与设计专业输出',
+                                '国际设计竞赛及项目机会',
+                                '城市、开发机构与设计院所合作',
+                                'ArchiTalks 论坛、考察访问与专业交流'
                             ],
                             methods: [
                                 {
-                                    title: '第一阶段 · 诉求解读与北欧建筑师精准遴选',
-                                    desc: '将地方政府、项目方或企业机构的现实诉求转化为清晰的设计任务书，并匹配最契合的北欧建筑师或演讲嘉宾。'
+                                    title: '探索 · 理解项目需求',
+                                    desc: '梳理项目愿景、当地环境、相关方及评选标准，再确定适合的北欧专业力量。',
+                                    outcome: '清晰的项目任务书与遴选标准'
                                 },
                                 {
-                                    title: '第二阶段 · 国际竞赛策划、概念叙事与论坛议程设计',
-                                    desc: '围绕北欧空间营造、自然采光、可持续理念与人性化生活，打磨受邀竞赛方案或 ArchiTalks 论坛议程。'
+                                    title: '规划 · 组织专业团队与概念',
+                                    desc: '匹配合适的建筑事务所或演讲嘉宾，并策划竞赛方案、设计概念或 ArchiTalks 论坛议程。',
+                                    outcome: '专业团队与概念方向'
                                 },
                                 {
-                                    title: '第三阶段 · 现场汇报呈现、ArchiTalks 主持与多方对话',
-                                    desc: '亲赴现场统筹方案汇报或主持 ArchiTalks 论坛，连接亚洲城市政府、设计院所、企业与主流媒体展开深度交流。'
+                                    title: '呈现 · 推动多方交流',
+                                    desc: '统筹方案汇报、论坛活动及专业对话，让北欧设计理念与当地决策者和利益相关方产生有效连接。',
+                                    outcome: '专业呈现与相关方参与'
                                 },
                                 {
-                                    title: '第四阶段 · 赛后/会后持续代表与项目合作延续',
-                                    desc: '在竞赛或论坛结束后保持常态化本地代表与沟通维护，将现场影响力转化为后续设计委托与长期合作。'
+                                    title: '延续 · 建立长期合作',
+                                    desc: '在活动或竞赛结束后持续维护本地沟通，发掘实际设计委托与后续合作机会。',
+                                    outcome: '后续合作机会与项目储备'
                                 }
                             ]
                         },
@@ -3698,31 +3819,35 @@
                             code: '03',
                             title: 'AI人工智能与应用',
                             plainTitle: 'AI人工智能与应用',
-                            cardSummary: '务实的人工智能赋能：为企业团队提供 AI 认知与实战培训，并围绕真实业务流程设计、构建与训练定制化 AI人工智能。',
-                            heroLead: '通过团队 AI 认知培训与定制化 AI 智能体的设计、构建和训练，让人工智能在日常业务中产生实际价值。',
-                            description: '面向中小企业、照护机构与跨境团队，跨越概念炒作，提供团队 AI 实战培训，并按北欧隐私规范构建定制化或语音交互智能体。',
+                            cardSummary: '帮助机构识别有价值的 AI 应用场景，提升员工信心，并为真实业务流程开发定制化 AI 智能体。',
+                            heroLead: '让 AI 真正服务日常工作：识别有价值的应用场景、提升团队能力，并开发贴合实际流程的智能体，同时确保人始终参与和掌控。',
+                            description: '面向中小企业、照护服务机构及跨境团队，我们将 AI 认知培训、业务流程分析与定制智能体开发结合起来，并重视受控试点、隐私保护和人工监督。',
                             scope: [
-                                '团队 AI 认知实战工作坊',
-                                '定制化业务流 AI 智能体',
-                                '语音交互与多语言知识库训练',
-                                '北欧与亚洲 AI 生态对接与试点孵化'
+                                '员工 AI 认知培训与实战工作坊',
+                                '业务流程分析与应用场景优先级梳理',
+                                '定制化、语音交互及多语言 AI 智能体',
+                                '试点验证、持续优化与负责任的应用落地'
                             ],
                             methods: [
                                 {
-                                    title: '第一阶段 · 管理层机会研判与业务流程关键节点定义',
-                                    desc: '在投入研发前精准识别业务瓶颈，明确定制化智能体或语音交互应用在哪些环节能产生真实价值。'
+                                    title: '探索 · 找准应用场景',
+                                    desc: '梳理日常工作流程、用户需求与运营瓶颈，识别 AI 能够创造实际价值的环节。',
+                                    outcome: '优先应用场景与成效评估标准'
                                 },
                                 {
-                                    title: '第二阶段 · 团队 AI 认知普及与实战互动工作坊',
-                                    desc: '通过通俗务实的互动培训提升员工 AI 素养与提示词习惯，同时划清符合北欧与 EU 隐私规范的数据边界。'
+                                    title: '准备 · 提升团队能力',
+                                    desc: '开展实用 AI 培训，明确数据使用边界，并约定人工决策与交接机制。',
+                                    outcome: '具备 AI 应用能力的团队与安全使用原则'
                                 },
                                 {
-                                    title: '第三阶段 · 定制化 AI 智能体架构设计与行业知识训练',
-                                    desc: '结合企业专属知识库、多语言需求与人工接管规则，设计、开发并训练贴合真实业务或照护场景的 AI 智能体。'
+                                    title: '构建 · 设计合适方案',
+                                    desc: '结合机构知识、语言需求及工作流程，配置并训练贴合实际场景的定制化智能体。',
+                                    outcome: '适配业务流程的可运行原型'
                                 },
                                 {
-                                    title: '第四阶段 · 真实场景受控试点、调优与常态化上线',
-                                    desc: '在日常工作流中进行小范围试点验证，持续优化准确率与交互体验，交付团队真正用得顺手的可靠工具。'
+                                    title: '试点 · 测试并持续优化',
+                                    desc: '通过小范围真实场景试点收集反馈，优化准确性与使用体验，再评估进一步推广。',
+                                    outcome: '经过验证的试点与推广建议'
                                 }
                             ]
                         },
@@ -3733,31 +3858,35 @@
                             code: '04',
                             title: '市场营销、市场准入\n与本土化落地',
                             plainTitle: '市场营销、市场准入与本土化落地',
-                            cardSummary: '脚踏实地的市场进入策略、产品营销、文化与商业本土化适配，以及真正服务一线销售与真实客户的图文与演示推广工具。',
-                            heroLead: '将扎实的技术与设计能力转化为清晰的市场定位、有序的双向市场准入、真诚的本土化表达与实用销售工具，让一线团队与客户真正用得上、信得过。',
-                            description: '融合大型跨国企业全球产品营销、新品发布与双向市场准入实战经验，跨越“概念自嗨”，围绕目标市场真实客户与一线销售的决策需求推进营销与本土化落地。',
+                            cardSummary: '将产品与专业能力转化为清晰定位、本地化表达及实用工具，切实支持市场进入与销售。',
+                            heroLead: '我们结合客户洞察、市场定位、本土化与上市执行，帮助企业进入并拓展新市场，让产品真正契合当地客户与销售团队的需求。',
+                            description: '依托全球产品营销与跨市场合作经验，我们将复杂的产品和服务转化为清晰的价值主张、本地化营销材料及协调一致的市场进入行动。',
                             scope: [
-                                '双向市场准入与 GTM 上市策略规划',
-                                '价值主张、差异化定位与核心叙事',
-                                '文化与商业本土化适配（手册、参数与试点项目或原型演示）',
-                                '多渠道新品发布执行与一线团队协同'
+                                '市场进入与 Go-to-Market 策略规划',
+                                '客户洞察、产品定位与价值主张',
+                                '文化与商业本土化适配',
+                                '上市传播、销售材料与一线团队协同'
                             ],
                             methods: [
                                 {
-                                    title: '第一阶段 · 客户、一线销售与目标市场真实需求调研',
-                                    desc: '深入倾听真实客户、一线销售与本地团队的反馈，明确目标市场买家在决策前真正需要了解、阅读、体验与验证的关键信息。'
+                                    title: '探索 · 倾听市场声音',
+                                    desc: '通过客户、一线销售及当地合作方反馈，了解购买需求、市场障碍与决策依据。',
+                                    outcome: '客户洞察与市场准备度评估'
                                 },
                                 {
-                                    title: '第二阶段 · 市场定位、本土化蓝图与准入路线图设计',
-                                    desc: '在保留品牌核心基因的前提下，完成核心叙事、价值证据与商业定位的本土化适配，契合当地市场节奏。'
+                                    title: '规划 · 明确市场定位',
+                                    desc: '梳理价值主张、可信依据、核心信息与市场进入重点，同时保留品牌核心特质。',
+                                    outcome: '市场定位与本土化路线图'
                                 },
                                 {
-                                    title: '第三阶段 · 本土化销售物料、试点对象或原型及发布执行',
-                                    desc: '统筹精准的本土化产品手册、选型指南、试点对象或原型演示以及多渠道发布物料，帮助一线销售更有底气地推进成交。'
+                                    title: '上市 · 配齐市场工具',
+                                    desc: '制作本地化演示材料、产品手册、产品信息及上市传播内容，帮助团队有效介绍和推广产品。',
+                                    outcome: '可投入市场的材料与上市计划'
                                 },
                                 {
-                                    title: '第四阶段 · 一线反馈闭环与持续迭代优化',
-                                    desc: '在发布后持续收集一线团队与当地客户反馈，不断打磨话术、本土化资料与推广动作，推动业务稳步增长。'
+                                    title: '优化 · 持续收集一线反馈',
+                                    desc: '在上市后收集客户与销售团队反馈，持续优化信息表达、材料和市场行动，提升商业成效。',
+                                    outcome: '优化重点与持续反馈机制'
                                 }
                             ]
                         }
@@ -5032,7 +5161,7 @@
             function renderHomeView(pack) {
                 return `
                     <!-- 1. HERO BANNER WITH FROSTED NORDIC ARCHITECTURAL BACKDROP -->
-                    <section class="hero-nordic">
+                    <section class="hero-nordic compact-home-hero">
                         ${renderHeroBackdropSvg()}
                         <div class="container-wrap" style="position:relative; z-index:2; transform:translateY(0.5rem);">
                             <div style="max-width:48rem;">
@@ -5168,9 +5297,33 @@
             // -----------------------------------------------------------------
             // PILLARS VIEW (#pillars)
             // -----------------------------------------------------------------
+            function getClosingBannerCopy() {
+                const copy = {
+                    en: {
+                        pillars: 'Four pillars. One purpose: creating meaningful connections and lasting value across borders.',
+                        impact: 'Turning shared ambition into tangible progress, lasting partnerships and real-world results.',
+                        about: 'Let’s build your next cross-border milestone, together.',
+                        blog: 'Ideas worth sharing, perspectives worth exploring, and conversations that move us forward.'
+                    },
+                    fi: {
+                        pillars: 'Neljä pilaria. Yksi tarkoitus: merkityksellisten yhteyksien ja kestävän arvon luominen yli rajojen.',
+                        impact: 'Yhteisestä kunnianhimosta konkreettiseksi edistykseksi, kestäviksi kumppanuuksiksi ja todellisiksi tuloksiksi.',
+                        about: 'Rakennetaan yhdessä seuraava merkittävä rajat ylittävä hankkeesi.',
+                        blog: 'Jakamisen arvoisia ajatuksia, tutkimisen arvoisia näkökulmia ja keskusteluja, jotka vievät meitä eteenpäin.'
+                    },
+                    zh: {
+                        pillars: '四大支柱，一个共同目标：跨越国界建立有意义的连接，创造持久价值。',
+                        impact: '将共同愿景转化为切实进展、持久伙伴关系与实际成果。',
+                        about: '让我们携手打造您下一个跨境合作里程碑。',
+                        blog: '值得分享的思考、值得探索的视角，以及推动我们不断前行的对话。'
+                    }
+                };
+                return copy[state.currentLang] || copy.en;
+            }
+
             function renderPillarsView(pack) {
                 return `
-                    <section class="track-record-band" style="padding:9.5rem 0 7rem; min-height:100vh; display:block;">
+                    <section class="track-record-band compact-editorial-hero pillars-editorial-hero" style="padding:9.5rem 0 7rem; min-height:100vh; display:block;">
                         <img
                             class="track-record-photo-layer"
                             src="https://raw.githubusercontent.com/frankhu130/hynordics/main/finnish_flag.jpg"
@@ -5250,7 +5403,7 @@
                                                     ${esc(pack.pillarsSection.methodsHeading)}
                                                 </div>
 
-                                                <div class="pillar-timeline-grid" style="margin-top:1.45rem;">
+                                                <div class="pillar-timeline-grid${pillar.id === 'pillar-1' ? ' pillar-pillar-one' : ''}" style="margin-top:1.45rem;">
                                                     ${pillar.methods.map((m, stepIdx) => {
                                                         const stepNum = String(stepIdx + 1).padStart(2, '0');
                                                         return `
@@ -5265,6 +5418,7 @@
                                                                 <p style="margin:0.55rem 0 0; font-size:0.94rem; font-weight:300; color:#475569; line-height:1.65;">
                                                                     ${esc(m.desc)}
                                                                 </p>
+                                                                ${m.outcome ? `<p class="pillar-stage-target" style="margin:0.7rem 0 0; color:#526579; font-size:0.84rem; line-height:1.5;"><span style="font-weight:650; color:var(--brand-cobalt-deep);">${esc(pack.pillarsSection.outcomeLabel || (state.currentLang === 'fi' ? 'TAVOITE' : state.currentLang === 'zh' ? '目标' : 'TARGET'))}:</span> ${esc(m.outcome)}</p>` : ''}
                                                             </div>
                                                         `;
                                                     }).join('')}
@@ -5294,7 +5448,7 @@
                         <div class="container-wrap" style="position:relative; z-index:1; width:100%; display:flex; flex-direction:column; justify-content:flex-end;">
                             <div style="display:flex; justify-content:flex-end; align-items:flex-end; width:100%;">
                                 <h2 style="max-width:29ch; margin:0; text-align:right; font-size:clamp(1.8rem, 3.3vw, 3.05rem); line-height:1.12; letter-spacing:-0.035em; font-weight:450; color:var(--brand-cobalt-deep);">
-                                    Four pillars. One purpose: creating meaningful connections and lasting value across borders.
+                                    ${esc(getClosingBannerCopy().pillars)}
                                 </h2>
                             </div>
                             <div aria-hidden="true" style="display:flex; align-items:center; gap:1rem; margin-top:2.4rem;">
@@ -5314,7 +5468,7 @@
                 const remainingCases = filtered.length > 1 ? filtered.slice(1) : [];
 
                 return `
-                    <section class="track-record-band" style="padding:9.5rem 0 7rem; min-height:100vh; display:block;">
+                    <section class="track-record-band compact-editorial-hero impact-editorial-hero" style="padding:9.5rem 0 7rem; min-height:100vh; display:block;">
                         <img
                             class="track-record-photo-layer"
                             src="https://raw.githubusercontent.com/frankhu130/hynordics/main/snow_forest.jpg"
@@ -5416,7 +5570,7 @@
                         <div class="container-wrap" style="position:relative; z-index:1; width:100%; display:flex; flex-direction:column; justify-content:flex-end;">
                             <div style="display:flex; justify-content:flex-end; align-items:flex-end; width:100%;">
                                 <h2 style="max-width:29ch; margin:0; text-align:right; font-size:clamp(1.8rem, 3.3vw, 3.05rem); line-height:1.12; letter-spacing:-0.035em; font-weight:450; color:var(--brand-cobalt-deep);">
-                                    Turning shared ambition into tangible progress, lasting partnerships and real-world results.
+                                    ${esc(getClosingBannerCopy().impact)}
                                 </h2>
                             </div>
                             <div aria-hidden="true" style="display:flex; align-items:center; gap:1rem; margin-top:2.4rem;">
@@ -5443,7 +5597,7 @@
                 const line3Filters = filterDefs.filter(f => !line2Keys.includes(f.key));
 
                 return `
-                    <section class="track-record-band" style="padding:9.5rem 0 7rem; min-height:100vh; display:block;">
+                    <section class="track-record-band compact-editorial-hero blog-editorial-hero" style="padding:9.5rem 0 7rem; min-height:100vh; display:block;">
                         <video
                             id="blogBannerVideo"
                             class="track-record-photo-layer"
@@ -5576,7 +5730,7 @@
                         <div class="container-wrap" style="position:relative; z-index:1; width:100%; display:flex; flex-direction:column; justify-content:flex-end;">
                             <div style="display:flex; justify-content:flex-end; align-items:flex-end; width:100%;">
                                 <h2 style="max-width:29ch; margin:0; text-align:right; font-size:clamp(1.8rem, 3.3vw, 3.05rem); line-height:1.12; letter-spacing:-0.035em; font-weight:450; color:var(--brand-cobalt-deep);">
-                                    Ideas worth sharing, perspectives worth exploring, and conversations that move us forward.
+                                    ${esc(getClosingBannerCopy().blog)}
                                 </h2>
                             </div>
                             <div aria-hidden="true" style="display:flex; align-items:center; gap:1rem; margin-top:2.4rem;">
@@ -5676,6 +5830,23 @@
                             </article>
                         </div>
                     </section>
+
+                    <!-- BLOG CLOSING BANNER — USES BLOG COPY IN ALL LANGUAGES -->
+                    <section style="position:relative; min-height:18rem; display:flex; align-items:stretch; background:#FFFFFF; border-top:1px solid #E4ECF4; padding:clamp(3.5rem, 7vw, 6rem) 0 2.25rem; overflow:hidden;">
+                        <div aria-hidden="true" style="position:absolute; right:-8rem; top:-12rem; width:34rem; height:34rem; border:1px solid rgba(31, 105, 173, 0.10); border-radius:50%; pointer-events:none;"></div>
+                        <div aria-hidden="true" style="position:absolute; right:-4rem; top:-8rem; width:25rem; height:25rem; border:1px solid rgba(31, 105, 173, 0.08); border-radius:50%; pointer-events:none;"></div>
+                        <div aria-hidden="true" style="position:absolute; right:2rem; top:-3rem; width:15rem; height:15rem; border:1px solid rgba(31, 105, 173, 0.06); border-radius:50%; pointer-events:none;"></div>
+                        <div class="container-wrap" style="position:relative; z-index:1; width:100%; display:flex; flex-direction:column; justify-content:flex-end;">
+                            <div style="display:flex; justify-content:flex-end; align-items:flex-end; width:100%;">
+                                <h2 style="max-width:29ch; margin:0; text-align:right; font-size:clamp(1.8rem, 3.3vw, 3.05rem); line-height:1.12; letter-spacing:-0.035em; font-weight:450; color:var(--brand-cobalt-deep);">
+                                    ${esc(getClosingBannerCopy().blog)}
+                                </h2>
+                            </div>
+                            <div aria-hidden="true" style="display:flex; align-items:center; gap:1rem; margin-top:2.4rem;">
+                                <div style="height:1px; flex:1; background:#E7EEF5;"></div>
+                            </div>
+                        </div>
+                    </section>
                 `;
             }
 
@@ -5687,7 +5858,7 @@
 
                 return `
                     <!-- 1. NORDIC HERO BANNER -->
-                    <section class="track-record-band" style="padding:9.5rem 0 7rem; min-height:100vh; display:block;">
+                    <section class="track-record-band compact-editorial-hero about-editorial-hero" style="padding:9.5rem 0 7rem; min-height:100vh; display:block;">
                         <img
                             class="track-record-photo-layer"
                             src="https://raw.githubusercontent.com/frankhu130/hynordics/main/lapland_tree_snow.jpg"
@@ -5864,7 +6035,7 @@
                         <div class="container-wrap" style="position:relative; z-index:1; width:100%; display:flex; flex-direction:column; justify-content:flex-end;">
                             <div style="display:flex; justify-content:flex-end; align-items:flex-end; width:100%;">
                                 <h2 style="max-width:21ch; margin:0; text-align:right; font-size:clamp(1.8rem, 3.3vw, 3.05rem); line-height:1.12; letter-spacing:-0.035em; font-weight:450; color:var(--brand-cobalt-deep);">
-                                    ${esc(pack.impact.closingHeading).replace('milestone.', 'milestone, together.')}
+                                    ${esc(getClosingBannerCopy().about)}
                                 </h2>
                             </div>
                             <div aria-hidden="true" style="display:flex; align-items:center; gap:1rem; margin-top:2.4rem;">
