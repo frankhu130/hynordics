@@ -5312,10 +5312,10 @@
                         blog: 'Jakamisen arvoisia ajatuksia, tutkimisen arvoisia näkökulmia ja keskusteluja, jotka vievät meitä eteenpäin.'
                     },
                     zh: {
-                        pillars: '四大支柱，一个共同目标：跨越国界建立有意义的连接，创造持久价值。',
-                        impact: '将共同愿景转化为切实进展、持久伙伴关系与实际成果。',
-                        about: '让我们携手打造您下一个跨境合作里程碑。',
-                        blog: '值得分享的思考、值得探索的视角，以及推动我们不断前行的对话。'
+                        pillars: '四大支柱，一个共同目标：\n跨越国界建立有意义的连接，创造持久价值。',
+                        impact: '将共同愿景转化为切实进展、\n持久伙伴关系与实际成果。\n创造持久价值。',
+                        about: '让我们共同打造\n您的下一个跨境合作里程碑。',
+                        blog: '值得分享的思考、值得探索的视角，\n以及推动我们不断前行的对话。'
                     }
                 };
                 return copy[state.currentLang] || copy.en;
@@ -5448,7 +5448,7 @@
                         <div class="container-wrap" style="position:relative; z-index:1; width:100%; display:flex; flex-direction:column; justify-content:flex-end;">
                             <div style="display:flex; justify-content:flex-end; align-items:flex-end; width:100%;">
                                 <h2 style="max-width:29ch; margin:0; text-align:right; font-size:clamp(1.8rem, 3.3vw, 3.05rem); line-height:1.12; letter-spacing:-0.035em; font-weight:450; color:var(--brand-cobalt-deep);">
-                                    ${esc(getClosingBannerCopy().pillars)}
+                                    ${esc(getClosingBannerCopy().pillars).replace(/\n/g, '<br>')}
                                 </h2>
                             </div>
                             <div aria-hidden="true" style="display:flex; align-items:center; gap:1rem; margin-top:2.4rem;">
@@ -5570,7 +5570,7 @@
                         <div class="container-wrap" style="position:relative; z-index:1; width:100%; display:flex; flex-direction:column; justify-content:flex-end;">
                             <div style="display:flex; justify-content:flex-end; align-items:flex-end; width:100%;">
                                 <h2 style="max-width:29ch; margin:0; text-align:right; font-size:clamp(1.8rem, 3.3vw, 3.05rem); line-height:1.12; letter-spacing:-0.035em; font-weight:450; color:var(--brand-cobalt-deep);">
-                                    ${esc(getClosingBannerCopy().impact)}
+                                    ${esc(getClosingBannerCopy().impact).replace(/\n/g, '<br>')}
                                 </h2>
                             </div>
                             <div aria-hidden="true" style="display:flex; align-items:center; gap:1rem; margin-top:2.4rem;">
@@ -5730,7 +5730,7 @@
                         <div class="container-wrap" style="position:relative; z-index:1; width:100%; display:flex; flex-direction:column; justify-content:flex-end;">
                             <div style="display:flex; justify-content:flex-end; align-items:flex-end; width:100%;">
                                 <h2 style="max-width:29ch; margin:0; text-align:right; font-size:clamp(1.8rem, 3.3vw, 3.05rem); line-height:1.12; letter-spacing:-0.035em; font-weight:450; color:var(--brand-cobalt-deep);">
-                                    ${esc(getClosingBannerCopy().blog)}
+                                    ${esc(getClosingBannerCopy().blog).replace(/\n/g, '<br>')}
                                 </h2>
                             </div>
                             <div aria-hidden="true" style="display:flex; align-items:center; gap:1rem; margin-top:2.4rem;">
@@ -5839,7 +5839,7 @@
                         <div class="container-wrap" style="position:relative; z-index:1; width:100%; display:flex; flex-direction:column; justify-content:flex-end;">
                             <div style="display:flex; justify-content:flex-end; align-items:flex-end; width:100%;">
                                 <h2 style="max-width:29ch; margin:0; text-align:right; font-size:clamp(1.8rem, 3.3vw, 3.05rem); line-height:1.12; letter-spacing:-0.035em; font-weight:450; color:var(--brand-cobalt-deep);">
-                                    ${esc(getClosingBannerCopy().blog)}
+                                    ${esc(getClosingBannerCopy().blog).replace(/\n/g, '<br>')}
                                 </h2>
                             </div>
                             <div aria-hidden="true" style="display:flex; align-items:center; gap:1rem; margin-top:2.4rem;">
@@ -6035,7 +6035,7 @@
                         <div class="container-wrap" style="position:relative; z-index:1; width:100%; display:flex; flex-direction:column; justify-content:flex-end;">
                             <div style="display:flex; justify-content:flex-end; align-items:flex-end; width:100%;">
                                 <h2 style="max-width:21ch; margin:0; text-align:right; font-size:clamp(1.8rem, 3.3vw, 3.05rem); line-height:1.12; letter-spacing:-0.035em; font-weight:450; color:var(--brand-cobalt-deep);">
-                                    ${esc(getClosingBannerCopy().about)}
+                                    ${esc(getClosingBannerCopy().about).replace(/\n/g, '<br>')}
                                 </h2>
                             </div>
                             <div aria-hidden="true" style="display:flex; align-items:center; gap:1rem; margin-top:2.4rem;">
