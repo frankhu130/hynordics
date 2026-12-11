@@ -578,6 +578,30 @@
             border-color: var(--brand-cobalt);
         }
 
+        
+.impact-editorial-hero .impact-filter-grid {
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, max-content));
+  align-items:start;
+  justify-content:start;
+  gap:.55rem .65rem;
+  width:100%;
+}
+.impact-editorial-hero .impact-filter-grid .pillar-jump-pill {
+  width:100%;
+  min-height:2.55rem;
+}
+@media (max-width:760px) {
+  .impact-editorial-hero .impact-filter-grid {
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    max-width:100%;
+  }
+  .impact-editorial-hero .impact-filter-grid .pillar-jump-pill {
+    min-width:0;
+    white-space:normal;
+  }
+}
+
         /* =====================================================================
            HERO BANNER WITH FROSTED NORDIC ARCHITECTURAL BACKDROP
            ===================================================================== */
@@ -1456,7 +1480,18 @@
             padding: 0;
             line-height: 1.5;
         }
-    </style>
+    
+        .client-need-card:hover,
+        .client-need-card:focus-within {
+            transform: translateY(-4px);
+            border-color: rgba(25,130,184,.34) !important;
+            box-shadow: 0 12px 28px rgba(18,55,99,.10) !important;
+        }
+        @media (max-width: 640px) {
+            .client-needs-grid { gap: .75rem !important; }
+            .client-need-card { padding: 1.05rem !important; border-radius: 12px !important; }
+        }
+</style>
 
 <style id="hy-nordics-compact-editorial-page-headers">
 /* Compact Nordic editorial headers: preserve all copy and controls, reduce hero height. */
@@ -1499,6 +1534,7 @@
 .compact-editorial-hero .container-wrap {
   position:relative; z-index:2; width:min(100% - 3rem,1180px) !important;
   margin:0 auto !important;
+  transform:translateY(1.6rem);
 }
 .compact-editorial-hero .container-wrap > * { max-width:60% !important; }
 .compact-editorial-hero .container-wrap > div:first-child { max-width:60% !important; }
@@ -2140,10 +2176,10 @@
                     hero: {
                         headlineLine1: 'Success',
                         headlineLine2: 'the Nordic way.',
-                        subcopy: 'Rooted in Finland with a global outlook,\nfocused on four pillars, clear targets, and achieving authentic, genuine mutual growth together.',
+                        subcopy: 'Based in Finland, we help organisations connect Nordic expertise with international opportunities, building partnerships, navigating new markets and turning shared ambitions into practical results.',
                         primaryCta: 'Explore Pillars',
                         impactCta: 'Impact and Cases',
-                        secondaryCta: 'Contact'
+                        secondaryCta: 'Discuss a project'
                     },
                     pillarsSection: {
                         eyebrow: 'PILLARS',
@@ -2155,6 +2191,13 @@
                         pillarLabel: 'PILLAR',
                         scopeHeading: 'Where we help',
                         methodsHeading: 'A practical four-stage approach',
+                        clientNeedsHeading: 'When these capabilities make a difference',
+                        clientNeeds: [
+                            { title: 'Find the right partners', body: 'You want to build trusted Nordic–Asian business, institutional or education cooperation.' },
+                            { title: 'Bring Nordic design abroad', body: 'You need local insight, stakeholder dialogue and a credible route into international projects.' },
+                            { title: 'Make AI useful in practice', body: 'You want to identify valuable use cases and test solutions in real workflows.' },
+                            { title: 'Enter or grow in a market', body: 'You need sharper positioning, localized messaging and practical sales support.' }
+                        ],
                         outcomeLabel: 'TARGET',
                         walkTogetherCta: 'Walk the stages together -> Contact',
                         closingEyebrow: 'FROM PILLARS TO EXECUTION',
@@ -2763,8 +2806,14 @@
                         pageTitle: 'Impact',
                         heading: 'Worth-remembering stories and milestones, paving the way to the next success.',
                         subtitle: 'Where bilateral dialogue meets real-world execution: selected milestones across cross-border business and education, Nordic architectural design export, and practical AI initiatives that turn shared ambition into lasting results.',
+                        experienceNote: 'Selected examples from my professional journey, including work carried out in previous roles and collaborations. Each case describes my specific contribution and the resulting milestone.',
                         allFilter: 'All Pillars',
                         pillarPrefix: 'Pillar:',
+                        contributionLabel: 'ROLE & CONTRIBUTION',
+                        outcomeLabel: 'OUTCOME',
+                        ctaHeading: 'Have an opportunity in mind?',
+                        ctaBody: 'Let’s explore the right next step and see how we can move it forward together.',
+                        ctaButton: 'Discuss a project',
                         closingEyebrow: 'NEXT CHAPTER TOGETHER',
                         closingHeading: 'Let’s build your next cross-border milestone.',
                         closingBody: 'Whether you are exploring institutional partnerships, Nordic architecture and design export, applied AI agents, or grounded market entry and localization, let’s connect and turn shared ambition into lasting results.',
@@ -2884,6 +2933,13 @@
                             { title: 'Human-Centered Bridge', desc: 'Building enduring trust between leaders, architects, educators, and technologists across Europe and Asia.' }
                         ],
                         leadershipHeading: 'Founder & Practice Philosophy',
+                        credentialsHeading: 'Experience across business, public service and academia',
+                        credentials: [
+                            { title: 'KONE', body: 'Global product marketing and cross-functional launch coordination' },
+                            { title: 'Finnish TEM', body: 'Finland–China trade and investment cooperation' },
+                            { title: 'Nordic architecture', body: 'International business development and design export' },
+                            { title: 'University of Helsinki', body: 'MSc in Forest Ecology' }
+                        ],
                         leadershipBody: 'Born in Chengdu and rooted in Finland since 2007, I first arrived in Imatra at eighteen with a backpack, quiet curiosity, and no roadmap. Immersing myself in Nordic classrooms, laboratories, and forest field stations, culminating in a Master\'s degree in Forest Ecology at the University of Helsinki, instilled a way of working defined by candid dialogue, cross-cultural patience, and steady daily discipline.\n\nOver the next decade and a half, each chapter built naturally on the last. What began with forging university partnerships between Finland and China expanded into working at Eriksson / Tengbom Eriksson Architects, where I was deeply inspired by the world of architecture and applied my international business development expertise to practice Nordic design export across landmark projects and competitions in Asia. It later led into advancing bilateral economic cooperation at Finland\'s Ministry of Economic Affairs and Employment (TEM), work that relies on pairing principled clarity with genuine human warmth.\n\nYears at KONE sharpened that craft at an enterprise scale: managing global product marketing activities and the volume elevator and escalator global release program, while coordinating multi-channel marketing and content creation across R&D, design, offering, regional marketing, sales, and creative agencies, translating complex engineering and design into practical tools that frontline teams and customers can hold, trust, and act on.\n\nToday, HY Nordics Consulting brings nearly two decades of cross-border experience together: grounded in Finland, fluent across cultures, and dedicated to turning honest human conversations into lasting results.',
                         sidebarQuote: 'At the end of the day, business grows out of genuine human-to-human communication, alignment, and commitment, and I’m here to start the dialogue, guide alignment, and see commitments through.',
                         sidebarQuote2: 'Great product marketing isn’t about flashy channels or clever buzzwords that confuse buyers and slow down sales—it’s about understanding what customers truly need and creating what delivers real value.'
@@ -2925,10 +2981,10 @@
                     hero: {
                         headlineLine1: 'Menestystä',
                         headlineLine2: 'pohjoismaisella tavalla.',
-                        subcopy: 'Juuret Suomessa ja katse maailmalla: keskitymme neljään pilariin, selkeisiin tavoitteisiin sekä aitoon, vilpittömään yhteiseen kasvuun.',
+                        subcopy: 'Suomesta käsin autamme organisaatioita yhdistämään pohjoismaisen osaamisen kansainvälisiin mahdollisuuksiin – rakentamaan kumppanuuksia, avaamaan markkinoita ja viemään yhteiset tavoitteet käytäntöön.',
                         primaryCta: 'Tutustu osa-alueisiin',
                         impactCta: 'Vaikuttavuus & Referenssit',
-                        secondaryCta: 'Ota yhteyttä'
+                        secondaryCta: 'Keskustellaan hankkeestasi'
                     },
                     pillarsSection: {
                         eyebrow: 'OSA-ALUEET',
@@ -2940,6 +2996,13 @@
                         pillarLabel: 'OSA-ALUE',
                         scopeHeading: 'Missä autamme',
                         methodsHeading: 'Käytännönläheinen nelivaiheinen eteneminen',
+                        clientNeedsHeading: 'Milloin osaamisestamme on hyötyä',
+                        clientNeeds: [
+                            { title: 'Etsi oikeat kumppanit', body: 'Haluat rakentaa luotettavaa pohjoismaiden ja Aasian välistä yritys-, instituutio- tai koulutusyhteistyötä.' },
+                            { title: 'Vie pohjoismainen muotoilu maailmalle', body: 'Tarvitset paikallista ymmärrystä, sidosryhmävuoropuhelua ja uskottavan reitin kansainvälisiin hankkeisiin.' },
+                            { title: 'Tee tekoälystä käytännöllistä', body: 'Haluat tunnistaa hyödylliset käyttökohteet ja testata ratkaisuja todellisissa työnkuluissa.' },
+                            { title: 'Avaa tai kasvata markkinaa', body: 'Tarvitset selkeämpää asemointia, lokalisoitua viestintää ja käytännön myynnin tukea.' }
+                        ],
                         outcomeLabel: 'TAVOITE',
                         walkTogetherCta: 'Kuljetaan vaiheet yhdessä -> Ota yhteyttä',
                         closingEyebrow: 'STRATEGIASTA TOTEUTUKSEEN',
@@ -3548,8 +3611,14 @@
                         pageTitle: 'Vaikuttavuus',
                         heading: 'Menestystarinoita ja virstanpylväitä, joita juhlitaan vain askelmerkkeinä eteenpäin.',
                         subtitle: 'Kun vuoropuhelu muuttuu konkreettiseksi toteutukseksi: valikoituja virstanpylväitä kansainvälisen liiketoiminnan ja koulutuksen, pohjoismaisen arkkitehtuuriviennin sekä käytännön tekoälyhankkeiden saralta, joissa yhteiset tavoitteet muuttuvat kestäviksi tuloksiksi.',
+                        experienceNote: 'Valikoituja esimerkkejä ammatilliselta uraltani, mukaan lukien aiemmissa tehtävissä ja yhteistyöhankkeissa tehtyä työtä. Jokaisessa tapauksessa kuvataan oma roolini ja saavutettu virstanpylväs.',
                         allFilter: 'Kaikki osa-alueet',
                         pillarPrefix: 'Pilari:',
+                        contributionLabel: 'ROOLI JA PANOS',
+                        outcomeLabel: 'TULOS',
+                        ctaHeading: 'Onko sinulla mielessä yhteistyömahdollisuus?',
+                        ctaBody: 'Tutkitaan yhdessä sopivaa seuraavaa askelta ja sitä, miten voimme viedä asiaa eteenpäin.',
+                        ctaButton: 'Keskustellaan hankkeestasi',
                         closingEyebrow: 'SEURAAVA ASKEL YHDESSÄ',
                         closingHeading: 'Rakennetaan seuraava kansainvälinen menestystarina yhdessä.',
                         closingBody: 'Suunnitteletpa instituutiokumppanuuksia, pohjoismaista arkkitehtuurivientiä, käytännön tekoälyagentteja tai markkinoilletuloa ja lokalisointia, otetaan yhteys ja viedään tavoitteet käytäntöön.',
@@ -3669,6 +3738,13 @@
                             { title: 'Ihmislähtöinen silta', desc: 'Kestävän luottamuksen rakentamista johtajien, arkkitehtien, kouluttajien ja teknologiaosaajien välille.' }
                         ],
                         leadershipHeading: 'Perustaja & toimintafilosofia',
+                        credentialsHeading: 'Kokemusta yritysmaailmasta, julkiselta sektorilta ja yliopistosta',
+                        credentials: [
+                            { title: 'KONE', body: 'Globaali tuotemarkkinointi ja monialaisten lanseerausten koordinointi' },
+                            { title: 'Työ- ja elinkeinoministeriö', body: 'Suomen ja Kiinan välinen kauppa- ja investointiyhteistyö' },
+                            { title: 'Pohjoismainen arkkitehtuuri', body: 'Kansainvälinen liiketoiminnan kehittäminen ja suunnitteluvienti' },
+                            { title: 'Helsingin yliopisto', body: 'Metsäekologian maisteri' }
+                        ],
                         leadershipBody: 'Chengdusta kotoisin oleva ja vuodesta 2007 Suomessa asunut saavuin kahdeksantoistavuotiaana opiskelijana Imatralle reppu selässä, uteliaana ja ilman valmista karttaa. Uppoutuminen pohjoismaisiin luentosaleihin, laboratorioihin ja metsäasemille, huipentuen metsäekologian maisterin tutkintoon Helsingin yliopistossa, juurrutti tavan toimia, jota määrittävät suora vuoropuhelu, kulttuurienvälinen kärsivällisyys ja vakaa arjen kurinalaisuus.\n\nSeuraavien viidentoista vuoden aikana jokainen vaihe rakentui luontevasti edellisen päälle. Suomen ja Kiinan välisten korkeakoulukumppanuuksien rakentamisesta alkanut työ laajeni työskentelyyn Eriksson / Tengbom Eriksson Architects -arkkitehtitoimistossa, jossa arkkitehtuurin maailma inspiroi minua syvästi ja jossa sovelsin kansainvälisen liiketoiminnan kehittämisen osaamistani pohjoismaisen suunnitteluviennin edistämiseksi Aasian merkittävissä hankkeissa ja kilpailuissa. Myöhemmin työ jatkui kahdenvälisen talousyhteistyön edistämiseen työ- ja elinkeinoministeriössä (TEM), tehtävässä, joka perustuu periaatteellisen selkeyden ja aidon inhimillisen lämmön yhdistämiseen.\n\nVuodet KONEella hioivat tämän osaamisen suuryritysmittakaavaan: hallinnoin globaaleja tuotemarkkinointitoimintoja sekä volyymihissien ja -liukuportaiden maailmanlaajuista julkaisuohjelmaa, koordinoiden samalla monikanavaista markkinointia ja sisällöntuotantoa tuotekehityksen (R&D), muotoilun, tarjooman, aluetoimintojen markkinoinnin, myynnin ja luovien toimistojen välillä. Näin vaativa insinööri- ja muotoiluosaaminen muuntui käytännön työkaluiksi, joihin kenttätiimit ja asiakkaat voivat tarttua, luottaa ja toimia niiden pohjalta.\n\nTänään HY Nordics Consulting kokoaa yhteen lähes kahden vuosikymmenen kansainvälisen kokemuksen: juuret tukevasti Suomessa, sujuvasti eri kulttuurien välissä ja omistautuneena muuttamaan rehelliset kohtaamiset kestäviksi tuloksiksi.',
                         sidebarQuote: 'Lopulta liiketoiminta kasvaa aidosta ihmiseltä ihmiselle tapahtuvasta vuoropuhelusta, yhteisestä suunnasta ja sitoutumisesta, ja minä olen täällä käynnistämässä keskustelua, ohjaamassa yhteistä näkemystä ja viemässä sitoumukset maaliin.',
                         sidebarQuote2: 'Hyvässä tuotemarkkinoinnissa ei ole kyse näyttävistä kanavista tai trendisanoista, jotka hämmentävät ostajia ja hidastavat myyntiä — vaan siitä, että ymmärrämme asiakkaan todelliset tarpeet ja luomme aitoa arvoa tuottavia ratkaisuja.'
@@ -3710,10 +3786,10 @@
                     hero: {
                         headlineLine1: '成就',
                         headlineLine2: '以北欧之道。',
-                        subcopy: '立足芬兰，放眼全球\n聚焦四大核心支柱与明确目标，以真诚务实的合作实现共同成长。',
+                        subcopy: '立足芬兰，我们帮助机构连接北欧专业优势与国际机遇，建立合作伙伴关系、开拓新市场，并将共同愿景转化为切实成果。',
                         primaryCta: '探索核心业务',
                         impactCta: '案例展示',
-                        secondaryCta: '联系方式'
+                        secondaryCta: '洽谈合作项目'
                     },
                     pillarsSection: {
                         eyebrow: '核心业务',
@@ -3725,6 +3801,13 @@
                         pillarLabel: '核心业务',
                         scopeHeading: '我们提供的支持',
                         methodsHeading: '务实落地的四个阶段',
+                        clientNeedsHeading: '在这些情况下，我们能为您创造价值',
+                        clientNeeds: [
+                            { title: '寻找合适的合作伙伴', body: '希望建立值得信赖的北欧与亚洲企业、机构或教育合作关系。' },
+                            { title: '推动北欧设计走向国际', body: '需要本地洞察、利益相关方沟通，以及进入国际项目的务实路径。' },
+                            { title: '让人工智能真正发挥作用', body: '希望识别有价值的应用场景，并在真实工作流程中测试解决方案。' },
+                            { title: '进入或拓展新市场', body: '需要更清晰的市场定位、本地化沟通和切实可用的销售支持。' }
+                        ],
                         outcomeLabel: '目标',
                         walkTogetherCta: '携手走稳每个阶段 -> 立即联系',
                         closingEyebrow: '从战略定位到落地执行',
@@ -4333,8 +4416,14 @@
                         pageTitle: '案例展示',
                         heading: '值得铭记的故事与里程碑，\n只为迈向下一个成功。',
                         subtitle: '让双边对话转化为扎实落地的执行成果：涵盖跨境商务与教育合作、北欧建筑设计输出及实用人工智能应用的代表性里程碑，见证共同愿景一步步化为持久而具体的成就。',
+                        experienceNote: '以下为我职业经历中的部分项目，包括在过往任职及合作过程中参与的工作。每个案例均说明了我的具体职责与所取得的阶段性成果。',
                         allFilter: '全部业务领域',
                         pillarPrefix: '核心支柱：',
+                        contributionLabel: '具体参与与贡献',
+                        outcomeLabel: '实际成果',
+                        ctaHeading: '您正在考虑新的合作机会吗？',
+                        ctaBody: '欢迎与我们交流，一起探讨合适的下一步，将想法转化为实际行动。',
+                        ctaButton: '洽谈合作项目',
                         closingEyebrow: '携手迈向下一个里程碑',
                         closingHeading: '让我们共同开启下一段跨境合作新篇章。',
                         closingBody: '无论您正在推进机构与高校合作、北欧建筑设计输出、实用型 AI 智能体落地，还是市场准入与本土化拓展，欢迎随时联系，将共同愿景转化为持久成果。',
@@ -4454,6 +4543,13 @@
                             { title: '以人为本的桥梁', desc: '在欧洲与亚洲的企业家、建筑师、教育家与技术专家之间建立持久互信。' }
                         ],
                         leadershipHeading: '创始人与实践哲学',
+                        credentialsHeading: '横跨企业、公共部门与学术领域的实践经验',
+                        credentials: [
+                            { title: '通力 KONE', body: '全球产品营销与跨职能产品发布协调' },
+                            { title: '芬兰经济事务与就业部', body: '芬中贸易与投资合作' },
+                            { title: '北欧建筑设计', body: '国际业务拓展与建筑设计输出' },
+                            { title: '赫尔辛基大学', body: '森林生态学硕士' }
+                        ],
                         leadershipBody: '我来自成都，自2007年起扎根芬兰。当年十八岁背着行囊初到伊马特拉时，我对这片土地既好奇又没有既定剧本。深入北欧的课堂、实验室与森林野外站，并最终在赫尔辛基大学获得森林生态学硕士学位，塑造了我坦诚对话、跨文化耐心与日复一日稳健自律的做事方式。\n\n在此后的十五年间，每一个阶段都自然承接着上一个篇章。从最初搭建中芬高校合作桥梁起步，逐步拓展至就职于 Eriksson / Tengbom Eriksson 建筑师事务所；在那里，我深深受到建筑设计世界的启发，并将国际业务拓展的专业能力投入到北欧建筑设计输出的实践中，推动芬兰建筑设计走进亚洲重要地标项目与国际竞赛。随后我又进入芬兰经济事务与就业部（TEM）推动双边经贸合作，这些实践让我深切体会到，唯有将原则底线的清晰与真诚的人情温度相结合，高层次合作才能行稳致远。\n\n在通力（KONE）工作的多年经历，进一步在大型跨国企业层面锤炼了这种能力：统筹管理全球产品营销活动以及大批量电梯与自动扶梯的全球发布项目（Volume Release Program），同时协调研发（R&D）、工业设计、产品规划（Offering）、区域市场、一线销售及创意代理机构之间的多渠道营销与内容共创，把复杂的工程与设计语言，转化为一线团队和真实客户看得见、摸得着、可信赖并能直接落地的实用工具。\n\n今天，合一北欧咨询事务所（HY Nordics Consulting）汇聚了近二十年的跨境实践积淀：立足芬兰，贯通东西，致力于把真诚的人际对话转化为经得起时间检验的持久成果。',
                         sidebarQuote: '归根结底，商业是人与人之间沟通、共识与承诺的成果；而我致力于发起沟通、促成共识，并让承诺真正实现。',
                         sidebarQuote2: '卓越的产品营销不在于花哨的渠道或华而不实的时髦词汇——那些只会让买家困惑、拖慢销售节奏；真正的关键在于读懂客户的真实需求，打造出能带来实实在在价值的产品与体验。'
@@ -5163,7 +5259,7 @@
                     <!-- 1. HERO BANNER WITH FROSTED NORDIC ARCHITECTURAL BACKDROP -->
                     <section class="hero-nordic compact-home-hero">
                         ${renderHeroBackdropSvg()}
-                        <div class="container-wrap" style="position:relative; z-index:2; transform:translateY(0.5rem);">
+                        <div class="container-wrap" style="position:relative; z-index:2; transform:translateY(1.6rem);">
                             <div style="max-width:48rem;">
                                 <h1 style="margin:0; font-size:clamp(2.65rem, 5.6vw, 4.45rem); line-height:1.18; font-weight:400; color:var(--brand-cobalt-deep);">
                                     <span style="display:block;">${esc(pack.hero.headlineLine1)}</span>
@@ -5190,7 +5286,6 @@
                                 </div>
                             </div>
                         </div>
-                        ${renderHeroScrollArrow('homePillarsSection')}
                     </section>
 
                     <!-- 2. FOUR CORE PILLARS ON PURE WHITE (#FFFFFF) -->
@@ -5364,6 +5459,21 @@
                     <!-- Sharp-Edged Split Pillar Banners + 4-Stage Workflow -->
                     <section id="pillarsContentSection" style="padding:1rem 0 4.5rem; background:var(--white);">
                         <div class="container-wrap">
+                            <div style="padding:2rem 0 2.4rem; border-bottom:1px solid var(--nordic-border);">
+                                <h2 style="margin:0; font-size:clamp(1.45rem,2.7vw,2rem); line-height:1.25; font-weight:400; color:var(--brand-cobalt-deep);">${esc(pack.pillarsSection.clientNeedsHeading)}</h2>
+                                <div class="client-needs-grid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem; margin-top:1.4rem;">
+                                    ${pack.pillarsSection.clientNeeds.map((item, idx) => `
+                                        <article class="client-need-card" style="position:relative; overflow:hidden; min-height:100%; padding:1.25rem 1.25rem 1.35rem; border:1px solid rgba(24,78,140,.13); border-radius:14px; background:linear-gradient(145deg,#FFFFFF 0%,#F7FAFE 100%); box-shadow:0 5px 18px rgba(18,55,99,.045); transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;">
+                                            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem;">
+                                                <span style="display:inline-flex; align-items:center; justify-content:center; width:2.1rem; height:2.1rem; border-radius:10px; background:#EAF2FC; color:var(--brand-cobalt); font-size:.76rem; font-weight:700; letter-spacing:.04em;">0${idx+1}</span>
+                                                <span aria-hidden="true" style="width:2.2rem; height:1px; background:linear-gradient(90deg,rgba(25,130,184,.65),rgba(25,130,184,0));"></span>
+                                            </div>
+                                            <h3 style="margin:0 0 .55rem; font-size:1.02rem; line-height:1.35; font-weight:600; color:var(--brand-cobalt);">${esc(item.title)}</h3>
+                                            <p style="margin:0; font-size:.9rem; line-height:1.65; font-weight:300; color:var(--nordic-ink);">${esc(item.body)}</p>
+                                        </article>
+                                    `).join('')}
+                                </div>
+                            </div>
                             ${pack.pillars.map(pillar => {
                                 return `
                                     <article
@@ -5489,6 +5599,9 @@
                             <p style="margin:1.1rem 0 0; font-size:1.1rem; font-weight:300; line-height:1.74; color:var(--nordic-ink); max-width:48rem;">
                                 ${esc(pack.impact.subtitle)}
                             </p>
+                            <p style="margin:.75rem 0 0; max-width:48rem; font-size:.84rem; line-height:1.6; font-weight:300; color:#52657A;">
+                                ${esc(pack.impact.experienceNote)}
+                            </p>
 
                             <div class="pillar-jump-pills-wrap" aria-label="${esc(pack.impact.pageTitle)}">
                                 <div style="width:100%; display:flex; align-items:center;">
@@ -5501,7 +5614,7 @@
                                         <span>${esc(pack.impact.allFilter)}</span>
                                     </button>
                                 </div>
-                                <div style="width:100%; display:flex; flex-direction:column; align-items:flex-start; gap:0.5rem;">
+                                <div class="impact-filter-grid">
                                     ${pack.pillars.map(p => `
                                         <button
                                             type="button"
@@ -5527,11 +5640,15 @@
                                         <h2 style="margin:0; font-size:clamp(1.5rem, 2.7vw, 2.05rem); line-height:1.25; font-weight:500; color:var(--brand-cobalt-deep);">
                                             ${esc(featuredCase.title)}
                                         </h2>
-                                        <p style="margin:0; font-size:0.98rem; font-weight:300; line-height:1.7; color:var(--nordic-ink);">
-                                            ${esc(featuredCase.summary)}
-                                        </p>
-                                        <div style="padding-top:0.75rem; border-top:1px solid var(--nordic-border); font-size:0.9rem; font-weight:400; color:var(--brand-cyan-mid);">
-                                            ${esc(featuredCase.outcome)}
+                                        <div>
+                                            <div style="margin-bottom:.4rem; font-size:.69rem; letter-spacing:.14em; font-weight:600; color:var(--brand-cyan-mid);">${esc(pack.impact.contributionLabel)}</div>
+                                            <p style="margin:0; font-size:0.98rem; font-weight:300; line-height:1.7; color:var(--nordic-ink);">
+                                                ${esc(featuredCase.summary)}
+                                            </p>
+                                        </div>
+                                        <div style="padding-top:0.75rem; border-top:1px solid var(--nordic-border);">
+                                            <div style="margin-bottom:.3rem; font-size:.69rem; letter-spacing:.14em; font-weight:600; color:var(--brand-cyan-mid);">${esc(pack.impact.outcomeLabel)}</div>
+                                            <div style="font-size:0.9rem; font-weight:400; line-height:1.6; color:var(--brand-cobalt-deep);">${esc(featuredCase.outcome)}</div>
                                         </div>
                                     </div>
                                 </article>
@@ -5547,12 +5664,14 @@
                                                     <h2 style="margin:0; font-size:1.22rem; line-height:1.35; font-weight:500; color:var(--brand-cobalt);">
                                                         ${esc(c.title)}
                                                     </h2>
+                                                    <div style="font-size:.67rem; letter-spacing:.13em; font-weight:600; color:var(--brand-cyan-mid);">${esc(pack.impact.contributionLabel)}</div>
                                                     <p style="margin:0; font-size:0.93rem; font-weight:300; line-height:1.66; color:var(--nordic-ink);">
                                                         ${esc(c.summary)}
                                                     </p>
                                                 </div>
-                                                <div style="padding-top:0.65rem; border-top:1px solid var(--nordic-border); font-size:0.86rem; font-weight:400; color:var(--brand-cyan-mid);">
-                                                    ${esc(c.outcome)}
+                                                <div style="padding-top:0.65rem; border-top:1px solid var(--nordic-border);">
+                                                    <div style="margin-bottom:.25rem; font-size:.67rem; letter-spacing:.13em; font-weight:600; color:var(--brand-cyan-mid);">${esc(pack.impact.outcomeLabel)}</div>
+                                                    <div style="font-size:0.86rem; font-weight:400; line-height:1.55; color:var(--brand-cobalt-deep);">${esc(c.outcome)}</div>
                                                 </div>
                                             </div>
                                         </article>
@@ -5576,6 +5695,16 @@
                             <div aria-hidden="true" style="display:flex; align-items:center; gap:1rem; margin-top:2.4rem;">
                                 <div style="height:1px; flex:1; background:#E7EEF5;"></div>
                             </div>
+                        </div>
+                    </section>
+
+                    <section style="padding:2.6rem 0 3rem; background:#F7FAFE; border-top:1px solid var(--nordic-border);">
+                        <div class="container-wrap" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.5rem;">
+                            <div style="max-width:42rem;">
+                                <h2 style="margin:0; font-size:clamp(1.4rem,2.5vw,1.9rem); font-weight:400; color:var(--brand-cobalt-deep);">${esc(pack.impact.ctaHeading)}</h2>
+                                <p style="margin:.55rem 0 0; font-size:.96rem; line-height:1.65; font-weight:300; color:var(--nordic-ink);">${esc(pack.impact.ctaBody)}</p>
+                            </div>
+                            <button type="button" class="btn-primary-navy" onclick="navigateTo('contact')"><span>${esc(pack.impact.ctaButton)}</span><span aria-hidden="true">-></span></button>
                         </div>
                     </section>
                 `;
@@ -5879,7 +6008,7 @@
                             <p style="margin:1.1rem 0 0; font-size:1.1rem; font-weight:300; line-height:1.74; color:var(--nordic-ink); max-width:48rem;">
                                 ${esc(pack.about.lead)}
                             </p>
-                            <div style="margin-top:1.55rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.65rem;">
+                            <div style="margin-top:1.55rem; display:flex; flex-direction:column; align-items:flex-start; gap:0.65rem;">
                                 <button type="button" class="btn-primary-navy" onclick="scrollToFocusAnchor('founderPhilosophySection')">
                                     <span>${esc(pack.about.aboutMeCta)}</span>
                                 </button>
@@ -5912,6 +6041,17 @@
                                                 ${esc(para)}
                                             </p>
                                         `).join('')}
+                                    </div>
+                                    <div style="margin-top:1.75rem; padding-top:1.25rem; border-top:1px solid var(--nordic-border);">
+                                        <div style="font-size:.74rem; font-weight:600; letter-spacing:.15em; text-transform:uppercase; color:var(--brand-cyan-mid);">${esc(pack.about.credentialsHeading)}</div>
+                                        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:.85rem; margin-top:1rem;">
+                                            ${pack.about.credentials.map(item => `
+                                                <div style="padding:.85rem .95rem; background:#F8FBFF; border-left:2px solid rgba(25,130,184,.5);">
+                                                    <div style="font-size:.94rem; font-weight:600; color:var(--brand-cobalt-deep);">${esc(item.title)}</div>
+                                                    <div style="margin-top:.25rem; font-size:.83rem; line-height:1.5; font-weight:300; color:#475569;">${esc(item.body)}</div>
+                                                </div>
+                                            `).join('')}
+                                        </div>
                                     </div>
                                 </div>
 
