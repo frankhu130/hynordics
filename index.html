@@ -1494,10 +1494,10 @@
         }
         .client-need-card .client-need-watermark {
             position: absolute;
-            right: 1.1rem;
-            bottom: .75rem;
-            width: 9.4rem;
-            height: 9.4rem;
+            right: -2.5rem;
+            bottom: -2.5rem;
+            width: 13.5rem;
+            height: 13.5rem;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1524,6 +1524,7 @@
         @media (max-width: 640px) {
             .client-needs-grid { gap: .75rem !important; }
             .client-need-card { min-height: 190px !important; padding: 1.15rem !important; border-radius: 8px !important; }
+            .client-need-card .client-need-watermark { right: -2rem; bottom: -2rem; width: 12rem; height: 12rem; }
         }
 </style>
 
@@ -2259,7 +2260,7 @@
             // -----------------------------------------------------------------
             function renderCaseIllustrationFrame(caseItem, variant) {
                 const casePhotoMap = {
-                    'neijiang-water': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Neijiang_city_visit_FWF.JPG',
+                    'neijiang-water': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/finnish_delegation_in_neijiang.JPG',
                     'kunshan-healthcare': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/kunshan_eastern_healthcare_center.jpg',
                     'architalk-session-1': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/ArchiTalk_session_1.jpg',
                     'wuhan-finland-forum': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/wuhan_helsinki.JPG',
@@ -2267,6 +2268,8 @@
                     'hebei-award': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/pe_hebei_friendship_prize.JPG',
                     'pe-international-talent-cover': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/pe_cover_international_talent.JPG',
                     'nanjing-center': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/nanjing_competition_initiation.jpg',
+                    'tengbom-csece-framework': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/CSCES_visiting.JPG',
+                    'hebei-sweden-tengbom-visit': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Hebei_vice_governor_visiting_SV.jpg',
                     'olympic-2022': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/beijing_2022.jpg',
                     'chinese-embassy-reception': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/chinese_embassy_invitation.jpg',
                     'neijiang-delegation-fwf': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Neijiang_city_visit_FWF.JPG'
@@ -2277,7 +2280,8 @@
                     'architalk-session-1': 'center 18%',
                     'pe-international-talent-cover': 'center 18%',
                     'hebei-award': 'center 15%',
-                    'neijiang-delegation-fwf': 'center 15%'
+                    'neijiang-delegation-fwf': 'center 15%',
+                    'tengbom-csece-framework': 'center center'
                 };
                 const objPosition = objPositionMap[caseItem.illustrationKey] || 'center center';
                 const wrapperClass = variant === 'featured' ? 'impact-featured-media' : 'impact-grid-media';
@@ -2971,7 +2975,7 @@
                                 readTime: '2 min read',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/hy_profile_2.jpg',
                                 fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/hy_profile_2.jpg',
-                                title: 'Welcome to the 合一北欧咨询 Blog: Thoughts on Life, Business, and What Truly Matters',
+                                title: 'Welcome to the HY Nordics Consulting Blog: Thoughts on Life, Business, and What Truly Matters',
                                 body: [
                                     'Welcome to the Blog section of 合一北欧咨询. While the main pages of this website introduce our four core pillars, real-world milestones, and how we work with partners across borders, this space is intentionally a little more personal: a living notebook where I share what I have learned, reflected on, been inspired by, agreed with, and also disagreed with across my life and business journey.',
                                     'With 15+ years of professional experience across Nordic and Asian cultures, industries, and institutions, I have come to believe that business is never just about slides, spreadsheets, or short-term transactions. Behind every strategy, architectural project, educational partnership, or new AI initiative are real people navigating change, weighing risks, and trying to build something meaningful that lasts.',
@@ -3006,7 +3010,7 @@
                         closingPrimaryCta: 'Contact',
                         closingSecondaryCta: 'Explore Pillars',
                         cases: [
-                            {
+{
                                 pillars: ['pillar-2', 'pillar-1', 'pillar-4'],
                                 tag: '1, 2, 4',
                                 illustrationKey: 'architalk-session-1',
@@ -3015,7 +3019,7 @@
                                 summary: 'Launched the first ArchiTalks forum bringing together Nordic architects and partners to discuss architecture, everyday life, design export, and how design shapes future communities. Haiyang curated the speaker lineup, moderated the dialogue, and framed how Nordic architectural thinking can be communicated clearly and exported into international urban and commercial collaborations.',
                                 outcome: 'Impact: Created an ongoing cross-border dialogue platform that elevated Nordic architectural thought leadership and opened direct commercial and urban-design pathways with international partners.'
                             },
-                            {
+{
                                 pillars: ['pillar-1', 'pillar-3'],
                                 tag: '1, 3',
                                 illustrationKey: 'neijiang-water',
@@ -3024,7 +3028,7 @@
                                 summary: 'Collaborated with the Ministry of Agriculture and Forestry of Finland and the Finnish water innovation ecosystem to introduce Finnish smart water solutions to Neijiang, advancing cleaner water management and resource efficiency. Haiyang connected municipal decision-makers and water utility engineers in his home province of Sichuan with Finnish cleantech specialists, translating operational priorities into concrete pilot discussions.',
                                 outcome: 'Impact: Connected Neijiang\'s municipal priorities with Finnish smart-water expertise, building technical confidence and establishing a foundation for potential pilot cooperation and future market opportunities.'
                             },
-                            {
+{
                                 pillars: ['pillar-2', 'pillar-1'],
                                 tag: '1, 2',
                                 illustrationKey: 'nanjing-center',
@@ -3033,25 +3037,22 @@
                                 summary: 'Coordinated international architectural project work and cross-border communication for the Nanjing Sino-Finnish Culture Exchange Centre competition entry, bridging Nordic architectural craft with cultural exchange. Haiyang aligned Finnish architectural design concepts with local cultural context, managed bilingual technical documentation, and facilitated communication between Helsinki and Nanjing stakeholders.',
                                 outcome: 'Impact: Earned 3rd Prize in the international competition (Summer 2016), raising the profile of Finnish architectural craft in China and sparking sustained institutional follow-up in Nanjing.'
                             },
-                            {
+{
+                                pillars: ['pillar-2', 'pillar-1'], tag: '1, 2', illustrationKey: 'tengbom-csece-framework',
+                                location: 'China', title: 'Tengbom Eriksson & CSECE: A Cooperation Framework for Nordic Design in China',
+                                summary: 'Worked to establish a connection between Nordic architecture practice Tengbom Eriksson and CSECE (中建路桥集团), a Chinese design and engineering institution. The cooperation framework was signed to deepen the export of Nordic design expertise to China, with CSECE providing an essential local institutional partner to help adapt international design concepts to the Chinese context and support their practical realisation. The parties also agreed to explore opportunities for joint research and cooperation in smart city planning and smart infrastructure planning.',
+                                outcome: 'Impact: Established an institutional cooperation framework linking Nordic design expertise with Chinese local design and engineering capabilities, creating a practical foundation for exploring design projects in China and future collaboration in smart city and infrastructure planning.'
+                            },
+{
                                 pillars: ['pillar-1', 'pillar-2'],
                                 tag: '1, 2',
-                                illustrationKey: 'hebei-award',
-                                location: 'Hebei Province, China',
-                                title: 'Hebei Provincial Government Friendship Award (Yanzhao Friendship Award)',
-                                summary: 'Recognized for sustained contributions to international architectural, engineering, and winter-sports infrastructure cooperation in Hebei Province, honoring long-term dedication to cross-border trust and professional excellence. Working closely alongside Finnish design teams, provincial authorities, and local partners, Haiyang helped bridge technical standards, executive communications, and bilateral project delivery across multi-year initiatives.',
-                                outcome: 'Impact: Recognised sustained contributions to cooperation between Hebei and Nordic partners, reflecting the value of long-term relationship-building across complex, multi-year initiatives.'
+                                illustrationKey: 'hebei-sweden-tengbom-visit',
+                                location: 'Sweden & Hebei Province, China',
+                                title: 'From Helsinki to Sweden: Connecting Hebei with Nordic Design Expertise',
+                                summary: 'Building on the established relationship between Helsinki and Hebei Province, Haiyang acted as a key bridge and contact person in extending the dialogue to Sweden. He helped facilitate a visit by a Hebei provincial business delegation led by then Vice Governor Jiang Deguo to Tengbom Gruppen, one of the Nordic region’s largest architecture and design groups. The visit brought senior regional representatives together with Swedish design expertise and opened further dialogue on Nordic green building, sustainable urban development and smart city solutions for Hebei, one of China’s most populous and rapidly developing provinces.',
+                                outcome: 'Impact: Extended an established Helsinki–Hebei relationship into Sweden, strengthened connections between the regions and created a broader platform for exploring Nordic expertise and cooperation opportunities in green building and smart city development.'
                             },
-                            {
-                                pillars: ['pillar-1', 'pillar-2'],
-                                tag: '1, 2',
-                                illustrationKey: 'kunshan-healthcare',
-                                location: 'Kunshan, Jiangsu, China',
-                                title: 'Kunshan Eastern Healthcare Center',
-                                summary: 'Supported cross-border architectural, planning, and international collaboration around the Kunshan Eastern Healthcare Center, bringing together human-centered design and modern healthcare facility standards. Haiyang facilitated communication between Nordic healthcare design specialists and Chinese project teams to align patient-focused spatial flow with local clinical requirements.',
-                                outcome: 'Impact: Supported the exchange of human-centred Nordic healthcare design perspectives with Chinese project teams, contributing to discussion of patient flows and cross-border technical requirements.'
-                            },
-                            {
+{
                                 pillars: ['pillar-1', 'pillar-2'],
                                 tag: '1, 2',
                                 illustrationKey: 'wuhan-finland-forum',
@@ -3060,7 +3061,7 @@
                                 summary: 'Co-organized the Wuhan City – Finland Culture and Business Development Forum, bringing together municipal leaders, cultural and tourism stakeholders, and architectural design professionals from both sides. Haiyang helped shape the bilateral agenda and facilitate dialogue around Finland–Wuhan cultural and tourism cooperation, urban building design in Wuhan, and how sustainable Nordic wooden construction techniques can be applied to future local developments.',
                                 outcome: 'Impact: Opened a direct cultural, tourism, and architectural dialogue channel between Wuhan and Finland, showcasing the practical potential of Nordic timber building craft in central China.'
                             },
-                            {
+{
                                 pillars: ['pillar-1', 'pillar-3'],
                                 tag: '1, 3',
                                 illustrationKey: 'china-finland-committee',
@@ -3069,7 +3070,25 @@
                                 summary: 'Supported bilateral innovation and business cooperation initiatives connecting Finnish companies, institutions, and ecosystem leaders with Chinese partners across sustainable and smart technologies. Haiyang helped prepare executive briefings, coordinate delegation dialogues, and identify complementary strengths across Finnish cleantech, digitalization, and Chinese industrial applications.',
                                 outcome: 'Impact: Strengthened bilateral innovation alignment at the institutional level, turning complementary Finnish cleantech and digital strengths into concrete cross-border collaboration pathways.'
                             },
-                            {
+{
+                                pillars: ['pillar-1', 'pillar-2'],
+                                tag: '1, 2',
+                                illustrationKey: 'hebei-award',
+                                location: 'Hebei Province, China',
+                                title: 'Hebei Provincial Government Friendship Award (Yanzhao Friendship Award)',
+                                summary: 'Recognized for sustained contributions to international architectural, engineering, and winter-sports infrastructure cooperation in Hebei Province, honoring long-term dedication to cross-border trust and professional excellence. Working closely alongside Finnish design teams, provincial authorities, and local partners, Haiyang helped bridge technical standards, executive communications, and bilateral project delivery across multi-year initiatives.',
+                                outcome: 'Impact: Recognised sustained contributions to cooperation between Hebei and Nordic partners, reflecting the value of long-term relationship-building across complex, multi-year initiatives.'
+                            },
+{
+                                pillars: ['pillar-1', 'pillar-2'],
+                                tag: '1, 2',
+                                illustrationKey: 'kunshan-healthcare',
+                                location: 'Kunshan, Jiangsu, China',
+                                title: 'Kunshan Eastern Healthcare Center',
+                                summary: 'Supported cross-border architectural, planning, and international collaboration around the Kunshan Eastern Healthcare Center, bringing together human-centered design and modern healthcare facility standards. Haiyang facilitated communication between Nordic healthcare design specialists and Chinese project teams to align patient-focused spatial flow with local clinical requirements.',
+                                outcome: 'Impact: Supported the exchange of human-centred Nordic healthcare design perspectives with Chinese project teams, contributing to discussion of patient flows and cross-border technical requirements.'
+                            },
+{
                                 pillars: ['pillar-2', 'pillar-1'],
                                 tag: '1, 2',
                                 illustrationKey: 'pe-international-talent-cover',
@@ -3078,7 +3097,7 @@
                                 summary: 'Patrick Eriksson was interviewed and featured on the cover of the Chinese magazine International Talent in recognition of years of dedicated work exporting Finnish architectural and design excellence to China, carried forward with Haiyang\'s support and coordination. Haiyang coordinated the media engagement, contextualized the firm\'s landmark Sino-Finnish projects, and helped articulate the Nordic design philosophy for a broad Chinese readership.',
                                 outcome: 'Impact: Amplified Finland\'s architectural voice across national Chinese media, demonstrating how consistent cultural storytelling elevates long-term Nordic design export.'
                             },
-                            {
+{
                                 pillars: ['pillar-2', 'pillar-1'],
                                 tag: '1, 2',
                                 illustrationKey: 'olympic-2022',
@@ -3087,7 +3106,7 @@
                                 summary: 'Supported international consortium coordination and winter-sports architectural presentation for the Beijing 2022 Winter Olympic Village competition in Zhangjiakou using Finnish cold-climate and sports-venue expertise. Haiyang worked closely with Finnish architects and consortium partners to structure the competition narrative, coordinate cross-border deliverables, and communicate Nordic winter durability.',
                                 outcome: 'Impact: Positioned Finnish cold-climate and winter-sports architectural expertise on the global Olympic stage, demonstrating how Nordic know-how delivers high-stakes international value.'
                             },
-                            {
+{
                                 pillars: ['pillar-1'],
                                 tag: '1',
                                 illustrationKey: 'chinese-embassy-reception',
@@ -3096,7 +3115,7 @@
                                 summary: 'Participated in diplomatic and business exchange engagements in Helsinki supporting constructive dialogue, mutual understanding, and bilateral cooperation between Finland and China. Drawing on deep roots in both countries, Haiyang contributed perspectives on trade, education, and design cooperation that foster practical, trust-based links between Finnish and Chinese communities.',
                                 outcome: 'Impact: Reinforced constructive diplomatic and commercial channels in Helsinki, keeping pragmatic dialogue open across trade, education, and design.'
                             },
-                            {
+{
                                 pillars: ['pillar-1', 'pillar-3'],
                                 tag: '1, 3',
                                 illustrationKey: 'neijiang-delegation-fwf',
@@ -3848,7 +3867,7 @@
                         closingPrimaryCta: 'Ota yhteyttä',
                         closingSecondaryCta: 'Tutustu osa-alueisiin',
                         cases: [
-                            {
+{
                                 pillars: ['pillar-2', 'pillar-1', 'pillar-4'],
                                 tag: '1, 2, 4',
                                 illustrationKey: 'architalk-session-1',
@@ -3857,7 +3876,7 @@
                                 summary: 'Käynnistimme ensimmäisen ArchiTalks-keskustelutilaisuuden, jossa pohjoismaiset arkkitehdit ja kumppanit keskustelivat arkkitehtuurista, arjesta, muotoiluviennistä ja tulevaisuuden yhteisöistä. Haiyang kokosi puhujakattauksen, moderoi keskustelua ja hahmotteli, miten pohjoismaista arkkitehtuuriajattelua viedään kansainvälisiin kaupunki- ja yrityshankkeisiin.',
                                 outcome: 'Vaikutus: Loi jatkuvan rajat ylittävän vuoropuhelualustan, joka vahvisti pohjoismaista arkkitehtuuriajattelua ja avasi suoria kaupunki- ja yritysyhteistyön polkuja.'
                             },
-                            {
+{
                                 pillars: ['pillar-1', 'pillar-3'],
                                 tag: '1, 3',
                                 illustrationKey: 'neijiang-water',
@@ -3866,7 +3885,7 @@
                                 summary: 'Teimme yhteistyötä maa- ja metsätalousministeriön sekä suomalaisen vesialan innovaatioekosysteemin kanssa suomalaisten älyvesiratkaisujen tuomiseksi Neijiangiin ja puhtaamman vesihuollon edistämiseksi. Haiyang yhdisti kotimaakuntansa Sichuanin kunnalliset päättäjät ja vesilaitosinsinöörit suomalaisiin cleantech-asiantuntijoihin muuntaen operatiiviset tarpeet konkreettisiksi pilottikeskusteluiksi.',
                                 outcome: 'Vaikutus: Vauhditti kunnallisen vesihuollon modernisointia Sichuanissa ja avasi ministeriötason tukeman markkinaväylän suomalaisille älyvesi- ja cleantech-toimijoille.'
                             },
-                            {
+{
                                 pillars: ['pillar-2', 'pillar-1'],
                                 tag: '1, 2',
                                 illustrationKey: 'nanjing-center',
@@ -3875,25 +3894,22 @@
                                 summary: 'Koordinoimme kansainvälistä arkkitehtuuriprojektia ja rajat ylittävää viestintää Nanjingin kiinalais-suomalaisen kulttuurivaihtokeskuksen kilpailuehdotuksessa. Haiyang sovitti yhteen suomalaisen arkkitehtuurin suunnitteluideat ja paikallisen kulttuurikontekstin, vastasi kaksikielisestä dokumentaatiosta sekä tuki Helsingin ja Nanjingin sidosryhmien vuoropuhelua.',
                                 outcome: 'Vaikutus: 3. palkinto kansainvälisessä kilpailussa (kesä 2016) nosti suomalaisen arkkitehtuuriosaamisen näkyvyyttä Kiinassa ja poiki pitkäjänteistä jatkoyhteistyötä Nanjingissa.'
                             },
-                            {
+{
+                                pillars: ['pillar-2', 'pillar-1'], tag: '1, 2', illustrationKey: 'tengbom-csece-framework',
+                                location: 'Kiina', title: 'Tengbom Eriksson & CSECE: yhteistyökehys pohjoismaisen suunnittelun viemiseksi Kiinaan',
+                                summary: 'Edistin yhteyden rakentamista pohjoismaisen arkkitehtitoimiston Tengbom Erikssonin ja kiinalaisen suunnittelu- ja insinööriorganisaation CSECE:n (中建路桥集团) välille. Allekirjoitetun yhteistyökehyksen tavoitteena oli syventää pohjoismaisen suunnitteluosaamisen vientiä Kiinaan. CSECE toimii paikallisena institutionaalisena kumppanina, joka auttaa sovittamaan kansainväliset suunnitteluratkaisut Kiinan toimintaympäristöön ja tukee niiden käytännön toteutusta. Osapuolet sopivat myös selvittävänsä yhteisen tutkimuksen ja yhteistyön mahdollisuuksia älykkäässä kaupunkisuunnittelussa ja älykkäässä infrastruktuurisuunnittelussa.',
+                                outcome: 'Vaikutus: Loi institutionaalisen yhteistyökehyksen, joka yhdistää pohjoismaisen suunnitteluosaamisen kiinalaisiin paikallisiin suunnittelu- ja insinöörivalmiuksiin sekä luo perustan tulevien suunnitteluhankkeiden ja älykkään kaupunki- ja infrastruktuurisuunnittelun yhteistyömahdollisuuksien selvittämiselle.'
+                            },
+{
                                 pillars: ['pillar-1', 'pillar-2'],
                                 tag: '1, 2',
-                                illustrationKey: 'hebei-award',
-                                location: 'Hebein maakunta, Kiina',
-                                title: 'Hebein maakuntahallinnon ystävyyspalkinto (Yanzhao Friendship Award)',
-                                summary: 'Tunnustus pitkäjänteisestä työstä kansainvälisen arkkitehtuuri-, insinööri- ja talviurheiluinfrastruktuuriyhteistyön edistämiseksi Hebein maakunnassa. Työskennellessään tiiviisti suomalaisten suunnittelutiimien, maakunnan viranomaisten ja paikallisten kumppaneiden rinnalla Haiyang yhdisti tekniset standardit, johdon viestinnän ja monivuotisten hankkeiden toteutuksen.',
-                                outcome: 'Vaikutus: Vakiinnutti korkean tason luottamuksen Hebein ja pohjoismaisten toimijoiden välille osoittaen, miten kaksikulttuurinen ohjaus muuttaa monivuotiset insinöörihankkeet kestäväksi kumppanuudeksi.'
+                                illustrationKey: 'hebei-sweden-tengbom-visit',
+                                location: 'Ruotsi ja Hebein maakunta, Kiina',
+                                title: 'Helsingistä Ruotsiin: Hebein yhdistäminen pohjoismaiseen suunnitteluosaamiseen',
+                                summary: 'Helsingin ja Hebein maakunnan vakiintuneen yhteistyösuhteen pohjalta Haiyang toimi keskeisenä siltana ja yhteyshenkilönä vuoropuhelun laajentamisessa Ruotsiin. Hän edisti Hebein maakunnan yritysvaltuuskunnan vierailua, jota johti tuolloinen varamaakunnanjohtaja Jiang Deguo, Tengbom Gruppenille, yhdelle Pohjoismaiden suurimmista arkkitehtuuri- ja suunnittelualan konserneista. Vierailu toi alueelliset päättäjät yhteen ruotsalaisen suunnitteluosaamisen kanssa ja avasi lisää keskustelua pohjoismaisesta vihreästä rakentamisesta, kestävästä kaupunkikehityksestä ja älykkäistä kaupunkiratkaisuista Hebein maakunnassa, joka on yksi Kiinan väkirikkaimmista ja nopeasti kehittyvistä alueista.',
+                                outcome: 'Vaikutus: Laajensi Helsingin ja Hebein välisen vakiintuneen yhteistyön Ruotsiin, vahvisti alueiden välisiä yhteyksiä ja loi laajemman pohjan pohjoismaisen osaamisen sekä vihreän rakentamisen ja älykkään kaupunkikehityksen yhteistyömahdollisuuksien selvittämiselle.'
                             },
-                            {
-                                pillars: ['pillar-1', 'pillar-2'],
-                                tag: '1, 2',
-                                illustrationKey: 'kunshan-healthcare',
-                                location: 'Kunshan, Jiangsu, Kiina',
-                                title: 'Kunshan Eastern Healthcare Center',
-                                summary: 'Toimme yhteen kansainvälistä arkkitehtuuri- ja suunnitteluosaamista sekä rajat ylittävää hankekoordinointia Kunshan Eastern Healthcare Centerin kehittämisessä. Haiyang tuki pohjoismaisten terveydenhuollon suunnitteluasiantuntijoiden ja kiinalaisten projektitiimien yhteistyötä ihmislähtöisen tilasuunnittelun ja paikallisten kliinisten vaatimusten yhteensovittamiseksi.',
-                                outcome: 'Vaikutus: Juurrutti ihmislähtöisen pohjoismaisen terveysarkkitehtuurin periaatteita suuren aluesairaalan suunnitteluun ja vahvisti kansainvälistä teknistä yhteensovittamista.'
-                            },
-                            {
+{
                                 pillars: ['pillar-1', 'pillar-2'],
                                 tag: '1, 2',
                                 illustrationKey: 'wuhan-finland-forum',
@@ -3902,7 +3918,7 @@
                                 summary: 'Toimi yhtenä pääjärjestäjistä Wuhanin kaupungin ja Suomen kulttuuri- ja liiketoimintayhteistyöfoorumissa, joka kokosi yhteen kaupunkien päättäjiä, kulttuuri- ja matkailutoimijoita sekä arkkitehtuurin asiantuntijoita. Haiyang rakensi foorumin ohjelmaa ja fasilitoi keskustelua Suomen ja Wuhanin välisestä kulttuuri- ja matkailuyhteistyöstä, Wuhanin rakennussuunnittelusta sekä siitä, miten pohjoismaisia puurakentamisen tekniikoita voidaan hyödyntää alueen tulevissa hankkeissa.',
                                 outcome: 'Vaikutus: Avasi suoran kulttuuri-, matkailu- ja arkkitehtuurivuoropuhelun Wuhanin ja Suomen välille tuoden esiin pohjoismaisen puurakentamisen mahdollisuudet Keski-Kiinassa.'
                             },
-                            {
+{
                                 pillars: ['pillar-1', 'pillar-3'],
                                 tag: '1, 3',
                                 illustrationKey: 'china-finland-committee',
@@ -3911,7 +3927,25 @@
                                 summary: 'Edistimme kahdenvälistä innovaatio- ja yritysyhteistyötä yhdistäen suomalaisia yrityksiä, instituutioita ja ekosysteemitoimijoita kiinalaisiin kumppaneihin. Haiyang valmisteli johdon taustamateriaaleja, koordinoi delegaatiokeskusteluja ja kartoitti yhteisiä vahvuuksia suomalaisen cleantechin, digitalisaation ja kiinalaisten teollisten sovellusten välillä.',
                                 outcome: 'Vaikutus: Vahvisti institutionaalista innovaatioyhteistyötä yhdistäen suomalaisen cleantech- ja digiosaamisen konkreettisiin kansainvälisiin yhteistyöpolkuihin.'
                             },
-                            {
+{
+                                pillars: ['pillar-1', 'pillar-2'],
+                                tag: '1, 2',
+                                illustrationKey: 'hebei-award',
+                                location: 'Hebein maakunta, Kiina',
+                                title: 'Hebein maakuntahallinnon ystävyyspalkinto (Yanzhao Friendship Award)',
+                                summary: 'Tunnustus pitkäjänteisestä työstä kansainvälisen arkkitehtuuri-, insinööri- ja talviurheiluinfrastruktuuriyhteistyön edistämiseksi Hebein maakunnassa. Työskennellessään tiiviisti suomalaisten suunnittelutiimien, maakunnan viranomaisten ja paikallisten kumppaneiden rinnalla Haiyang yhdisti tekniset standardit, johdon viestinnän ja monivuotisten hankkeiden toteutuksen.',
+                                outcome: 'Vaikutus: Vakiinnutti korkean tason luottamuksen Hebein ja pohjoismaisten toimijoiden välille osoittaen, miten kaksikulttuurinen ohjaus muuttaa monivuotiset insinöörihankkeet kestäväksi kumppanuudeksi.'
+                            },
+{
+                                pillars: ['pillar-1', 'pillar-2'],
+                                tag: '1, 2',
+                                illustrationKey: 'kunshan-healthcare',
+                                location: 'Kunshan, Jiangsu, Kiina',
+                                title: 'Kunshan Eastern Healthcare Center',
+                                summary: 'Toimme yhteen kansainvälistä arkkitehtuuri- ja suunnitteluosaamista sekä rajat ylittävää hankekoordinointia Kunshan Eastern Healthcare Centerin kehittämisessä. Haiyang tuki pohjoismaisten terveydenhuollon suunnitteluasiantuntijoiden ja kiinalaisten projektitiimien yhteistyötä ihmislähtöisen tilasuunnittelun ja paikallisten kliinisten vaatimusten yhteensovittamiseksi.',
+                                outcome: 'Vaikutus: Juurrutti ihmislähtöisen pohjoismaisen terveysarkkitehtuurin periaatteita suuren aluesairaalan suunnitteluun ja vahvisti kansainvälistä teknistä yhteensovittamista.'
+                            },
+{
                                 pillars: ['pillar-2', 'pillar-1'],
                                 tag: '1, 2',
                                 illustrationKey: 'pe-international-talent-cover',
@@ -3920,7 +3954,7 @@
                                 summary: 'Patrick Eriksson haastateltiin ja nostettiin kiinalaisen International Talent -lehden kanteen tunnustuksena pitkäjänteisestä työstä suomalaisen arkkitehtuurin ja muotoilun viennissä Kiinaan, jota tuettiin ja koordinoitiin Haiyangin myötävaikutuksella. Haiyang koordinoi mediayhteistyötä, taustoitti toimiston keskeisiä suomalais-kiinalaisia hankkeita ja auttoi sanoittamaan pohjoismaisen muotoilufilosofian kiinalaiselle lukijakunnalle.',
                                 outcome: 'Vaikutus: Vahvisti suomalaisen arkkitehtuurin ääntä kiinalaisessa valtakunnanmediassa ja osoitti, miten johdonmukainen kulttuurinen tarinankerronta tukee pitkäjänteistä muotoiluvientiä.'
                             },
-                            {
+{
                                 pillars: ['pillar-2', 'pillar-1'],
                                 tag: '1, 2',
                                 illustrationKey: 'olympic-2022',
@@ -3929,7 +3963,7 @@
                                 summary: 'Koordinoimme kansainvälistä konsortioyhteistyötä ja talviurheiluarkkitehtuurin esittelyä Pekingin 2022 talviolympialaisten Zhangjiakoun olympiakylän kilpailussa suomalaisen talviosaamisen pohjalta. Haiyang työskenteli tiiviisti suomalaisten arkkitehtien ja konsortiokumppaneiden kanssa kilpailutarinan jäsentämiseksi ja pohjoismaisen talvikestävyyden viestimiseksi.',
                                 outcome: 'Vaikutus: Toi suomalaisen talviurheilu- ja kylmän ilmaston arkkitehtuuriosaamisen globaalille olympianäyttämölle osoittaen pohjoismaisen tietotaidon arvon vaativissa huippuhankkeissa.'
                             },
-                            {
+{
                                 pillars: ['pillar-1'],
                                 tag: '1',
                                 illustrationKey: 'chinese-embassy-reception',
@@ -3938,7 +3972,7 @@
                                 summary: 'Osallistuimme diplomaatti- ja yritysvaihtotapahtumiin Helsingissä tukien avointa vuoropuhelua ja kahdenvälistä yhteistyötä Suomen ja Kiinan välillä. Molempien maiden syvään tuntemukseen nojaten Haiyang toi keskusteluihin näkökulmia kaupan, koulutuksen ja muotoilun yhteistyöstä, joka vahvistaa luottamukseen perustuvia siteitä.',
                                 outcome: 'Vaikutus: Vahvisti rakentavia diplomaattisia ja kaupallisia yhteyksiä Helsingissä pitäen käytännönläheisen vuoropuhelun avoimena kaupan, koulutuksen ja muotoilun aloilla.'
                             },
-                            {
+{
                                 pillars: ['pillar-1', 'pillar-3'],
                                 tag: '1, 3',
                                 illustrationKey: 'neijiang-delegation-fwf',
@@ -4690,7 +4724,7 @@
                         closingPrimaryCta: '联系方式',
                         closingSecondaryCta: '探索核心业务',
                         cases: [
-                            {
+{
                                 pillars: ['pillar-2', 'pillar-1', 'pillar-4'],
                                 tag: '1, 2, 4',
                                 illustrationKey: 'architalk-session-1',
@@ -4699,7 +4733,7 @@
                                 summary: '发起并举办首期 ArchiTalks 建筑设计论坛，汇聚北欧建筑师与合作伙伴，围绕建筑设计、日常生活、设计输出以及建筑如何塑造未来社会展开探讨。海洋负责嘉宾策划与主题引导，推动北欧建筑设计理念更清晰地走向国际城市与商业合作舞台。',
                                 outcome: '实际影响：打造了可持续的跨境设计对话平台，放大北欧建筑思想影响力，并与国际机构及企业建立起直接的城市设计与商业合作渠道。'
                             },
-                            {
+{
                                 pillars: ['pillar-1', 'pillar-3'],
                                 tag: '1, 3',
                                 illustrationKey: 'neijiang-water',
@@ -4708,7 +4742,7 @@
                                 summary: '携手芬兰农林部（Ministry of Agriculture and Forestry of Finland）及芬兰水务创新生态系统，将芬兰智慧水务解决方案引入内江，助力提升水务治理水平与资源利用效率。海洋将家乡四川省内江市的市政决策者与水务工程师和芬兰清洁技术专家精准对接，把一线治理需求转化为务实的试点合作。',
                                 outcome: '实际影响：推动四川地方市政水务体系智能化升级，同时为芬兰智慧水务与清洁技术企业开辟了具备政府部门背书的务实入华通道。'
                             },
-                            {
+{
                                 pillars: ['pillar-2', 'pillar-1'],
                                 tag: '1, 2',
                                 illustrationKey: 'nanjing-center',
@@ -4717,25 +4751,22 @@
                                 summary: '协调南京中芬文化交流中心设计竞赛方案的国际项目沟通与跨文化协作，将北欧建筑营造理念融入文化交流空间设计。海洋将芬兰建筑设计理念与南京本地文化语境深度结合，统筹双语技术文件准备，并促成赫尔辛基与南京双方团队的高效协同。',
                                 outcome: '实际影响：斩获2016年夏季国际设计竞赛三等奖，显著提升芬兰建筑营造理念在华知名度，并在南京促成了持续的机构后续交流。'
                             },
-                            {
+{
+                                pillars: ['pillar-2', 'pillar-1'], tag: '1, 2', illustrationKey: 'tengbom-csece-framework',
+                                location: '中国', title: 'Tengbom Eriksson 与 CSECE：建立北欧设计进入中国的合作框架',
+                                summary: '推动北欧建筑设计机构 Tengbom Eriksson 与中国设计及工程机构 CSECE（中建路桥集团）建立联系，并促成双方签署合作框架协议，进一步深化北欧设计专业能力在中国市场的拓展。CSECE 将作为本地设计与工程合作机构，帮助国际设计理念结合中国实际环境，并为后续落地实施提供本地专业支持。双方同时将共同研究智慧城市规划与智慧基础设施规划领域的合作可能。',
+                                outcome: '实际影响：建立连接北欧设计专业能力与中国本地设计及工程资源的机构合作框架，为探索北欧设计在中国的实际应用，以及智慧城市和智慧基础设施规划领域的后续合作奠定基础。'
+                            },
+{
                                 pillars: ['pillar-1', 'pillar-2'],
                                 tag: '1, 2',
-                                illustrationKey: 'hebei-award',
-                                location: '中国河北省',
-                                title: '河北省政府外国专家荣誉奖（燕赵友谊奖）',
-                                summary: '因长期致力于推动河北省国际建筑工程设计及冰雪运动基础设施合作而获颁省级外国专家荣誉表彰，彰显对跨境互信与专业卓越的长期投入。在多年合作中，海洋紧密协同芬兰设计团队、河北省相关部门与本地合作伙伴，统筹技术标准对接、高层沟通与项目落地执行。',
-                                outcome: '实际影响：夯实了河北省与北欧伙伴之间的高层次互信，印证了长期双文化护航如何将复杂的多年度工程合作转化为持久的地区友好与共赢。'
+                                illustrationKey: 'hebei-sweden-tengbom-visit',
+                                location: '瑞典与中国河北省',
+                                title: '从赫尔辛基到瑞典：连接河北与北欧设计专业力量',
+                                summary: '在赫尔辛基与河北省既有且稳固的合作关系基础上，海洋作为重要桥梁和联络人，推动双方交流进一步延伸至瑞典。他协助促成由时任河北省副省长姜德果率领的河北省商务代表团访问 Tengbom Gruppen。Tengbom 是北欧地区规模领先的建筑与设计集团之一。此次访问让河北方面的高级别代表与瑞典设计专业力量建立直接交流，并围绕北欧绿色建筑、可持续城市发展和智慧城市解决方案展开进一步对话，为河北这一中国人口大省及快速发展的地区探索更多北欧合作机会创造了条件。',
+                                outcome: '实际影响：将既有的赫尔辛基—河北合作关系延伸至瑞典，深化了两地之间的联系，并为探索北欧绿色建筑、智慧城市发展及相关专业服务合作创造了更广阔的平台。'
                             },
-                            {
-                                pillars: ['pillar-1', 'pillar-2'],
-                                tag: '1, 2',
-                                illustrationKey: 'kunshan-healthcare',
-                                location: '中国江苏省昆山市',
-                                title: '昆山东部医疗中心跨境建筑与合作支持',
-                                summary: '围绕昆山东部医疗中心开展跨境建筑规划与国际合作协调，融合以人为本的空间理念与现代医疗设施标准。海洋在北欧医疗建筑设计专家与中国项目团队之间搭建沟通桥梁，推动以患者体验为核心的空间流线设计与本地临床运营需求有机融合。',
-                                outcome: '实际影响：将北欧“以人为本”的医疗建筑设计理念融入大型区域医疗中心规划，有效提升了空间动线思维与跨国技术协同水平。'
-                            },
-                            {
+{
                                 pillars: ['pillar-1', 'pillar-2'],
                                 tag: '1, 2',
                                 illustrationKey: 'wuhan-finland-forum',
@@ -4744,7 +4775,7 @@
                                 summary: '作为联合主办方之一，统筹推进武汉市—芬兰文化与商务发展论坛，汇聚中芬双方市政代表、文化与旅游机构及建筑设计领域专家。海洋参与策划论坛议程并主持双边对话，重点探讨芬兰与武汉之间的文化旅游合作机遇、武汉城市建筑设计发展，以及北欧现代木结构建筑技术在当地建设中的应用前景。',
                                 outcome: '实际影响：搭建起武汉与芬兰在文化旅游与建筑设计领域的直接交流平台，推动北欧可持续木结构营造理念在华中地区深入落地。'
                             },
-                            {
+{
                                 pillars: ['pillar-1', 'pillar-3'],
                                 tag: '1, 3',
                                 illustrationKey: 'china-finland-committee',
@@ -4753,7 +4784,25 @@
                                 summary: '参与并支持连接芬兰企业、研究与创新机构及中国合作伙伴的双边交流活动，拓展绿色与智能领域合作渠道。海洋协助筹备高层交流议题、协调代表团对话，并梳理芬兰清洁技术、数字化专长与中国产业应用场景之间的互补契合点。',
                                 outcome: '实际影响：强化了机构层面的中芬双边创新协同，将芬兰在清洁技术与数字化方面的优势转化为具体的跨境产业合作路径。'
                             },
-                            {
+{
+                                pillars: ['pillar-1', 'pillar-2'],
+                                tag: '1, 2',
+                                illustrationKey: 'hebei-award',
+                                location: '中国河北省',
+                                title: '河北省政府外国专家荣誉奖（燕赵友谊奖）',
+                                summary: '因长期致力于推动河北省国际建筑工程设计及冰雪运动基础设施合作而获颁省级外国专家荣誉表彰，彰显对跨境互信与专业卓越的长期投入。在多年合作中，海洋紧密协同芬兰设计团队、河北省相关部门与本地合作伙伴，统筹技术标准对接、高层沟通与项目落地执行。',
+                                outcome: '实际影响：夯实了河北省与北欧伙伴之间的高层次互信，印证了长期双文化护航如何将复杂的多年度工程合作转化为持久的地区友好与共赢。'
+                            },
+{
+                                pillars: ['pillar-1', 'pillar-2'],
+                                tag: '1, 2',
+                                illustrationKey: 'kunshan-healthcare',
+                                location: '中国江苏省昆山市',
+                                title: '昆山东部医疗中心跨境建筑与合作支持',
+                                summary: '围绕昆山东部医疗中心开展跨境建筑规划与国际合作协调，融合以人为本的空间理念与现代医疗设施标准。海洋在北欧医疗建筑设计专家与中国项目团队之间搭建沟通桥梁，推动以患者体验为核心的空间流线设计与本地临床运营需求有机融合。',
+                                outcome: '实际影响：将北欧“以人为本”的医疗建筑设计理念融入大型区域医疗中心规划，有效提升了空间动线思维与跨国技术协同水平。'
+                            },
+{
                                 pillars: ['pillar-2', 'pillar-1'],
                                 tag: '1, 2',
                                 illustrationKey: 'pe-international-talent-cover',
@@ -4762,7 +4811,7 @@
                                 summary: 'Patrick Eriksson 接受中国杂志《国际人才交流》专访并登上封面，表彰其多年来在推动芬兰设计与建筑走向中国市场方面取得的突出成果，相关工作亦得到了海洋的支持与统筹协调。海洋统筹协调了此次媒体专访，系统梳理中芬代表性合作项目，向广大中国读者深入诠释北欧设计理念。',
                                 outcome: '实际影响：通过国家级中文期刊有效放大了芬兰建筑设计的国际声音，展现了持续的文化叙事如何助力北欧设计实现长期出海。'
                             },
-                            {
+{
                                 pillars: ['pillar-2', 'pillar-1'],
                                 tag: '1, 2',
                                 illustrationKey: 'olympic-2022',
@@ -4771,7 +4820,7 @@
                                 summary: '结合芬兰寒地气候与冰雪场馆经验，协助推进北京2022年冬奥会张家口奥运村国际设计竞赛的联合体协调与方案呈现。海洋与芬兰建筑师及联合体伙伴紧密配合，梳理竞赛核心叙事、统筹跨境成果交付，并充分展现北欧寒地建筑的耐久性与人性化设计。',
                                 outcome: '实际影响：将芬兰寒地气候与冰雪运动建筑专长推向世界级冬奥舞台，印证了北欧专业积淀在高规格国际竞赛中的核心价值。'
                             },
-                            {
+{
                                 pillars: ['pillar-1'],
                                 tag: '1',
                                 illustrationKey: 'chinese-embassy-reception',
@@ -4780,7 +4829,7 @@
                                 summary: '在赫尔辛基参与大使馆相关交流活动，支持中芬之间建设性的沟通、相互理解与务实合作。依托对中芬两国社会与商业环境的深入了解，海洋围绕经贸往来、高等教育与建筑设计合作分享一线观察，助力增进两国机构与社群之间的互信联结。',
                                 outcome: '实际影响：巩固了在赫尔辛基的外交与商业沟通桥梁，保持中芬在经贸、高等教育与建筑设计领域的务实对话持续畅通。'
                             },
-                            {
+{
                                 pillars: ['pillar-1', 'pillar-3'],
                                 tag: '1, 3',
                                 illustrationKey: 'neijiang-delegation-fwf',
