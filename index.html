@@ -689,8 +689,8 @@
             background-size: cover;
             background-position: 68% 32%;
             background-repeat: no-repeat;
-            opacity: 0.42;
-            filter: saturate(0.88) contrast(1.02);
+            opacity: 0.50;
+            filter: saturate(0.92) contrast(1.03);
             pointer-events: none;
             z-index: 0;
         }
@@ -706,21 +706,21 @@
             .hero-photo-layer {
                 object-position: center 22%;
                 background-position: center 22%;
-                opacity: 0.38;
+                opacity: 0.45;
             }
         }
 
         .hero-frosted-wash {
             position: absolute;
             inset: 0;
-            background: linear-gradient(90deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.48) 54%, rgba(255, 255, 255, 0.10) 100%);
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.40) 54%, rgba(255, 255, 255, 0.08) 100%);
             pointer-events: none;
             z-index: 1;
         }
 
         @media (max-width: 768px) {
             .hero-frosted-wash {
-                background: linear-gradient(180deg, rgba(255, 255, 255, 0.80) 0%, rgba(255, 255, 255, 0.54) 62%, rgba(255, 255, 255, 0.18) 100%);
+                background: linear-gradient(180deg, rgba(255, 255, 255, 0.74) 0%, rgba(255, 255, 255, 0.46) 62%, rgba(255, 255, 255, 0.14) 100%);
             }
         }
 
@@ -826,7 +826,7 @@
             font-weight: 700;
             line-height: 0.78;
             letter-spacing: -0.055em;
-            color: rgba(12, 59, 120, 0.06);
+            color: rgba(12, 59, 120, 0.095);
             user-select: none;
             pointer-events: none;
             z-index: 0;
@@ -837,7 +837,7 @@
                 right: -0.75rem;
                 bottom: -4.25rem;
                 font-size: clamp(16rem, 26vw, 30rem);
-                color: rgba(12, 59, 120, 0.075);
+                color: rgba(12, 59, 120, 0.11);
             }
         }
 
@@ -871,7 +871,8 @@
         }
 
         .pillar-split-banner.is-home-pillar .pillar-split-right img {
-            opacity: 0.5;
+            opacity: 0.72;
+            filter: saturate(0.98) contrast(1.04);
         }
 
         .pillar-split-banner:hover .pillar-split-right img {
@@ -1561,11 +1562,11 @@
   top:0 !important; bottom:0 !important; transform:none !important;
   width:100% !important; height:100% !important; min-height:100% !important;
   border-radius:0 !important; object-fit:cover !important; object-position:center !important;
-  opacity:.42 !important; box-shadow:none !important; filter:saturate(.82) contrast(1.02) !important;
+  opacity:.50 !important; box-shadow:none !important; filter:saturate(.88) contrast(1.03) !important;
 }
 .compact-editorial-hero .track-record-frosted-wash {
   display:block !important; position:absolute !important; inset:0 !important; z-index:1 !important;
-  background:linear-gradient(90deg, rgba(255,255,255,.86) 0%, rgba(255,255,255,.72) 48%, rgba(255,255,255,.30) 100%) !important;
+  background:linear-gradient(90deg, rgba(255,255,255,.80) 0%, rgba(255,255,255,.64) 48%, rgba(255,255,255,.24) 100%) !important;
 }
 
 /* Quiet Nordic geometric accent on the right side of the Pillars hero. */
@@ -1671,10 +1672,10 @@
   .compact-editorial-hero .track-record-photo-layer {
     inset:0 !important; left:0 !important; right:0 !important; top:0 !important; bottom:0 !important;
     width:100% !important; height:100% !important; min-height:100% !important;
-    opacity:.34 !important; border-radius:0 !important; transform:none !important;
+    opacity:.42 !important; border-radius:0 !important; transform:none !important;
   }
   .compact-editorial-hero .track-record-frosted-wash {
-    background:linear-gradient(180deg, rgba(255,255,255,.86) 0%, rgba(255,255,255,.74) 58%, rgba(255,255,255,.48) 100%) !important;
+    background:linear-gradient(180deg, rgba(255,255,255,.80) 0%, rgba(255,255,255,.66) 58%, rgba(255,255,255,.40) 100%) !important;
   }
   .compact-editorial-hero .container-wrap > *,
   .compact-editorial-hero .container-wrap > div:first-child { max-width:100% !important; }
@@ -1708,6 +1709,20 @@
   #siteHeader .desktop-nav { margin-left: auto; }
   #siteHeader .desktop-controls { margin-left: 2rem; }
 }
+
+
+        /* HY Nordics refinement: calm editorial rhythm and consistent Nordic-blue details */
+        .pillars-section-head { max-width: 54rem; margin-bottom: clamp(2rem, 4vw, 3.25rem); }
+        .impact-featured-card, .impact-grid-card { border: 1px solid #E3ECF4; box-shadow: 0 12px 34px rgba(24, 58, 91, 0.055); }
+        .impact-featured-body, .impact-grid-body { gap: 1.15rem; }
+        .impact-grid-card { transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+        .impact-grid-card:hover { transform: translateY(-3px); border-color: #B9D2E7; box-shadow: 0 16px 38px rgba(24, 58, 91, 0.09); }
+        .pillar-jump-pill:focus-visible, .btn-primary-navy:focus-visible, .btn-outline-light:focus-visible { outline: 3px solid rgba(25, 130, 184, .34); outline-offset: 3px; }
+        .home-hero-subcopy { max-width: 44rem !important; }
+        @media (max-width: 640px) {
+            .impact-featured-body, .impact-grid-body { padding: 1.2rem !important; }
+            .pillars-section-head { margin-bottom: 1.7rem; }
+        }
 </style>
 
 </head>
@@ -2329,7 +2344,7 @@
                     hero: {
                         headlineLine1: 'Success',
                         headlineLine2: 'the Nordic way.',
-                        subcopy: 'Based in Finland, HY Nordics helps companies, institutions and education partners build meaningful connections between the Nordics and Asia. We turn local insight, trusted relationships and Nordic expertise into practical cooperation, market opportunities and lasting results.',
+                        subcopy: 'Based in Finland, HY Nordics helps Nordic and Chinese businesses, institutions and education partners navigate opportunities, build trusted relationships and turn cross-border ambitions into practical progress. We bring together local insight, international experience and a hands-on approach to make cooperation work.',
                         primaryCta: 'Explore Pillars',
                         impactCta: 'Impact and Cases',
                         secondaryCta: 'Discuss a project'
@@ -2339,7 +2354,7 @@
                         heading: 'Four practice areas. One approach:\nlocal insight, trusted relationships and practical execution.',
                         pageEyebrow: 'CORE PRACTICE AREAS',
                         pageTitle: 'Pillars',
-                        pageSubtitle: 'Four complementary practice areas, connecting Nordic expertise with Asian markets and partners through local insight, trusted relationships and practical execution.',
+                        pageSubtitle: 'Four complementary practice areas, each designed to clarify the challenge, bring the right people together and move from opportunity to practical next steps across the Nordics and Asia.',
                         explore: 'Explore',
                         pillarLabel: 'PILLAR',
                         scopeHeading: 'Where we help',
@@ -2518,7 +2533,7 @@
                     ],
                     trackRecord: {
                         eyebrow: 'IMPACT & CASES',
-                        headline: 'Worth-remembering stories and milestones, paving the way to the next success.',
+                        headline: 'From shared ambition to practical progress.',
                         cta: 'Explore All Impact Cases',
                         metrics: [
                             { value: '15+ Years', label: 'Nordic and Asian cross-border & advisory experience' },
@@ -2585,8 +2600,8 @@
                         filterAll: 'All Posts',
                         filterEmptyState: 'No articles match this topic yet.',
                         filters: [
-                            { key: 'get-the-job-done', label: 'Get the Job Done' },
-                            { key: 'reflections', label: 'Reflections' },
+                            { key: 'get-the-job-done', label: 'How the Job Was Done' },
+                            { key: 'reflections', label: 'The Founder’s Reflections' },
                             { key: 'cross-border-business', label: 'Cross-Border Business' },
                             { key: 'marketing', label: 'Marketing' },
                             { key: 'architecture-architalks', label: 'Architecture & ArchiTalks' },
@@ -2862,7 +2877,7 @@
                                         caption: 'Partners brought together through the Neijiang–Finland smart-water cooperation'
                                     }
                                 ],
-                                title: 'How the Job Was Done: Business Is Where Intention Gets Executed Right (Neijiang Smart Water)',
+                                title: 'How the Job Was Done: Business Is Where Intent Becomes Action (Neijiang Smart Water)',
                                 body: [
                                     'Whenever I reflect on our smart water cooperation in Neijiang, Sichuan, I feel a quiet sense of gratitude that goes deeper than any single project milestone. Working closely with the Ministry of Agriculture and Forestry of Finland and the Finnish water innovation ecosystem to introduce Finnish smart water solutions to Neijiang made the collaboration deeply meaningful and genuinely successful. It is also one of the clearest examples of how cross-border business actually gets done when public-sector vision, proven technical capability, and human trust meet around a real municipal need.',
                                     'Neijiang is affectionately known as the "City of Sweetness" (甜城), a nickname rooted in its historic sugar cane heritage and warm, hospitable local spirit. When we talked with local leaders and engineers about smarter, cleaner, and more resilient water management, leakage reduction, and real-time network monitoring for the city, I could not help but think how fitting it was: dependable, smart water makes the City of Sweetness even sweeter and healthier for the families who live and work there every day.',
@@ -3074,12 +3089,12 @@
                     impact: {
                         eyebrow: 'IMPACT & CASES',
                         pageTitle: 'Impact',
-                        heading: 'Worth-remembering stories and milestones, paving the way to the next success.',
-                        subtitle: 'Where bilateral dialogue becomes practical progress: selected milestones in cross-border business and education, Nordic architectural design export, and AI initiatives. Drawn from my professional journey, including previous roles and collaborations, these examples highlight my contribution to each milestone.',
+                        heading: 'From shared ambition to practical progress.',
+                        subtitle: 'A selection of cross-border business and education initiatives, Nordic design export and applied innovation. These examples come from my professional journey and earlier collaborations; each case describes the work involved, my role and the progress achieved, without suggesting that every outcome was delivered by HY Nordics alone.',
                         allFilter: 'All Pillars',
                         pillarPrefix: 'Pillar:',
-                        contributionLabel: 'ROLE & CONTRIBUTION',
-                        outcomeLabel: 'OUTCOME',
+                        contributionLabel: 'CONTENTS & CONTRIBUTION',
+                        outcomeLabel: 'RESULT & SIGNIFICANCE',
                         ctaHeading: 'Have an opportunity in mind?',
                         ctaBody: 'Let’s explore the right next step and see how we can move it forward together.',
                         ctaButton: 'Discuss a project',
@@ -3096,7 +3111,7 @@
                                 location: 'Nordics & International',
                                 title: 'ArchiTalks Session 1: Nordic Architectural Dialogue Beyond Borders',
                                 summary: 'Launched the first ArchiTalks forum bringing together Nordic architects and partners to discuss architecture, everyday life, design export, and how design shapes future communities. Haiyang curated the speaker lineup, moderated the dialogue, and framed how Nordic architectural thinking can be communicated clearly and exported into international urban and commercial collaborations.',
-                                outcome: 'Impact: Created an ongoing cross-border dialogue platform that elevated Nordic architectural thought leadership and opened direct commercial and urban-design pathways with international partners.'
+                                outcome: 'Created an ongoing cross-border dialogue platform that elevated Nordic architectural thought leadership and opened direct commercial and urban-design pathways with international partners.'
                             },
 {
                                 pillars: ['pillar-1', 'pillar-3'],
@@ -3105,13 +3120,13 @@
                                 location: 'Neijiang, Sichuan, China',
                                 title: 'Finnish Smart Water Cooperation in Neijiang, China',
                                 summary: 'Collaborated with the Ministry of Agriculture and Forestry of Finland and the Finnish water innovation ecosystem to introduce Finnish smart water solutions to Neijiang, advancing cleaner water management and resource efficiency. Haiyang connected municipal decision-makers and water utility engineers in his home province of Sichuan with Finnish cleantech specialists, translating operational priorities into concrete pilot discussions.',
-                                outcome: 'Impact: Connected Neijiang\'s municipal priorities with Finnish smart-water expertise, building technical confidence and establishing a foundation for potential pilot cooperation and future market opportunities.'
+                                outcome: 'Connected Neijiang\'s municipal priorities with Finnish smart-water expertise, building technical confidence and establishing a foundation for potential pilot cooperation and future market opportunities.'
                             },
 {
                                 pillars: ['pillar-2', 'pillar-1'], tag: '1, 2', illustrationKey: 'tengbom-csece-framework',
                                 location: 'China', title: 'Tengbom Eriksson & CSECE: A Cooperation Framework for Nordic Design in China',
                                 summary: 'Worked to establish a connection between Nordic architecture practice Tengbom Eriksson and CSECE (中建路桥集团), a Chinese design and engineering institution. The cooperation framework was signed to deepen the export of Nordic design expertise to China, with CSECE providing an essential local institutional partner to help adapt international design concepts to the Chinese context and support their practical realisation. The parties also agreed to explore opportunities for joint research and cooperation in smart city planning and smart infrastructure planning.',
-                                outcome: 'Impact: Established an institutional cooperation framework linking Nordic design expertise with Chinese local design and engineering capabilities, creating a practical foundation for exploring design projects in China and future collaboration in smart city and infrastructure planning.'
+                                outcome: 'Established an institutional cooperation framework linking Nordic design expertise with Chinese local design and engineering capabilities, creating a practical foundation for exploring design projects in China and future collaboration in smart city and infrastructure planning.'
                             },
 {
                                 pillars: ['pillar-2', 'pillar-1'],
@@ -3120,7 +3135,7 @@
                                 location: 'Zhangjiakou, Hebei, China',
                                 title: 'Beijing 2022 Winter Olympic Village Design Competition (Zhangjiakou)',
                                 summary: 'Supported international consortium coordination and winter-sports architectural presentation for the Beijing 2022 Winter Olympic Village competition in Zhangjiakou using Finnish cold-climate and sports-venue expertise. Haiyang worked closely with Finnish architects and consortium partners to structure the competition narrative, coordinate cross-border deliverables, and communicate Nordic winter durability.',
-                                outcome: 'Impact: Positioned Finnish cold-climate and winter-sports architectural expertise on the global Olympic stage, demonstrating how Nordic know-how delivers high-stakes international value.'
+                                outcome: 'Positioned Finnish cold-climate and winter-sports architectural expertise on the global Olympic stage, demonstrating how Nordic know-how delivers high-stakes international value.'
                             },
 {
                                 pillars: ['pillar-2', 'pillar-1'],
@@ -3129,7 +3144,7 @@
                                 location: 'Nanjing, Jiangsu, China',
                                 title: 'Nanjing Sino-Finnish Culture Exchange Centre (Tengbom Eriksson)',
                                 summary: 'Coordinated international architectural project work and cross-border communication for the Nanjing Sino-Finnish Culture Exchange Centre competition entry, bridging Nordic architectural craft with cultural exchange. Haiyang aligned Finnish architectural design concepts with local cultural context, managed bilingual technical documentation, and facilitated communication between Helsinki and Nanjing stakeholders.',
-                                outcome: 'Impact: Earned 3rd Prize in the international competition (Summer 2016), raising the profile of Finnish architectural craft in China and sparking sustained institutional follow-up in Nanjing.'
+                                outcome: 'Earned 3rd Prize in the international competition (Summer 2016), raising the profile of Finnish architectural craft in China and sparking sustained institutional follow-up in Nanjing.'
                             },
 {
                                 pillars: ['pillar-1', 'pillar-2'],
@@ -3138,7 +3153,7 @@
                                 location: 'Sweden & Hebei Province, China',
                                 title: 'From Helsinki to Sweden: Connecting Hebei with Nordic Design Expertise',
                                 summary: 'Building on the established relationship between Helsinki and Hebei Province, Haiyang acted as a key bridge and contact person in extending the dialogue to Sweden. He helped facilitate a visit by a Hebei provincial business delegation led by then Vice Governor Jiang Deguo to Tengbom Gruppen, one of the Nordic region’s largest architecture and design groups. The visit brought senior regional representatives together with Swedish design expertise and opened further dialogue on Nordic green building, sustainable urban development and smart city solutions for Hebei, one of China’s most populous and rapidly developing provinces.',
-                                outcome: 'Impact: Extended an established Helsinki–Hebei relationship into Sweden, strengthened connections between the regions and created a broader platform for exploring Nordic expertise and cooperation opportunities in green building and smart city development.'
+                                outcome: 'Extended an established Helsinki–Hebei relationship into Sweden, strengthened connections between the regions and created a broader platform for exploring Nordic expertise and cooperation opportunities in green building and smart city development.'
                             },
 {
                                 pillars: ['pillar-1', 'pillar-2'],
@@ -3147,7 +3162,7 @@
                                 location: 'Wuhan, Hubei, China & Finland',
                                 title: 'Wuhan City – Finland Culture and Business Development Forum',
                                 summary: 'Co-organized the Wuhan City – Finland Culture and Business Development Forum, bringing together municipal leaders, cultural and tourism stakeholders, and architectural design professionals from both sides. Haiyang helped shape the bilateral agenda and facilitate dialogue around Finland–Wuhan cultural and tourism cooperation, urban building design in Wuhan, and how sustainable Nordic wooden construction techniques can be applied to future local developments.',
-                                outcome: 'Impact: Opened a direct cultural, tourism, and architectural dialogue channel between Wuhan and Finland, showcasing the practical potential of Nordic timber building craft in central China.'
+                                outcome: 'Opened a direct cultural, tourism, and architectural dialogue channel between Wuhan and Finland, showcasing the practical potential of Nordic timber building craft in central China.'
                             },
 {
                                 pillars: ['pillar-1', 'pillar-3'],
@@ -3156,7 +3171,7 @@
                                 location: 'Finland & China',
                                 title: 'China-Finland Committee for Innovative Business Cooperation',
                                 summary: 'Supported bilateral innovation and business cooperation initiatives connecting Finnish companies, institutions, and ecosystem leaders with Chinese partners across sustainable and smart technologies. Haiyang helped prepare executive briefings, coordinate delegation dialogues, and identify complementary strengths across Finnish cleantech, digitalization, and Chinese industrial applications.',
-                                outcome: 'Impact: Strengthened bilateral innovation alignment at the institutional level, turning complementary Finnish cleantech and digital strengths into concrete cross-border collaboration pathways.'
+                                outcome: 'Strengthened bilateral innovation alignment at the institutional level, turning complementary Finnish cleantech and digital strengths into concrete cross-border collaboration pathways.'
                             },
 {
                                 pillars: ['pillar-1', 'pillar-2'],
@@ -3165,7 +3180,7 @@
                                 location: 'Hebei Province, China',
                                 title: 'Hebei Provincial Government Friendship Award (Yanzhao Friendship Award)',
                                 summary: 'Recognized for sustained contributions to international architectural, engineering, and winter-sports infrastructure cooperation in Hebei Province, honoring long-term dedication to cross-border trust and professional excellence. Working closely alongside Finnish design teams, provincial authorities, and local partners, Haiyang helped bridge technical standards, executive communications, and bilateral project delivery across multi-year initiatives.',
-                                outcome: 'Impact: Recognised sustained contributions to cooperation between Hebei and Nordic partners, reflecting the value of long-term relationship-building across complex, multi-year initiatives.'
+                                outcome: 'Recognised sustained contributions to cooperation between Hebei and Nordic partners, reflecting the value of long-term relationship-building across complex, multi-year initiatives.'
                             },
 {
                                 pillars: ['pillar-1', 'pillar-2'],
@@ -3174,7 +3189,7 @@
                                 location: 'Kunshan, Jiangsu, China',
                                 title: 'Kunshan Eastern Healthcare Center',
                                 summary: 'Supported cross-border architectural, planning, and international collaboration around the Kunshan Eastern Healthcare Center, bringing together human-centered design and modern healthcare facility standards. Haiyang facilitated communication between Nordic healthcare design specialists and Chinese project teams to align patient-focused spatial flow with local clinical requirements.',
-                                outcome: 'Impact: Supported the exchange of human-centred Nordic healthcare design perspectives with Chinese project teams, contributing to discussion of patient flows and cross-border technical requirements.'
+                                outcome: 'Supported the exchange of human-centred Nordic healthcare design perspectives with Chinese project teams, contributing to discussion of patient flows and cross-border technical requirements.'
                             },
 {
                                 pillars: ['pillar-2', 'pillar-1'],
@@ -3183,7 +3198,7 @@
                                 location: 'China & Finland',
                                 title: 'Patrick Eriksson Interviewed & Featured on Cover of International Talent Magazine',
                                 summary: 'Patrick Eriksson was interviewed and featured on the cover of the Chinese magazine International Talent in recognition of years of dedicated work exporting Finnish architectural and design excellence to China, carried forward with Haiyang\'s support and coordination. Haiyang coordinated the media engagement, contextualized the firm\'s landmark Sino-Finnish projects, and helped articulate the Nordic design philosophy for a broad Chinese readership.',
-                                outcome: 'Impact: Amplified Finland\'s architectural voice across national Chinese media, demonstrating how consistent cultural storytelling elevates long-term Nordic design export.'
+                                outcome: 'Amplified Finland\'s architectural voice across national Chinese media, demonstrating how consistent cultural storytelling elevates long-term Nordic design export.'
                             },
 {
                                 pillars: ['pillar-1'],
@@ -3192,7 +3207,7 @@
                                 location: 'Helsinki, Finland',
                                 title: 'Embassy of China in Finland Diplomatic & Business Exchange',
                                 summary: 'Participated in diplomatic and business exchange engagements in Helsinki supporting constructive dialogue, mutual understanding, and bilateral cooperation between Finland and China. Drawing on deep roots in both countries, Haiyang contributed perspectives on trade, education, and design cooperation that foster practical, trust-based links between Finnish and Chinese communities.',
-                                outcome: 'Impact: Reinforced constructive diplomatic and commercial channels in Helsinki, keeping pragmatic dialogue open across trade, education, and design.'
+                                outcome: 'Reinforced constructive diplomatic and commercial channels in Helsinki, keeping pragmatic dialogue open across trade, education, and design.'
                             },
 {
                                 pillars: ['pillar-1', 'pillar-3'],
@@ -3201,14 +3216,14 @@
                                 location: 'Helsinki & Espoo, Finland',
                                 title: 'Neijiang Municipal Delegation Visit to Finnish Water Forum (FWF)',
                                 summary: 'Hosted and facilitated an official delegation from Neijiang City to the Finnish Water Forum and leading Finnish clean-tech organizations, advancing technical workshops on smart water systems, circular economy, and industrial digitalization. Haiyang designed the visit agenda, accompanied municipal leaders across Helsinki and Espoo, and bridged technical discussions with Finnish water experts.',
-                                outcome: 'Impact: Helped the visiting municipal delegation gain firsthand insight into Finnish smart-water and cleantech solutions, strengthening dialogue and identifying practical pathways for further cooperation between Sichuan and Finland.'
+                                outcome: 'Helped the visiting municipal delegation gain firsthand insight into Finnish smart-water and cleantech solutions, strengthening dialogue and identifying practical pathways for further cooperation between Sichuan and Finland.'
                             }
                         ]
                     },
                     about: {
                         eyebrow: 'Our spirit',
                         heading: 'The Nordic Way\nwith Asian Wisdom',
-                        lead: 'Success, the Nordic way unites clarity, candid dialogue, and sisu, the quiet determination to see commitments through. Alongside founder Haiyang\'s initials, the name HY also embodies the Chinese concept of "合一" (Hé Yī), rooted in the classical wisdom "知行合一" (Zhī Xíng Hé Yī), the unity of knowledge and action, where vision is validated not merely by words, but by disciplined execution toward a shared goal.',
+                        lead: 'A Nordic perspective. An international understanding. A practical approach to getting things done. Success, the Nordic way unites clarity, candid dialogue, and sisu, the quiet determination to see commitments through. Alongside founder Haiyang\'s initials, the name HY also embodies the Chinese concept of "合一" (Hé Yī), rooted in the classical wisdom "知行合一" (Zhī Xíng Hé Yī), the unity of knowledge and action, where vision is validated not merely by words, but by disciplined execution toward a shared goal.',
                         aboutMeCta: 'About Me',
                         valuesHeading: 'What Guides My Work',
                         values: [
@@ -3265,7 +3280,7 @@
                     hero: {
                         headlineLine1: 'Menestystä',
                         headlineLine2: 'pohjoismaisella tavalla.',
-                        subcopy: 'Suomesta käsin HY Nordics auttaa yrityksiä, instituutioita ja koulutuskumppaneita rakentamaan merkityksellisiä yhteyksiä Pohjoismaiden ja Aasian välille. Yhdistämme paikallistuntemuksen, luotetut suhteet ja pohjoismaisen osaamisen käytännön yhteistyöksi, markkinamahdollisuuksiksi ja kestäviksi tuloksiksi.',
+                        subcopy: 'Suomesta käsin HY Nordics auttaa pohjoismaisia ja kiinalaisia yrityksiä, instituutioita sekä koulutuskumppaneita tunnistamaan mahdollisuuksia, rakentamaan luottamuksellisia suhteita ja viemään rajat ylittävät tavoitteet käytännön edistykseksi. Yhdistämme paikallistuntemuksen, kansainvälisen kokemuksen ja käytännönläheisen toimintatavan, jotta yhteistyö toimii myös arjessa.',
                         primaryCta: 'Tutustu osa-alueisiin',
                         impactCta: 'Vaikuttavuus & Referenssit',
                         secondaryCta: 'Keskustellaan hankkeestasi'
@@ -3275,7 +3290,7 @@
                         heading: 'Neljä osaamisaluetta. Yksi toimintatapa: paikallistuntemus, luotetut suhteet ja käytännön toteutus.',
                         pageEyebrow: 'YDINOSAAMISALUEET',
                         pageTitle: 'Osa-alueet',
-                        pageSubtitle: 'Neljä toisiaan täydentävää osaamisaluetta, jotka yhdistävät pohjoismaisen osaamisen Aasian markkinoihin ja kumppaneihin paikallistuntemuksen, luotettavien suhteiden ja käytännön toteutuksen avulla.',
+                        pageSubtitle: 'Neljä toisiaan täydentävää osaamisaluetta, joiden avulla selkeytetään tavoite, tuodaan oikeat ihmiset yhteen ja edetään mahdollisuudesta käytännön toimiin Pohjoismaiden ja Aasian välillä.',
                         explore: 'Tutustu',
                         pillarLabel: 'OSA-ALUE',
                         scopeHeading: 'Missä autamme',
@@ -3454,7 +3469,7 @@
                     ],
                     trackRecord: {
                         eyebrow: 'VAIKUTTAVUUS & REFERENSSIT',
-                        headline: 'Menestystarinoita ja virstanpylväitä, joita juhlitaan vain askelmerkkeinä eteenpäin.',
+                        headline: 'Yhteisistä tavoitteista käytännön edistykseen.',
                         cta: 'Katso kaikki referenssit',
                         metrics: [
                             { value: '15+ vuotta', label: 'Pohjoismaiden ja Aasian välistä liiketoiminta- ja neuvonantokokemusta' },
@@ -3521,8 +3536,8 @@
                         filterAll: 'Kaikki kirjoitukset',
                         filterEmptyState: 'Ei vielä kirjoituksia tässä aihepiirissä.',
                         filters: [
-                            { key: 'get-the-job-done', label: 'Miten työ tehtiin' },
-                            { key: 'reflections', label: 'Pohdintoja' },
+                            { key: 'get-the-job-done', label: 'Näin työ tehtiin' },
+                            { key: 'reflections', label: 'Perustajan pohdintoja' },
                             { key: 'cross-border-business', label: 'Kansainvälinen liiketoiminta' },
                             { key: 'marketing', label: 'Markkinointi' },
                             { key: 'architecture-architalks', label: 'Arkkitehtuuri & ArchiTalks' },
@@ -3798,7 +3813,7 @@
                                         caption: 'Neijiangin kaupungin delegaation isännöinti Finnish Water Forumissa Helsingissä ja Espoossa'
                                     }
                                 ],
-                                title: 'Miten työ tehtiin: Liiketoimintaa on se, missä aikomus toteutetaan oikein (Neijiangin älyvesiyhteistyö)',
+                                title: 'Näin työ tehtiin: Liiketoiminta on aikomusten muuttamista teoiksi (Neijiangin älyvesiyhteistyö)',
                                 body: [
                                     'Aina kun muistelen Neijiangin älyvesiyhteistyötä Sichuanissa, tunnen hiljaista kiitollisuutta, joka ulottuu yksittäistä hankevirstanpylvästä syvemmälle. Yhteistyö maa- ja metsätalousministeriön sekä suomalaisen vesialan innovaatioekosysteemin kanssa suomalaisten älyvesiratkaisujen tuomiseksi Neijiangiin teki kokonaisuudesta poikkeuksellisen merkityksellisen ja aidosti onnistuneen. Se on myös yksi selkeimmistä esimerkeistä siitä, miten kansainvälinen liiketoiminta viedään käytännössä maaliin, kun julkisen sektorin näkemys, tekninen osaaminen ja inhimillinen luottamus kohtaavat todellisen tarpeen ympärillä.',
                                     'Neijiang tunnetaan lempinimellä "makeiskaupunki" (甜城), joka juontaa juurensa kaupungin sokeriruokoperinteeseen ja lämpimään ilmapiiriin. Kun keskustelimme paikallisten päättäjien ja insinöörien kanssa puhtaammasta, älykkäämmästä ja varmemmasta vesihuollosta, vuotohallinnasta ja reaaliaikaisesta verkostoseurannasta, ajattelin usein, miten luontevalta se tuntui: luotettava ja älykäs vesi tekee makeiskaupungista entistä makeamman asukkaille, jotka elävät ja tekevät työtä kaupungissa joka päivä.',
@@ -4010,12 +4025,12 @@
                     impact: {
                         eyebrow: 'VAIKUTTAVUUS & REFERENSSIT',
                         pageTitle: 'Vaikuttavuus',
-                        heading: 'Menestystarinoita ja virstanpylväitä, joita juhlitaan vain askelmerkkeinä eteenpäin.',
-                        subtitle: 'Kun vuoropuhelu muuttuu käytännön edistykseksi: esimerkkejä kansainvälisestä liiketoiminta- ja koulutusyhteistyöstä, pohjoismaisesta arkkitehtuuriviennistä ja tekoälyhankkeista. Mukana on myös aiemmissa tehtävissä ja yhteistyössä syntyneitä virstanpylväitä sekä oma panokseni niihin.',
+                        heading: 'Yhteisistä tavoitteista käytännön edistykseen.',
+                        subtitle: 'Valikoima kansainvälisen liiketoiminta- ja koulutusyhteistyön, pohjoismaisen suunnitteluviennin ja soveltavan innovoinnin hankkeita. Esimerkit perustuvat ammatilliseen kokemukseeni ja aiempiin yhteistyöhankkeisiin. Jokaisessa tapauksessa kuvataan työn sisältö, oma roolini ja saavutettu edistys – väittämättä, että kaikki tulokset olisivat yksin HY Nordicsin aikaansaamia.',
                         allFilter: 'Kaikki osa-alueet',
                         pillarPrefix: 'Pilari:',
-                        contributionLabel: 'ROOLI JA PANOS',
-                        outcomeLabel: 'TULOS',
+                        contributionLabel: 'SISÄLTÖ & PANOS',
+                        outcomeLabel: 'TULOS JA MERKITYS',
                         ctaHeading: 'Onko sinulla mielessä yhteistyömahdollisuus?',
                         ctaBody: 'Tutkitaan yhdessä sopivaa seuraavaa askelta ja sitä, miten voimme viedä asiaa eteenpäin.',
                         ctaButton: 'Keskustellaan hankkeestasi',
@@ -4144,7 +4159,7 @@
                     about: {
                         eyebrow: 'Meidän henkemme',
                         heading: 'Pohjoismainen tapa ja aasialainen viisaus',
-                        lead: 'Menestys pohjoismaiseen tapaan yhdistää selkeyden, suoran vuoropuhelun ja sisun, hiljaisen päättäväisyyden viedä lupaukset maaliin. Perustaja Haiyang Hun nimikirjainten ohella nimi HY ilmentää kiinalaista käsitettä "合一" (Hé Yī), joka pohjautuu klassiseen viisauteen "知行合一" (Zhī Xíng Hé Yī), tiedon ja teon ykseyteen, jossa näkemys todennetaan sanojen sijaan määrätietoisella toteutuksella kohti yhteistä päämäärää.',
+                        lead: 'Pohjoismainen näkökulma. Kansainvälinen ymmärrys. Käytännönläheinen tapa saada asioita aikaan. Menestys pohjoismaiseen tapaan yhdistää selkeyden, suoran vuoropuhelun ja sisun, hiljaisen päättäväisyyden viedä lupaukset maaliin. Perustaja Haiyang Hun nimikirjainten ohella nimi HY ilmentää kiinalaista käsitettä "合一" (Hé Yī), joka pohjautuu klassiseen viisauteen "知行合一" (Zhī Xíng Hé Yī), tiedon ja teon ykseyteen, jossa näkemys todennetaan sanojen sijaan määrätietoisella toteutuksella kohti yhteistä päämäärää.',
                         aboutMeCta: 'Minusta',
                         valuesHeading: 'Mikä ohjaa työtäni',
                         values: [
