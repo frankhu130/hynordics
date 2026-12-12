@@ -689,8 +689,8 @@
             background-size: cover;
             background-position: 68% 32%;
             background-repeat: no-repeat;
-            opacity: 0.50;
-            filter: saturate(0.92) contrast(1.03);
+            opacity: 0.42;
+            filter: saturate(0.88) contrast(1.02);
             pointer-events: none;
             z-index: 0;
         }
@@ -706,21 +706,21 @@
             .hero-photo-layer {
                 object-position: center 22%;
                 background-position: center 22%;
-                opacity: 0.45;
+                opacity: 0.38;
             }
         }
 
         .hero-frosted-wash {
             position: absolute;
             inset: 0;
-            background: linear-gradient(90deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.40) 54%, rgba(255, 255, 255, 0.08) 100%);
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.48) 54%, rgba(255, 255, 255, 0.10) 100%);
             pointer-events: none;
             z-index: 1;
         }
 
         @media (max-width: 768px) {
             .hero-frosted-wash {
-                background: linear-gradient(180deg, rgba(255, 255, 255, 0.74) 0%, rgba(255, 255, 255, 0.46) 62%, rgba(255, 255, 255, 0.14) 100%);
+                background: linear-gradient(180deg, rgba(255, 255, 255, 0.80) 0%, rgba(255, 255, 255, 0.54) 62%, rgba(255, 255, 255, 0.18) 100%);
             }
         }
 
@@ -826,7 +826,7 @@
             font-weight: 700;
             line-height: 0.78;
             letter-spacing: -0.055em;
-            color: rgba(12, 59, 120, 0.095);
+            color: rgba(12, 59, 120, 0.06);
             user-select: none;
             pointer-events: none;
             z-index: 0;
@@ -837,7 +837,7 @@
                 right: -0.75rem;
                 bottom: -4.25rem;
                 font-size: clamp(16rem, 26vw, 30rem);
-                color: rgba(12, 59, 120, 0.11);
+                color: rgba(12, 59, 120, 0.075);
             }
         }
 
@@ -871,8 +871,8 @@
         }
 
         .pillar-split-banner.is-home-pillar .pillar-split-right img {
-            opacity: 0.72;
-            filter: saturate(0.98) contrast(1.04);
+            opacity: 0.64;
+            filter: saturate(0.94) contrast(1.03);
         }
 
         .pillar-split-banner:hover .pillar-split-right img {
@@ -1562,11 +1562,11 @@
   top:0 !important; bottom:0 !important; transform:none !important;
   width:100% !important; height:100% !important; min-height:100% !important;
   border-radius:0 !important; object-fit:cover !important; object-position:center !important;
-  opacity:.50 !important; box-shadow:none !important; filter:saturate(.88) contrast(1.03) !important;
+  opacity:.42 !important; box-shadow:none !important; filter:saturate(.82) contrast(1.02) !important;
 }
 .compact-editorial-hero .track-record-frosted-wash {
   display:block !important; position:absolute !important; inset:0 !important; z-index:1 !important;
-  background:linear-gradient(90deg, rgba(255,255,255,.80) 0%, rgba(255,255,255,.64) 48%, rgba(255,255,255,.24) 100%) !important;
+  background:linear-gradient(90deg, rgba(255,255,255,.86) 0%, rgba(255,255,255,.72) 48%, rgba(255,255,255,.30) 100%) !important;
 }
 
 /* Quiet Nordic geometric accent on the right side of the Pillars hero. */
@@ -1672,10 +1672,10 @@
   .compact-editorial-hero .track-record-photo-layer {
     inset:0 !important; left:0 !important; right:0 !important; top:0 !important; bottom:0 !important;
     width:100% !important; height:100% !important; min-height:100% !important;
-    opacity:.42 !important; border-radius:0 !important; transform:none !important;
+    opacity:.34 !important; border-radius:0 !important; transform:none !important;
   }
   .compact-editorial-hero .track-record-frosted-wash {
-    background:linear-gradient(180deg, rgba(255,255,255,.80) 0%, rgba(255,255,255,.66) 58%, rgba(255,255,255,.40) 100%) !important;
+    background:linear-gradient(180deg, rgba(255,255,255,.86) 0%, rgba(255,255,255,.74) 58%, rgba(255,255,255,.48) 100%) !important;
   }
   .compact-editorial-hero .container-wrap > *,
   .compact-editorial-hero .container-wrap > div:first-child { max-width:100% !important; }
@@ -1709,20 +1709,6 @@
   #siteHeader .desktop-nav { margin-left: auto; }
   #siteHeader .desktop-controls { margin-left: 2rem; }
 }
-
-
-        /* HY Nordics refinement: calm editorial rhythm and consistent Nordic-blue details */
-        .pillars-section-head { max-width: 54rem; margin-bottom: clamp(2rem, 4vw, 3.25rem); }
-        .impact-featured-card, .impact-grid-card { border: 1px solid #E3ECF4; box-shadow: 0 12px 34px rgba(24, 58, 91, 0.055); }
-        .impact-featured-body, .impact-grid-body { gap: 1.15rem; }
-        .impact-grid-card { transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
-        .impact-grid-card:hover { transform: translateY(-3px); border-color: #B9D2E7; box-shadow: 0 16px 38px rgba(24, 58, 91, 0.09); }
-        .pillar-jump-pill:focus-visible, .btn-primary-navy:focus-visible, .btn-outline-light:focus-visible { outline: 3px solid rgba(25, 130, 184, .34); outline-offset: 3px; }
-        .home-hero-subcopy { max-width: 44rem !important; }
-        @media (max-width: 640px) {
-            .impact-featured-body, .impact-grid-body { padding: 1.2rem !important; }
-            .pillars-section-head { margin-bottom: 1.7rem; }
-        }
 </style>
 
 </head>
@@ -2344,7 +2330,7 @@
                     hero: {
                         headlineLine1: 'Success',
                         headlineLine2: 'the Nordic way.',
-                        subcopy: 'Based in Finland, HY Nordics helps Nordic and Chinese businesses, institutions and education partners navigate opportunities, build trusted relationships and turn cross-border ambitions into practical progress. We bring together local insight, international experience and a hands-on approach to make cooperation work.',
+                        subcopy: 'Based in Finland, HY Nordics helps companies, institutions and education partners build meaningful connections between the Nordics and Asia. We turn local insight, trusted relationships and Nordic expertise into practical cooperation, market opportunities and lasting results.',
                         primaryCta: 'Explore Pillars',
                         impactCta: 'Impact and Cases',
                         secondaryCta: 'Discuss a project'
@@ -2354,7 +2340,7 @@
                         heading: 'Four practice areas. One approach:\nlocal insight, trusted relationships and practical execution.',
                         pageEyebrow: 'CORE PRACTICE AREAS',
                         pageTitle: 'Pillars',
-                        pageSubtitle: 'Four complementary practice areas, each designed to clarify the challenge, bring the right people together and move from opportunity to practical next steps across the Nordics and Asia.',
+                        pageSubtitle: 'Four complementary practice areas, connecting Nordic expertise with Asian markets and partners through local insight, trusted relationships and practical execution.',
                         explore: 'Explore',
                         pillarLabel: 'PILLAR',
                         scopeHeading: 'Where we help',
@@ -2533,7 +2519,7 @@
                     ],
                     trackRecord: {
                         eyebrow: 'IMPACT & CASES',
-                        headline: 'From shared ambition to practical progress.',
+                        headline: 'Genuine Connection. Long-Lasting Success.',
                         cta: 'Explore All Impact Cases',
                         metrics: [
                             { value: '15+ Years', label: 'Nordic and Asian cross-border & advisory experience' },
@@ -2600,8 +2586,8 @@
                         filterAll: 'All Posts',
                         filterEmptyState: 'No articles match this topic yet.',
                         filters: [
-                            { key: 'get-the-job-done', label: 'How the Job Was Done' },
-                            { key: 'reflections', label: 'The Founder’s Reflections' },
+                            { key: 'get-the-job-done', label: 'Get the Job Done' },
+                            { key: 'reflections', label: 'Reflections' },
                             { key: 'cross-border-business', label: 'Cross-Border Business' },
                             { key: 'marketing', label: 'Marketing' },
                             { key: 'architecture-architalks', label: 'Architecture & ArchiTalks' },
@@ -2877,7 +2863,7 @@
                                         caption: 'Partners brought together through the Neijiang–Finland smart-water cooperation'
                                     }
                                 ],
-                                title: 'How the Job Was Done: Business Is Where Intent Becomes Action (Neijiang Smart Water)',
+                                title: 'How the Job Was Done: Business Is Where Intention Gets Executed Right (Neijiang Smart Water)',
                                 body: [
                                     'Whenever I reflect on our smart water cooperation in Neijiang, Sichuan, I feel a quiet sense of gratitude that goes deeper than any single project milestone. Working closely with the Ministry of Agriculture and Forestry of Finland and the Finnish water innovation ecosystem to introduce Finnish smart water solutions to Neijiang made the collaboration deeply meaningful and genuinely successful. It is also one of the clearest examples of how cross-border business actually gets done when public-sector vision, proven technical capability, and human trust meet around a real municipal need.',
                                     'Neijiang is affectionately known as the "City of Sweetness" (甜城), a nickname rooted in its historic sugar cane heritage and warm, hospitable local spirit. When we talked with local leaders and engineers about smarter, cleaner, and more resilient water management, leakage reduction, and real-time network monitoring for the city, I could not help but think how fitting it was: dependable, smart water makes the City of Sweetness even sweeter and healthier for the families who live and work there every day.',
@@ -3089,12 +3075,12 @@
                     impact: {
                         eyebrow: 'IMPACT & CASES',
                         pageTitle: 'Impact',
-                        heading: 'From shared ambition to practical progress.',
-                        subtitle: 'A selection of cross-border business and education initiatives, Nordic design export and applied innovation. These examples come from my professional journey and earlier collaborations; each case describes the work involved, my role and the progress achieved, without suggesting that every outcome was delivered by HY Nordics alone.',
+                        heading: 'Worth-remembering stories and milestones, paving the way to the next success.',
+                        subtitle: 'Where bilateral dialogue becomes practical progress: selected milestones in cross-border business and education, Nordic architectural design export, and AI initiatives. Drawn from my professional journey, including previous roles and collaborations, these examples highlight my contribution to each milestone.',
                         allFilter: 'All Pillars',
                         pillarPrefix: 'Pillar:',
-                        contributionLabel: 'CONTENTS & CONTRIBUTION',
-                        outcomeLabel: 'RESULT & SIGNIFICANCE',
+                        contributionLabel: 'ROLE & CONTRIBUTION',
+                        outcomeLabel: 'OUTCOME',
                         ctaHeading: 'Have an opportunity in mind?',
                         ctaBody: 'Let’s explore the right next step and see how we can move it forward together.',
                         ctaButton: 'Discuss a project',
@@ -3223,7 +3209,7 @@
                     about: {
                         eyebrow: 'Our spirit',
                         heading: 'The Nordic Way\nwith Asian Wisdom',
-                        lead: 'A Nordic perspective. An international understanding. A practical approach to getting things done. Success, the Nordic way unites clarity, candid dialogue, and sisu, the quiet determination to see commitments through. Alongside founder Haiyang\'s initials, the name HY also embodies the Chinese concept of "合一" (Hé Yī), rooted in the classical wisdom "知行合一" (Zhī Xíng Hé Yī), the unity of knowledge and action, where vision is validated not merely by words, but by disciplined execution toward a shared goal.',
+                        lead: 'Success, the Nordic way unites clarity, candid dialogue, and sisu, the quiet determination to see commitments through. Alongside founder Haiyang\'s initials, the name HY also embodies the Chinese concept of "合一" (Hé Yī), rooted in the classical wisdom "知行合一" (Zhī Xíng Hé Yī), the unity of knowledge and action, where vision is validated not merely by words, but by disciplined execution toward a shared goal.',
                         aboutMeCta: 'About Me',
                         valuesHeading: 'What Guides My Work',
                         values: [
@@ -3280,7 +3266,7 @@
                     hero: {
                         headlineLine1: 'Menestystä',
                         headlineLine2: 'pohjoismaisella tavalla.',
-                        subcopy: 'Suomesta käsin HY Nordics auttaa pohjoismaisia ja kiinalaisia yrityksiä, instituutioita sekä koulutuskumppaneita tunnistamaan mahdollisuuksia, rakentamaan luottamuksellisia suhteita ja viemään rajat ylittävät tavoitteet käytännön edistykseksi. Yhdistämme paikallistuntemuksen, kansainvälisen kokemuksen ja käytännönläheisen toimintatavan, jotta yhteistyö toimii myös arjessa.',
+                        subcopy: 'Suomesta käsin HY Nordics auttaa yrityksiä, instituutioita ja koulutuskumppaneita rakentamaan merkityksellisiä yhteyksiä Pohjoismaiden ja Aasian välille. Yhdistämme paikallistuntemuksen, luotetut suhteet ja pohjoismaisen osaamisen käytännön yhteistyöksi, markkinamahdollisuuksiksi ja kestäviksi tuloksiksi.',
                         primaryCta: 'Tutustu osa-alueisiin',
                         impactCta: 'Vaikuttavuus & Referenssit',
                         secondaryCta: 'Keskustellaan hankkeestasi'
@@ -3290,7 +3276,7 @@
                         heading: 'Neljä osaamisaluetta. Yksi toimintatapa: paikallistuntemus, luotetut suhteet ja käytännön toteutus.',
                         pageEyebrow: 'YDINOSAAMISALUEET',
                         pageTitle: 'Osa-alueet',
-                        pageSubtitle: 'Neljä toisiaan täydentävää osaamisaluetta, joiden avulla selkeytetään tavoite, tuodaan oikeat ihmiset yhteen ja edetään mahdollisuudesta käytännön toimiin Pohjoismaiden ja Aasian välillä.',
+                        pageSubtitle: 'Neljä toisiaan täydentävää osaamisaluetta, jotka yhdistävät pohjoismaisen osaamisen Aasian markkinoihin ja kumppaneihin paikallistuntemuksen, luotettavien suhteiden ja käytännön toteutuksen avulla.',
                         explore: 'Tutustu',
                         pillarLabel: 'OSA-ALUE',
                         scopeHeading: 'Missä autamme',
@@ -3469,7 +3455,7 @@
                     ],
                     trackRecord: {
                         eyebrow: 'VAIKUTTAVUUS & REFERENSSIT',
-                        headline: 'Yhteisistä tavoitteista käytännön edistykseen.',
+                        headline: 'Aito yhteys. Pitkäjänteinen menestys.',
                         cta: 'Katso kaikki referenssit',
                         metrics: [
                             { value: '15+ vuotta', label: 'Pohjoismaiden ja Aasian välistä liiketoiminta- ja neuvonantokokemusta' },
@@ -3536,8 +3522,8 @@
                         filterAll: 'Kaikki kirjoitukset',
                         filterEmptyState: 'Ei vielä kirjoituksia tässä aihepiirissä.',
                         filters: [
-                            { key: 'get-the-job-done', label: 'Näin työ tehtiin' },
-                            { key: 'reflections', label: 'Perustajan pohdintoja' },
+                            { key: 'get-the-job-done', label: 'Miten työ tehtiin' },
+                            { key: 'reflections', label: 'Pohdintoja' },
                             { key: 'cross-border-business', label: 'Kansainvälinen liiketoiminta' },
                             { key: 'marketing', label: 'Markkinointi' },
                             { key: 'architecture-architalks', label: 'Arkkitehtuuri & ArchiTalks' },
@@ -3813,7 +3799,7 @@
                                         caption: 'Neijiangin kaupungin delegaation isännöinti Finnish Water Forumissa Helsingissä ja Espoossa'
                                     }
                                 ],
-                                title: 'Näin työ tehtiin: Liiketoiminta on aikomusten muuttamista teoiksi (Neijiangin älyvesiyhteistyö)',
+                                title: 'Miten työ tehtiin: Liiketoimintaa on se, missä aikomus toteutetaan oikein (Neijiangin älyvesiyhteistyö)',
                                 body: [
                                     'Aina kun muistelen Neijiangin älyvesiyhteistyötä Sichuanissa, tunnen hiljaista kiitollisuutta, joka ulottuu yksittäistä hankevirstanpylvästä syvemmälle. Yhteistyö maa- ja metsätalousministeriön sekä suomalaisen vesialan innovaatioekosysteemin kanssa suomalaisten älyvesiratkaisujen tuomiseksi Neijiangiin teki kokonaisuudesta poikkeuksellisen merkityksellisen ja aidosti onnistuneen. Se on myös yksi selkeimmistä esimerkeistä siitä, miten kansainvälinen liiketoiminta viedään käytännössä maaliin, kun julkisen sektorin näkemys, tekninen osaaminen ja inhimillinen luottamus kohtaavat todellisen tarpeen ympärillä.',
                                     'Neijiang tunnetaan lempinimellä "makeiskaupunki" (甜城), joka juontaa juurensa kaupungin sokeriruokoperinteeseen ja lämpimään ilmapiiriin. Kun keskustelimme paikallisten päättäjien ja insinöörien kanssa puhtaammasta, älykkäämmästä ja varmemmasta vesihuollosta, vuotohallinnasta ja reaaliaikaisesta verkostoseurannasta, ajattelin usein, miten luontevalta se tuntui: luotettava ja älykäs vesi tekee makeiskaupungista entistä makeamman asukkaille, jotka elävät ja tekevät työtä kaupungissa joka päivä.',
@@ -4025,12 +4011,12 @@
                     impact: {
                         eyebrow: 'VAIKUTTAVUUS & REFERENSSIT',
                         pageTitle: 'Vaikuttavuus',
-                        heading: 'Yhteisistä tavoitteista käytännön edistykseen.',
-                        subtitle: 'Valikoima kansainvälisen liiketoiminta- ja koulutusyhteistyön, pohjoismaisen suunnitteluviennin ja soveltavan innovoinnin hankkeita. Esimerkit perustuvat ammatilliseen kokemukseeni ja aiempiin yhteistyöhankkeisiin. Jokaisessa tapauksessa kuvataan työn sisältö, oma roolini ja saavutettu edistys – väittämättä, että kaikki tulokset olisivat yksin HY Nordicsin aikaansaamia.',
+                        heading: 'Menestystarinoita ja virstanpylväitä, joita juhlitaan vain askelmerkkeinä eteenpäin.',
+                        subtitle: 'Kun vuoropuhelu muuttuu käytännön edistykseksi: esimerkkejä kansainvälisestä liiketoiminta- ja koulutusyhteistyöstä, pohjoismaisesta arkkitehtuuriviennistä ja tekoälyhankkeista. Mukana on myös aiemmissa tehtävissä ja yhteistyössä syntyneitä virstanpylväitä sekä oma panokseni niihin.',
                         allFilter: 'Kaikki osa-alueet',
                         pillarPrefix: 'Pilari:',
-                        contributionLabel: 'SISÄLTÖ & PANOS',
-                        outcomeLabel: 'TULOS JA MERKITYS',
+                        contributionLabel: 'ROOLI JA PANOS',
+                        outcomeLabel: 'TULOS',
                         ctaHeading: 'Onko sinulla mielessä yhteistyömahdollisuus?',
                         ctaBody: 'Tutkitaan yhdessä sopivaa seuraavaa askelta ja sitä, miten voimme viedä asiaa eteenpäin.',
                         ctaButton: 'Keskustellaan hankkeestasi',
@@ -4159,7 +4145,7 @@
                     about: {
                         eyebrow: 'Meidän henkemme',
                         heading: 'Pohjoismainen tapa ja aasialainen viisaus',
-                        lead: 'Pohjoismainen näkökulma. Kansainvälinen ymmärrys. Käytännönläheinen tapa saada asioita aikaan. Menestys pohjoismaiseen tapaan yhdistää selkeyden, suoran vuoropuhelun ja sisun, hiljaisen päättäväisyyden viedä lupaukset maaliin. Perustaja Haiyang Hun nimikirjainten ohella nimi HY ilmentää kiinalaista käsitettä "合一" (Hé Yī), joka pohjautuu klassiseen viisauteen "知行合一" (Zhī Xíng Hé Yī), tiedon ja teon ykseyteen, jossa näkemys todennetaan sanojen sijaan määrätietoisella toteutuksella kohti yhteistä päämäärää.',
+                        lead: 'Menestys pohjoismaiseen tapaan yhdistää selkeyden, suoran vuoropuhelun ja sisun, hiljaisen päättäväisyyden viedä lupaukset maaliin. Perustaja Haiyang Hun nimikirjainten ohella nimi HY ilmentää kiinalaista käsitettä "合一" (Hé Yī), joka pohjautuu klassiseen viisauteen "知行合一" (Zhī Xíng Hé Yī), tiedon ja teon ykseyteen, jossa näkemys todennetaan sanojen sijaan määrätietoisella toteutuksella kohti yhteistä päämäärää.',
                         aboutMeCta: 'Minusta',
                         valuesHeading: 'Mikä ohjaa työtäni',
                         values: [
@@ -4405,7 +4391,7 @@
                     ],
                     trackRecord: {
                         eyebrow: '案例展示',
-                        headline: '值得回顾的实践与重要里程碑，\n推动我们迈向下一步。',
+                        headline: '诚挚沟通，成就长远成功。',
                         cta: '查看全部实践案例',
                         metrics: [
                             { value: '15+ 年', label: '北欧与亚洲跨境商业及战略咨询实战经验' },
@@ -4480,7 +4466,7 @@
                             { key: 'ai', label: '人工智能 AI' }
                         ],
                         posts: [
-                            {"id":"genuine-connection-long-lasting-success-founder-vision","tags":["cross-border-business","reflections"],"date":"发布于 2026年12月","category":"随笔与思考 · 我们的理念","readTime":"阅读约 5 分钟","title":"真诚连接，务实态度，成就长远成功 - 创始人的态度","body":["说到底，商业的本质是人与人之间的沟通。这是我在多年的职业经历中逐渐形成的信念。在不同国家和文化环境中与企业、机构及个人合作，让我更加确信：每一个商业机会、商业决策和合作关系的背后，都是具体的人。理解人，往往才是有意义的合作真正开始的地方。","合一北欧咨询 是一家新成立的公司，但其背后的经验与思考并非从零开始。四大业务支柱体现了我多年来积累专业经验、实践认知，并亲身理解国际合作实际运作方式的领域。","跨境商务与教育合作。在芬兰与中国之间开展工作让我认识到，国际合作远不止寻找商机或潜在伙伴。它需要理解当地环境、机构体系、文化期待，以及每个组织背后的人。芬中合作经历也让我更加相信，关系需要耐心建立，共同利益则需要通过实际行动转化为合作机会。","北欧建筑出口与 ArchiTalks Forum。北欧建筑与设计具有国际吸引力，但将专业能力带到不同市场，不能只靠展示优秀设计。更重要的是理解当地市场、连接合适的专业人士，并让不同视角之间形成真正的对话。参与芬兰与中国之间的建筑及设计合作，使我更加相信，有意义的交流能够为长期合作打开空间。","AI 智能体与应用。人工智能正在为企业创造新的可能性，但技术本身并不会自动带来价值。关键在于理解它真正能帮助什么、如何融入现有工作，以及能否解决实际问题。我以开放和务实的态度探索这一领域，关注有用的应用，而不是仅仅因为技术新颖就采用它。","市场营销、市场进入与本地化。全球市场营销的经历让我认识到，将企业能力与客户真正理解、需要和重视的价值连接起来至关重要。无论是产品上市、价值主张还是市场传播，核心挑战往往相同：让正确的信息对正确的受众产生意义。进入不同市场，也意味着尊重当地期待，在适应环境的同时保留企业价值的核心。","在这四大支柱的工作中，我以四个简单阶段作为行动思路。它们不是僵化的步骤，也不是标准化的咨询公式，而是我对良好合作应如何发展的理解。","启动——从理解开始。任何合作都应从倾听开始。在提出解决方案之前，我希望先了解组织、团队成员、现有工作、目标与挑战。","明确——建立共同方向。最初提出的想法不一定就是实际的业务需求。将客户自身的知识与互补的经验和视角结合起来，我们才能共同明确重点，找到切实可行的方向。","对话——连接人与不同视角。有意义的合作需要信任、相互理解和真诚沟通。尤其在跨文化合作中，关系不能被催促，也不能简化为信息交换。它们需要通过持续沟通、尊重和共同利益逐步建立。","实现——将理解转化为行动。好的交流和有前景的想法需要带来实际进展。我们的目标是将共同理解转化为具体行动、解决方案与合作，同时保持学习和调整的空间。这些阶段彼此交织，并非一张僵化的检查清单；倾听、对话和学习贯穿整个合作过程。","合一北欧咨询 的愿景可以归结为两个简单的理念：真诚连接，成就长远成功。对我而言，真诚连接意味着花时间理解他人及其业务，尊重不同观点，并以诚实和真正的兴趣对待每一段合作关系。长远成功则建立在这样的基础之上。最有价值的商业关系并不只由眼前的结果衡量，而是依靠可靠、共同投入，以及持续将交流转化为实际进展的能力。","如果我是客户，我也希望得到这样的对待：合作伙伴真正关心我的业务，尊重我已有的知识，并带来互补的经验，而不是一套预先准备好的答案。对方应当像对待自己的事业一样认真、负责地对待我的业务，同时始终尊重这仍然是我的业务和我的愿景。","我不希望 合一北欧咨询 成为另一家照本宣科的咨询公司。我希望它体现我所相信的商业方式：建立真实的关系，坚持道德原则，重视人与人之间的对话，并通过务实行动创造进展。真诚连接，成就长远成功。这不仅是一句品牌口号，更是 合一北欧咨询 背后的愿景。"],"image":"https://raw.githubusercontent.com/frankhu130/hynordics/main/haiyang_beijing_presentation_1.jpg","fallbackImage":"https://raw.githubusercontent.com/frankhu130/hynordics/main/haiyang_beijing_presentation_1.jpg"},
+                            {"id":"genuine-connection-long-lasting-success-founder-vision","tags":["cross-border-business","reflections"],"date":"发布于 2026年12月","category":"随笔与思考 · 我们的理念","readTime":"阅读约 5 分钟","title":"诚挚沟通，成就长远成功 — 创始人的理念","body":["说到底，商业的本质是人与人之间的沟通。这是我在多年的职业经历中逐渐形成的信念。在不同国家和文化环境中与企业、机构及个人合作，让我更加确信：每一个商业机会、商业决策和合作关系的背后，都是具体的人。理解人，往往才是有意义的合作真正开始的地方。","合一北欧咨询 是一家新成立的公司，但其背后的经验与思考并非从零开始。四大业务支柱体现了我多年来积累专业经验、实践认知，并亲身理解国际合作实际运作方式的领域。","跨境商务与教育合作。在芬兰与中国之间开展工作让我认识到，国际合作远不止寻找商机或潜在伙伴。它需要理解当地环境、机构体系、文化期待，以及每个组织背后的人。芬中合作经历也让我更加相信，关系需要耐心建立，共同利益则需要通过实际行动转化为合作机会。","北欧建筑出口与 ArchiTalks Forum。北欧建筑与设计具有国际吸引力，但将专业能力带到不同市场，不能只靠展示优秀设计。更重要的是理解当地市场、连接合适的专业人士，并让不同视角之间形成真正的对话。参与芬兰与中国之间的建筑及设计合作，使我更加相信，有意义的交流能够为长期合作打开空间。","AI 智能体与应用。人工智能正在为企业创造新的可能性，但技术本身并不会自动带来价值。关键在于理解它真正能帮助什么、如何融入现有工作，以及能否解决实际问题。我以开放和务实的态度探索这一领域，关注有用的应用，而不是仅仅因为技术新颖就采用它。","市场营销、市场进入与本地化。全球市场营销的经历让我认识到，将企业能力与客户真正理解、需要和重视的价值连接起来至关重要。无论是产品上市、价值主张还是市场传播，核心挑战往往相同：让正确的信息对正确的受众产生意义。进入不同市场，也意味着尊重当地期待，在适应环境的同时保留企业价值的核心。","在这四大支柱的工作中，我以四个简单阶段作为行动思路。它们不是僵化的步骤，也不是标准化的咨询公式，而是我对良好合作应如何发展的理解。","启动——从理解开始。任何合作都应从倾听开始。在提出解决方案之前，我希望先了解组织、团队成员、现有工作、目标与挑战。","明确——建立共同方向。最初提出的想法不一定就是实际的业务需求。将客户自身的知识与互补的经验和视角结合起来，我们才能共同明确重点，找到切实可行的方向。","对话——连接人与不同视角。有意义的合作需要信任、相互理解和真诚沟通。尤其在跨文化合作中，关系不能被催促，也不能简化为信息交换。它们需要通过持续沟通、尊重和共同利益逐步建立。","实现——将理解转化为行动。好的交流和有前景的想法需要带来实际进展。我们的目标是将共同理解转化为具体行动、解决方案与合作，同时保持学习和调整的空间。这些阶段彼此交织，并非一张僵化的检查清单；倾听、对话和学习贯穿整个合作过程。","合一北欧咨询 的愿景可以归结为两个简单的理念：诚挚沟通，成就长远成功。对我而言，诚挚沟通意味着花时间理解他人及其业务，尊重不同观点，并以诚实和真正的兴趣对待每一段合作关系。长远成功则建立在这样的基础之上。最有价值的商业关系并不只由眼前的结果衡量，而是依靠可靠、共同投入，以及持续将交流转化为实际进展的能力。","如果我是客户，我也希望得到这样的对待：合作伙伴真正关心我的业务，尊重我已有的知识，并带来互补的经验，而不是一套预先准备好的答案。对方应当像对待自己的事业一样认真、负责地对待我的业务，同时始终尊重这仍然是我的业务和我的愿景。","我不希望 合一北欧咨询 成为另一家照本宣科的咨询公司。我希望它体现我所相信的商业方式：建立真实的关系，坚持道德原则，重视人与人之间的对话，并通过务实行动创造进展。诚挚沟通，成就长远成功。这不仅是一句品牌口号，更是 合一北欧咨询 背后的愿景。"],"image":"https://raw.githubusercontent.com/frankhu130/hynordics/main/haiyang_beijing_presentation_1.jpg","fallbackImage":"https://raw.githubusercontent.com/frankhu130/hynordics/main/haiyang_beijing_presentation_1.jpg"},
                             {
                                 "id": "adjust-adapt-advance-finland-china-new-era",
                                 "tags": [
