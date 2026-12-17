@@ -1711,6 +1711,28 @@
 }
 </style>
 
+
+<style id="mobile-header-hero-clearance">
+/* Keep mobile navigation in the page flow and sticky on scroll, clear of page heroes. */
+@media (max-width: 899px) {
+  #siteHeader {
+    position:sticky !important;
+    top:0 !important;
+    left:auto !important;
+    right:auto !important;
+    background-color:rgba(255,255,255,.97) !important;
+    border-bottom-color:var(--nordic-border) !important;
+    box-shadow:0 6px 18px -14px rgba(12,59,120,.22) !important;
+    backdrop-filter:blur(10px) !important;
+    -webkit-backdrop-filter:blur(10px) !important;
+  }
+  #siteHeader.is-transparent-top {
+    background-color:rgba(255,255,255,.97) !important;
+    border-bottom-color:var(--nordic-border) !important;
+  }
+}
+</style>
+
 </head>
 <body>
 
@@ -3204,7 +3226,7 @@
                     },
                     about: {
                         eyebrow: 'Our spirit',
-                        heading: 'The Nordic Way\nwith Asian Wisdom',
+                        heading: 'The Nordic Way\nwith Asian Perspective',
                         lead: 'Success, the Nordic way unites clarity, candid dialogue, and sisu, the quiet determination to see commitments through. Alongside founder Haiyang\'s initials, the name HY also embodies the Chinese concept of "合一" (Hé Yī), rooted in the classical wisdom "知行合一" (Zhī Xíng Hé Yī), the unity of knowledge and action, where vision is validated not merely by words, but by disciplined execution toward a shared goal.',
                         aboutMeCta: 'About Me',
                         valuesHeading: 'What Guides My Work',
@@ -4143,7 +4165,7 @@
                     },
                     about: {
                         eyebrow: 'Meidän henkemme',
-                        heading: 'Pohjoismainen tapa ja aasialainen viisaus',
+                        heading: 'Pohjoismainen tapa ja aasialainen näkökulma',
                         lead: 'Menestys pohjoismaiseen tapaan yhdistää selkeyden, suoran vuoropuhelun ja sisun, hiljaisen päättäväisyyden viedä lupaukset maaliin. Perustaja Haiyang Hun nimikirjainten ohella nimi HY ilmentää kiinalaista käsitettä "合一" (Hé Yī), joka pohjautuu klassiseen viisauteen "知行合一" (Zhī Xíng Hé Yī), tiedon ja teon ykseyteen, jossa näkemys todennetaan sanojen sijaan määrätietoisella toteutuksella kohti yhteistä päämäärää.',
                         aboutMeCta: 'Minusta',
                         valuesHeading: 'Mikä ohjaa työtäni',
@@ -5082,7 +5104,7 @@
                     },
                     about: {
                         eyebrow: '我们的精神',
-                        heading: '北欧之道，东方智慧',
+                        heading: '北欧之道，亚洲视角',
                         lead: '北欧式的成功之道，凝聚着清晰透明、坦诚对话与不懈坚持的“Sisu”精神。除呼应创始人胡海洋（Haiyang）的名字首字母外，公司名称“HY”更承载着中文“合一”的深意，源自中国古典哲学智慧“知行合一”：所思与所行必须高度统一，不止于言辞，更在于为了目标脚踏实地、笃行致远。',
                         aboutMeCta: '关于我',
                         valuesHeading: '指引我工作的理念',
@@ -7028,7 +7050,7 @@
                             <p style="margin:1.1rem 0 0; font-size:1.1rem; font-weight:300; line-height:1.74; color:var(--nordic-ink); max-width:48rem;">
                                 ${esc(pack.about.lead)}
                             </p>
-                            <div style="margin-top:1.55rem; display:flex; flex-direction:column; align-items:flex-start; gap:0.65rem;">
+                            <div style="margin-top:1.55rem; display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; gap:0.65rem;">
                                 <button type="button" class="btn-primary-navy" onclick="scrollToFocusAnchor('founderPhilosophySection')">
                                     <span>${esc(pack.about.aboutMeCta)}</span>
                                 </button>
@@ -7323,9 +7345,9 @@
   max-width:none !important;
   height:auto !important;
   right:clamp(-520px,-27vw,-220px) !important;
-  top:50% !important;
+  top:54% !important;
   transform:translateY(-50%) !important;
-  opacity:.10 !important;
+  opacity:.075 !important;
   mix-blend-mode:normal !important;
   filter:none !important;
 }
@@ -7339,8 +7361,8 @@
    The bottom rule is the shared boundary before each page's main content. */
 .hero-nordic.compact-home-hero,
 .track-record-band.compact-editorial-hero {
-  min-height:clamp(34rem,66vh,43rem) !important;
-  height:clamp(34rem,66vh,43rem) !important;
+  min-height:clamp(32.5rem,63vh,41.5rem) !important;
+  height:clamp(32.5rem,63vh,41.5rem) !important;
   padding:clamp(5.5rem,9vw,7.5rem) 0 clamp(4.5rem,7vw,6rem) !important;
   display:flex !important;
   align-items:center !important;
@@ -7355,13 +7377,13 @@
     width:155vw !important;
     min-width:690px !important;
     right:-92vw !important;
-    top:48% !important;
-    opacity:.085 !important;
+    top:52% !important;
+    opacity:.065 !important;
   }
   .hero-nordic.compact-home-hero,
   .track-record-band.compact-editorial-hero {
-    min-height:clamp(34rem,72svh,42rem) !important;
-    height:clamp(34rem,72svh,42rem) !important;
+    min-height:clamp(32rem,69svh,40rem) !important;
+    height:clamp(32rem,69svh,40rem) !important;
     padding:6rem 0 4.5rem !important;
     border-bottom:1px solid #DCE8F3 !important;
   }
