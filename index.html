@@ -1527,6 +1527,14 @@
             .client-need-card { min-height: 190px !important; padding: 1.15rem !important; border-radius: 8px !important; }
             .client-need-card .client-need-watermark { right: -2rem; bottom: -2rem; width: 12rem; height: 12rem; }
         }
+.hy-ops-region-list{margin-top:2.4rem}
+.operations-editorial-hero{min-height:clamp(34rem,66vh,43rem)!important;height:clamp(34rem,66vh,43rem)!important;display:flex!important;align-items:center!important}
+.operations-closing-editorial{min-height:clamp(26rem,48vh,34rem)!important;height:auto!important;display:flex!important;align-items:center!important;border-top:1px solid #DCE8F3!important}
+.operations-closing-editorial{background:#fff!important}
+.operations-closing-inner{display:flex!important;justify-content:flex-end!important}
+.operations-closing-inner h2{max-width:48rem!important;margin-left:auto!important;text-align:right!important;font-size:clamp(2.2rem,4.2vw,3.7rem)!important;line-height:1.08!important;color:#142E59!important}
+@media(max-width:760px){.operations-closing-inner h2{text-align:left!important;font-size:clamp(2rem,7vw,2.7rem)!important}}
+@media(max-width:760px){.operations-editorial-hero{min-height:clamp(34rem,72svh,42rem)!important;height:clamp(34rem,72svh,42rem)!important}.operations-closing-editorial{min-height:0!important;padding:5rem 0!important}}
 </style>
 
 <style id="hy-nordics-compact-editorial-page-headers">
@@ -1571,6 +1579,10 @@
 
 /* Quiet Nordic geometric accent on the right side of the Pillars hero. */
 .pillars-editorial-hero { isolation:isolate; overflow:hidden; }
+.operations-editorial-hero::before,
+.operations-editorial-hero::after,
+.operations-closing-editorial::before,
+.operations-closing-editorial::after,
 .pillars-editorial-hero::before,
 .pillars-editorial-hero::after {
   content:""; position:absolute; z-index:1; pointer-events:none;
@@ -1712,25 +1724,89 @@
 </style>
 
 
-<style id="mobile-header-hero-clearance">
-/* Keep mobile navigation in the page flow and sticky on scroll, clear of page heroes. */
-@media (max-width: 899px) {
-  #siteHeader {
-    position:sticky !important;
-    top:0 !important;
-    left:auto !important;
-    right:auto !important;
-    background-color:rgba(255,255,255,.97) !important;
-    border-bottom-color:var(--nordic-border) !important;
-    box-shadow:0 6px 18px -14px rgba(12,59,120,.22) !important;
-    backdrop-filter:blur(10px) !important;
-    -webkit-backdrop-filter:blur(10px) !important;
-  }
-  #siteHeader.is-transparent-top {
-    background-color:rgba(255,255,255,.97) !important;
-    border-bottom-color:var(--nordic-border) !important;
-  }
+<style id="hy-geographic-footprint-preview">
+/* Geographic footprint section: reuses the site's existing Nordic palette and editorial typography. */
+.hy-geography { color:var(--nordic-ink); }
+.hy-geo-intro { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(260px,.8fr); gap:3rem; align-items:end; margin-bottom:2rem; }
+.hy-geo-eyebrow { display:flex; align-items:center; gap:.8rem; color:var(--brand-cyan-mid); font-size:.75rem; font-weight:600; letter-spacing:.17em; text-transform:uppercase; }
+.hy-geo-eyebrow:after { content:""; display:block; width:4.2rem; height:1px; background:linear-gradient(90deg,rgba(25,130,184,.7),transparent); }
+.hy-geo-heading { margin:.75rem 0 0; color:var(--brand-cobalt-deep); font-size:clamp(2rem,3.8vw,3rem); line-height:1.12; font-weight:400; letter-spacing:-.025em; }
+.hy-geo-lead { margin:0 0 .25rem; max-width:34rem; color:var(--nordic-ink); font-size:1rem; line-height:1.8; font-weight:300; }
+.hy-geo-map { border-top:1px solid var(--nordic-border); border-bottom:1px solid var(--nordic-border); padding:1rem 0 .65rem; margin:0 0 2.4rem; background:linear-gradient(110deg,#fff 0%,#f8fbff 52%,#fff 100%); }
+.hy-geo-map-head { display:flex; justify-content:space-between; align-items:center; gap:1rem; color:var(--brand-cyan-mid); font-size:.68rem; letter-spacing:.15em; font-weight:600; }
+.hy-geo-map-key { display:flex; align-items:center; gap:.45rem; color:#64748b; font-size:.67rem; letter-spacing:.02em; font-weight:400; }
+.hy-geo-map-key i,.hy-geo-map-key b { display:inline-block; width:7px; height:7px; border-radius:50%; background:#1982B8; }
+.hy-geo-map-key b { background:#0C3B78; margin-left:.45rem; }
+.hy-geo-map svg { display:block; width:100%; height:auto; max-height:270px; margin:.25rem 0 0; }
+.hy-geo-grid { fill:none; stroke:#dce8f3; stroke-width:1; stroke-dasharray:2 7; }
+.hy-geo-label { fill:#8aa0b8; font-size:12px; letter-spacing:2px; font-weight:600; }
+.hy-geo-nordic circle { fill:#1982B8; stroke:#fff; stroke-width:2; }
+.hy-geo-china circle { fill:#0C3B78; stroke:#fff; stroke-width:2; }
+.hy-geo-callout rect { fill:#fff; stroke:#dce8f3; stroke-width:1; }
+.hy-geo-callout text { fill:#0C3B78; font-size:14px; font-weight:600; }
+.hy-geo-callout text+text { font-size:12px; font-weight:400; fill:#52657d; }
+.hy-geo-map-note { text-align:right; color:#8191a5; font-size:.68rem; font-weight:300; }
+.hy-geo-columns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2.6rem; }
+.hy-geo-group-title { display:flex; align-items:center; gap:.9rem; margin-bottom:.55rem; color:var(--brand-cobalt); font-size:.76rem; font-weight:600; letter-spacing:.16em; }
+.hy-geo-group-title i { height:1px; flex:1; background:var(--nordic-border); }
+.hy-geo-item { display:grid; grid-template-columns:2.1rem minmax(0,1fr); gap:.8rem; padding:1.05rem 0; border-bottom:1px solid var(--nordic-border); }
+.hy-geo-item:last-child { border-bottom:0; }
+.hy-geo-index { color:var(--brand-cyan-mid); font-size:.72rem; letter-spacing:.08em; font-weight:600; padding-top:.2rem; }
+.hy-geo-item h3 { margin:0; color:var(--brand-cobalt-deep); font-size:1rem; line-height:1.45; font-weight:500; }
+.hy-geo-item h3 span { font-weight:400; color:#64748b; }
+.hy-geo-item p { margin:.3rem 0 0; color:var(--nordic-ink); font-size:.9rem; line-height:1.65; font-weight:300; }
+.hy-geo-cities { margin:.22rem 0 0; color:#64748b; font-size:.82rem; line-height:1.5; }
+.hy-geo-disclaimer { display:flex; align-items:flex-start; gap:.65rem; margin-top:1.45rem; padding-top:1rem; border-top:1px solid var(--nordic-border); color:#64748b; }
+.hy-geo-disclaimer span { display:inline-flex; align-items:center; justify-content:center; flex:0 0 17px; width:17px; height:17px; border-radius:50%; background:var(--brand-cobalt); color:#fff; font-size:.7rem; font-weight:600; }
+.hy-geo-disclaimer p { margin:0; font-size:.8rem; line-height:1.6; font-style:italic; font-weight:300; }
+.hy-geo-signoff { display:flex; align-items:center; gap:1.1rem; margin-top:2rem; color:var(--brand-cobalt); font-size:.75rem; font-weight:600; letter-spacing:.16em; text-align:center; }
+.hy-geo-signoff i { flex:1; height:1px; background:var(--nordic-border); }
+@media(max-width:760px) {
+ .hy-geo-intro { grid-template-columns:1fr; gap:.8rem; }
+ .hy-geo-heading { font-size:clamp(1.9rem,8vw,2.5rem); }
+ .hy-geo-lead { max-width:100%; }
+ .hy-geo-map { margin-bottom:1.8rem; }
+ .hy-geo-map-head { align-items:flex-start; flex-direction:column; gap:.45rem; }
+ .hy-geo-map svg { min-width:620px; }
+ .hy-geo-map { overflow:hidden; }
+ .hy-geo-map-note { text-align:left; }
+ .hy-geo-columns { grid-template-columns:1fr; gap:1.6rem; }
+ .hy-geo-item { padding:.85rem 0; }
+ .hy-geo-signoff { font-size:.65rem; letter-spacing:.1em; }
 }
+</style>
+
+
+<style id="hy-operations-page-styles">
+.hy-operations-page{background:#fff;color:var(--nordic-ink);overflow:hidden}
+.hy-ops-hero{padding:clamp(4.5rem,8vw,7.2rem) 0 4.5rem;background:linear-gradient(112deg,#f5f9fd,#fff 58%,#edf6fc);border-bottom:1px solid var(--nordic-border);position:relative}
+.hy-ops-hero:after{content:"";position:absolute;right:-5rem;top:-8rem;width:34rem;height:34rem;border:1px solid #dceaf3;transform:rotate(45deg);pointer-events:none}
+.hy-ops-hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,.55fr);gap:4rem;align-items:end}
+.hy-ops-kicker,.hy-ops-section-label{font-size:.68rem;font-weight:650;letter-spacing:.17em;color:#2786b7;text-transform:uppercase}
+.hy-ops-kicker{display:flex;align-items:center;gap:.7rem}.hy-ops-kicker span{width:24px;height:2px;background:#48a9d8}
+.hy-ops-hero h1{margin:1.35rem 0 1.2rem;color:#0c3b78;font-size:clamp(2.8rem,6.1vw,5.7rem);line-height:1.02;letter-spacing:-.055em;font-weight:450}
+.hy-ops-hero h1 em,.hy-ops-closing h2 em{font-family:Georgia,serif;font-weight:400;color:#388bb8}
+.hy-ops-hero-lead{max-width:690px;margin:0;color:#52677d;font-size:clamp(1.05rem,1.55vw,1.28rem);line-height:1.75;font-weight:350}
+.hy-ops-hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;margin-top:2.25rem;color:#688096;font-size:.62rem;letter-spacing:.13em;font-weight:650}.hy-ops-hero-meta i{width:4px;height:4px;border-radius:50%;background:#61b6df}
+.hy-ops-hero-aside{padding:1.5rem 0 0 2rem;border-left:1px solid #cfdeeb}.hy-ops-aside-number{font-size:clamp(3.2rem,5vw,5.4rem);font-weight:300;letter-spacing:-.08em;color:#c5ddeb}.hy-ops-aside-rule{width:42px;height:2px;background:#3a9bc9;margin:1.2rem 0}.hy-ops-hero-aside p{font-size:1.05rem;line-height:1.7;color:#62788d}.hy-ops-hero-aside strong{color:#0c3b78}.hy-ops-hero-aside>span{display:block;margin-top:1.4rem;font-size:.6rem;letter-spacing:.15em;color:#8aa0b3}
+.hy-ops-intro-section,.hy-ops-nordic-section,.hy-ops-china-section,.hy-ops-method-section{padding:5.3rem 0}
+.hy-ops-intro-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:5rem}.hy-ops-intro-grid h2,.hy-ops-section-heading h2,.hy-ops-method-heading h2{margin:.85rem 0 0;color:#0c3b78;font-size:clamp(2rem,3.8vw,3.35rem);line-height:1.13;letter-spacing:-.04em;font-weight:430}
+.hy-ops-intro-copy{max-width:690px}.hy-ops-intro-copy p{font-size:.98rem;line-height:1.85;color:#64788b;font-weight:350;margin:0 0 1rem}.hy-ops-intro-copy .hy-ops-large-copy{font-size:1.3rem;line-height:1.6;color:#214f7d}
+.hy-ops-map-section,.hy-ops-china-section{background:#f5f9fc;border-top:1px solid #e4edf4;border-bottom:1px solid #e4edf4;padding:5rem 0}
+.hy-ops-section-heading{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:2.2rem}.hy-ops-section-heading>p{max-width:360px;margin:0 0 .25rem;color:#71869a;font-size:.9rem;line-height:1.7}
+.hy-ops-map-panel{background:#fff;border:1px solid #dce7f0;padding:1.1rem 1.4rem 1rem;box-shadow:0 16px 42px #10365b0b}
+.hy-ops-map-topline,.hy-ops-map-foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;color:#8296a8;font-size:.59rem;letter-spacing:.13em;font-weight:650}.hy-ops-map-topline>span:last-child{display:flex;align-items:center;gap:.45rem}
+.hy-ops-legend-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:.5rem}.hy-ops-legend-dot.nordic{background:#0c3b78}.hy-ops-legend-dot.china{background:#58b8e5}
+.hy-ops-map-svg{display:block;width:100%;height:auto;max-height:430px;margin:.3rem auto}.hy-ops-map-foot{padding:.75rem .4rem 0;border-top:1px solid #edf2f6}.hy-ops-map-caption{margin:.8rem 0 0;text-align:right;color:#94a4b3;font-size:.68rem}
+.hy-ops-hub-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:2.4rem}.hy-ops-hub-card{min-height:390px;padding:1.45rem 1.35rem;background:#fff;border:1px solid #dce6ef;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}.hy-ops-hub-card:hover{transform:translateY(-4px);border-color:#9fc6df}.hy-ops-hub-card.featured{background:linear-gradient(155deg,#f0f7fc,#fff 70%);border-color:#b9d5e7}
+.hy-ops-card-top{display:flex;justify-content:space-between;color:#8aa0b3;font-size:.59rem;letter-spacing:.14em;font-weight:650}.hy-ops-card-top b{font-size:1.5rem;font-weight:300;color:#c2d9e8}.hy-ops-hub-card h3{margin:2rem 0 .7rem;color:#0c3b78;font-size:clamp(1.65rem,2.4vw,2.25rem);line-height:1.05;font-weight:450;letter-spacing:-.04em}.hy-ops-card-role{min-height:2.5rem;color:#328ab8;font-size:.72rem;font-weight:650;line-height:1.45}.hy-ops-hub-card p{margin:1rem 0 1.5rem;color:#6c7f90;font-size:.82rem;line-height:1.75;font-weight:350}.hy-ops-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:auto}.hy-ops-tags span{padding:.32rem .48rem;background:#f1f6fa;color:#668096;font-size:.58rem}
+.hy-ops-region-list{display:flex;flex-direction:column;gap:.85rem;margin-top:2.4rem}.hy-ops-region-card{display:grid;grid-template-columns:68px 1fr 120px;gap:1.4rem;background:#fff;border:1px solid #dce7f0;padding:1.6rem 1.7rem}.hy-ops-region-number{font-size:2rem;font-weight:300;color:#a9c8dc}.hy-ops-region-kicker{color:#328ab8;font-size:.62rem;letter-spacing:.15em;font-weight:650}.hy-ops-region-main h3{margin:.55rem 0 .45rem;color:#0c3b78;font-size:1.45rem;font-weight:450}.hy-ops-cities{color:#607b91;font-size:.78rem}.hy-ops-cities i{font-style:normal;color:#4da6d2;padding:0 .15rem}.hy-ops-region-main>p{max-width:820px;margin:.85rem 0 1rem;color:#6b7f91;font-size:.84rem;line-height:1.75;font-weight:350}.hy-ops-region-focus{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}.hy-ops-region-focus span{margin-right:.35rem;color:#96a7b5;font-size:.55rem;letter-spacing:.12em;font-weight:650}.hy-ops-region-focus b{padding:.35rem .55rem;background:#edf5fa;color:#55738b;font-size:.6rem;font-weight:550}.hy-ops-region-side{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;color:#91a9bb;font-size:.62rem;letter-spacing:.16em}.hy-ops-region-side span{font-size:2.6rem;font-weight:300;color:#d0e3ef}
+.hy-ops-method-heading{max-width:720px}.hy-ops-method-heading>p{max-width:620px;margin:1rem 0 0;color:#718497;font-size:.98rem;line-height:1.8}.hy-ops-method-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem;margin-top:3rem;padding-top:1.4rem;border-top:1px solid #dce6ee}.hy-ops-method-grid article{padding-right:1rem}.hy-ops-method-grid article>span{color:#55a9d2;font-size:.72rem;letter-spacing:.12em}.hy-ops-method-grid h3{margin:1rem 0 .55rem;color:#174777;font-size:1.05rem;font-weight:550}.hy-ops-method-grid p{margin:0;color:#728496;font-size:.81rem;line-height:1.75;font-weight:350}
+.hy-ops-disclaimer-section{padding:1.6rem 0;background:#f2f7fb;border-top:1px solid #e0eaf2;border-bottom:1px solid #e0eaf2}.hy-ops-disclaimer-section .container-wrap{display:flex;gap:1rem;align-items:flex-start}.hy-ops-disclaimer-mark{flex:0 0 25px;width:25px;height:25px;border:1px solid #9bbbd0;border-radius:50%;display:grid;place-items:center;color:#367fa9}.hy-ops-disclaimer-section h3{margin:0 0 .3rem;color:#24547e;font-size:.88rem}.hy-ops-disclaimer-section p{max-width:920px;margin:0;color:#718497;font-size:.76rem;line-height:1.65}
+.hy-ops-closing{padding:5.2rem 0 5.5rem;text-align:center;background:linear-gradient(120deg,#f4f8fc,#fff 55%,#edf6fb)}.hy-ops-closing h2{margin:1rem 0;color:#0c3b78;font-size:clamp(2.4rem,5vw,4.5rem);line-height:1.06;font-weight:430;letter-spacing:-.045em}.hy-ops-closing p{max-width:720px;margin:1.2rem auto 1.8rem;color:#6c8092;font-size:.95rem;line-height:1.8}.hy-ops-closing button{border:0;background:#0c3b78;color:#fff;padding:.95rem 1.35rem;font:inherit;font-size:.8rem;cursor:pointer}.hy-ops-closing button:hover{background:#246b9e}.hy-ops-closing button span{margin-left:1rem}
+@media(max-width:1000px){.hy-ops-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hy-ops-hub-card{min-height:340px}.hy-ops-method-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:2rem}}
+@media(max-width:760px){.hy-ops-hero-grid,.hy-ops-intro-grid{grid-template-columns:1fr;gap:2.3rem}.hy-ops-hero-aside{max-width:420px;padding:1rem 0 0;border-left:0;border-top:1px solid #cfdeeb}.hy-ops-section-heading{display:block}.hy-ops-section-heading>p{margin-top:1rem}.hy-ops-map-panel{overflow-x:auto;padding:.8rem}.hy-ops-map-svg{min-width:680px}.hy-ops-map-topline{align-items:flex-start;flex-direction:column}.hy-ops-region-card{grid-template-columns:35px 1fr;gap:.8rem;padding:1.2rem}.hy-ops-region-side{display:none}.hy-ops-region-main h3{font-size:1.2rem}.hy-ops-region-focus span{width:100%}}
+@media(max-width:520px){.hy-ops-hero{padding:4rem 0 3.3rem}.hy-ops-hero h1{font-size:2.7rem}.hy-ops-hero-meta{gap:.55rem;font-size:.53rem}.hy-ops-intro-section,.hy-ops-nordic-section,.hy-ops-china-section,.hy-ops-method-section{padding:3.8rem 0}.hy-ops-hub-grid,.hy-ops-method-grid{grid-template-columns:1fr}.hy-ops-hub-card{min-height:0;padding:1.25rem}.hy-ops-hub-card h3{margin-top:1.3rem}.hy-ops-method-grid{gap:1.5rem}.hy-ops-map-foot{letter-spacing:.06em}.hy-ops-region-number{font-size:1.45rem}}
 </style>
 
 </head>
@@ -1746,7 +1822,8 @@
             <nav class="desktop-nav" aria-label="Main Navigation">
                 <button type="button" id="navHomeBtn" class="nav-link-btn" onclick="navigateTo('home')">Home</button>
                 <button type="button" id="navPillarsBtn" class="nav-link-btn" onclick="navigateTo('focus')">Pillars</button>
-                <button type="button" id="navImpactBtn" class="nav-link-btn" onclick="navigateTo('impact')">Impact</button>
+                <button type="button" id="navOperationsBtn" class="nav-link-btn" onclick="navigateTo('operations')">Operations</button>
+                <button type="button" id="navImpactBtn"  class="nav-link-btn" onclick="navigateTo('impact')">Impact</button>
                 <button type="button" id="navAboutBtn" class="nav-link-btn" onclick="navigateTo('about')">About &amp; Contact</button>
                 <span aria-hidden="true" style="display:inline-block; width:1px; height:16px; background-color:var(--nordic-border); margin-left:0.35rem; margin-right:0.2rem;"></span>
                 <button type="button" id="navBlogBtn" class="nav-link-btn" style="margin-right:0.65rem;" onclick="navigateTo('blog')">Blog</button>
@@ -1891,7 +1968,8 @@
             <div style="display:flex; flex-direction:column; gap:0.25rem; border-top:1px solid var(--nordic-border); padding-top:0.75rem;">
                 <button type="button" id="mNavHome" class="dropdown-item-btn" onclick="navigateTo('home'); closeMobileDrawer();">Home</button>
                 <button type="button" id="mNavFocus" class="dropdown-item-btn" onclick="navigateTo('focus'); closeMobileDrawer();">Pillars</button>
-                <button type="button" id="mNavImpact" class="dropdown-item-btn" onclick="navigateTo('impact'); closeMobileDrawer();">Impact</button>
+                <button type="button" id="mNavOperations" class="dropdown-item-btn" onclick="navigateTo('operations'); closeMobileDrawer();">Operations</button>
+                <button type="button" id="mNavImpact"  class="dropdown-item-btn" onclick="navigateTo('impact'); closeMobileDrawer();">Impact</button>
                 <button type="button" id="mNavAbout" class="dropdown-item-btn" onclick="navigateTo('about'); closeMobileDrawer();">About &amp; Contact</button>
                 <div style="border-top:1px solid var(--nordic-border); margin:0.45rem 0 0.25rem;"></div>
                 <button type="button" id="mNavBlog" class="dropdown-item-btn" onclick="navigateTo('blog'); closeMobileDrawer();">Blog</button>
@@ -2286,7 +2364,7 @@
                     'nanjing-center': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Nanjing_center_Tengbom_eriksson.jpg',
                     'tengbom-csece-framework': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/CSCES_visiting.JPG',
                     'hebei-sweden-tengbom-visit': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Hebei_vice_governor_visiting_SV.jpg',
-                    'olympic-2022': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/beijing_2022.jpg',
+                    'olympic-2022': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Beijing.jpg',
                     'chinese-embassy-reception': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/chinese_embassy_invitation.jpg',
                     'neijiang-delegation-fwf': 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Neijiang_city_visit_FWF.JPG'
                 };
@@ -2337,6 +2415,7 @@
                         home: 'Home',
                         about: 'About & Contact',
                         pillars: 'Pillars',
+                        operations: 'Operations',
                         impact: 'Impact',
                         blog: 'Blog',
                         cta: 'Contact',
@@ -2354,7 +2433,7 @@
                         eyebrow: 'PILLARS',
                         heading: 'Four practice areas. One approach:\nlocal insight, trusted relationships and practical execution.',
                         pageEyebrow: 'CORE PRACTICE AREAS',
-                        pageTitle: 'Pillars',
+                        pageTitle: 'Four Pillars to Grow,\nFour Steps to Go.',
                         pageSubtitle: 'Four complementary practice areas, connecting Nordic expertise with Asian markets and partners through local insight, trusted relationships and practical execution.',
                         explore: 'Explore',
                         pillarLabel: 'PILLAR',
@@ -2995,7 +3074,7 @@
                                 category: 'Architecture & Winter Sports',
                                 readTime: '5 min read',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/cctv_5_interview_haiyang.jpg',
-                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/beijing_2022.jpg',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Beijing.jpg',
                                 title: 'Tiny Country, Huge Knowledge: Bringing Finnish Winter Sports Architecture to Beijing 2022',
                                 body: [
                                     'Standing in the crisp winter air of Beijing during a Finnish business delegation visit, with memories of quiet snow-laden forests and low winter light in Espoo and Helsinki still vivid, I sat down for an interview with China Central Television\'s sports channel, CCTV 5. Our conversation focused on winter sports architecture design, advancing Finnish winter-sports export, and bringing Finnish know-how and practical expertise to support the Beijing 2022 Winter Olympic Games.',
@@ -3276,6 +3355,7 @@
                         home: 'Etusivu',
                         about: 'Tietoa & Yhteystiedot',
                         pillars: 'Osa-alueet',
+                        operations: 'Toiminta-alueet',
                         impact: 'Vaikuttavuus',
                         blog: 'Blogi',
                         cta: 'Ota yhteyttä',
@@ -3293,7 +3373,7 @@
                         eyebrow: 'OSA-ALUEET',
                         heading: 'Neljä osaamisaluetta. Yksi toimintatapa: paikallistuntemus, luotetut suhteet ja käytännön toteutus.',
                         pageEyebrow: 'YDINOSAAMISALUEET',
-                        pageTitle: 'Osa-alueet',
+                        pageTitle: 'Neljä pilaria kasvuun,\nNeljä askelta eteenpäin.',
                         pageSubtitle: 'Neljä toisiaan täydentävää osaamisaluetta, jotka yhdistävät pohjoismaisen osaamisen Aasian markkinoihin ja kumppaneihin paikallistuntemuksen, luotettavien suhteiden ja käytännön toteutuksen avulla.',
                         explore: 'Tutustu',
                         pillarLabel: 'OSA-ALUE',
@@ -3934,7 +4014,7 @@
                                 category: 'Arkkitehtuuri & talviurheilu',
                                 readTime: '5 min lukuaika',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/cctv_5_interview_haiyang.jpg',
-                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/beijing_2022.jpg',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Beijing.jpg',
                                 title: 'Talven valo Espoossa ja Helsingissä: CCTV 5 -haastattelu talviurheiluarkkitehtuurista ja Pekingin 2022 kisoista',
                                 body: [
                                     'Pekingissä suomalaisen yritysdelegaation vierailun aikana, kun Espoon ja Helsingin rauhallinen talvimaisema ja matala talvivalo olivat vielä tuoreena mielessä, annoin haastattelun Kiinan keskustelevision urheilukanavalle CCTV 5:lle. Keskustelun keskiössä oli talviurheiluarkkitehtuurin suunnittelu, suomalaisen talviurheiluosaamisen viennin edistäminen sekä suomalaisen tietotaidon ja asiantuntemuksen tuominen Pekingin 2022 talviolympialaisten tueksi.',
@@ -4165,7 +4245,7 @@
                     },
                     about: {
                         eyebrow: 'Meidän henkemme',
-                        heading: 'Pohjoismainen tapa ja aasialainen näkökulma',
+                        heading: 'Pohjoismainen tapa\nja aasialainen näkökulma',
                         lead: 'Menestys pohjoismaiseen tapaan yhdistää selkeyden, suoran vuoropuhelun ja sisun, hiljaisen päättäväisyyden viedä lupaukset maaliin. Perustaja Haiyang Hun nimikirjainten ohella nimi HY ilmentää kiinalaista käsitettä "合一" (Hé Yī), joka pohjautuu klassiseen viisauteen "知行合一" (Zhī Xíng Hé Yī), tiedon ja teon ykseyteen, jossa näkemys todennetaan sanojen sijaan määrätietoisella toteutuksella kohti yhteistä päämäärää.',
                         aboutMeCta: 'Minusta',
                         valuesHeading: 'Mikä ohjaa työtäni',
@@ -4215,6 +4295,7 @@
                         home: '首页',
                         about: '关于与联系',
                         pillars: '核心业务',
+                        operations: '业务地区',
                         impact: '案例展示',
                         blog: '博客',
                         cta: '联系方式',
@@ -4232,7 +4313,7 @@
                         eyebrow: '核心业务',
                         heading: '源于本土商业直觉\n与一线亲身实践的业务与领域',
                         pageEyebrow: '核心实践领域',
-                        pageTitle: '核心业务',
+                        pageTitle: '四大支柱，助力成长，\n四步稳步向前。',
                         pageSubtitle: '四大互补的业务领域，以本地洞察、可信赖的合作关系和务实执行，连接北欧专业能力与亚洲市场及合作伙伴。',
                         explore: '深入了解',
                         pillarLabel: '核心业务',
@@ -4873,7 +4954,7 @@
                                 category: '建筑与冰雪运动',
                                 readTime: '阅读约 5 分钟',
                                 image: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/cctv_5_interview_haiyang.jpg',
-                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/beijing_2022.jpg',
+                                fallbackImage: 'https://raw.githubusercontent.com/frankhu130/hynordics/main/Beijing.jpg',
                                 title: '埃斯波与赫尔辛基的冬日微光：接受 CCTV 5 采访谈冰雪运动建筑设计与北京 2022 冬奥会',
                                 body: [
                                     '随芬兰商务代表团到访北京期间，脑海中仍带着埃斯波与赫尔辛基冬日微光和雪林的静谧印象，我接受了中央广播电视总台体育频道（CCTV 5）的采访。采访围绕冰雪运动建筑设计展开，重点探讨如何推动芬兰冰雪运动相关领域走向国际输出，并以芬兰的专业知识与实践经验助力北京 2022 年冬奥会。',
@@ -5104,7 +5185,7 @@
                     },
                     about: {
                         eyebrow: '我们的精神',
-                        heading: '北欧之道，亚洲视角',
+                        heading: '北欧之道\n亚洲视角',
                         lead: '北欧式的成功之道，凝聚着清晰透明、坦诚对话与不懈坚持的“Sisu”精神。除呼应创始人胡海洋（Haiyang）的名字首字母外，公司名称“HY”更承载着中文“合一”的深意，源自中国古典哲学智慧“知行合一”：所思与所行必须高度统一，不止于言辞，更在于为了目标脚踏实地、笃行致远。',
                         aboutMeCta: '关于我',
                         valuesHeading: '指引我工作的理念',
@@ -5401,6 +5482,7 @@
                 if (view === 'blog') {
                     return postId ? `blog/${postId}` : 'blog';
                 }
+                if (view === 'operations') return 'operations';
                 if (view === 'impact' || view === 'cases') {
                     return 'cases';
                 }
@@ -5423,6 +5505,7 @@
                 if (clean.startsWith('pillars/')) {
                     return { view: 'focus', anchor: clean.slice('pillars/'.length) || null, postId: null };
                 }
+                if (clean === 'operations') return { view: 'operations', anchor: null, postId: null };
                 if (clean === 'impact' || clean === 'cases') return { view: 'impact', anchor: null, postId: null };
                 if (clean.startsWith('cases/')) return { view: 'case', anchor: null, postId: clean.slice('cases/'.length) || null };
                 if (clean === 'blog') return { view: 'blog', anchor: null, postId: null };
@@ -5769,6 +5852,7 @@
 
                 const navHome = document.getElementById('navHomeBtn');
                 const navPillars = document.getElementById('navPillarsBtn');
+                const navOperations = document.getElementById('navOperationsBtn');
                 const navImpact = document.getElementById('navImpactBtn');
                 const navAbout = document.getElementById('navAboutBtn');
                 const navBlog = document.getElementById('navBlogBtn');
@@ -5781,6 +5865,10 @@
                 if (navPillars) {
                     navPillars.textContent = pack.nav.pillars;
                     navPillars.classList.toggle('is-active', state.currentView === 'focus');
+                }
+                if (navOperations) {
+                    navOperations.textContent = pack.nav.operations;
+                    navOperations.classList.toggle('is-active', state.currentView === 'operations');
                 }
                 if (navImpact) {
                     navImpact.textContent = pack.nav.impact;
@@ -5801,6 +5889,7 @@
                 const mLangLabel = document.getElementById('mobileLangLabel');
                 const mNavHome = document.getElementById('mNavHome');
                 const mNavFocus = document.getElementById('mNavFocus');
+                const mNavOperations = document.getElementById('mNavOperations');
                 const mNavImpact = document.getElementById('mNavImpact');
                 const mNavAbout = document.getElementById('mNavAbout');
                 const mNavBlog = document.getElementById('mNavBlog');
@@ -5808,6 +5897,7 @@
                 if (mLangLabel) mLangLabel.textContent = pack.nav.languageTitle;
                 if (mNavHome) mNavHome.textContent = pack.nav.home;
                 if (mNavFocus) mNavFocus.textContent = pack.nav.pillars;
+                if (mNavOperations) mNavOperations.textContent = pack.nav.operations;
                 if (mNavImpact) mNavImpact.textContent = pack.nav.impact;
                 if (mNavAbout) mNavAbout.textContent = pack.nav.about;
                 if (mNavBlog) mNavBlog.textContent = pack.nav.blog;
@@ -5833,6 +5923,7 @@
                         <ul class="footer-list-col">
                             <li><button type="button" class="footer-link-btn" onclick="navigateTo('home')">${esc(pack.nav.home)}</button></li>
                             <li><button type="button" class="footer-link-btn" onclick="navigateTo('focus')">${esc(pack.nav.pillars)}</button></li>
+                            <li><button type="button" class="footer-link-btn" onclick="navigateTo('operations')">${esc(pack.nav.operations)}</button></li>
                             <li><button type="button" class="footer-link-btn" onclick="navigateTo('impact')">${esc(pack.nav.impact)}</button></li>
                             <li><button type="button" class="footer-link-btn" onclick="navigateTo('about')">${esc(pack.nav.about)}</button></li>
                         </ul>
@@ -5862,7 +5953,7 @@
                             <div style="max-width:48rem;">
                                 <h1 style="margin:0; font-size:clamp(2.65rem, 5.6vw, 4.45rem); line-height:1.18; font-weight:400; color:var(--brand-cobalt-deep);">
                                     <span style="display:block;">${esc(pack.hero.headlineLine1)}</span>
-                                    <span style="display:block; margin-top:0.3rem;">${esc(pack.hero.headlineLine2)}</span>
+                                    <span class="home-hero-accent" style="display:block; margin-top:0.3rem;">${esc(pack.hero.headlineLine2)}</span>
                                 </h1>
                                 <p class="home-hero-subcopy" style="margin:1.9rem 0 0; font-size:clamp(1.1rem, 1.9vw, 1.32rem); font-weight:300; line-height:1.7; color:var(--nordic-ink); max-width:42rem;">
                                     ${esc(pack.hero.subcopy).replace(/\n/g, '<br>')}
@@ -6040,20 +6131,18 @@
                 };
                 return `
                     <section class="track-record-band compact-editorial-hero pillars-editorial-hero" style="padding:9.5rem 0 7rem; min-height:100vh; display:block;">
-                        <img class="hero-logo-watermark" src="https://raw.githubusercontent.com/frankhu130/hynordics/main/HY_Nordics_logo_banner.jpeg" alt="" aria-hidden="true" onerror="this.onerror=null; this.style.display='none';" />
+                        ${renderHeroBackdropSvg()}
+                        
 
                         <div class="container-wrap" style="position:relative; z-index:2;">
-                            <div style="font-size:0.79rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
-                                ${esc(pack.pillarsSection.pageEyebrow)}
-                            </div>
                             <h1 style="margin:0.55rem 0 0; font-size:clamp(2.25rem, 4.4vw, 3.35rem); font-weight:400; color:var(--brand-cobalt); max-width:46rem;">
-                                ${esc(pack.pillarsSection.pageTitle)}
+                                ${esc(pack.pillarsSection.pageTitle).replace(/\n/g, '<br><em class="pillar-hero-accent">') + '</em>'}
                             </h1>
                             <p style="margin:1.1rem 0 0; font-size:1.1rem; font-weight:300; line-height:1.74; color:var(--nordic-ink); max-width:48rem;">
                                 ${esc(pack.pillarsSection.pageSubtitle)}
                             </p>
 
-                            <div class="pillar-jump-pills-wrap" style="flex-direction:column; align-items:flex-start;" aria-label="${esc(pack.pillarsSection.pageTitle)}">
+                            <div class="pillar-jump-pills-wrap pillars-hero-filter-grid" aria-label="${esc(pack.pillarsSection.pageTitle)}">
                                 ${pack.pillars.map(p => `
                                     <button
                                         type="button"
@@ -6210,12 +6299,10 @@
 
                 return `
                     <section class="track-record-band compact-editorial-hero impact-editorial-hero" style="padding:9.5rem 0 7rem; min-height:100vh; display:block;">
-                        <img class="hero-logo-watermark" src="https://raw.githubusercontent.com/frankhu130/hynordics/main/HY_Nordics_logo_banner.jpeg" alt="" aria-hidden="true" onerror="this.onerror=null; this.style.display='none';" />
+                        ${renderHeroBackdropSvg()}
+                        
 
                         <div class="container-wrap" style="position:relative; z-index:2;">
-                            <div style="font-size:0.79rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
-                                ${esc(pack.impact.eyebrow)}
-                            </div>
                             <h1 style="margin:0.55rem 0 0; font-size:clamp(2.25rem, 4.4vw, 3.35rem); font-weight:400; color:var(--brand-cobalt); max-width:46rem;">
                                 ${esc(pack.impact.pageTitle)}
                             </h1>
@@ -6231,7 +6318,7 @@
                                     <button
                                         type="button"
                                         class="pillar-jump-pill ${state.impactFilter === 'all' ? 'is-active' : ''}"
-                                        style="padding:0.55rem 1.05rem; font-size:0.9rem; font-weight:600;"
+                                        
                                         onclick="setImpactFilter('all')"
                                     >
                                         <span>${esc(pack.impact.allFilter)}</span>
@@ -6792,12 +6879,10 @@
 
                 return `
                     <section class="track-record-band compact-editorial-hero blog-editorial-hero" style="padding:9.5rem 0 7rem; min-height:100vh; display:block;">
-                        <img class="hero-logo-watermark" src="https://raw.githubusercontent.com/frankhu130/hynordics/main/HY_Nordics_logo_banner.jpeg" alt="" aria-hidden="true" onerror="this.onerror=null; this.style.display='none';" />
+                        ${renderHeroBackdropSvg()}
+                        
 
                         <div class="container-wrap" style="position:relative; z-index:2;">
-                            <div style="font-size:0.79rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
-                                ${esc(pack.blog.eyebrow)}
-                            </div>
                             <h1 style="margin:0.55rem 0 0; font-size:clamp(2.25rem, 4.4vw, 3.35rem); font-weight:400; color:var(--brand-cobalt); max-width:46rem;">
                                 ${esc(pack.blog.pageTitle)}
                             </h1>
@@ -6805,12 +6890,12 @@
                                 ${esc(pack.blog.subtitle)}
                             </p>
 
-                            <div class="pillar-jump-pills-wrap" aria-label="${esc(pack.blog.pageTitle)}" style="display:flex; flex-direction:column; align-items:flex-start; gap:0.5rem;">
+                            <div class="pillar-jump-pills-wrap blog-hero-filter-wrap" aria-label="${esc(pack.blog.pageTitle)}">
                                 <div style="width:100%; display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">
                                     <button
                                         type="button"
                                         class="pillar-jump-pill ${activeFilter === 'all' ? 'is-active' : ''}"
-                                        style="padding:0.55rem 1.05rem; font-size:0.9rem; font-weight:600;"
+                                        
                                         onclick="setBlogFilter('all')"
                                     >
                                         <span>${esc(pack.blog.filterAll)}</span>
@@ -6819,7 +6904,7 @@
                                         <button
                                             type="button"
                                             class="pillar-jump-pill ${activeFilter === f.key ? 'is-active' : ''}"
-                                            style="flex:0 0 auto; white-space:nowrap;"
+                                            
                                             onclick="setBlogFilter('${esc(f.key)}')"
                                         >
                                             <span>${esc(f.label)}</span>
@@ -6831,7 +6916,7 @@
                                         <button
                                             type="button"
                                             class="pillar-jump-pill ${activeFilter === f.key ? 'is-active' : ''}'
-                                            style="flex:0 0 auto; white-space:nowrap;"
+                                            
                                             onclick="setBlogFilter('${esc(f.key)}')"
                                         >
                                             <span>${esc(f.label)}</span>
@@ -7032,25 +7117,110 @@
             // -----------------------------------------------------------------
             // MERGED ABOUT & CONTACT VIEW (#about)
             // -----------------------------------------------------------------
+
+            function renderOperationsView(pack) {
+                const operationsSummaryCopy = {
+                    en: 'Nordic expertise.\nTrusted connections across Asia.',
+                    fi: 'Pohjoismaista osaamista.\nLuotettavat yhteydet Aasiaan.',
+                    zh: '北欧专业能力。\n连接亚洲可信伙伴。'
+                }[state.currentLang] || 'Nordic expertise.\nTrusted connections across Asia.';
+                return `
+                <main class="hy-operations-page">
+                  <section class="track-record-band compact-editorial-hero operations-editorial-hero" style="padding:9.5rem 0 7rem; min-height:100vh; display:block;">
+                    ${renderHeroBackdropSvg()}
+                    <div class="container-wrap" style="position:relative; z-index:2;">
+                      <h1 class="hy-ops-hero-title" style="margin:0.55rem 0 0;font-size:clamp(2.7rem,5.6vw,4.6rem);font-weight:400;color:var(--brand-cobalt);max-width:52rem;line-height:1.04;letter-spacing:-.045em;">${state.currentLang === 'zh' ? '立足北欧，<br><em>连接亚洲</em>' : '<span>Nordic Roots.</span><br><em>Asian Connections.</em>'}</h1>
+                      <p style="margin:1.1rem 0 0;font-size:1.1rem;font-weight:300;line-height:1.74;color:var(--nordic-ink);max-width:48rem;">A connected network of regional knowledge, trusted relationships and practical cooperation — linking Nordic expertise with opportunities across China.</p>
+                      <div class="hy-ops-hero-ctas">
+                        <a class="hy-ops-hero-cta primary" href="#opsNordicHubs">${state.currentLang === 'fi' ? '4 pohjoismaista keskusta' : state.currentLang === 'zh' ? '四大北欧枢纽' : '4 Nordic Hubs'}</a>
+                        <a class="hy-ops-hero-cta secondary" href="#opsChineseRegions">${state.currentLang === 'fi' ? '3 Kiinan aluetta' : state.currentLang === 'zh' ? '三大中国区域' : '3 Chinese Regions'}</a>
+                      </div>
+                    </div>
+                    ${renderHeroScrollArrow('operationsMapSection')}
+                  </section>
+
+                  <section class="hy-ops-map-section" id="operationsMapSection"><div class="container-wrap">
+                    <div class="hy-ops-section-heading"><div><h2>Two regions. Shared opportunities.</h2></div></div>
+                    <div class="hy-ops-map-panel"><div class="hy-ops-map-topline"><span>THE NORDIC–ASIAN CONNECTION</span><span><b class="hy-ops-legend-dot nordic"></b> NORDIC HUBS <b class="hy-ops-legend-dot china"></b> CHINESE REGIONS</span></div>
+                      <svg class="hy-ops-map-svg" viewBox="0 0 1100 390" role="img" aria-label="Schematic connection map between Nordic hubs and three Chinese regions">
+                        <defs><linearGradient id="opsFlow" x1="0" x2="1"><stop offset="0" stop-color="#55B9E8" stop-opacity=".85"/><stop offset="1" stop-color="#164C91" stop-opacity=".8"/></linearGradient></defs>
+                        <g fill="none" stroke="url(#opsFlow)" stroke-width="2.4" stroke-dasharray="7 8"><path d="M230 142 C430 25 630 45 825 90"/><path d="M230 142 C450 120 630 175 825 195"/><path d="M230 142 C430 260 630 310 825 300"/></g>
+                        <g fill="#0C3B78"><circle cx="188" cy="112" r="8"/><circle cx="210" cy="145" r="6"/><circle cx="174" cy="177" r="6"/><circle cx="145" cy="207" r="6"/><circle cx="236" cy="190" r="6"/></g>
+                        <g fill="#58B8E5"><circle cx="825" cy="90" r="9"/><circle cx="850" cy="195" r="9"/><circle cx="825" cy="300" r="9"/></g>
+                        <g font-family="Arial,sans-serif"><text x="70" y="45" fill="#0C3B78" font-size="13" font-weight="700" letter-spacing="3">NORDIC REGION</text><text x="760" y="45" fill="#0C3B78" font-size="13" font-weight="700" letter-spacing="3">CHINA</text>
+                          <rect x="280" y="96" width="250" height="92" rx="4" fill="#fff" stroke="#C9D9E8"/><text x="302" y="126" fill="#0C3B78" font-size="17" font-weight="700">Nordic hubs</text><text x="302" y="151" fill="#60758C" font-size="13">Helsinki · Espoo · Turku</text><text x="302" y="171" fill="#60758C" font-size="13">Imatra · Stockholm</text>
+                          <rect x="875" y="58" width="200" height="64" rx="4" fill="#fff" stroke="#BBD9EB"/><text x="895" y="84" fill="#0C3B78" font-size="15" font-weight="700">North &amp; Northeast</text><text x="895" y="105" fill="#60758C" font-size="12">Policy · Smart energy</text>
+                          <rect x="875" y="163" width="200" height="64" rx="4" fill="#fff" stroke="#BBD9EB"/><text x="895" y="189" fill="#0C3B78" font-size="15" font-weight="700">East &amp; Yangtze Delta</text><text x="895" y="210" fill="#60758C" font-size="12">Culture · Technology</text>
+                          <rect x="875" y="268" width="200" height="64" rx="4" fill="#fff" stroke="#BBD9EB"/><text x="895" y="294" fill="#0C3B78" font-size="15" font-weight="700">West &amp; Southwest</text><text x="895" y="315" fill="#60758C" font-size="12">AI · Urban innovation</text></g>
+                      </svg>
+                      
+                    </div>
+                  </div></section>
+
+                  <section class="hy-ops-nordic-section" id="opsNordicHubs"><div class="container-wrap">
+                    <div class="hy-ops-section-heading"><div><h2>Four hubs. Distinct strengths.</h2></div></div>
+                    <div class="hy-ops-hub-stack">
+                      <article class="hy-ops-hub-banner is-blue">
+                        <div class="hy-ops-hub-copy"><span class="hy-ops-hub-index">01 / FINLAND</span><h3>${state.currentLang === 'zh' ? '赫尔辛基 与 埃斯波' : 'Helsinki &amp; Espoo'}</h3><div class="hy-ops-hub-role">Business &amp; institutional gateway</div><p>A natural interface for bilateral trade dialogue, high-level liaison and international business development — alongside Nordic architecture export and global B2B product marketing.</p><div class="hy-ops-hub-tags"><span>Trade &amp; liaison</span><span>Architecture export</span><span>B2B marketing</span></div></div>
+                        <div class="hy-ops-hub-image"><img src="https://raw.githubusercontent.com/frankhu130/hynordics/main/Helsinki_Cathedral.jpg" alt="Helsinki Cathedral and city centre" loading="lazy"></div>
+                      </article>
+                      <article class="hy-ops-hub-banner is-white">
+                        <div class="hy-ops-hub-copy"><span class="hy-ops-hub-index">02 / FINLAND</span><h3>${state.currentLang === 'zh' ? '图尔库' : 'Turku'}</h3><div class="hy-ops-hub-role">Operational base</div><p>The home base for HY Nordics Consulting — coordinating projects, partner communication and multi-channel growth opportunities close to clients and collaborators.</p><div class="hy-ops-hub-tags"><span>Coordination</span><span>Growth opportunities</span><span>Project delivery</span></div></div>
+                        <div class="hy-ops-hub-image"><img src="https://raw.githubusercontent.com/frankhu130/hynordics/main/turku_bw.jpg" alt="Finnish urban and cultural environment" loading="lazy"></div>
+                      </article>
+                      <article class="hy-ops-hub-banner is-blue">
+                        <div class="hy-ops-hub-copy"><span class="hy-ops-hub-index">03 / FINLAND</span><h3>${state.currentLang === 'zh' ? '伊马特拉' : 'Imatra'}</h3><div class="hy-ops-hub-role">Industrial &amp; academic foundations</div><p>Connected to Finland’s forest bioeconomy, paper technology and applied academic expertise — valuable foundations for knowledge exchange and industry-oriented cooperation.</p><div class="hy-ops-hub-tags"><span>Forest bioeconomy</span><span>Paper technology</span><span>Academic exchange</span></div></div>
+                        <div class="hy-ops-hub-image"><img src="https://raw.githubusercontent.com/frankhu130/hynordics/main/imatra_bw.jpg" alt="Finnish forest and bioeconomy context" loading="lazy"></div>
+                      </article>
+                      <article class="hy-ops-hub-banner is-white">
+                        <div class="hy-ops-hub-copy"><span class="hy-ops-hub-index">04 / SWEDEN</span><h3>${state.currentLang === 'zh' ? '斯德哥尔摩' : 'Stockholm'}</h3><div class="hy-ops-hub-role">Scandinavian collaboration</div><p>A gateway to Scandinavian architectural thinking, design collaboration and broader Nordic perspectives that enrich international projects and market dialogue.</p><div class="hy-ops-hub-tags"><span>Architecture</span><span>Design collaboration</span><span>Nordic network</span></div></div>
+                        <div class="hy-ops-hub-image"><img src="https://raw.githubusercontent.com/frankhu130/hynordics/main/STO_bw.jpg" alt="Contemporary Scandinavian architecture" loading="lazy"></div>
+                      </article>
+                    </div>
+                  </div></section>
+
+                  <section class="hy-ops-china-section" id="opsChineseRegions"><div class="container-wrap">
+                    <div class="hy-ops-section-heading"><div><h2>Three regions. Different ecosystems.</h2></div></div>
+                    <div class="hy-ops-china-grid">
+                      <article class="hy-ops-china-card"><div class="hy-ops-china-image"><img src="https://raw.githubusercontent.com/frankhu130/hynordics/main/Beijing.jpg" alt="Beijing and major-event urban legacy" loading="lazy"><span>01 / NORTH &amp; NORTHEAST</span></div><div class="hy-ops-china-content"><h3>Policy, smart energy &amp; major-event legacy</h3><div class="hy-ops-cities">Beijing <i>·</i> Zhangjiakou <i>·</i> Shijiazhuang <i>·</i> Shenyang</div><p>Institutional dialogue, policy-oriented cooperation and smart-energy themes meet a strong legacy of major-event planning and winter-sports design.</p><div class="hy-ops-china-tags"><b>Policy &amp; institutions</b><b>Smart energy</b><b>Winter Olympics design</b></div></div></article>
+                      <article class="hy-ops-china-card"><div class="hy-ops-china-image"><img src="https://raw.githubusercontent.com/frankhu130/hynordics/main/nanjing.jpg" alt="Nanjing and the Yangtze Delta" loading="lazy"><span>02 / EAST &amp; YANGTZE DELTA</span></div><div class="hy-ops-china-content"><h3>Culture, launches &amp; technology ecosystems</h3><div class="hy-ops-cities">Shanghai <i>·</i> Nanjing <i>·</i> Wuxi <i>·</i> Wuhan</div><p>A dynamic environment for cultural exchange, business launches and technology-driven collaboration across universities, companies and design communities.</p><div class="hy-ops-china-tags"><b>Cultural exchange</b><b>Market launches</b><b>Technology ecosystems</b></div></div></article>
+                      <article class="hy-ops-china-card"><div class="hy-ops-china-image"><img src="https://raw.githubusercontent.com/frankhu130/hynordics/main/chengdu.jpg" alt="Chengdu and Southwest China" loading="lazy"><span>03 / WEST &amp; SOUTHWEST</span></div><div class="hy-ops-china-content"><h3>AI, sustainable cities &amp; academic innovation</h3><div class="hy-ops-cities">Xi’an <i>·</i> Chengdu <i>·</i> Neijiang <i>·</i> Kunming</div><p>Emerging innovation ecosystems and strong academic communities offer room for cooperation in artificial intelligence, sustainable urban planning and applied research.</p><div class="hy-ops-china-tags"><b>AI applications</b><b>Sustainable urban planning</b><b>Academic innovation</b></div></div></article>
+                    </div>
+                  </div></section>
+
+                  
+                  <!-- Operations closing summary: reuse the Impact page's clean editorial banner style. -->
+                  <section class="operations-impact-summary" aria-label="Operations summary">
+                    <div aria-hidden="true" class="operations-summary-circle circle-one"></div>
+                    <div aria-hidden="true" class="operations-summary-circle circle-two"></div>
+                    <div aria-hidden="true" class="operations-summary-circle circle-three"></div>
+                    <div class="container-wrap operations-impact-summary-inner">
+                      <div class="operations-impact-summary-copy">
+                        <h2>${esc(operationsSummaryCopy).replace(/\n/g, '<br>')}</h2>
+                      </div>
+                      <div aria-hidden="true" class="operations-impact-summary-rule"><div></div></div>
+                    </div>
+                  </section>
+                </main>`;
+            }
+
             function renderAboutView(pack) {
                 const storyParas = pack.about.leadershipBody.split('\n\n').map(b => b.trim()).filter(Boolean);
 
                 return `
                     <!-- 1. NORDIC HERO BANNER -->
                     <section class="track-record-band compact-editorial-hero about-editorial-hero" style="padding:9.5rem 0 7rem; min-height:100vh; display:block;">
-                        <img class="hero-logo-watermark" src="https://raw.githubusercontent.com/frankhu130/hynordics/main/HY_Nordics_logo_banner.jpeg" alt="" aria-hidden="true" onerror="this.onerror=null; this.style.display='none';" />
+                        ${renderHeroBackdropSvg()}
+                        
 
                         <div class="container-wrap" style="position:relative; z-index:2;">
-                            <div style="font-size:0.79rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
-                                ${esc(pack.about.eyebrow)}
-                            </div>
                             <h1 style="margin:0.55rem 0 0; font-size:clamp(2.25rem, 4.4vw, 3.35rem); font-weight:400; color:var(--brand-cobalt); max-width:46rem;">
-                                ${esc(pack.about.heading).replace(/\n/g, '<br>')}
+                                ${esc(pack.about.heading).replace(/\n/g, '<br><span class="about-hero-accent">') + '</span>'}
                             </h1>
                             <p style="margin:1.1rem 0 0; font-size:1.1rem; font-weight:300; line-height:1.74; color:var(--nordic-ink); max-width:48rem;">
                                 ${esc(pack.about.lead)}
                             </p>
-                            <div style="margin-top:1.55rem; display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; gap:0.65rem;">
+                            <div class="about-hero-cta-row" style="margin-top:1.55rem; display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; gap:0.65rem;">
                                 <button type="button" class="btn-primary-navy" onclick="scrollToFocusAnchor('founderPhilosophySection')">
                                     <span>${esc(pack.about.aboutMeCta)}</span>
                                 </button>
@@ -7141,6 +7311,7 @@
                             </div>
                         </div>
                     </section>
+
 
                     <!-- 4. STREAMLINED CONTACT SECTION -->
                     <section id="contactSection" style="padding:4.25rem 0 4.75rem; background:var(--nordic-surface-soft); border-top:1px solid var(--nordic-border); scroll-margin-top:62px;">
@@ -7236,6 +7407,75 @@
             }
 
             // -----------------------------------------------------------------
+            function translateOperationsMarkup(markup, lang) {
+                if (lang === 'en') return markup;
+                const fi = {
+                    'OUR GEOGRAPHIC NETWORK':'MAANTIETEELLINEN VERKOSTOMME',
+                    'A connected network of regional knowledge, trusted relationships and practical cooperation — linking Nordic expertise with opportunities across China.':'Alueellisen osaamisen, luotettavien suhteiden ja käytännön yhteistyön verkosto, joka yhdistää pohjoismaisen asiantuntemuksen Kiinan mahdollisuuksiin.',
+                    'Two regions. Shared opportunities.':'Kaksi aluetta. Yhteisiä mahdollisuuksia.',
+                    'THE NORDIC–ASIAN CONNECTION':'POHJOISMAINEN–AASIALAINEN YHTEYS',
+                    'NORDIC HUBS':'POHJOISMAISET KESKUKSET', 'CHINESE REGIONS':'KIINAN ALUEET',
+                    'NORDIC REGION':'POHJOISMAAT', 'Nordic hubs':'Pohjoismaiset keskukset',
+                    'North &amp; Northeast':'Pohjois- ja Koillis-Kiina', 'East &amp; Yangtze Delta':'Itä-Kiina ja Jangtsejoen suisto', 'West &amp; Southwest':'Länsi- ja Lounais-Kiina',
+                    'Policy · Smart energy':'Politiikka · Älykäs energia', 'Culture · Technology':'Kulttuuri · Teknologia', 'AI · Urban innovation':'Tekoäly · Kaupunkikehitys',
+                    'Four hubs. Distinct strengths.':'Neljä keskusta. Erityiset vahvuudet.',
+                    'Business &amp; institutional gateway':'Yritys- ja instituutioyhteistyön portti',
+                    'A natural interface for bilateral trade dialogue, high-level liaison and international business development — alongside Nordic architecture export and global B2B product marketing.':'Luonteva yhteys kahdenväliseen kauppavuoropuheluun, korkean tason yhteydenpitoon ja kansainväliseen liiketoiminnan kehittämiseen sekä pohjoismaisen arkkitehtuurin vientiin ja globaaliin B2B-tuotemarkkinointiin.',
+                    'Trade &amp; liaison':'Kauppa ja yhteydenpito', 'Architecture export':'Arkkitehtuurivienti', 'B2B marketing':'B2B-markkinointi',
+                    'Operational base':'Operatiivinen tukikohta',
+                    'The home base for HY Nordics Consulting — coordinating projects, partner communication and multi-channel growth opportunities close to clients and collaborators.':'HY Nordics Consultingin kotipesä, jossa koordinoidaan projekteja, kumppaniviestintää ja monikanavaisia kasvumahdollisuuksia lähellä asiakkaita ja yhteistyökumppaneita.',
+                    'Coordination':'Koordinointi', 'Growth opportunities':'Kasvumahdollisuudet', 'Project delivery':'Projektien toteutus',
+                    'Industrial &amp; academic foundations':'Teolliset ja akateemiset perustat',
+                    'Connected to Finland’s forest bioeconomy, paper technology and applied academic expertise — valuable foundations for knowledge exchange and industry-oriented cooperation.':'Yhteydet Suomen metsäbiotalouteen, paperiteknologiaan ja soveltavaan akateemiseen osaamiseen luovat vahvan perustan tiedonvaihdolle ja teollisuuslähtöiselle yhteistyölle.',
+                    'Forest bioeconomy':'Metsäbiotalous', 'Paper technology':'Paperiteknologia', 'Academic exchange':'Akateeminen yhteistyö',
+                    'Scandinavian collaboration':'Skandinaavinen yhteistyö',
+                    'A gateway to Scandinavian architectural thinking, design collaboration and broader Nordic perspectives that enrich international projects and market dialogue.':'Yhteys skandinaaviseen arkkitehtuuriajatteluun, muotoiluyhteistyöhön ja laajempiin pohjoismaisiin näkökulmiin, jotka rikastuttavat kansainvälisiä hankkeita ja markkinavuoropuhelua.',
+                    'Design collaboration':'Muotoiluyhteistyö', 'Nordic network':'Pohjoismainen verkosto',
+                    'Three regions. Different ecosystems.':'Kolme aluetta. Erilaiset toimintaympäristöt.'
+                }
+                const zh = {
+                    'OUR GEOGRAPHIC NETWORK':'我们的地理合作网络',
+                    'A connected network of regional knowledge, trusted relationships and practical cooperation — linking Nordic expertise with opportunities across China.':'依托区域知识、可信赖的合作关系与务实协作，连接北欧专业能力与中国市场机遇。',
+                    'Two regions. Shared opportunities.':'两个区域，共享机遇。',
+                    'THE NORDIC–ASIAN CONNECTION':'北欧与亚洲的合作纽带', 'NORDIC HUBS':'北欧合作枢纽', 'CHINESE REGIONS':'中国区域',
+                    'NORDIC REGION':'北欧地区', 'Nordic hubs':'北欧枢纽',
+                    'North &amp; Northeast':'中国北部与东北地区', 'East &amp; Yangtze Delta':'中国东部与长三角地区', 'West &amp; Southwest':'中国西部与西南地区',
+                    'Policy · Smart energy':'政策 · 智慧能源', 'Culture · Technology':'文化 · 科技', 'AI · Urban innovation':'人工智能 · 城市创新',
+                    'Four hubs. Distinct strengths.':'四大枢纽，各具优势。',
+                    'Business &amp; institutional gateway':'商务与机构合作门户',
+                    'A natural interface for bilateral trade dialogue, high-level liaison and international business development — alongside Nordic architecture export and global B2B product marketing.':'连接双边贸易对话、高层联络与国际业务拓展，同时推动北欧建筑设计出口及全球B2B产品营销。',
+                    'Trade &amp; liaison':'贸易与联络', 'Architecture export':'建筑设计出口', 'B2B marketing':'B2B营销',
+                    'Operational base':'运营基地',
+                    'The home base for HY Nordics Consulting — coordinating projects, partner communication and multi-channel growth opportunities close to clients and collaborators.':'HY Nordics Consulting的运营基地，负责项目协调、伙伴沟通及多渠道增长机会的推进，贴近客户与合作伙伴。',
+                    'Coordination':'项目协调', 'Growth opportunities':'增长机遇', 'Project delivery':'项目交付',
+                    'Industrial &amp; academic foundations':'产业与学术基础',
+                    'Connected to Finland’s forest bioeconomy, paper technology and applied academic expertise — valuable foundations for knowledge exchange and industry-oriented cooperation.':'依托芬兰森林生物经济、造纸技术及应用型学术专长，为知识交流与产业合作奠定基础。',
+                    'Forest bioeconomy':'森林生物经济', 'Paper technology':'造纸技术', 'Academic exchange':'学术交流',
+                    'Scandinavian collaboration':'斯堪的纳维亚合作',
+                    'A gateway to Scandinavian architectural thinking, design collaboration and broader Nordic perspectives that enrich international projects and market dialogue.':'连接斯堪的纳维亚建筑理念、设计合作及更广泛的北欧视角，为国际项目与市场交流注入新思路。',
+                    'Design collaboration':'设计合作', 'Nordic network':'北欧网络',
+                    'Three regions. Different ecosystems.':'三大区域，各有不同生态。',
+                    'Policy, smart energy &amp; major-event legacy':'政策、智慧能源与大型项目后续推进',
+                    'Helsinki · Espoo · Turku':'赫尔辛基 · 埃斯波 · 图尔库',
+                    'Imatra · Stockholm':'伊马特拉 · 斯德哥尔摩',
+                    'Beijing <i>·</i> Zhangjiakou <i>·</i> Shijiazhuang <i>·</i> Shenyang':'北京 <i>·</i> 张家口 <i>·</i> 石家庄 <i>·</i> 沈阳',
+                    'Shanghai <i>·</i> Nanjing <i>·</i> Wuxi <i>·</i> Wuhan':'上海 <i>·</i> 南京 <i>·</i> 无锡 <i>·</i> 武汉',
+                    'Xi’an <i>·</i> Chengdu <i>·</i> Neijiang <i>·</i> Kunming':'西安 <i>·</i> 成都 <i>·</i> 内江 <i>·</i> 昆明',
+                    'Institutional dialogue, policy-oriented cooperation and smart-energy themes meet a strong legacy of major-event planning and winter-sports design.':'机构对话、政策合作与智慧能源议题，与大型活动规划及冬季运动设计的深厚积淀相结合。',
+                    'Policy &amp; institutions':'政策与机构合作', 'Winter Olympics design':'冬奥会设计',
+                    'Culture, launches &amp; technology ecosystems':'文化交流、市场落地与科技生态',
+                    'A dynamic environment for cultural exchange, business launches and technology-driven collaboration across universities, companies and design communities.':'这里拥有活跃的文化交流、商业落地环境，并推动高校、企业与设计社群之间以科技为驱动的合作。',
+                    'Cultural exchange':'文化交流', 'Market launches':'市场落地', 'Technology ecosystems':'科技生态',
+                    'AI, sustainable cities &amp; academic innovation':'人工智能、可持续城市与学术创新',
+                    'Emerging innovation ecosystems and strong academic communities offer room for cooperation in artificial intelligence, sustainable urban planning and applied research.':'不断发展的创新生态与实力雄厚的学术社群，为人工智能、可持续城市规划及应用研究合作提供广阔空间。',
+                    'AI applications':'人工智能应用', 'Sustainable urban planning':'可持续城市规划', 'Academic innovation':'学术创新',
+                    'Nordic expertise.<br><span class="operations-closing-accent">Trusted connections across Asia.</span>':'北欧专业能力，连接亚洲可信伙伴。'
+                };
+                const dict = lang === 'fi' ? fi : zh;
+                for (const [from, to] of Object.entries(dict)) markup = markup.split(from).join(to);
+                return markup;
+            }
+
             // MASTER VIEW SWITCHER & INITIALIZATION
             // -----------------------------------------------------------------
             function renderView() {
@@ -7246,6 +7486,8 @@
                 let html = '';
                 if (state.currentView === 'focus') {
                     html = renderPillarsView(pack);
+                } else if (state.currentView === 'operations') {
+                    html = renderOperationsView(pack);
                 } else if (state.currentView === 'impact') {
                     html = renderImpactView(pack);
                 } else if (state.currentView === 'blog') {
@@ -7260,6 +7502,7 @@
                     html = renderHomeView(pack);
                 }
 
+                if (state.currentView === 'operations') html = translateOperationsMarkup(html, state.currentLang);
                 root.innerHTML = `<div class="view-enter">${html}</div>`;
                 updateHeaderScrollState();
             }
@@ -7322,6 +7565,10 @@
 }
 .compact-home-hero::before,
 .compact-home-hero::after,
+.operations-editorial-hero::before,
+.operations-editorial-hero::after,
+.operations-closing-editorial::before,
+.operations-closing-editorial::after,
 .pillars-editorial-hero::before,
 .pillars-editorial-hero::after,
 .impact-editorial-hero::before,
@@ -7345,13 +7592,15 @@
   max-width:none !important;
   height:auto !important;
   right:clamp(-520px,-27vw,-220px) !important;
-  top:54% !important;
+  top:50% !important;
   transform:translateY(-50%) !important;
-  opacity:.075 !important;
+  opacity:.10 !important;
   mix-blend-mode:normal !important;
   filter:none !important;
 }
 .compact-home-hero .container-wrap,
+.operations-editorial-hero .container-wrap,
+.operations-closing-editorial .container-wrap { position:relative; z-index:3 !important; }
 .compact-editorial-hero .container-wrap { position:relative; z-index:3 !important; }
 .compact-editorial-hero .track-record-photo-layer,
 .compact-editorial-hero .track-record-frosted-wash,
@@ -7361,8 +7610,8 @@
    The bottom rule is the shared boundary before each page's main content. */
 .hero-nordic.compact-home-hero,
 .track-record-band.compact-editorial-hero {
-  min-height:clamp(32.5rem,63vh,41.5rem) !important;
-  height:clamp(32.5rem,63vh,41.5rem) !important;
+  min-height:clamp(34rem,66vh,43rem) !important;
+  height:clamp(34rem,66vh,43rem) !important;
   padding:clamp(5.5rem,9vw,7.5rem) 0 clamp(4.5rem,7vw,6rem) !important;
   display:flex !important;
   align-items:center !important;
@@ -7377,13 +7626,13 @@
     width:155vw !important;
     min-width:690px !important;
     right:-92vw !important;
-    top:52% !important;
-    opacity:.065 !important;
+    top:48% !important;
+    opacity:.085 !important;
   }
   .hero-nordic.compact-home-hero,
   .track-record-band.compact-editorial-hero {
-    min-height:clamp(32rem,69svh,40rem) !important;
-    height:clamp(32rem,69svh,40rem) !important;
+    min-height:clamp(34rem,72svh,42rem) !important;
+    height:clamp(34rem,72svh,42rem) !important;
     padding:6rem 0 4.5rem !important;
     border-bottom:1px solid #DCE8F3 !important;
   }
@@ -7392,5 +7641,418 @@
 }
 </style>
 
+
+<style id="hy-operations-v6-visual-refresh">
+/* Restore the HY banner artwork as a subtle hero watermark. */
+.operations-editorial-hero{isolation:isolate;background:linear-gradient(112deg,#f7fbfe 0%,#fff 58%,#f0f7fc 100%)!important;overflow:hidden!important}
+.operations-editorial-hero .hero-logo-watermark{opacity:.105!important;width:clamp(850px,105vw,1500px)!important;right:clamp(-430px,-24vw,-180px)!important;top:50%!important;transform:translateY(-50%)!important}
+.operations-editorial-hero .container-wrap{position:relative;z-index:2!important}
+.operations-editorial-hero .hy-ops-hero-title span,.operations-editorial-hero .hy-ops-hero-title em{display:inline-block}
+.operations-editorial-hero .hy-ops-hero-title em{font-style:normal;color:#388bb8}
+@media(max-width:760px){.operations-editorial-hero .hero-logo-watermark{width:760px!important;right:-560px!important;opacity:.075!important}.operations-editorial-hero .hy-ops-hero-title{font-size:clamp(2.55rem,10vw,3.6rem)!important}}
+/* Turn the location lists into editorial destination tiles. */
+.hy-ops-nordic-section .hy-ops-region-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;margin-top:2.2rem}
+.hy-ops-china-section .hy-ops-region-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem;margin-top:2.2rem}
+.hy-ops-region-card{position:relative;display:block!important;min-width:0;min-height:290px;padding:1.65rem 1.55rem 1.45rem!important;border:1px solid #dce8f1!important;background:linear-gradient(150deg,#fff 0%,#fbfdff 100%)!important;box-shadow:0 8px 26px rgba(24,65,103,.045);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.hy-ops-region-card:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#2c78b9,#a9d8ee)}
+.hy-ops-region-card:hover{transform:translateY(-4px);border-color:#a9cce2!important;box-shadow:0 14px 34px rgba(24,65,103,.09)}
+.hy-ops-region-number{position:absolute;right:1.35rem;top:1.15rem;font-size:2.5rem!important;line-height:1;color:#d2e4ef!important;font-weight:300}
+.hy-ops-region-main{padding-right:.4rem}
+.hy-ops-region-kicker{display:block;max-width:calc(100% - 3.2rem);font-size:.61rem!important;line-height:1.5}
+.hy-ops-region-main h3{margin:1.15rem 0 .55rem!important;font-size:clamp(1.25rem,1.8vw,1.65rem)!important;line-height:1.18}
+.hy-ops-cities{font-size:.75rem!important;line-height:1.7}
+.hy-ops-region-main>p{margin:.9rem 0 1.1rem!important;font-size:.79rem!important;line-height:1.7!important}
+.hy-ops-region-focus{gap:.38rem!important}
+.hy-ops-region-focus span{width:100%;margin:0 0 .15rem!important}
+.hy-ops-region-focus b{font-size:.57rem!important;padding:.33rem .48rem!important}
+.hy-ops-region-side{display:none!important}
+.hy-ops-china-section .hy-ops-region-card{min-height:330px}
+@media(max-width:980px){.hy-ops-china-section .hy-ops-region-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.hy-ops-nordic-section .hy-ops-region-list,.hy-ops-china-section .hy-ops-region-list{grid-template-columns:1fr;gap:.85rem}.hy-ops-region-card,.hy-ops-china-section .hy-ops-region-card{min-height:0;padding:1.4rem 1.2rem 1.25rem!important}.hy-ops-region-number{right:1.1rem;top:1rem;font-size:2.1rem!important}.hy-ops-region-main h3{max-width:85%}}
+</style>
+
+
+<style id="hy-operations-v7-hub-impact-layout">
+.hy-ops-hub-stack{display:flex;flex-direction:column;margin-top:2.1rem;border-top:1px solid #dce6ef}
+.hy-ops-hub-banner{display:grid;grid-template-columns:1.05fr .95fr;min-height:320px;overflow:hidden;border-bottom:1px solid #dce6ef}
+.hy-ops-hub-banner.is-blue{background:#eaf3fc}.hy-ops-hub-banner.is-white{background:#fff}
+.hy-ops-hub-copy{position:relative;display:flex;flex-direction:column;justify-content:center;padding:2.5rem clamp(1.5rem,5vw,4.6rem);overflow:hidden}
+.hy-ops-hub-copy:after{content:attr(data-index);position:absolute;right:1rem;bottom:-2.2rem;font-size:12rem;line-height:1;font-weight:700;color:rgba(12,59,120,.045);pointer-events:none}
+.hy-ops-hub-index{font-size:.64rem;letter-spacing:.16em;font-weight:650;color:#388bb8}
+.hy-ops-hub-copy h3{margin:1rem 0 .45rem;font-size:clamp(1.8rem,3vw,2.7rem);line-height:1.08;letter-spacing:-.04em;font-weight:430;color:#0c3b78}
+.hy-ops-hub-role{font-size:.85rem;font-weight:650;color:#388bb8}
+.hy-ops-hub-copy p{max-width:620px;margin:1rem 0 1.15rem;font-size:.88rem;line-height:1.75;color:#617589;font-weight:350}
+.hy-ops-hub-tags,.hy-ops-china-tags{display:flex;flex-wrap:wrap;gap:.45rem}.hy-ops-hub-tags span{padding:.38rem .62rem;background:rgba(255,255,255,.82);border:1px solid #d7e4ee;color:#58738a;font-size:.65rem}
+.hy-ops-hub-image{min-height:320px;overflow:hidden;background:#dce8f1}.hy-ops-hub-image img{display:block;width:100%;height:100%;min-height:320px;object-fit:cover;filter:saturate(.82) contrast(1.02);transition:transform .45s ease}.hy-ops-hub-banner:hover .hy-ops-hub-image img{transform:scale(1.035)}
+.hy-ops-china-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.15rem;margin-top:2.2rem}
+.hy-ops-china-card{background:#fff;border:1px solid #dce7f0;box-shadow:0 10px 30px rgba(20,55,90,.055);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease}
+.hy-ops-china-card:hover{transform:translateY(-4px);box-shadow:0 16px 38px rgba(20,55,90,.11)}
+.hy-ops-china-image{height:205px;position:relative;overflow:hidden;background:#dce8f1}.hy-ops-china-image:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(8,31,59,.72))}.hy-ops-china-image img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.82)}.hy-ops-china-image span{position:absolute;z-index:1;left:1.2rem;bottom:1rem;color:#fff;font-size:.62rem;font-weight:650;letter-spacing:.13em}
+.hy-ops-china-content{padding:1.35rem 1.35rem 1.5rem;display:flex;flex-direction:column;flex:1}.hy-ops-china-content h3{margin:0 0 .7rem;color:#0c3b78;font-size:1.35rem;line-height:1.2;font-weight:450;letter-spacing:-.025em}.hy-ops-china-content .hy-ops-cities{font-size:.72rem;line-height:1.65}.hy-ops-china-content p{margin:.9rem 0 1.1rem;color:#6b7f91;font-size:.8rem;line-height:1.72;font-weight:350}.hy-ops-china-tags{margin-top:auto}.hy-ops-china-tags b{padding:.35rem .5rem;background:#edf5fa;color:#55738b;font-size:.59rem;font-weight:550}
+@media(max-width:850px){.hy-ops-china-grid{grid-template-columns:1fr 1fr}.hy-ops-hub-banner{min-height:280px}.hy-ops-hub-image,.hy-ops-hub-image img{min-height:280px}}
+@media(max-width:600px){.hy-ops-hub-banner{grid-template-columns:1fr;min-height:0}.hy-ops-hub-copy{padding:2rem 1.25rem}.hy-ops-hub-image,.hy-ops-hub-image img{height:210px;min-height:210px}.hy-ops-china-grid{grid-template-columns:1fr}.hy-ops-china-image{height:220px}}
+</style>
+
+
+<style id="hy-shared-operations-hero-typography">
+/* Shared hero typography: Operations is the reference for every editorial page. */
+.track-record-band.compact-editorial-hero .container-wrap > div:first-child {
+  font-size:0.79rem !important;
+  font-weight:500 !important;
+  letter-spacing:0.16em !important;
+  line-height:1.35 !important;
+  text-transform:uppercase !important;
+  color:var(--brand-cyan-mid) !important;
+  margin:0 !important;
+}
+.track-record-band.compact-editorial-hero .container-wrap > h1 {
+  margin:0.55rem 0 0 !important;
+  font-size:clamp(2.7rem,5.6vw,4.6rem) !important;
+  font-weight:400 !important;
+  color:var(--brand-cobalt) !important;
+  max-width:52rem !important;
+  line-height:1.04 !important;
+  letter-spacing:-.045em !important;
+}
+.track-record-band.compact-editorial-hero .container-wrap > h1 + p {
+  margin:1.1rem 0 0 !important;
+  font-size:1.1rem !important;
+  font-weight:300 !important;
+  line-height:1.74 !important;
+  color:var(--nordic-ink) !important;
+  max-width:48rem !important;
+}
+/* Keep the Operations title's blue second line and its intended two-line rhythm. */
+.operations-editorial-hero .hy-ops-hero-title span,
+.operations-editorial-hero .hy-ops-hero-title em { display:inline-block; }
+.operations-editorial-hero .hy-ops-hero-title em { font-style:normal; color:#388bb8; }
+/* Pillars headline is deliberately split after the comma. */
+.pillars-editorial-hero .container-wrap > h1 { max-width:58rem !important; }
+@media (max-width:760px) {
+  .track-record-band.compact-editorial-hero .container-wrap > h1 {
+    font-size:clamp(2.55rem,10vw,3.6rem) !important;
+    line-height:1.04 !important;
+  }
+  .operations-editorial-hero .hero-logo-watermark {
+    width:760px !important; right:-560px !important; opacity:.075 !important;
+  }
+}
+</style>
+
+
+<style id="hy-hero-title-size-and-accent-refinement">
+/* A more restrained, consistent hero headline scale across every main page. */
+.compact-home-hero .container-wrap h1,
+.track-record-band.compact-editorial-hero .container-wrap > h1,
+.operations-editorial-hero .hy-ops-hero-title {
+  font-size:clamp(2.35rem,5.0vw,4.05rem) !important;
+  line-height:1.06 !important;
+  letter-spacing:-.045em !important;
+}
+.pillar-hero-accent,
+.about-hero-accent { color:#388bb8 !important; font-style:normal !important; }
+@media(max-width:760px) {
+  .compact-home-hero .container-wrap h1,
+  .track-record-band.compact-editorial-hero .container-wrap > h1,
+  .operations-editorial-hero .hy-ops-hero-title {
+    font-size:clamp(2.25rem,8.5vw,3.35rem) !important; line-height:1.08 !important;
+  }
+}
+</style>
+
+
+<style id="hy-nordics-v11-hero-and-filter-consistency">
+/* All editorial page heroes now follow the Operations banner's type scale and placement. */
+.compact-editorial-hero .container-wrap {
+  transform:translateY(1.6rem) !important;
+  width:min(100% - 3rem,1180px) !important;
+  margin:0 auto !important;
+}
+.compact-editorial-hero h1 {
+  font-size:clamp(2.7rem,5.6vw,4.6rem) !important;
+  line-height:1.04 !important;
+  letter-spacing:-.045em !important;
+  font-weight:400 !important;
+  color:var(--brand-cobalt) !important;
+  max-width:52rem !important;
+  margin:.55rem 0 0 !important;
+}
+.compact-editorial-hero p {
+  margin:1.1rem 0 0 !important;
+  font-size:1.1rem !important;
+  font-weight:300 !important;
+  line-height:1.74 !important;
+  color:var(--nordic-ink) !important;
+  max-width:48rem !important;
+}
+.compact-editorial-hero .container-wrap > * { max-width:60% !important; }
+.compact-editorial-hero .container-wrap > div:first-child { max-width:60% !important; }
+.compact-editorial-hero .container-wrap > div:first-child[style*="font-size:0.79rem"] { max-width:100% !important; }
+.pillars-hero-filter-grid {
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  align-items:stretch !important;
+  gap:.55rem .65rem !important;
+  width:min(100%,42rem) !important;
+  margin-top:1.35rem !important;
+}
+.pillars-hero-filter-grid .pillar-jump-pill,
+.impact-editorial-hero .pillar-jump-pill,
+.blog-editorial-hero .pillar-jump-pill {
+  box-sizing:border-box !important;
+  min-height:2.55rem !important;
+  padding:.45rem .85rem !important;
+  font-size:.8rem !important;
+  line-height:1.25 !important;
+  font-weight:500 !important;
+  white-space:normal !important;
+}
+.impact-editorial-hero .pillar-jump-pills-wrap,
+.blog-editorial-hero .pillar-jump-pills-wrap { gap:.5rem !important; }
+.blog-editorial-hero .blog-hero-filter-wrap > div { gap:.5rem !important; }
+.blog-editorial-hero .blog-hero-filter-wrap { align-items:flex-start !important; }
+@media(max-width:760px) {
+  .compact-editorial-hero .container-wrap { transform:none !important; }
+  .compact-editorial-hero h1 { font-size:clamp(2.45rem,9vw,3.35rem) !important; }
+  .compact-editorial-hero .container-wrap > *,
+  .compact-editorial-hero .container-wrap > div:first-child { max-width:100% !important; }
+  .pillars-hero-filter-grid { width:100% !important; }
+}
+</style>
+
 </body>
 </html>
+\n
+<style id="hy-operations-closing-right-summary">
+/* Minimal editorial closing banner: one right-aligned summary sentence. */
+.operations-closing-editorial {
+  position:relative !important;
+  overflow:hidden !important;
+  min-height:0 !important;
+  height:auto !important;
+  padding:clamp(4.5rem,8vw,7rem) 0 !important;
+  display:flex !important;
+  align-items:center !important;
+  background:#fff !important;
+  border-top:0 !important;
+  border-bottom:1px solid #DCE8F3 !important;
+}
+.operations-closing-editorial .operations-closing-inner {
+  position:relative !important;
+  z-index:3 !important;
+  display:flex !important;
+  justify-content:flex-end !important;
+}
+.operations-closing-editorial h2 {
+  width:min(52%, 48rem) !important;
+  margin:0 !important;
+  color:var(--brand-cobalt, #18345F) !important;
+  font-size:clamp(2.35rem,4.1vw,3.65rem) !important;
+  line-height:1.12 !important;
+  letter-spacing:-0.035em !important;
+  font-weight:400 !important;
+  text-align:left !important;
+}
+.operations-closing-editorial .hero-logo-watermark {
+  opacity:.055 !important;
+}
+@media (max-width:760px) {
+  .operations-closing-editorial {
+    padding:4.25rem 0 !important;
+  }
+  .operations-closing-editorial h2 {
+    width:100% !important;
+    font-size:clamp(2rem,7.2vw,2.8rem) !important;
+    line-height:1.14 !important;
+  }
+  .operations-closing-editorial .hero-logo-watermark {
+    opacity:.045 !important;
+  }
+}
+</style>
+
+<style id="hy-operations-hero-ctas">
+.hy-ops-hero-ctas{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.75rem;align-items:center}
+.hy-ops-hero-cta{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:.58rem .9rem;text-decoration:none!important;font-size:.70rem;font-weight:600;letter-spacing:.025em;transition:background .2s ease,border-color .2s ease,color .2s ease}
+.hy-ops-hero-cta.primary{background:#0c3b78;color:#fff;border:1px solid #0c3b78}
+.hy-ops-hero-cta.primary:hover{background:#174f8c;border-color:#174f8c}
+.hy-ops-hero-cta.secondary{background:rgba(255,255,255,.82);color:#174777;border:1px solid #a9c5d9}
+.hy-ops-hero-cta.secondary:hover{background:#edf6fb;border-color:#68a8ce}
+@media(max-width:520px){.hy-ops-hero-ctas{gap:.55rem}.hy-ops-hero-cta{min-height:38px;padding:.55rem .78rem;font-size:.68rem}}
+</style>
+<style id="hy-operations-v10-requested-refinements">
+/* Keep the four editorial page heroes typographically and positionally aligned with Operations. */
+.pillars-editorial-hero .container-wrap > h1,
+.impact-editorial-hero .container-wrap > h1,
+.about-editorial-hero .container-wrap > h1,
+.blog-editorial-hero .container-wrap > h1 {
+  margin:0.55rem 0 0 !important;
+  font-size:clamp(2.35rem,5.0vw,4.05rem) !important;
+  font-weight:400 !important;
+  line-height:1.06 !important;
+  letter-spacing:-.045em !important;
+  color:var(--brand-cobalt) !important;
+  max-width:52rem !important;
+}
+.home-hero-accent { color:#388bb8 !important; }
+/* Impact's closing band is the reference for a shorter Operations summary. */
+.operations-closing-editorial {
+  min-height:18rem !important;
+  height:auto !important;
+  padding:clamp(3.5rem,7vw,6rem) 0 2.25rem !important;
+}
+.operations-closing-editorial h2 {
+  width:auto !important;
+  max-width:29ch !important;
+  font-size:clamp(1.8rem,3.3vw,3.05rem) !important;
+  line-height:1.12 !important;
+  letter-spacing:-.035em !important;
+}
+@media(max-width:760px) {
+  .pillars-editorial-hero .container-wrap > h1,
+  .impact-editorial-hero .container-wrap > h1,
+  .about-editorial-hero .container-wrap > h1,
+  .blog-editorial-hero .container-wrap > h1 {
+    font-size:clamp(2.25rem,8.5vw,3.35rem) !important;
+    line-height:1.08 !important;
+  }
+  .operations-closing-editorial { padding:3.5rem 0 2.25rem !important; min-height:0 !important; }
+}
+</style>
+
+
+<style id="hy-nordics-v12-detail-refinements">
+/* Use the Operations hero watermark position consistently across every main page. */
+.compact-home-hero .hero-logo-watermark,
+.pillars-editorial-hero .hero-logo-watermark,
+.impact-editorial-hero .hero-logo-watermark,
+.about-editorial-hero .hero-logo-watermark,
+.blog-editorial-hero .hero-logo-watermark,
+.operations-editorial-hero .hero-logo-watermark {
+  width:clamp(850px,105vw,1500px) !important;
+  max-width:none !important;
+  right:clamp(-430px,-24vw,-180px) !important;
+  top:50% !important;
+  transform:translateY(-50%) !important;
+  opacity:.105 !important;
+}
+/* The About page CTAs sit together on one row whenever there is room. */
+.about-editorial-hero .about-hero-cta-row {
+  display:flex !important; flex-direction:row !important; flex-wrap:wrap !important;
+  align-items:center !important; gap:.65rem !important;
+}
+/* Slightly enlarge only the Home headline. */
+.compact-home-hero .container-wrap h1 {
+  font-size:clamp(2.5rem,5.2vw,4.25rem) !important;
+}
+/* Compact Operations closing banner, with the second phrase on its own line. */
+.operations-closing-editorial {
+  min-height:0 !important; height:auto !important;
+  padding:2.1rem 0 1.55rem !important;
+}
+.operations-closing-editorial .operations-closing-inner {
+  align-items:center !important;
+}
+.operations-closing-editorial h2 {
+  max-width:32ch !important; width:auto !important;
+  font-size:clamp(1.65rem,3vw,2.7rem) !important;
+  line-height:1.08 !important;
+}
+.operations-closing-editorial .operations-closing-accent {
+  color:#388bb8 !important;
+}
+@media(max-width:760px) {
+  .compact-home-hero .hero-logo-watermark,
+  .pillars-editorial-hero .hero-logo-watermark,
+  .impact-editorial-hero .hero-logo-watermark,
+  .about-editorial-hero .hero-logo-watermark,
+  .blog-editorial-hero .hero-logo-watermark,
+  .operations-editorial-hero .hero-logo-watermark {
+    width:760px !important; min-width:0 !important; right:-560px !important;
+    top:50% !important; transform:translateY(-50%) !important; opacity:.075 !important;
+  }
+  .compact-home-hero .container-wrap h1 {
+    font-size:clamp(2.4rem,9.2vw,3.5rem) !important;
+  }
+  .operations-closing-editorial { padding:1.65rem 0 1.25rem !important; }
+  .operations-closing-editorial h2 {
+    max-width:100% !important; font-size:clamp(1.65rem,6.6vw,2.35rem) !important;
+  }
+}
+</style>
+
+
+<style id="hy-nordics-v13-impact-summary-and-hero-copy-refinements">
+/* Operations now reuses the Impact page's closing-banner composition and single-colour headline. */
+.operations-impact-summary {
+  position:relative;
+  min-height:18rem;
+  display:flex;
+  align-items:stretch;
+  background:#fff;
+  border-top:1px solid #E4ECF4;
+  padding:clamp(3.5rem,7vw,6rem) 0 2.25rem;
+  overflow:hidden;
+}
+.operations-impact-summary-inner {
+  position:relative;
+  z-index:1;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+}
+.operations-impact-summary-copy {
+  display:flex;
+  justify-content:flex-end;
+  align-items:flex-end;
+  width:100%;
+}
+.operations-impact-summary h2 {
+  max-width:29ch;
+  margin:0;
+  text-align:right;
+  font-size:clamp(1.8rem,3.3vw,3.05rem);
+  line-height:1.12;
+  letter-spacing:-.035em;
+  font-weight:450;
+  color:var(--brand-cobalt-deep);
+}
+.operations-summary-circle { position:absolute; border:1px solid rgba(31,105,173,.10); border-radius:50%; pointer-events:none; }
+.operations-summary-circle.circle-one { right:-8rem; top:-12rem; width:34rem; height:34rem; }
+.operations-summary-circle.circle-two { right:-4rem; top:-8rem; width:25rem; height:25rem; border-color:rgba(31,105,173,.08); }
+.operations-summary-circle.circle-three { right:2rem; top:-3rem; width:15rem; height:15rem; border-color:rgba(31,105,173,.06); }
+.operations-impact-summary-rule { display:flex; align-items:center; gap:1rem; margin-top:2.4rem; }
+.operations-impact-summary-rule > div { height:1px; flex:1; background:#E7EEF5; }
+/* Hero descriptions are slightly more restrained across all main pages. */
+.track-record-band.compact-editorial-hero .container-wrap > h1 + p,
+.track-record-band.compact-editorial-hero .container-wrap > h1 + p + p,
+.operations-editorial-hero .container-wrap > p {
+  font-size:1.02rem !important;
+  line-height:1.66 !important;
+}
+.compact-home-hero .home-hero-subcopy {
+  font-size:clamp(.96rem,1.3vw,1.06rem) !important;
+  line-height:1.62 !important;
+}
+@media(max-width:760px) {
+  .operations-impact-summary { min-height:16rem; padding:3.5rem 0 1.8rem; }
+  .operations-impact-summary h2 { max-width:100%; font-size:clamp(1.65rem,6.6vw,2.35rem); }
+  .operations-impact-summary-rule { margin-top:1.7rem; }
+  .operations-summary-circle.circle-one { right:-18rem; }
+  .operations-summary-circle.circle-two { right:-14rem; }
+  .operations-summary-circle.circle-three { right:-8rem; }
+}
+</style>
+
+<style id="hy-home-hero-headline-slightly-larger">
+/* Give the home-page promise a little more presence without changing the other page heroes. */
+.compact-home-hero .container-wrap h1 {
+  font-size:clamp(2.65rem,5.25vw,4.3rem) !important;
+}
+@media(max-width:760px) {
+  .compact-home-hero .container-wrap h1 {
+    font-size:clamp(2.4rem,8.8vw,3.5rem) !important;
+  }
+}
+</style>
