@@ -2434,7 +2434,7 @@
                         heading: 'Four practice areas. One approach:\nlocal insight, trusted relationships and practical execution.',
                         pageEyebrow: 'CORE PRACTICE AREAS',
                         pageTitle: 'Four Pillars to Grow,\nFour Steps to Go.',
-                        pageSubtitle: 'Four complementary practice areas, connecting Nordic expertise with Asian markets and partners through local insight, trusted relationships and practical execution.',
+                        pageSubtitle: 'Four complementary practice areas, connecting Nordic expertise with Asian markets and partners through local insight, trusted relationships and practical execution. Our work follows four practical stages: Initiate, Define, Dialogue and Realize.',
                         explore: 'Explore',
                         pillarLabel: 'PILLAR',
                         scopeHeading: 'Where we help',
@@ -3374,7 +3374,7 @@
                         heading: 'Neljä osaamisaluetta. Yksi toimintatapa: paikallistuntemus, luotetut suhteet ja käytännön toteutus.',
                         pageEyebrow: 'YDINOSAAMISALUEET',
                         pageTitle: 'Neljä pilaria kasvuun,\nNeljä askelta eteenpäin.',
-                        pageSubtitle: 'Neljä toisiaan täydentävää osaamisaluetta, jotka yhdistävät pohjoismaisen osaamisen Aasian markkinoihin ja kumppaneihin paikallistuntemuksen, luotettavien suhteiden ja käytännön toteutuksen avulla.',
+                        pageSubtitle: 'Neljä toisiaan täydentävää osaamisaluetta yhdistävät pohjoismaisen osaamisen Aasian markkinoihin ja kumppaneihin paikallistuntemuksen, luotettavien suhteiden ja käytännön toteutuksen avulla. Työ etenee neljässä käytännön vaiheessa: Aloita, määrittele, käy vuoropuhelua ja toteuta.',
                         explore: 'Tutustu',
                         pillarLabel: 'OSA-ALUE',
                         scopeHeading: 'Missä autamme',
@@ -4314,7 +4314,7 @@
                         heading: '源于本土商业直觉\n与一线亲身实践的业务与领域',
                         pageEyebrow: '核心实践领域',
                         pageTitle: '四大支柱，助力成长，\n四步稳步向前。',
-                        pageSubtitle: '四大互补的业务领域，以本地洞察、可信赖的合作关系和务实执行，连接北欧专业能力与亚洲市场及合作伙伴。',
+                        pageSubtitle: '四大互补的业务领域，以本地洞察、可信赖的合作关系和务实执行，连接北欧专业能力与亚洲市场及合作伙伴。我们的工作遵循四个务实阶段：启动、定义、对话与实现。',
                         explore: '深入了解',
                         pillarLabel: '核心业务',
                         scopeHeading: '我们提供的支持',
@@ -5958,21 +5958,18 @@
                                 <p class="home-hero-subcopy" style="margin:1.9rem 0 0; font-size:clamp(1.1rem, 1.9vw, 1.32rem); font-weight:300; line-height:1.7; color:var(--nordic-ink); max-width:42rem;">
                                     ${esc(pack.hero.subcopy).replace(/\n/g, '<br>')}
                                 </p>
-                                <div style="margin-top:2.2rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.7rem;">
-                                    <button type="button" class="btn-primary-navy" onclick="scrollToHomePillars()">
-                                        <span>${esc(pack.hero.primaryCta)}</span>
-                                        <span aria-hidden="true">-></span>
-                                    </button>
-                                    <button type="button" class="btn-outline-light" onclick="scrollToHomeImpactCases()">
-                                        ${esc(pack.hero.impactCta)}
-                                    </button>
-                                    <button type="button" class="btn-outline-light" onclick="navigateTo('contact')">
-                                        ${esc(pack.hero.secondaryCta)}
-                                    </button>
-                                </div>
                             </div>
                         </div>
                     </section>
+                    <div class="hy-hero-actions-strip">
+                        <div class="container-wrap">
+                            <div class="hy-home-hero-actions">
+                                <button type="button" class="btn-primary-navy" onclick="scrollToHomePillars()"><span>${esc(pack.hero.primaryCta)}</span><span aria-hidden="true">-></span></button>
+                                <button type="button" class="btn-outline-light" onclick="scrollToHomeImpactCases()">${esc(pack.hero.impactCta)}</button>
+                                <button type="button" class="btn-outline-light" onclick="navigateTo('contact')">${esc(pack.hero.secondaryCta)}</button>
+                            </div>
+                        </div>
+                    </div>
 
                     <!-- 2. IMPACT & CASES WITH FCG-INSPIRED SPLIT EDITORIAL BAND -->
                     <section id="homeImpactCasesSection" class="track-record-band" style="position:relative; scroll-margin-top:82px; padding:4.5rem 0; background:#FFFFFF; border-top:1px solid var(--nordic-border); border-bottom:1px solid var(--nordic-border); overflow:hidden;">
@@ -6141,22 +6138,20 @@
                             <p style="margin:1.1rem 0 0; font-size:1.1rem; font-weight:300; line-height:1.74; color:var(--nordic-ink); max-width:48rem;">
                                 ${esc(pack.pillarsSection.pageSubtitle)}
                             </p>
-
+                        </div>
+                        ${renderHeroScrollArrow('pillarsContentSection')}
+                    </section>
+                    <div class="hy-hero-actions-strip">
+                        <div class="container-wrap">
                             <div class="pillar-jump-pills-wrap pillars-hero-filter-grid" aria-label="${esc(pack.pillarsSection.pageTitle)}">
                                 ${pack.pillars.map(p => `
-                                    <button
-                                        type="button"
-                                        class="pillar-jump-pill"
-                                        onclick="jumpToFocusPillar('${esc(p.focusAnchor)}')"
-                                    >
-                                        <span class="pillar-jump-pill-num">${esc(p.code)}</span>
-                                        <span>${esc(p.plainTitle || p.title.replace(/\n/g, ' '))}</span>
+                                    <button type="button" class="pillar-jump-pill" onclick="jumpToFocusPillar('${esc(p.focusAnchor)}')">
+                                        <span class="pillar-jump-pill-num">${esc(p.code)}</span><span>${esc(p.plainTitle || p.title.replace(/\n/g, ' '))}</span>
                                     </button>
                                 `).join('')}
                             </div>
                         </div>
-                        ${renderHeroScrollArrow('pillarsContentSection')}
-                    </section>
+                    </div>
 
                     <!-- Sharp-Edged Split Pillar Banners + 4-Stage Workflow -->
                     <section id="pillarsContentSection" style="padding:1rem 0 4.5rem; background:var(--white);">
@@ -6304,7 +6299,8 @@
 
                         <div class="container-wrap" style="position:relative; z-index:2;">
                             <h1 style="margin:0.55rem 0 0; font-size:clamp(2.25rem, 4.4vw, 3.35rem); font-weight:400; color:var(--brand-cobalt); max-width:46rem;">
-                                ${esc(pack.impact.pageTitle)}
+                                <span style="display:block;">${esc(pack.impact.pageTitle)}</span>
+                                <span class="hy-hero-title-accent">Value &amp; outcome</span>
                             </h1>
                             <p style="margin:1.1rem 0 0; font-size:1.1rem; font-weight:300; line-height:1.74; color:var(--nordic-ink); max-width:48rem;">
                                 ${esc(pack.impact.subtitle)}
@@ -6312,34 +6308,25 @@
                             <p style="margin:.75rem 0 0; max-width:48rem; font-size:.84rem; line-height:1.6; font-weight:300; color:#52657A;">
                                 ${esc(pack.impact.experienceNote)}
                             </p>
-
-                            <div class="pillar-jump-pills-wrap" aria-label="${esc(pack.impact.pageTitle)}">
-                                <div style="width:100%; display:flex; align-items:center;">
-                                    <button
-                                        type="button"
-                                        class="pillar-jump-pill ${state.impactFilter === 'all' ? 'is-active' : ''}"
-                                        
-                                        onclick="setImpactFilter('all')"
-                                    >
-                                        <span>${esc(pack.impact.allFilter)}</span>
-                                    </button>
+                        </div>
+                        ${renderHeroScrollArrow('impactCasesSection')}
+                    </section>
+                    <div class="hy-hero-actions-strip">
+                        <div class="container-wrap">
+                            <div class="pillar-jump-pills-wrap hy-impact-hero-actions" aria-label="${esc(pack.impact.pageTitle)}">
+                                <div style="width:100%;display:flex;align-items:center;">
+                                    <button type="button" class="pillar-jump-pill ${state.impactFilter === 'all' ? 'is-active' : ''}" onclick="setImpactFilter('all')"><span>${esc(pack.impact.allFilter)}</span></button>
                                 </div>
                                 <div class="impact-filter-grid">
                                     ${pack.pillars.map(p => `
-                                        <button
-                                            type="button"
-                                            class="pillar-jump-pill ${state.impactFilter === p.id ? 'is-active' : ''}"
-                                            onclick="setImpactFilter('${esc(p.id)}')"
-                                        >
-                                            <span class="pillar-jump-pill-num">${esc(p.code)}</span>
-                                            <span>${esc(p.plainTitle || p.title.replace(/\n/g, ' '))}</span>
+                                        <button type="button" class="pillar-jump-pill ${state.impactFilter === p.id ? 'is-active' : ''}" onclick="setImpactFilter('${esc(p.id)}')">
+                                            <span class="pillar-jump-pill-num">${esc(p.code)}</span><span>${esc(p.plainTitle || p.title.replace(/\n/g, ' '))}</span>
                                         </button>
                                     `).join('')}
                                 </div>
                             </div>
                         </div>
-                        ${renderHeroScrollArrow('impactCasesSection')}
-                    </section>
+                    </div>
 
                     <section id="impactCasesSection" style="padding:3.5rem 0 4.25rem; background:var(--white); scroll-margin-top:62px;">
                         <div class="container-wrap">
@@ -6884,12 +6871,17 @@
 
                         <div class="container-wrap" style="position:relative; z-index:2;">
                             <h1 style="margin:0.55rem 0 0; font-size:clamp(2.25rem, 4.4vw, 3.35rem); font-weight:400; color:var(--brand-cobalt); max-width:46rem;">
-                                ${esc(pack.blog.pageTitle)}
+                                <span style="display:block;">${esc(pack.blog.pageTitle)}</span>
+                                <span class="hy-hero-title-accent">Perspectives worth sharing</span>
                             </h1>
                             <p style="margin:1.1rem 0 0; font-size:1.1rem; font-weight:300; line-height:1.74; color:var(--nordic-ink); max-width:48rem;">
                                 ${esc(pack.blog.subtitle)}
                             </p>
-
+                        </div>
+                        ${renderHeroScrollArrow('blogPostsSection')}
+                    </section>
+                    <div class="hy-hero-actions-strip">
+                        <div class="container-wrap">
                             <div class="pillar-jump-pills-wrap blog-hero-filter-wrap" aria-label="${esc(pack.blog.pageTitle)}">
                                 <div style="width:100%; display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">
                                     <button
@@ -6923,10 +6915,8 @@
                                         </button>
                                     `).join('')}
                                 </div>
-                            </div>
-                        </div>
-                        ${renderHeroScrollArrow('blogPostsSection')}
-                    </section>
+                            </div>                        </div>
+                    </div>
 
                     <section id="blogPostsSection" style="padding:3.5rem 0 4.5rem; background:var(--white); scroll-margin-top:62px;">
                         <div class="container-wrap">
@@ -7131,31 +7121,17 @@
                     <div class="container-wrap" style="position:relative; z-index:2;">
                       <h1 class="hy-ops-hero-title" style="margin:0.55rem 0 0;font-size:clamp(2.7rem,5.6vw,4.6rem);font-weight:400;color:var(--brand-cobalt);max-width:52rem;line-height:1.04;letter-spacing:-.045em;">${state.currentLang === 'zh' ? '立足北欧，<br><em>连接亚洲</em>' : '<span>Nordic Roots.</span><br><em>Asian Connections.</em>'}</h1>
                       <p style="margin:1.1rem 0 0;font-size:1.1rem;font-weight:300;line-height:1.74;color:var(--nordic-ink);max-width:48rem;">A connected network of regional knowledge, trusted relationships and practical cooperation — linking Nordic expertise with opportunities across China.</p>
+                    </div>
+                    ${renderHeroScrollArrow('opsNordicHubs')}
+                  </section>
+                  <div class="hy-hero-actions-strip">
+                    <div class="container-wrap">
                       <div class="hy-ops-hero-ctas">
-                        <a class="hy-ops-hero-cta primary" href="#opsNordicHubs">${state.currentLang === 'fi' ? '4 pohjoismaista keskusta' : state.currentLang === 'zh' ? '四大北欧枢纽' : '4 Nordic Hubs'}</a>
-                        <a class="hy-ops-hero-cta secondary" href="#opsChineseRegions">${state.currentLang === 'fi' ? '3 Kiinan aluetta' : state.currentLang === 'zh' ? '三大中国区域' : '3 Chinese Regions'}</a>
+                        <button type="button" class="hy-ops-hero-cta primary" onclick="scrollToFocusAnchor('opsNordicHubs')">${state.currentLang === 'fi' ? '4 pohjoismaista keskusta' : state.currentLang === 'zh' ? '四大北欧枢纽' : '4 Nordic Hubs'}</button>
+                        <button type="button" class="hy-ops-hero-cta secondary" onclick="scrollToFocusAnchor('opsChineseRegions')">${state.currentLang === 'fi' ? '3 Kiinan aluetta' : state.currentLang === 'zh' ? '三大中国区域' : '3 Chinese Regions'}</button>
                       </div>
                     </div>
-                    ${renderHeroScrollArrow('operationsMapSection')}
-                  </section>
-
-                  <section class="hy-ops-map-section" id="operationsMapSection"><div class="container-wrap">
-                    <div class="hy-ops-section-heading"><div><h2>Two regions. Shared opportunities.</h2></div></div>
-                    <div class="hy-ops-map-panel"><div class="hy-ops-map-topline"><span>THE NORDIC–ASIAN CONNECTION</span><span><b class="hy-ops-legend-dot nordic"></b> NORDIC HUBS <b class="hy-ops-legend-dot china"></b> CHINESE REGIONS</span></div>
-                      <svg class="hy-ops-map-svg" viewBox="0 0 1100 390" role="img" aria-label="Schematic connection map between Nordic hubs and three Chinese regions">
-                        <defs><linearGradient id="opsFlow" x1="0" x2="1"><stop offset="0" stop-color="#55B9E8" stop-opacity=".85"/><stop offset="1" stop-color="#164C91" stop-opacity=".8"/></linearGradient></defs>
-                        <g fill="none" stroke="url(#opsFlow)" stroke-width="2.4" stroke-dasharray="7 8"><path d="M230 142 C430 25 630 45 825 90"/><path d="M230 142 C450 120 630 175 825 195"/><path d="M230 142 C430 260 630 310 825 300"/></g>
-                        <g fill="#0C3B78"><circle cx="188" cy="112" r="8"/><circle cx="210" cy="145" r="6"/><circle cx="174" cy="177" r="6"/><circle cx="145" cy="207" r="6"/><circle cx="236" cy="190" r="6"/></g>
-                        <g fill="#58B8E5"><circle cx="825" cy="90" r="9"/><circle cx="850" cy="195" r="9"/><circle cx="825" cy="300" r="9"/></g>
-                        <g font-family="Arial,sans-serif"><text x="70" y="45" fill="#0C3B78" font-size="13" font-weight="700" letter-spacing="3">NORDIC REGION</text><text x="760" y="45" fill="#0C3B78" font-size="13" font-weight="700" letter-spacing="3">CHINA</text>
-                          <rect x="280" y="96" width="250" height="92" rx="4" fill="#fff" stroke="#C9D9E8"/><text x="302" y="126" fill="#0C3B78" font-size="17" font-weight="700">Nordic hubs</text><text x="302" y="151" fill="#60758C" font-size="13">Helsinki · Espoo · Turku</text><text x="302" y="171" fill="#60758C" font-size="13">Imatra · Stockholm</text>
-                          <rect x="875" y="58" width="200" height="64" rx="4" fill="#fff" stroke="#BBD9EB"/><text x="895" y="84" fill="#0C3B78" font-size="15" font-weight="700">North &amp; Northeast</text><text x="895" y="105" fill="#60758C" font-size="12">Policy · Smart energy</text>
-                          <rect x="875" y="163" width="200" height="64" rx="4" fill="#fff" stroke="#BBD9EB"/><text x="895" y="189" fill="#0C3B78" font-size="15" font-weight="700">East &amp; Yangtze Delta</text><text x="895" y="210" fill="#60758C" font-size="12">Culture · Technology</text>
-                          <rect x="875" y="268" width="200" height="64" rx="4" fill="#fff" stroke="#BBD9EB"/><text x="895" y="294" fill="#0C3B78" font-size="15" font-weight="700">West &amp; Southwest</text><text x="895" y="315" fill="#60758C" font-size="12">AI · Urban innovation</text></g>
-                      </svg>
-                      
-                    </div>
-                  </div></section>
+                  </div>
 
                   <section class="hy-ops-nordic-section" id="opsNordicHubs"><div class="container-wrap">
                     <div class="hy-ops-section-heading"><div><h2>Four hubs. Distinct strengths.</h2></div></div>
@@ -7220,17 +7196,17 @@
                             <p style="margin:1.1rem 0 0; font-size:1.1rem; font-weight:300; line-height:1.74; color:var(--nordic-ink); max-width:48rem;">
                                 ${esc(pack.about.lead)}
                             </p>
-                            <div class="about-hero-cta-row" style="margin-top:1.55rem; display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; gap:0.65rem;">
-                                <button type="button" class="btn-primary-navy" onclick="scrollToFocusAnchor('founderPhilosophySection')">
-                                    <span>${esc(pack.about.aboutMeCta)}</span>
-                                </button>
-                                <button type="button" class="btn-outline-light" onclick="scrollToFocusAnchor('contactSection')">
-                                    <span>${esc(pack.contact.eyebrow)}</span>
-                                </button>
-                            </div>
                         </div>
                         ${renderHeroScrollArrow('founderPhilosophySection')}
                     </section>
+                    <div class="hy-hero-actions-strip">
+                        <div class="container-wrap">
+                            <div class="about-hero-cta-row">
+                                <button type="button" class="btn-primary-navy" onclick="scrollToFocusAnchor('founderPhilosophySection')"><span>${esc(pack.about.aboutMeCta)}</span></button>
+                                <button type="button" class="btn-outline-light" onclick="scrollToFocusAnchor('contactSection')"><span>${esc(pack.contact.eyebrow)}</span></button>
+                            </div>
+                        </div>
+                    </div>
 
                     <!-- 2. FOUNDER & PRACTICE PHILOSOPHY (CLEAN TWO-COLUMN EDITORIAL LAYOUT) -->
                     <section id="founderPhilosophySection" class="track-record-band" style="position:relative; padding:4.5rem 0; background:#FFFFFF; border-top:1px solid var(--nordic-border); border-bottom:1px solid var(--nordic-border); overflow:hidden; scroll-margin-top:62px;">
@@ -7412,7 +7388,6 @@
                 const fi = {
                     'OUR GEOGRAPHIC NETWORK':'MAANTIETEELLINEN VERKOSTOMME',
                     'A connected network of regional knowledge, trusted relationships and practical cooperation — linking Nordic expertise with opportunities across China.':'Alueellisen osaamisen, luotettavien suhteiden ja käytännön yhteistyön verkosto, joka yhdistää pohjoismaisen asiantuntemuksen Kiinan mahdollisuuksiin.',
-                    'Two regions. Shared opportunities.':'Kaksi aluetta. Yhteisiä mahdollisuuksia.',
                     'THE NORDIC–ASIAN CONNECTION':'POHJOISMAINEN–AASIALAINEN YHTEYS',
                     'NORDIC HUBS':'POHJOISMAISET KESKUKSET', 'CHINESE REGIONS':'KIINAN ALUEET',
                     'NORDIC REGION':'POHJOISMAAT', 'Nordic hubs':'Pohjoismaiset keskukset',
@@ -7436,7 +7411,6 @@
                 const zh = {
                     'OUR GEOGRAPHIC NETWORK':'我们的地理合作网络',
                     'A connected network of regional knowledge, trusted relationships and practical cooperation — linking Nordic expertise with opportunities across China.':'依托区域知识、可信赖的合作关系与务实协作，连接北欧专业能力与中国市场机遇。',
-                    'Two regions. Shared opportunities.':'两个区域，共享机遇。',
                     'THE NORDIC–ASIAN CONNECTION':'北欧与亚洲的合作纽带', 'NORDIC HUBS':'北欧合作枢纽', 'CHINESE REGIONS':'中国区域',
                     'NORDIC REGION':'北欧地区', 'Nordic hubs':'北欧枢纽',
                     'North &amp; Northeast':'中国北部与东北地区', 'East &amp; Yangtze Delta':'中国东部与长三角地区', 'West &amp; Southwest':'中国西部与西南地区',
@@ -7820,6 +7794,65 @@
 }
 </style>
 
+
+<style id="hy-hero-actions-below-banners">
+.hy-hero-actions-strip {
+  position:relative;
+  z-index:2;
+  width:100%;
+  padding:1.05rem 0 1.2rem;
+  background:#fff;
+  border-bottom:1px solid #DCE8F3;
+}
+.hy-hero-actions-strip > .container-wrap {
+  width:min(100% - 3rem,1180px);
+  margin:0 auto;
+}
+.hy-hero-actions-strip .hy-home-hero-actions,
+.hy-hero-actions-strip .about-hero-cta-row,
+.hy-hero-actions-strip .hy-ops-hero-ctas {
+  display:flex;
+  flex-direction:row;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:.7rem;
+  margin:0;
+}
+.hy-hero-actions-strip .pillar-jump-pills-wrap {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-start;
+  gap:.55rem .65rem;
+  margin:0 !important;
+}
+.hy-hero-actions-strip .pillars-hero-filter-grid {
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  width:min(100%,42rem) !important;
+}
+.hy-hero-actions-strip .impact-filter-grid {
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:.5rem .65rem !important;
+  width:min(100%,48rem) !important;
+}
+.hy-hero-actions-strip .blog-hero-filter-wrap { width:min(100%,58rem); }
+.hy-hero-actions-strip .blog-hero-filter-wrap > div { display:flex; flex-wrap:wrap; gap:.5rem; }
+.hy-hero-actions-strip .pillar-jump-pill {
+  min-height:2.55rem;
+  padding:.45rem .85rem;
+  white-space:normal;
+}
+@media(max-width:760px) {
+  .hy-hero-actions-strip { padding:.9rem 0 1rem; }
+  .hy-hero-actions-strip > .container-wrap { width:min(100% - 2rem,1180px); }
+  .hy-hero-actions-strip .pillars-hero-filter-grid,
+  .hy-hero-actions-strip .impact-filter-grid { width:100% !important; }
+}
+</style>
+
+
+
 </body>
 </html>
 \n
@@ -7873,7 +7906,7 @@
 
 <style id="hy-operations-hero-ctas">
 .hy-ops-hero-ctas{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.75rem;align-items:center}
-.hy-ops-hero-cta{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:.58rem .9rem;text-decoration:none!important;font-size:.70rem;font-weight:600;letter-spacing:.025em;transition:background .2s ease,border-color .2s ease,color .2s ease}
+.hy-ops-hero-cta{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:.58rem .9rem;text-decoration:none!important;font-family:inherit;font-size:.70rem;font-weight:600;letter-spacing:.025em;line-height:1.2;cursor:pointer;appearance:none;-webkit-appearance:none;transition:background .2s ease,border-color .2s ease,color .2s ease}
 .hy-ops-hero-cta.primary{background:#0c3b78;color:#fff;border:1px solid #0c3b78}
 .hy-ops-hero-cta.primary:hover{background:#174f8c;border-color:#174f8c}
 .hy-ops-hero-cta.secondary{background:rgba(255,255,255,.82);color:#174777;border:1px solid #a9c5d9}
@@ -8054,5 +8087,155 @@
   .compact-home-hero .container-wrap h1 {
     font-size:clamp(2.4rem,8.8vw,3.5rem) !important;
   }
+}
+</style>
+
+<style id="hy-hero-accent-color-update">
+/* Shared ice-blue accent for the second line of the main page hero headlines. */
+.home-hero-accent,
+.pillars-editorial-hero .pillar-hero-accent,
+.operations-editorial-hero .hy-ops-hero-title em,
+.about-editorial-hero .about-hero-accent {
+  color:rgb(54, 182, 221) !important;
+}
+</style>
+
+<style id="hy-nordics-hero-height-and-alignment-refinements">
+/* One shared, shorter hero frame across all six main pages. Background layers retain their existing crop and positioning. */
+.compact-home-hero,
+.compact-editorial-hero,
+.operations-editorial-hero {
+  height:clamp(30rem,58vh,38rem) !important;
+  min-height:clamp(30rem,58vh,38rem) !important;
+  max-height:none !important;
+  box-sizing:border-box !important;
+  display:flex !important;
+  align-items:center !important;
+  overflow:hidden !important;
+}
+.compact-home-hero { padding:6rem 0 3rem !important; }
+.compact-editorial-hero,
+.operations-editorial-hero { padding:6rem 0 3rem !important; }
+/* Keep the editorial page copy on the same content grid and vertical rhythm as Operations. */
+.compact-editorial-hero .container-wrap,
+.operations-editorial-hero .container-wrap {
+  width:min(100% - 3rem,1180px) !important;
+  margin:0 auto !important;
+  transform:translateY(1.6rem) !important;
+}
+.compact-editorial-hero .container-wrap > *,
+.operations-editorial-hero .container-wrap > * { max-width:60% !important; }
+.compact-editorial-hero .container-wrap > div:first-child,
+.operations-editorial-hero .container-wrap > div:first-child { max-width:60% !important; }
+.pillars-editorial-hero .container-wrap > h1 {
+  margin:.55rem 0 0 !important;
+  font-size:clamp(2.7rem,5.6vw,4.6rem) !important;
+  line-height:1.04 !important;
+  letter-spacing:-.045em !important;
+  font-weight:400 !important;
+  max-width:52rem !important;
+}
+.pillars-editorial-hero .container-wrap > p,
+.impact-editorial-hero .container-wrap > p,
+.blog-editorial-hero .container-wrap > p,
+.about-editorial-hero .container-wrap > p {
+  margin:1.1rem 0 0 !important;
+  font-size:1.1rem !important;
+  font-weight:300 !important;
+  line-height:1.74 !important;
+  max-width:48rem !important;
+}
+.hy-hero-title-accent {
+  display:block;
+  margin-top:.08em;
+  color:#36B6DD;
+  font-weight:400;
+  letter-spacing:-.045em;
+  line-height:1.04;
+}
+@media(max-width:760px) {
+  .compact-home-hero,
+  .compact-editorial-hero,
+  .operations-editorial-hero {
+    height:clamp(29rem,68svh,35rem) !important;
+    min-height:clamp(29rem,68svh,35rem) !important;
+    padding:5.7rem 0 2.8rem !important;
+  }
+  .compact-editorial-hero .container-wrap,
+  .operations-editorial-hero .container-wrap {
+    width:min(100% - 2rem,1180px) !important;
+    transform:translateY(1rem) !important;
+  }
+  .compact-editorial-hero .container-wrap > *,
+  .operations-editorial-hero .container-wrap > *,
+  .compact-editorial-hero .container-wrap > div:first-child,
+  .operations-editorial-hero .container-wrap > div:first-child { max-width:100% !important; }
+  .pillars-editorial-hero .container-wrap > h1 { font-size:clamp(2.45rem,9vw,3.35rem) !important; }
+}
+</style>
+
+
+<style id="hy-hero-final-height-alignment-and-pillars-stages">
+/* Slightly shorter shared hero frame; keep every page on the same dimensions. */
+.compact-home-hero,
+.compact-editorial-hero,
+.operations-editorial-hero {
+  height:clamp(28.5rem,55vh,36.5rem) !important;
+  min-height:clamp(28.5rem,55vh,36.5rem) !important;
+  max-height:none !important;
+}
+/* Operations is the alignment reference: same container width, offset and copy measure. */
+.pillars-editorial-hero .container-wrap,
+.impact-editorial-hero .container-wrap,
+.about-editorial-hero .container-wrap {
+  width:min(100% - 3rem,1180px) !important;
+  margin:0 auto !important;
+  transform:translateY(1.6rem) !important;
+}
+.pillars-editorial-hero .container-wrap > *,
+.impact-editorial-hero .container-wrap > *,
+.about-editorial-hero .container-wrap > * { max-width:60% !important; }
+.pillars-editorial-hero .container-wrap > div:first-child,
+.impact-editorial-hero .container-wrap > div:first-child,
+.about-editorial-hero .container-wrap > div:first-child { max-width:60% !important; }
+.pillars-editorial-hero .container-wrap > h1,
+.impact-editorial-hero .container-wrap > h1,
+.about-editorial-hero .container-wrap > h1 {
+  margin:.55rem 0 0 !important;
+  font-size:clamp(2.7rem,5.6vw,4.6rem) !important;
+  line-height:1.04 !important;
+  letter-spacing:-.045em !important;
+  font-weight:400 !important;
+  max-width:52rem !important;
+}
+.pillars-editorial-hero .container-wrap > p,
+.impact-editorial-hero .container-wrap > p,
+.about-editorial-hero .container-wrap > p {
+  margin:1.1rem 0 0 !important;
+  font-size:1.1rem !important;
+  font-weight:300 !important;
+  line-height:1.74 !important;
+  max-width:48rem !important;
+}
+@media(max-width:760px) {
+  .compact-home-hero, .compact-editorial-hero, .operations-editorial-hero {
+    height:clamp(27.5rem,65svh,33.5rem) !important;
+    min-height:clamp(27.5rem,65svh,33.5rem) !important;
+  }
+  .pillars-editorial-hero .container-wrap,
+  .impact-editorial-hero .container-wrap,
+  .about-editorial-hero .container-wrap {
+    width:min(100% - 2rem,1180px) !important;
+    transform:translateY(1rem) !important;
+  }
+  .pillars-editorial-hero .container-wrap > *,
+  .impact-editorial-hero .container-wrap > *,
+  .about-editorial-hero .container-wrap > *,
+  .pillars-editorial-hero .container-wrap > div:first-child,
+  .impact-editorial-hero .container-wrap > div:first-child,
+  .about-editorial-hero .container-wrap > div:first-child { max-width:100% !important; }
+  .pillars-editorial-hero .container-wrap > h1,
+  .impact-editorial-hero .container-wrap > h1,
+  .about-editorial-hero .container-wrap > h1 { font-size:clamp(2.45rem,9vw,3.35rem) !important; }
 }
 </style>
