@@ -2434,7 +2434,7 @@
                         heading: 'Four practice areas. One approach:\nlocal insight, trusted relationships and practical execution.',
                         pageEyebrow: 'CORE PRACTICE AREAS',
                         pageTitle: 'Four Pillars to Grow,\nFour Steps to Go.',
-                        pageSubtitle: 'Four complementary practice areas, connecting Nordic expertise with Asian markets and partners through local insight, trusted relationships and practical execution. Our work follows four practical stages: Initiate, Define, Dialogue and Realize.',
+                        pageSubtitle: 'Four complementary practice areas connect Nordic expertise with Asian markets and partners through local insight, trusted relationships and practical execution. Our work follows four practical stages: Initiate identifies opportunities and brings the right people together; Define clarifies goals, scope and the route forward; Dialogue aligns perspectives and builds shared commitment; and Realize coordinates action, delivery and measurable outcomes.',
                         explore: 'Explore',
                         pillarLabel: 'PILLAR',
                         scopeHeading: 'Where we help',
@@ -3374,7 +3374,7 @@
                         heading: 'Neljä osaamisaluetta. Yksi toimintatapa: paikallistuntemus, luotetut suhteet ja käytännön toteutus.',
                         pageEyebrow: 'YDINOSAAMISALUEET',
                         pageTitle: 'Neljä pilaria kasvuun,\nNeljä askelta eteenpäin.',
-                        pageSubtitle: 'Neljä toisiaan täydentävää osaamisaluetta yhdistävät pohjoismaisen osaamisen Aasian markkinoihin ja kumppaneihin paikallistuntemuksen, luotettavien suhteiden ja käytännön toteutuksen avulla. Työ etenee neljässä käytännön vaiheessa: Aloita, määrittele, käy vuoropuhelua ja toteuta.',
+                        pageSubtitle: 'Neljä toisiaan täydentävää osaamisaluetta yhdistää pohjoismaisen osaamisen Aasian markkinoihin ja kumppaneihin paikallistuntemuksen, luotettavien suhteiden ja käytännön toteutuksen avulla. Työ etenee neljässä vaiheessa: Aloita-vaiheessa tunnistamme mahdollisuudet ja kokoamme oikeat ihmiset yhteen; Määrittele-vaiheessa selkeytämme tavoitteet, laajuuden ja etenemistavan; Vuoropuhelu-vaiheessa sovitamme näkökulmat yhteen ja rakennamme yhteistä sitoutumista; Toteuta-vaiheessa koordinoimme toiminnan, toimituksen ja mitattavat tulokset.',
                         explore: 'Tutustu',
                         pillarLabel: 'OSA-ALUE',
                         scopeHeading: 'Missä autamme',
@@ -4314,7 +4314,7 @@
                         heading: '源于本土商业直觉\n与一线亲身实践的业务与领域',
                         pageEyebrow: '核心实践领域',
                         pageTitle: '四大支柱，助力成长，\n四步稳步向前。',
-                        pageSubtitle: '四大互补的业务领域，以本地洞察、可信赖的合作关系和务实执行，连接北欧专业能力与亚洲市场及合作伙伴。我们的工作遵循四个务实阶段：启动、定义、对话与实现。',
+                        pageSubtitle: '四大互补业务领域通过本地洞察、可信赖的合作关系与务实执行，连接北欧专业能力与亚洲市场及合作伙伴。我们的工作分为四个阶段：启动阶段识别机遇并汇聚合适的人选；定义阶段明确目标、范围与实施路径；对话阶段协调各方观点并建立共同承诺；实现阶段统筹行动与交付，并取得可衡量的成果。',
                         explore: '深入了解',
                         pillarLabel: '核心业务',
                         scopeHeading: '我们提供的支持',
@@ -6300,7 +6300,7 @@
                         <div class="container-wrap" style="position:relative; z-index:2;">
                             <h1 style="margin:0.55rem 0 0; font-size:clamp(2.25rem, 4.4vw, 3.35rem); font-weight:400; color:var(--brand-cobalt); max-width:46rem;">
                                 <span style="display:block;">${esc(pack.impact.pageTitle)}</span>
-                                <span class="hy-hero-title-accent">Value &amp; outcome</span>
+                                <span class="hy-hero-title-accent">${state.currentLang === 'fi' ? 'Arvoa ja vaikuttavuutta' : state.currentLang === 'zh' ? '价值与成果' : 'Value &amp; outcome'}</span>
                             </h1>
                             <p style="margin:1.1rem 0 0; font-size:1.1rem; font-weight:300; line-height:1.74; color:var(--nordic-ink); max-width:48rem;">
                                 ${esc(pack.impact.subtitle)}
@@ -6314,10 +6314,8 @@
                     <div class="hy-hero-actions-strip">
                         <div class="container-wrap">
                             <div class="pillar-jump-pills-wrap hy-impact-hero-actions" aria-label="${esc(pack.impact.pageTitle)}">
-                                <div style="width:100%;display:flex;align-items:center;">
-                                    <button type="button" class="pillar-jump-pill ${state.impactFilter === 'all' ? 'is-active' : ''}" onclick="setImpactFilter('all')"><span>${esc(pack.impact.allFilter)}</span></button>
-                                </div>
                                 <div class="impact-filter-grid">
+                                    <button type="button" class="pillar-jump-pill ${state.impactFilter === 'all' ? 'is-active' : ''}" onclick="setImpactFilter('all')"><span>${esc(pack.impact.allFilter)}</span></button>
                                     ${pack.pillars.map(p => `
                                         <button type="button" class="pillar-jump-pill ${state.impactFilter === p.id ? 'is-active' : ''}" onclick="setImpactFilter('${esc(p.id)}')">
                                             <span class="pillar-jump-pill-num">${esc(p.code)}</span><span>${esc(p.plainTitle || p.title.replace(/\n/g, ' '))}</span>
@@ -6872,7 +6870,7 @@
                         <div class="container-wrap" style="position:relative; z-index:2;">
                             <h1 style="margin:0.55rem 0 0; font-size:clamp(2.25rem, 4.4vw, 3.35rem); font-weight:400; color:var(--brand-cobalt); max-width:46rem;">
                                 <span style="display:block;">${esc(pack.blog.pageTitle)}</span>
-                                <span class="hy-hero-title-accent">Perspectives worth sharing</span>
+                                <span class="hy-hero-title-accent">${state.currentLang === 'fi' ? 'Näkökulmia, jotka kannattaa jakaa' : state.currentLang === 'zh' ? '值得分享的观点' : 'Perspectives worth sharing'}</span>
                             </h1>
                             <p style="margin:1.1rem 0 0; font-size:1.1rem; font-weight:300; line-height:1.74; color:var(--nordic-ink); max-width:48rem;">
                                 ${esc(pack.blog.subtitle)}
@@ -7120,7 +7118,7 @@
                     ${renderHeroBackdropSvg()}
                     <div class="container-wrap" style="position:relative; z-index:2;">
                       <h1 class="hy-ops-hero-title" style="margin:0.55rem 0 0;font-size:clamp(2.7rem,5.6vw,4.6rem);font-weight:400;color:var(--brand-cobalt);max-width:52rem;line-height:1.04;letter-spacing:-.045em;">${state.currentLang === 'zh' ? '立足北欧，<br><em>连接亚洲</em>' : '<span>Nordic Roots.</span><br><em>Asian Connections.</em>'}</h1>
-                      <p style="margin:1.1rem 0 0;font-size:1.1rem;font-weight:300;line-height:1.74;color:var(--nordic-ink);max-width:48rem;">A connected network of regional knowledge, trusted relationships and practical cooperation — linking Nordic expertise with opportunities across China.</p>
+                      <p style="margin:1.1rem 0 0;font-size:1.1rem;font-weight:300;line-height:1.74;color:var(--nordic-ink);max-width:48rem;">${state.currentLang === 'fi' ? 'Alueellisen osaamisen, luotettavien suhteiden ja käytännön yhteistyön verkosto yhdistää pohjoismaisen asiantuntemuksen Kiinan mahdollisuuksiin. Kokoamme yhteen paikalliset toimintaympäristöt, kumppanit ja toimialakohtaisen ymmärryksen, jotta yhteistyö etenee ensikeskusteluista konkreettisiksi hankkeiksi ja pitkäjänteisiksi tuloksiksi.' : state.currentLang === 'zh' ? '我们依托区域知识、可信赖的合作关系与务实协作，连接北欧专业能力与中国市场机遇。通过整合本地生态、合作伙伴及行业洞察，推动合作从初步交流走向具体项目与长期成果。' : 'A connected network of regional knowledge, trusted relationships and practical cooperation — linking Nordic expertise with opportunities across China. We bring together local ecosystems, partners and sector-specific insight to move cooperation from first conversations to concrete projects and lasting results.'}</p>
                     </div>
                     ${renderHeroScrollArrow('opsNordicHubs')}
                   </section>
@@ -7157,10 +7155,19 @@
 
                   <section class="hy-ops-china-section" id="opsChineseRegions"><div class="container-wrap">
                     <div class="hy-ops-section-heading"><div><h2>Three regions. Different ecosystems.</h2></div></div>
-                    <div class="hy-ops-china-grid">
-                      <article class="hy-ops-china-card"><div class="hy-ops-china-image"><img src="https://raw.githubusercontent.com/frankhu130/hynordics/main/Beijing.jpg" alt="Beijing and major-event urban legacy" loading="lazy"><span>01 / NORTH &amp; NORTHEAST</span></div><div class="hy-ops-china-content"><h3>Policy, smart energy &amp; major-event legacy</h3><div class="hy-ops-cities">Beijing <i>·</i> Zhangjiakou <i>·</i> Shijiazhuang <i>·</i> Shenyang</div><p>Institutional dialogue, policy-oriented cooperation and smart-energy themes meet a strong legacy of major-event planning and winter-sports design.</p><div class="hy-ops-china-tags"><b>Policy &amp; institutions</b><b>Smart energy</b><b>Winter Olympics design</b></div></div></article>
-                      <article class="hy-ops-china-card"><div class="hy-ops-china-image"><img src="https://raw.githubusercontent.com/frankhu130/hynordics/main/nanjing.jpg" alt="Nanjing and the Yangtze Delta" loading="lazy"><span>02 / EAST &amp; YANGTZE DELTA</span></div><div class="hy-ops-china-content"><h3>Culture, launches &amp; technology ecosystems</h3><div class="hy-ops-cities">Shanghai <i>·</i> Nanjing <i>·</i> Wuxi <i>·</i> Wuhan</div><p>A dynamic environment for cultural exchange, business launches and technology-driven collaboration across universities, companies and design communities.</p><div class="hy-ops-china-tags"><b>Cultural exchange</b><b>Market launches</b><b>Technology ecosystems</b></div></div></article>
-                      <article class="hy-ops-china-card"><div class="hy-ops-china-image"><img src="https://raw.githubusercontent.com/frankhu130/hynordics/main/chengdu.jpg" alt="Chengdu and Southwest China" loading="lazy"><span>03 / WEST &amp; SOUTHWEST</span></div><div class="hy-ops-china-content"><h3>AI, sustainable cities &amp; academic innovation</h3><div class="hy-ops-cities">Xi’an <i>·</i> Chengdu <i>·</i> Neijiang <i>·</i> Kunming</div><p>Emerging innovation ecosystems and strong academic communities offer room for cooperation in artificial intelligence, sustainable urban planning and applied research.</p><div class="hy-ops-china-tags"><b>AI applications</b><b>Sustainable urban planning</b><b>Academic innovation</b></div></div></article>
+                    <div class="hy-ops-hub-stack hy-ops-china-hub-stack">
+                      <article class="hy-ops-hub-banner is-blue">
+                        <div class="hy-ops-hub-copy"><span class="hy-ops-hub-index">01 / NORTH &amp; NORTHEAST</span><h3>Beijing · Zhangjiakou · Shijiazhuang · Shenyang</h3><div class="hy-ops-hub-role">Policy, smart energy &amp; major-event legacy</div><p>Institutional dialogue, policy-oriented cooperation and smart-energy themes meet a strong legacy of major-event planning and winter-sports design.</p><div class="hy-ops-hub-tags"><span>Policy &amp; institutions</span><span>Smart energy</span><span>Winter Olympics design</span></div></div>
+                        <div class="hy-ops-hub-image"><img src="https://raw.githubusercontent.com/frankhu130/hynordics/main/Beijing.jpg" alt="Beijing and major-event urban legacy" loading="lazy"></div>
+                      </article>
+                      <article class="hy-ops-hub-banner is-white">
+                        <div class="hy-ops-hub-copy"><span class="hy-ops-hub-index">02 / EAST &amp; YANGTZE DELTA</span><h3>Shanghai · Nanjing · Wuxi · Wuhan</h3><div class="hy-ops-hub-role">Culture, launches &amp; technology ecosystems</div><p>A dynamic environment for cultural exchange, business launches and technology-driven collaboration across universities, companies and design communities.</p><div class="hy-ops-hub-tags"><span>Cultural exchange</span><span>Market launches</span><span>Technology ecosystems</span></div></div>
+                        <div class="hy-ops-hub-image"><img src="https://raw.githubusercontent.com/frankhu130/hynordics/main/nanjing.jpg" alt="Nanjing and the Yangtze Delta" loading="lazy"></div>
+                      </article>
+                      <article class="hy-ops-hub-banner is-blue">
+                        <div class="hy-ops-hub-copy"><span class="hy-ops-hub-index">03 / WEST &amp; SOUTHWEST</span><h3>Xi’an · Chengdu · Neijiang · Kunming</h3><div class="hy-ops-hub-role">AI, sustainable cities &amp; academic innovation</div><p>Emerging innovation ecosystems and strong academic communities offer room for cooperation in artificial intelligence, sustainable urban planning and applied research.</p><div class="hy-ops-hub-tags"><span>AI applications</span><span>Sustainable urban planning</span><span>Academic innovation</span></div></div>
+                        <div class="hy-ops-hub-image"><img src="https://raw.githubusercontent.com/frankhu130/hynordics/main/chengdu.jpg" alt="Chengdu and Southwest China" loading="lazy"></div>
+                      </article>
                     </div>
                   </div></section>
 
@@ -7406,6 +7413,22 @@
                     'Scandinavian collaboration':'Skandinaavinen yhteistyö',
                     'A gateway to Scandinavian architectural thinking, design collaboration and broader Nordic perspectives that enrich international projects and market dialogue.':'Yhteys skandinaaviseen arkkitehtuuriajatteluun, muotoiluyhteistyöhön ja laajempiin pohjoismaisiin näkökulmiin, jotka rikastuttavat kansainvälisiä hankkeita ja markkinavuoropuhelua.',
                     'Design collaboration':'Muotoiluyhteistyö', 'Nordic network':'Pohjoismainen verkosto',
+
+                    '01 / NORTH &amp; NORTHEAST':'01 / POHJOIS- JA KOILLIS-KIINA',
+                    '02 / EAST &amp; YANGTZE DELTA':'02 / ITÄ-KIINA JA JANGTSEJOEN SUISTO',
+                    '03 / WEST &amp; SOUTHWEST':'03 / LÄNSI- JA LOUNAIS-KIINA',
+                    'Beijing · Zhangjiakou · Shijiazhuang · Shenyang':'Peking · Zhangjiakou · Shijiazhuang · Shenyang',
+                    'Shanghai · Nanjing · Wuxi · Wuhan':'Shanghai · Nanjing · Wuxi · Wuhan',
+                    'Xi’an · Chengdu · Neijiang · Kunming':'Xi’an · Chengdu · Neijiang · Kunming',
+                    'Policy, smart energy &amp; major-event legacy':'Politiikka, älyenergia ja suurtapahtumien perintö',
+                    'Institutional dialogue, policy-oriented cooperation and smart-energy themes meet a strong legacy of major-event planning and winter-sports design.':'Institutionaalinen vuoropuhelu, politiikkalähtöinen yhteistyö ja älyenergia yhdistyvät suurtapahtumien suunnittelun ja talviurheilun vahvaan perintöön.',
+                    'Policy &amp; institutions':'Politiikka ja instituutiot', 'Smart energy':'Älyenergia', 'Winter Olympics design':'Talviolympialaisten suunnittelu',
+                    'Culture, launches &amp; technology ecosystems':'Kulttuuri, markkinoille tulot ja teknologiaekosysteemit',
+                    'A dynamic environment for cultural exchange, business launches and technology-driven collaboration across universities, companies and design communities.':'Dynaaminen ympäristö kulttuurivaihdolle, liiketoiminnan käynnistämiselle ja teknologiayhteistyölle yliopistojen, yritysten ja muotoiluyhteisöjen välillä.',
+                    'Cultural exchange':'Kulttuurivaihto', 'Market launches':'Markkinoille tulot', 'Technology ecosystems':'Teknologiaekosysteemit',
+                    'AI, sustainable cities &amp; academic innovation':'Tekoäly, kestävät kaupungit ja akateeminen innovaatio',
+                    'Emerging innovation ecosystems and strong academic communities offer room for cooperation in artificial intelligence, sustainable urban planning and applied research.':'Kehittyvät innovaatioekosysteemit ja vahvat akateemiset yhteisöt tarjoavat mahdollisuuksia tekoälyn, kestävän kaupunkisuunnittelun ja soveltavan tutkimuksen yhteistyöhön.',
+                    'AI applications':'Tekoälysovellukset', 'Sustainable urban planning':'Kestävä kaupunkisuunnittelu', 'Academic innovation':'Akateeminen innovaatio',
                     'Three regions. Different ecosystems.':'Kolme aluetta. Erilaiset toimintaympäristöt.'
                 }
                 const zh = {
@@ -7428,6 +7451,22 @@
                     'Scandinavian collaboration':'斯堪的纳维亚合作',
                     'A gateway to Scandinavian architectural thinking, design collaboration and broader Nordic perspectives that enrich international projects and market dialogue.':'连接斯堪的纳维亚建筑理念、设计合作及更广泛的北欧视角，为国际项目与市场交流注入新思路。',
                     'Design collaboration':'设计合作', 'Nordic network':'北欧网络',
+
+                    '01 / NORTH &amp; NORTHEAST':'01 / 中国北部与东北地区',
+                    '02 / EAST &amp; YANGTZE DELTA':'02 / 中国东部与长三角地区',
+                    '03 / WEST &amp; SOUTHWEST':'03 / 中国西部与西南地区',
+                    'Beijing · Zhangjiakou · Shijiazhuang · Shenyang':'北京 · 张家口 · 石家庄 · 沈阳',
+                    'Shanghai · Nanjing · Wuxi · Wuhan':'上海 · 南京 · 无锡 · 武汉',
+                    'Xi’an · Chengdu · Neijiang · Kunming':'西安 · 成都 · 内江 · 昆明',
+                    'Policy, smart energy &amp; major-event legacy':'政策、智慧能源与大型活动遗产',
+                    'Institutional dialogue, policy-oriented cooperation and smart-energy themes meet a strong legacy of major-event planning and winter-sports design.':'以机构对话和政策导向合作为基础，结合智慧能源、大型活动规划及冬季运动设计方面的经验与资源。',
+                    'Policy &amp; institutions':'政策与机构', 'Smart energy':'智慧能源', 'Winter Olympics design':'冬奥会设计',
+                    'Culture, launches &amp; technology ecosystems':'文化交流、市场拓展与科技生态',
+                    'A dynamic environment for cultural exchange, business launches and technology-driven collaboration across universities, companies and design communities.':'依托高校、企业与设计社群，推动文化交流、商业项目落地以及技术合作。',
+                    'Cultural exchange':'文化交流', 'Market launches':'市场拓展', 'Technology ecosystems':'科技生态',
+                    'AI, sustainable cities &amp; academic innovation':'人工智能、可持续城市与学术创新',
+                    'Emerging innovation ecosystems and strong academic communities offer room for cooperation in artificial intelligence, sustainable urban planning and applied research.':'新兴创新生态与活跃的学术社群，为人工智能、可持续城市规划及应用研究合作创造空间。',
+                    'AI applications':'人工智能应用', 'Sustainable urban planning':'可持续城市规划', 'Academic innovation':'学术创新',
                     'Three regions. Different ecosystems.':'三大区域，各有不同生态。',
                     'Policy, smart energy &amp; major-event legacy':'政策、智慧能源与大型项目后续推进',
                     'Helsinki · Espoo · Turku':'赫尔辛基 · 埃斯波 · 图尔库',
@@ -8096,7 +8135,7 @@
 .pillars-editorial-hero .pillar-hero-accent,
 .operations-editorial-hero .hy-ops-hero-title em,
 .about-editorial-hero .about-hero-accent {
-  color:rgb(54, 182, 221) !important;
+  color:rgb(109, 204, 234) !important;
 }
 </style>
 
@@ -8105,8 +8144,8 @@
 .compact-home-hero,
 .compact-editorial-hero,
 .operations-editorial-hero {
-  height:clamp(30rem,58vh,38rem) !important;
-  min-height:clamp(30rem,58vh,38rem) !important;
+  height:clamp(29rem,56vh,37rem) !important;
+  min-height:clamp(29rem,56vh,37rem) !important;
   max-height:none !important;
   box-sizing:border-box !important;
   display:flex !important;
@@ -8148,7 +8187,7 @@
 .hy-hero-title-accent {
   display:block;
   margin-top:.08em;
-  color:#36B6DD;
+  color:#6DCCEA;
   font-weight:400;
   letter-spacing:-.045em;
   line-height:1.04;
@@ -8157,8 +8196,8 @@
   .compact-home-hero,
   .compact-editorial-hero,
   .operations-editorial-hero {
-    height:clamp(29rem,68svh,35rem) !important;
-    min-height:clamp(29rem,68svh,35rem) !important;
+    height:clamp(28rem,66svh,34rem) !important;
+    min-height:clamp(28rem,66svh,34rem) !important;
     padding:5.7rem 0 2.8rem !important;
   }
   .compact-editorial-hero .container-wrap,
@@ -8238,4 +8277,32 @@
   .impact-editorial-hero .container-wrap > h1,
   .about-editorial-hero .container-wrap > h1 { font-size:clamp(2.45rem,9vw,3.35rem) !important; }
 }
+</style>
+
+<style id="hy-final-impact-filter-layout">
+.hy-impact-hero-actions .impact-filter-grid {
+  display:grid !important;
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  gap:.42rem .52rem !important;
+  width:min(100%,42rem) !important;
+}
+.hy-impact-hero-actions .impact-filter-grid .pillar-jump-pill {
+  min-height:2.28rem !important;
+  padding:.34rem .58rem !important;
+  font-size:.78rem !important;
+  line-height:1.25 !important;
+}
+@media(max-width:760px) {
+  .hy-impact-hero-actions .impact-filter-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    width:100% !important;
+    gap:.4rem !important;
+  }
+  .hy-impact-hero-actions .impact-filter-grid .pillar-jump-pill {
+    min-width:0 !important;
+    padding:.32rem .46rem !important;
+    font-size:.74rem !important;
+  }
+}
+.hy-ops-china-hub-stack { margin-top:2.2rem; }
 </style>
