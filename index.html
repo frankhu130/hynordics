@@ -1528,7 +1528,7 @@
             .client-need-card .client-need-watermark { right: -2rem; bottom: -2rem; width: 12rem; height: 12rem; }
         }
 .hy-ops-region-list{margin-top:2.4rem}
-.operations-editorial-hero{min-height:clamp(34rem,66vh,43rem)!important;height:clamp(34rem,66vh,43rem)!important;display:flex!important;align-items:center!important}
+.operations-editorial-hero{min-height:clamp(29rem,56vh,36rem)!important;height:clamp(29rem,56vh,36rem)!important;display:flex!important;align-items:center!important}
 .operations-closing-editorial{min-height:clamp(26rem,48vh,34rem)!important;height:auto!important;display:flex!important;align-items:center!important;border-top:1px solid #DCE8F3!important}
 .operations-closing-editorial{background:#fff!important}
 .operations-closing-inner{display:flex!important;justify-content:flex-end!important}
@@ -1540,8 +1540,8 @@
 <style id="hy-nordics-compact-editorial-page-headers">
 /* Compact Nordic editorial headers: preserve all copy and controls, reduce hero height. */
 .compact-home-hero {
-  min-height:clamp(34rem, 66vh, 43rem) !important;
-  padding:clamp(5.5rem, 9vw, 7.5rem) 0 clamp(4.5rem, 7vw, 6rem) !important;
+  min-height:clamp(29rem, 56vh, 36rem) !important;
+  padding:clamp(4.5rem, 7vw, 6rem) 0 clamp(3.5rem, 5.5vw, 4.8rem) !important;
   display:flex !important; align-items:center !important;
   background:linear-gradient(112deg,#F8FBFE 0%,#F2F7FC 62%,#EAF3FA 100%) !important;
   overflow:hidden;
@@ -1558,7 +1558,7 @@
 }
 .compact-editorial-hero {
   min-height:0 !important;
-  padding:clamp(4.8rem,8vw,6.6rem) 0 clamp(3rem,5vw,4rem) !important;
+  padding:clamp(4rem,6.5vw,5.2rem) 0 clamp(2.4rem,4vw,3.2rem) !important;
   display:block !important;
   background:linear-gradient(112deg,#F8FBFE 0%,#F3F8FC 62%,#EDF5FB 100%) !important;
   border-bottom:1px solid #DCE8F3 !important;
@@ -2447,7 +2447,7 @@
                         eyebrow: 'PILLARS',
                         heading: 'Four practice areas. One approach:\nlocal insight, trusted relationships and practical execution.',
                         pageEyebrow: 'CORE PRACTICE AREAS',
-                        pageTitle: 'Four Pillars to Grow\nFour Steps to Go',
+                        pageTitle: 'Four Pillars to Grow\nFour Stages to Goal',
                         pageSubtitle: 'These four pillars reflect the areas I have worked in throughout my career and continue to work in today. They connect Nordic expertise with Asian markets through local insight, trusted relationships and practical execution. I would like to take this work forward through four stages: Initiate, Define, Dialogue and Realize.',
                         explore: 'Explore',
                         pillarLabel: 'PILLAR',
@@ -2681,7 +2681,7 @@
                     blog: {
                         eyebrow: 'BLOG & REFLECTIONS',
                         pageTitle: 'Blog',
-                        subtitle: 'Business is never just numbers. It is built on real human interactions, lived stories, and shared experiences. Here, Haiyang reflects on his core principles and perspectives to keep learning and inspiring.',
+                        subtitle: 'Business is never just about numbers or transactions. It is shaped by people, relationships, lived experiences and the trust built over time. Here, Haiyang shares reflections from his work across cultures and industries, exploring the principles, lessons and perspectives that continue to shape his thinking — with the aim of learning, exchanging ideas and inspiring meaningful action.',
                         backToAll: 'Back to Blog',
                         bylinePrefix: 'By',
                         emptyState: 'No articles published yet.',
@@ -3708,7 +3708,7 @@
                     blog: {
                         eyebrow: 'BLOGI & POHDINNAT',
                         pageTitle: 'Blogi',
-                        subtitle: 'Liiketoiminta ei ole koskaan pelkkiä numeroita. Se rakentuu aidoista kohtaamisista, eletyistä tarinoista ja jaetuista kokemuksista. Täällä Haiyang jakaa pohdintojaan periaatteistaan ja näkökulmistaan oppiakseen ja inspiroidakseen.',
+                        subtitle: 'Liiketoiminta ei ole koskaan vain numeroita tai liiketoimia. Sitä muovaavat ihmiset, ihmissuhteet, eletyt kokemukset ja ajan myötä rakentuva luottamus. Tässä Haiyang jakaa eri kulttuurien ja toimialojen parissa tekemästään työstä nousevia ajatuksia sekä pohtii periaatteita, oppeja ja näkökulmia, jotka ohjaavat hänen ajatteluaan — tavoitteenaan oppia, vaihtaa ajatuksia ja innostaa merkitykselliseen toimintaan.',
                         backToAll: 'Takaisin blogiin',
                         bylinePrefix: 'Kirjoittaja:',
                         emptyState: 'Ei vielä julkaistuja kirjoituksia.',
@@ -4722,7 +4722,7 @@
                     blog: {
                         eyebrow: '博客与随笔',
                         pageTitle: '博客',
-                        subtitle: '商业从来不只是冰冷的数字，而是源于真诚的人际互动、鲜活的实践故事与共同经历。在这里，海洋分享他围绕商业原则与跨文化视角的思考与感悟，持续学习，彼此启发。',
+                        subtitle: '商业从来不只是数字或交易。真正塑造商业的是人、关系、亲身经历，以及随着时间建立起来的信任。在这里，Haiyang 结合自己跨文化、跨行业的工作经历，分享思考与观察，探讨持续影响其判断的原则、经验和观点，希望在交流中不断学习，并启发更多有意义的行动。',
                         backToAll: '返回博客列表',
                         bylinePrefix: '作者：',
                         emptyState: '暂无已发布的文章。',
@@ -6193,6 +6193,10 @@
             // -----------------------------------------------------------------
             // HOME VIEW (HERO -> IMPACT -> PILLARS -> CONNECT)
             // -----------------------------------------------------------------
+            function cleanHeroTitle(value) {
+                return String(value == null ? '' : value).replace(/[.,，。]+/g, '').replace(/\s{2,}/g, ' ').trim();
+            }
+
             function renderHomeView(pack) {
                 return `
                     <!-- 1. HERO BANNER WITH FROSTED NORDIC ARCHITECTURAL BACKDROP -->
@@ -6201,8 +6205,8 @@
                         <div class="container-wrap" style="position:relative; z-index:2; transform:translateY(1.6rem);">
                             <div style="max-width:48rem;">
                                 <h1 style="margin:0; font-size:clamp(2.65rem, 5.6vw, 4.45rem); line-height:1.18; font-weight:400; color:var(--brand-cobalt-deep);">
-                                    <span style="display:block;">${esc(pack.hero.headlineLine1)}</span>
-                                    <span class="home-hero-accent" style="display:block; margin-top:0.3rem;">${esc(pack.hero.headlineLine2)}</span>
+                                    <span style="display:block;">${esc(cleanHeroTitle(pack.hero.headlineLine1))}</span>
+                                    <span class="home-hero-accent" style="display:block; margin-top:0.3rem;">${esc(cleanHeroTitle(pack.hero.headlineLine2))}</span>
                                 </h1>
                                 <p class="home-hero-subcopy" style="margin:1.9rem 0 0; font-size:clamp(1.1rem, 1.9vw, 1.32rem); font-weight:300; line-height:1.7; color:var(--nordic-ink); max-width:42rem;">
                                     ${esc(pack.hero.subcopy).replace(/\n/g, '<br>')}
@@ -6219,6 +6223,25 @@
                             </div>
                         </div>
                     </div>
+
+                    <!-- 3. FOUR CORE PILLARS ON PURE WHITE (#FFFFFF) -->
+                    <section id="homePillarsSection" class="pillars-section" style="scroll-margin-top:82px;">
+                        <div class="container-wrap">
+                            <div class="pillars-section-head">
+                                <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
+                                    ${esc(pack.pillarsSection.eyebrow)}
+                                </div>
+                                <h2 style="margin:0.55rem 0 0; font-size:clamp(1.75rem, 3.4vw, 2.55rem); line-height:1.25; font-weight:400; color:var(--brand-cobalt);">
+                                    ${esc(pack.pillarsSection.heading).replace(/\n/g, '<br>')}
+                                </h2>
+                            </div>
+
+                            <div class="pillar-split-stack">
+                                ${pack.pillars.map(p => renderPillarSplitBanner(p, pack)).join('')}
+                            </div>
+                        </div>
+                    </section>
+
 
                     <!-- 2. IMPACT & CASES WITH FCG-INSPIRED SPLIT EDITORIAL BAND -->
                     <section id="homeImpactCasesSection" class="track-record-band" style="position:relative; scroll-margin-top:82px; padding:4.5rem 0; background:#FFFFFF; border-top:1px solid var(--nordic-border); border-bottom:1px solid var(--nordic-border); overflow:hidden;">
@@ -6264,25 +6287,6 @@
                             </div>
                         </div>
                     </section>
-
-                    <!-- 3. FOUR CORE PILLARS ON PURE WHITE (#FFFFFF) -->
-                    <section id="homePillarsSection" class="pillars-section" style="scroll-margin-top:82px;">
-                        <div class="container-wrap">
-                            <div class="pillars-section-head">
-                                <div style="font-size:0.75rem; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-cyan-mid);">
-                                    ${esc(pack.pillarsSection.eyebrow)}
-                                </div>
-                                <h2 style="margin:0.55rem 0 0; font-size:clamp(1.75rem, 3.4vw, 2.55rem); line-height:1.25; font-weight:400; color:var(--brand-cobalt);">
-                                    ${esc(pack.pillarsSection.heading).replace(/\n/g, '<br>')}
-                                </h2>
-                            </div>
-
-                            <div class="pillar-split-stack">
-                                ${pack.pillars.map(p => renderPillarSplitBanner(p, pack)).join('')}
-                            </div>
-                        </div>
-                    </section>
-
 
                     <!-- 4. LET'S CONNECT & FOUNDER PROFILE ON WHITE -->
                     <section class="founder-contact-band">
@@ -6382,7 +6386,7 @@
 
                         <div class="container-wrap" style="position:relative; z-index:2;">
                             <h1 style="margin:0.55rem 0 0; font-size:clamp(2.25rem, 4.4vw, 3.35rem); font-weight:400; color:var(--brand-cobalt); max-width:46rem;">
-                                ${esc(pack.pillarsSection.pageTitle).replace(/\n/g, '<br><em class="pillar-hero-accent">') + '</em>'}
+                                ${esc(cleanHeroTitle(pack.pillarsSection.pageTitle)).replace(/\n/g, '<br><em class="pillar-hero-accent">') + '</em>'}
                             </h1>
                             <p style="margin:1.1rem 0 0; font-size:1.1rem; font-weight:300; line-height:1.74; color:var(--nordic-ink); max-width:48rem;">
                                 ${esc(pack.pillarsSection.pageSubtitle)}
@@ -6525,7 +6529,7 @@
 
                         <div class="container-wrap" style="position:relative; z-index:2;">
                             <h1 style="margin:0.55rem 0 0; font-size:clamp(2.25rem, 4.4vw, 3.35rem); font-weight:400; color:var(--brand-cobalt); max-width:46rem;">
-                                <span style="display:block;">${esc(pack.impact.pageTitle)}</span>
+                                <span style="display:block;">${esc(cleanHeroTitle(pack.impact.pageTitle))}</span>
                                 <span class="hy-hero-title-accent">${state.currentLang === 'fi' ? 'Arvoa ja vaikuttavuutta' : state.currentLang === 'zh' ? '价值与影响' : 'Value &amp; outcome'}</span>
                             </h1>
                             <p style="margin:1.1rem 0 0; font-size:1.1rem; font-weight:300; line-height:1.74; color:var(--nordic-ink); max-width:48rem;">
@@ -6539,7 +6543,7 @@
                     </section>
                     <div class="hy-hero-actions-strip">
                         <div class="container-wrap">
-                            <div class="pillar-jump-pills-wrap hy-impact-hero-actions" aria-label="${esc(pack.impact.pageTitle)}">
+                            <div class="pillar-jump-pills-wrap hy-impact-hero-actions" aria-label="${esc(cleanHeroTitle(pack.impact.pageTitle))}">
                                 <div class="impact-filter-grid">
                                     <button type="button" class="pillar-jump-pill ${state.impactFilter === 'all' ? 'is-active' : ''}" onclick="setImpactFilter('all')"><span>${esc(pack.impact.allFilter)}</span></button>
                                     ${pack.pillars.map(p => `
@@ -7096,7 +7100,7 @@
                         <div class="container-wrap" style="position:relative; z-index:2;">
                             <h1 style="margin:0.55rem 0 0; font-size:clamp(2.25rem, 4.4vw, 3.35rem); font-weight:400; color:var(--brand-cobalt); max-width:46rem;">
                                 <span style="display:block;">${esc(pack.blog.pageTitle)}</span>
-                                <span class="hy-hero-title-accent">${state.currentLang === 'fi' ? 'Näkökulmia, jotka kannattaa jakaa' : state.currentLang === 'zh' ? '值得分享的观点' : 'Perspectives worth sharing'}</span>
+                                <span class="hy-hero-title-accent">${state.currentLang === 'fi' ? 'Näkökulmia, jotka kannattaa jakaa' : state.currentLang === 'zh' ? '值得分享的观点' : 'Ideas worth sharing'}</span>
                             </h1>
                             <p style="margin:1.1rem 0 0; font-size:1.1rem; font-weight:300; line-height:1.74; color:var(--nordic-ink); max-width:48rem;">
                                 ${esc(pack.blog.subtitle)}
@@ -7277,8 +7281,8 @@
 
                                 <div style="display:flex; flex-direction:column; gap:1.15rem;">
                                     ${paragraphs.map(p => String(p).startsWith('## ')
-                                        ? `<h2 style="margin:1.5rem 0 0; font-size:clamp(1.3rem,2.4vw,1.7rem); line-height:1.3; font-weight:500; color:var(--brand-cobalt-deep);">${esc(String(p).slice(3))}</h2>`
-                                        : `<p style="margin:0; font-size:1.02rem; font-weight:300; line-height:1.82; color:var(--nordic-ink);">${esc(p).replace(/\n/g, '<br>')}</p>`
+                                        ? `<h2 style="margin:1.5rem 0 0; font-size:clamp(1.3rem,2.4vw,1.7rem); line-height:1.3; font-weight:500; color:var(--brand-cobalt-deep);">${esc(String(p).slice(3)).replace(/\\n/g, '<br>').replace(/\n/g, '<br>')}</h2>`
+                                        : `<p style="margin:0; font-size:1.02rem; font-weight:300; line-height:1.82; color:var(--nordic-ink);">${esc(p).replace(/\\n/g, '<br>').replace(/\n/g, '<br>')}</p>`
                                     ).join('')}
                                 </div>
 
@@ -7342,7 +7346,7 @@
                   <section class="track-record-band compact-editorial-hero operations-editorial-hero" style="padding:9.5rem 0 7rem; min-height:100vh; display:block;">
                     ${renderHeroBackdropSvg()}
                     <div class="container-wrap" style="position:relative; z-index:2;">
-                      <h1 class="hy-ops-hero-title" style="margin:0.55rem 0 0;font-size:clamp(2.7rem,5.6vw,4.6rem);font-weight:400;color:var(--brand-cobalt);max-width:52rem;line-height:1.04;letter-spacing:-.045em;">${state.currentLang === 'zh' ? '立足北欧，<br><em>连接亚洲</em>' : '<span>Nordic Roots.</span><br><em>Asian Connections.</em>'}</h1>
+                      <h1 class="hy-ops-hero-title" style="margin:0.55rem 0 0;font-size:clamp(2.7rem,5.6vw,4.6rem);font-weight:400;color:var(--brand-cobalt);max-width:52rem;line-height:1.04;letter-spacing:-.045em;">${state.currentLang === 'zh' ? '立足北欧<br><em>连接亚洲</em>' : '<span>Nordic Roots</span><br><em>Asian Connections</em>'}</h1>
                       <p style="margin:1.1rem 0 0;font-size:1.1rem;font-weight:300;line-height:1.74;color:var(--nordic-ink);max-width:48rem;">${state.currentLang === 'fi' ? 'Alueellisen osaamisen, luotettavien suhteiden ja käytännön yhteistyön verkosto yhdistää pohjoismaisen asiantuntemuksen Kiinan mahdollisuuksiin. Kokoamme yhteen paikalliset toimintaympäristöt, kumppanit ja toimialakohtaisen ymmärryksen, jotta yhteistyö etenee ensikeskusteluista konkreettisiksi hankkeiksi ja pitkäjänteisiksi tuloksiksi.' : state.currentLang === 'zh' ? '我们依托区域知识、可信赖的合作关系与务实协作，连接北欧专业能力与中国市场机遇。通过整合本地生态、合作伙伴及行业洞察，推动合作从初步交流走向具体项目与长期成果。' : 'A connected network of regional knowledge, trusted relationships and practical cooperation — linking Nordic expertise with opportunities across China. We bring together local ecosystems, partners and sector-specific insight to move cooperation from first conversations to concrete projects and lasting results.'}</p>
                     </div>
                     ${renderHeroScrollArrow('opsNordicHubs')}
@@ -7423,7 +7427,7 @@
 
                         <div class="container-wrap" style="position:relative; z-index:2;">
                             <h1 style="margin:0.55rem 0 0; font-size:clamp(2.25rem, 4.4vw, 3.35rem); font-weight:400; color:var(--brand-cobalt); max-width:46rem;">
-                                ${esc(pack.about.heading).replace(/\n/g, '<br><span class="about-hero-accent">') + '</span>'}
+                                ${esc(cleanHeroTitle(pack.about.heading)).replace(/\n/g, '<br><span class="about-hero-accent">') + '</span>'}
                             </h1>
                             <p style="margin:1.1rem 0 0; font-size:1.1rem; font-weight:300; line-height:1.74; color:var(--nordic-ink); max-width:48rem;">
                                 ${esc(pack.about.lead)}
